@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 out = Path("/kaggle/working")
@@ -31,7 +32,12 @@ except Exception as exc:
 parents = list(Path("/kaggle/input").rglob("stage0.json"))
 info["parent_stage0_files"] = len(parents)
 info["parent_ids"] = [json.loads(p.read_text()).get("kernel_id") for p in parents]
-info["elapsed_seconds"] = time.monotonic() - start
 info["kernel_id"] = "__KERNEL_ID__"
+if __BENCHMARK__:
+    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "transformers==4.57.6"], check=True)
+    sys.path.insert(0, str(code))
+    from train.benchmark import run
+    info["benchmarks"] = run()
+info["elapsed_seconds"] = time.monotonic() - start
 (out / "stage0.json").write_text(json.dumps(info, indent=2) + "\n")
 print(json.dumps(info))
