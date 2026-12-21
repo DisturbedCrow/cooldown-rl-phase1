@@ -2,6 +2,8 @@
 
 The live Kaggle checks have not run. No throughput, quota, runtime, or vLLM claim is established yet.
 
+The brief's budget estimates are optimistic relative to its own throughput targets: at 25k tokens/s, 0.8B tokens take 8.9 hours on one T4; at 12k tokens/s, 0.5B tokens take 11.6 hours. These are arithmetic estimates, not measurements. Both fit tightly or not at all within one 11-hour segment once setup and evaluation are included, so resumable segments are required.
+
 | Check | Status |
 | --- | --- |
 | Actual T4 attachment | Pending live smoke kernel |

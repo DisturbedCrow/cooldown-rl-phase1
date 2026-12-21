@@ -28,6 +28,8 @@ def account(name):
 
 def build(account_name, slug, source=None):
     item = account(account_name)
+    if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():
+        raise SystemExit("Commit and push code before generating a pinned kernel")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,62}", slug):
         raise SystemExit("Slug must be 3–63 lowercase letters, digits, or hyphens")
     folder = ROOT / "runs" / slug

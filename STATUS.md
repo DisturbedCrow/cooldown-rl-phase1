@@ -7,6 +7,8 @@ Updated: 2026-12-21 (Asia/Kolkata)
 - Read the experimental brief and created a local Stage 0 Kaggle smoke harness.
 - Verified Kaggle CLI metadata and T4 accelerator identifier against current documentation.
 - Confirmed this machine has no usable local GPU. Installed Kaggle CLI 2.2.5 in a local virtual environment.
+- Created the public GitHub repository `DisturbedCrow/cooldown-rl-phase1` for pinned-SHA kernel delivery.
+- Found that the brief's token-throughput targets imply longer runs than its budget table (see `STAGE0_REPORT.md`).
 
 ## Running now (kernel ids, account, ETA)
 

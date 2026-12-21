@@ -29,7 +29,11 @@ def main():
                             "-p", str(dest)], env=env, check=True)
             return
         if "error" in message.lower() or "cancel" in message.lower():
-            raise SystemExit(f"Kernel failed: {message}")
+            dest = ROOT / "runs" / args.kernel.replace("/", "_")
+            dest.mkdir(parents=True, exist_ok=True)
+            subprocess.run([sys.executable, "-m", "kaggle", "kernels", "output", args.kernel,
+                            "-p", str(dest)], env=env, check=False)
+            raise SystemExit(f"Kernel failed; inspect output in {dest}: {message}")
         time.sleep(args.interval)
     raise SystemExit("Polling timed out")
 
