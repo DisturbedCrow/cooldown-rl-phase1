@@ -10,11 +10,11 @@ Updated: 2026-12-21 22:41 (Asia/Kolkata)
 - Created the public GitHub repository `DisturbedCrow/cooldown-rl-phase1` for pinned-SHA kernel delivery.
 - Found that the brief's token-throughput targets imply longer runs than its budget table (see `STAGE0_REPORT.md`).
 - Both supplied Kaggle access tokens authenticated successfully; the human confirmed both accounts are phone verified.
-- The first smoke kernel completed with two Tesla T4 GPUs attached. The Kaggle quota API reports 30 GPU hours per account, resetting 2026-12-26 00:00 UTC.
+- Both smoke kernels completed with two Tesla T4 GPUs attached. The Kaggle quota API reports 30 GPU hours per account, resetting 2026-12-26 00:00 UTC.
 
 ## Running now (kernel ids, account, ETA)
 
-`gvivek008/cooldown-phase1-stage0-smoke-b` (account `gvivek008`), private T4 smoke kernel. The first account's smoke run completed and confirmed two T4s.
+`vivekgupta008/cooldown-phase1-stage0-chain-a2` (account `vivekgupta008`), private T4 chain test; queued, ETA pending Kaggle scheduling.
 
 ## Blocked
 
