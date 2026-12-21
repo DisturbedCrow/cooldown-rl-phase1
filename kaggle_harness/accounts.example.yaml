@@ -1,0 +1,5 @@
+accounts:
+  - name: first
+    username: your-kaggle-username
+    token: your-KGAT-access-token
+    phone_verified: true

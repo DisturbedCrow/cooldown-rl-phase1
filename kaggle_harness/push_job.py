@@ -1,0 +1,66 @@
+"""Create and push a private Kaggle Stage 0 smoke kernel."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def account(name):
+    path = ROOT / "kaggle_harness/accounts.yaml"
+    if not path.exists():
+        raise SystemExit(f"Missing {path}; copy accounts.example.yaml and fill it in")
+    entries = yaml.safe_load(path.read_text())["accounts"]
+    matches = [item for item in entries if item["name"] == name]
+    if len(matches) != 1:
+        raise SystemExit(f"Expected one account named {name}")
+    item = matches[0]
+    if not item.get("phone_verified") or not item.get("username") or not item.get("token", "").startswith("KGAT_"):
+        raise SystemExit("Account needs username, KGAT token, and phone_verified: true")
+    return item
+
+
+def build(account_name, slug, source=None):
+    item = account(account_name)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,62}", slug):
+        raise SystemExit("Slug must be 3–63 lowercase letters, digits, or hyphens")
+    folder = ROOT / "runs" / slug
+    folder.mkdir(parents=True, exist_ok=False)
+    metadata = {
+        "id": f"{item['username']}/{slug}", "title": slug,
+        "code_file": "run.py", "language": "python", "kernel_type": "script",
+        "is_private": True, "enable_gpu": True, "enable_internet": True,
+        "machine_shape": "NvidiaTeslaT4", "dataset_sources": [],
+        "kernel_sources": [source] if source else [],
+    }
+    (folder / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=ROOT, text=True).strip()
+    script = (ROOT / "kaggle_harness/stage0_run.py").read_text()
+    script = script.replace("__REPO_URL__", remote).replace("__CODE_SHA__", sha)
+    (folder / "run.py").write_text(script)
+    return folder, metadata["id"], item
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--account", required=True)
+    parser.add_argument("--slug", required=True)
+    parser.add_argument("--source", help="Previous kernel id for the chain test")
+    parser.add_argument("--push", action="store_true")
+    args = parser.parse_args()
+    folder, kernel_id, item = build(args.account, args.slug, args.source)
+    print(kernel_id)
+    if args.push:
+        env = {**os.environ, "KAGGLE_API_TOKEN": item["token"]}
+        subprocess.run([sys.executable, "-m", "kaggle", "kernels", "push", "-p", str(folder)], env=env, check=True)
+
+
+if __name__ == "__main__":
+    main()
