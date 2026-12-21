@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-21 22:41 (Asia/Kolkata)
+Updated: 2026-12-21 22:53 (Asia/Kolkata)
 
 ## Done since last update
 
@@ -15,11 +15,11 @@ Updated: 2026-12-21 22:41 (Asia/Kolkata)
 
 ## Running now (kernel ids, account, ETA)
 
-None.
+`gvivek008/cooldown-phase1-stage0-benchmark-b` (account `gvivek008`), fp16 training benchmark for nano 50M and SmolLM2-135M; queued, ETA pending Kaggle scheduling.
 
 ## Blocked
 
-- No account quotas, GPU attachment, runtime, or chaining has been measured yet.
+- Model throughput, vLLM operation, maximum runtime, and per-account concurrency remain unmeasured.
 
 ## Needs human decision
 
@@ -31,4 +31,4 @@ At last check: `vivekgupta008` used 0.01 / 30.00 GPU h, `gvivek008` used 0.01 / 
 
 ## Next 48 h
 
-- Implement and CPU-check the actual model benchmark, then measure 50M/135M fp16 training throughput and peak memory on T4. Test vLLM installation and generation on T4.
+- Pull the current benchmark output, decide whether the training budget fits, then test vLLM installation and generation on T4.
