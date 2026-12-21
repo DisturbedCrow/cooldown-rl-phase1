@@ -38,6 +38,15 @@ if __BENCHMARK__:
     sys.path.insert(0, str(code))
     from train.benchmark import run
     info["benchmarks"] = run()
+if __VLLM__:
+    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "vllm==0.35.0"], check=True)
+    from vllm import LLM, SamplingParams
+    llm = LLM(model="HuggingFaceTB/SmolLM2-135M", dtype="float16",
+              max_model_len=128, gpu_memory_utilization=0.3,
+              enforce_eager=True, attention_backend="TRITON_ATTN")
+    outputs = llm.generate(["2 + 2 ="], SamplingParams(max_tokens=16, temperature=0))
+    info["vllm"] = {"version": __import__("vllm").__version__,
+                    "generated_tokens": len(outputs[0].outputs[0].token_ids)}
 info["elapsed_seconds"] = time.monotonic() - start
 (out / "stage0.json").write_text(json.dumps(info, indent=2) + "\n")
 print(json.dumps(info))

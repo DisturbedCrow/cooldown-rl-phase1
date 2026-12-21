@@ -14,7 +14,7 @@ class HarnessTest(unittest.TestCase):
             (root / "kaggle_harness").mkdir()
             (root / "kaggle_harness/accounts.yaml").write_text(
                 "accounts:\n  - name: a\n    username: owner\n    token: KGAT_test\n    phone_verified: true\n")
-            (root / "kaggle_harness/stage0_run.py").write_text("__REPO_URL__ __CODE_SHA__ __BENCHMARK__")
+            (root / "kaggle_harness/stage0_run.py").write_text("__REPO_URL__ __CODE_SHA__ __BENCHMARK__ __VLLM__")
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
             subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
             subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=root, check=True)
@@ -34,6 +34,7 @@ class HarnessTest(unittest.TestCase):
             self.assertEqual(metadata["kernel_sources"], ["owner/parent"])
             self.assertIn("https://example.com/repo.git", (folder / "run.py").read_text())
             self.assertIn(" True", (folder / "run.py").read_text())
+            self.assertNotIn("__VLLM__", (folder / "run.py").read_text())
 
 
 if __name__ == "__main__":

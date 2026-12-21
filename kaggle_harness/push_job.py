@@ -26,7 +26,7 @@ def account(name):
     return item
 
 
-def build(account_name, slug, source=None, benchmark=False):
+def build(account_name, slug, source=None, benchmark=False, vllm=False):
     item = account(account_name)
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():
         raise SystemExit("Commit and push code before generating a pinned kernel")
@@ -47,6 +47,7 @@ def build(account_name, slug, source=None, benchmark=False):
     script = (ROOT / "kaggle_harness/stage0_run.py").read_text()
     script = script.replace("__REPO_URL__", remote).replace("__CODE_SHA__", sha).replace("__KERNEL_ID__", metadata["id"])
     script = script.replace("__BENCHMARK__", str(benchmark))
+    script = script.replace("__VLLM__", str(vllm))
     (folder / "run.py").write_text(script)
     return folder, metadata["id"], item
 
@@ -58,8 +59,9 @@ def main():
     parser.add_argument("--source", help="Previous kernel id for the chain test")
     parser.add_argument("--push", action="store_true")
     parser.add_argument("--benchmark", action="store_true", help="Measure fp16 training throughput on both model configs")
+    parser.add_argument("--vllm", action="store_true", help="Probe vLLM generation on T4")
     args = parser.parse_args()
-    folder, kernel_id, item = build(args.account, args.slug, args.source, args.benchmark)
+    folder, kernel_id, item = build(args.account, args.slug, args.source, args.benchmark, args.vllm)
     print(kernel_id)
     if args.push:
         env = {**os.environ, "KAGGLE_API_TOKEN": item["token"]}

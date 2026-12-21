@@ -13,6 +13,7 @@ Updated: 2026-12-21 22:53 (Asia/Kolkata)
 - Both smoke kernels completed with two Tesla T4 GPUs attached. The Kaggle quota API reports 30 GPU hours per account, resetting 2026-12-26 00:00 UTC.
 - The two-segment `kernel_sources` smoke chain completed; the child read the parent's `stage0.json`.
 - First model benchmark completed: 10.7k tokens/s nano, 5.2k tokens/s SmolLM2-135M on one T4, below half the brief's targets; larger-batch profiling is required before long runs.
+- Larger microbatches improved throughput to 16.4k tokens/s nano and 7.25k tokens/s SmolLM2-135M, with 9.17 GB and 8.59 GB peak allocated memory. Long runs will need more segments and quota weeks than the brief estimated.
 
 ## Running now (kernel ids, account, ETA)
 
@@ -20,7 +21,7 @@ None.
 
 ## Blocked
 
-- Model throughput is below target; the larger-batch profile and vLLM operation remain unmeasured. Maximum runtime and per-account concurrency also remain unmeasured.
+- vLLM operation, maximum session runtime, and per-account concurrency remain unmeasured.
 
 ## Needs human decision
 
