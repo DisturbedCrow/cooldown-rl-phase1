@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-21 (Asia/Kolkata)
+Updated: 2026-12-21 22:41 (Asia/Kolkata)
 
 ## Done since last update
 
@@ -9,23 +9,23 @@ Updated: 2026-12-21 (Asia/Kolkata)
 - Confirmed this machine has no usable local GPU. Installed Kaggle CLI 2.2.5 in a local virtual environment.
 - Created the public GitHub repository `DisturbedCrow/cooldown-rl-phase1` for pinned-SHA kernel delivery.
 - Found that the brief's token-throughput targets imply longer runs than its budget table (see `STAGE0_REPORT.md`).
+- Both supplied Kaggle access tokens authenticated successfully; the human confirmed both accounts are phone verified.
 
 ## Running now (kernel ids, account, ETA)
 
-None.
+`vivekgupta008/cooldown-phase1-stage0-smoke-a` (account `vivekgupta008`), private T4 smoke kernel; ETA pending Kaggle scheduling.
 
 ## Blocked
 
-- Kaggle access tokens were supplied; account usernames and phone verification status are pending. No account quotas, GPU attachment, runtime, or chaining has been measured.
-- A GitHub remote is needed before pinned-SHA kernel runs can clone the code.
+- No account quotas, GPU attachment, runtime, or chaining has been measured yet.
 
 ## Needs human decision
 
-- Provide the two Kaggle usernames and verification status, plus a GitHub repository URL.
+None.
 
 ## Quota used per account this week
 
-Unknown; no kernels launched.
+One short smoke kernel queued on `vivekgupta008`; exact usage pending completion. No kernel launched on `gvivek008` yet.
 
 ## Next 48 h
 
