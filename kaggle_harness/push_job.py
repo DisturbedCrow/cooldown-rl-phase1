@@ -45,7 +45,7 @@ def build(account_name, slug, source=None):
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=ROOT, text=True).strip()
     script = (ROOT / "kaggle_harness/stage0_run.py").read_text()
-    script = script.replace("__REPO_URL__", remote).replace("__CODE_SHA__", sha)
+    script = script.replace("__REPO_URL__", remote).replace("__CODE_SHA__", sha).replace("__KERNEL_ID__", metadata["id"])
     (folder / "run.py").write_text(script)
     return folder, metadata["id"], item
 

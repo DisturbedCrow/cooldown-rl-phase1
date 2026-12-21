@@ -7,8 +7,9 @@ import time
 out = Path("/kaggle/working")
 out.mkdir(exist_ok=True)
 start = time.monotonic()
-subprocess.run(["git", "clone", "--quiet", "__REPO_URL__", str(out / "code")], check=True)
-subprocess.run(["git", "checkout", "--quiet", "__CODE_SHA__"], cwd=out / "code", check=True)
+code = Path("/kaggle/temp/code")
+subprocess.run(["git", "clone", "--quiet", "__REPO_URL__", str(code)], check=True)
+subprocess.run(["git", "checkout", "--quiet", "__CODE_SHA__"], cwd=code, check=True)
 info = {"stage": 0, "code_sha": "__CODE_SHA__", "nvidia_smi": subprocess.run(
     ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
     capture_output=True, text=True, check=False).stdout.strip()}
@@ -31,6 +32,6 @@ parents = list(Path("/kaggle/input").rglob("stage0.json"))
 info["parent_stage0_files"] = len(parents)
 info["parent_ids"] = [json.loads(p.read_text()).get("kernel_id") for p in parents]
 info["elapsed_seconds"] = time.monotonic() - start
-info["kernel_id"] = Path(__file__).parent.name
+info["kernel_id"] = "__KERNEL_ID__"
 (out / "stage0.json").write_text(json.dumps(info, indent=2) + "\n")
 print(json.dumps(info))
