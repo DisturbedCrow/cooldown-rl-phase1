@@ -17,14 +17,13 @@ def run():
         config = LlamaConfig(vocab_size=49152, max_position_embeddings=1024,
                              tie_word_embeddings=True, use_cache=False, **shape)
         model = LlamaForCausalLM(config).cuda().train()
-        model.gradient_checkpointing_enable()
         params = sum(p.numel() for p in model.parameters())
         nonembedding = params - model.get_input_embeddings().weight.numel()
         if name == "nano_50m":
             assert 45_000_000 <= nonembedding <= 55_000_000, nonembedding
         opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
         scaler = torch.amp.GradScaler("cuda")
-        batch, seq, steps = 2, 1024, 3
+        batch, seq, steps = (8 if name == "nano_50m" else 4), 1024, 20
         ids = torch.randint(0, config.vocab_size, (batch, seq), device="cuda")
         torch.cuda.reset_peak_memory_stats()
         torch.cuda.synchronize()

@@ -12,14 +12,15 @@ Updated: 2026-12-21 22:53 (Asia/Kolkata)
 - Both supplied Kaggle access tokens authenticated successfully; the human confirmed both accounts are phone verified.
 - Both smoke kernels completed with two Tesla T4 GPUs attached. The Kaggle quota API reports 30 GPU hours per account, resetting 2026-12-26 00:00 UTC.
 - The two-segment `kernel_sources` smoke chain completed; the child read the parent's `stage0.json`.
+- First model benchmark completed: 10.7k tokens/s nano, 5.2k tokens/s SmolLM2-135M on one T4, below half the brief's targets; larger-batch profiling is required before long runs.
 
 ## Running now (kernel ids, account, ETA)
 
-`gvivek008/cooldown-phase1-stage0-benchmark-b` (account `gvivek008`), fp16 training benchmark for nano 50M and SmolLM2-135M; queued, ETA pending Kaggle scheduling.
+None.
 
 ## Blocked
 
-- Model throughput, vLLM operation, maximum runtime, and per-account concurrency remain unmeasured.
+- Model throughput is below target; the larger-batch profile and vLLM operation remain unmeasured. Maximum runtime and per-account concurrency also remain unmeasured.
 
 ## Needs human decision
 
