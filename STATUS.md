@@ -17,7 +17,7 @@ Updated: 2026-12-21 22:53 (Asia/Kolkata)
 
 ## Running now (kernel ids, account, ETA)
 
-None.
+`gvivek008/cooldown-phase1-stage0-vllm-b` (account `gvivek008`), vLLM 0.35.0 fp16 generation probe on T4; queued, ETA pending Kaggle scheduling.
 
 ## Blocked
 
