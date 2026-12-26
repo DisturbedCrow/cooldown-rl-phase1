@@ -1,0 +1,232 @@
+"""Resumable fp16 pretraining loop for the Phase 1 model shapes.
+
+One process trains one arm on one GPU. Everything that decides the next update
+(weights, optimizer, GradScaler, step, tokens seen) is in the checkpoint, and
+the data for step k depends only on (seed, k), so a run resumed from a parent
+kernel's checkpoint continues the same stream.
+"""
+import argparse
+import csv
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import time
+
+SHAPES = {
+    "tiny": dict(hidden_size=64, intermediate_size=128, num_hidden_layers=2,
+                 num_attention_heads=4, num_key_value_heads=4),
+    "nano_50m": dict(hidden_size=640, intermediate_size=1728, num_hidden_layers=10,
+                     num_attention_heads=10, num_key_value_heads=10),
+    "smollm2_135m": dict(hidden_size=576, intermediate_size=1536, num_hidden_layers=30,
+                         num_attention_heads=9, num_key_value_heads=3),
+}
+LOG_FIELDS = ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb"]
+
+
+def lr_at(tokens, cfg):
+    """Warmup, then constant, then an optional decay window measured in tokens.
+
+    decay_start_tokens=None gives a constant schedule (arms A and C). A window
+    from decay_start_tokens to total_tokens gives B (linear to 0), B' (1-sqrt),
+    E (late start) and F (decay_floor=0.1).
+    """
+    peak, warm = cfg["peak_lr"], cfg["warmup_tokens"]
+    if warm and tokens < warm:
+        return peak * tokens / warm
+    start = cfg.get("decay_start_tokens")
+    if start is None or tokens < start:
+        return peak
+    span = max(cfg["total_tokens"] - start, 1)
+    frac = min((tokens - start) / span, 1.0)
+    shape = 1.0 - math.sqrt(frac) if cfg.get("decay_shape") == "1-sqrt" else 1.0 - frac
+    floor = cfg.get("decay_floor", 0.0)
+    return peak * (floor + (1.0 - floor) * shape)
+
+
+class TokenStream:
+    """Batch for (seed, index) from memmap shards, or seeded random ids with no data."""
+
+    def __init__(self, data_dir, vocab_size, seq, seed):
+        import numpy as np
+        self.np, self.vocab_size, self.seq, self.seed = np, vocab_size, seq, seed
+        self.shards = []
+        if data_dir:
+            for path in sorted(Path(data_dir).rglob("*.bin")):
+                self.shards.append(np.memmap(path, dtype=np.uint16, mode="r"))
+            if not self.shards:
+                raise SystemExit(f"No *.bin token shards under {data_dir}")
+            self.sizes = np.array([len(s) - seq - 1 for s in self.shards])
+            if (self.sizes <= 0).any():
+                raise SystemExit("A token shard is shorter than one sequence")
+
+    def batch(self, index, batch_size):
+        import torch
+        rng = self.np.random.default_rng([self.seed, index])
+        if not self.shards:
+            ids = rng.integers(0, self.vocab_size, size=(batch_size, self.seq), dtype=self.np.int64)
+            return torch.from_numpy(ids)
+        which = rng.choice(len(self.shards), size=batch_size, p=self.sizes / self.sizes.sum())
+        rows = []
+        for shard_index in which:
+            offset = int(rng.integers(0, self.sizes[shard_index]))
+            rows.append(self.np.asarray(self.shards[shard_index][offset:offset + self.seq], dtype=self.np.int64))
+        return torch.from_numpy(self.np.stack(rows))
+
+
+def build_model(cfg):
+    from transformers import LlamaConfig, LlamaForCausalLM
+    config = LlamaConfig(vocab_size=cfg["vocab_size"], max_position_embeddings=cfg["seq"],
+                         tie_word_embeddings=True, use_cache=False, **SHAPES[cfg["shape"]])
+    return LlamaForCausalLM(config)
+
+
+def find_checkpoint(folders):
+    """Newest checkpoint by step among ckpt.pt files under the given folders."""
+    import torch
+    best = None
+    for folder in folders:
+        for path in Path(folder).rglob("ckpt.pt"):
+            meta = path.with_name("ckpt.json")
+            step = json.loads(meta.read_text())["step"] if meta.exists() else \
+                torch.load(path, map_location="cpu", weights_only=False)["step"]
+            if best is None or step > best[0]:
+                best = (step, path)
+    return best[1] if best else None
+
+
+def save_checkpoint(out, model, opt, scaler, state, cfg):
+    import torch
+    tmp = out / "ckpt.pt.tmp"
+    torch.save({"model": model.state_dict(), "opt": opt.state_dict(),
+                "scaler": scaler.state_dict() if scaler else None,
+                "config": cfg, **state}, tmp)
+    os.replace(tmp, out / "ckpt.pt")
+    (out / "ckpt.json").write_text(json.dumps({**state, "config": cfg}, indent=2) + "\n")
+
+
+def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=None,
+          ckpt_minutes=15.0, device=None):
+    import torch
+    started = time.monotonic()
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    use_amp = device.startswith("cuda")
+    torch.manual_seed(cfg["seed"])
+    model = build_model(cfg).to(device).train()
+    decay, no_decay = [], []
+    for name, param in model.named_parameters():
+        (decay if param.dim() >= 2 else no_decay).append(param)
+    opt = torch.optim.AdamW([{"params": decay, "weight_decay": cfg["weight_decay"]},
+                             {"params": no_decay, "weight_decay": 0.0}],
+                            lr=cfg["peak_lr"], betas=(0.9, 0.95))
+    scaler = torch.amp.GradScaler("cuda") if use_amp else None
+    state = {"step": 0, "tokens": 0, "nonfinite": 0, "segments": 0}
+    resumed_from = None
+    parent = find_checkpoint(resume_from)
+    if parent is not None:
+        ckpt = torch.load(parent, map_location=device, weights_only=False)
+        same = {k: ckpt["config"][k] for k in cfg if k not in ("total_tokens",)}
+        if same != {k: cfg[k] for k in same}:
+            raise SystemExit("Parent checkpoint was trained with a different config")
+        model.load_state_dict(ckpt["model"])
+        opt.load_state_dict(ckpt["opt"])
+        if scaler and ckpt["scaler"]:
+            scaler.load_state_dict(ckpt["scaler"])
+        state = {k: ckpt[k] for k in state}
+        resumed_from = state["step"]
+        parent_log = parent.with_name("train_log.csv")
+        if parent_log.exists() and parent_log.resolve() != (out / "train_log.csv").resolve():
+            shutil.copy(parent_log, out / "train_log.csv")
+    state["segments"] += 1
+    (out / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
+    stream = TokenStream(cfg.get("data_dir"), cfg["vocab_size"], cfg["seq"], cfg["seed"])
+    tokens_per_step = cfg["micro_batch"] * cfg["accum"] * cfg["seq"]
+    log_path = out / "train_log.csv"
+    new_log = not log_path.exists()
+    log_file = log_path.open("a", newline="")
+    writer = csv.DictWriter(log_file, fieldnames=LOG_FIELDS)
+    if new_log:
+        writer.writeheader()
+    last_ckpt = time.monotonic()
+    steps_here, last_loss = 0, None
+    while state["tokens"] < cfg["total_tokens"]:
+        if (time.monotonic() - started) / 60 >= max_minutes:
+            break
+        if max_steps_this_segment is not None and steps_here >= max_steps_this_segment:
+            break
+        step_start = time.monotonic()
+        lr = lr_at(state["tokens"], cfg)
+        for group in opt.param_groups:
+            group["lr"] = lr
+        opt.zero_grad(set_to_none=True)
+        total = 0.0
+        for micro in range(cfg["accum"]):
+            ids = stream.batch(state["step"] * cfg["accum"] + micro, cfg["micro_batch"]).to(device)
+            with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+                loss = model(input_ids=ids, labels=ids).loss / cfg["accum"]
+            (scaler.scale(loss) if scaler else loss).backward()
+            total += float(loss.detach())
+        if scaler:
+            scaler.unscale_(opt)
+        grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["grad_clip"]))
+        if not math.isfinite(total) or not math.isfinite(grad_norm):
+            state["nonfinite"] += 1
+        if scaler:
+            scaler.step(opt)
+            scaler.update()
+        else:
+            opt.step()
+        state["step"] += 1
+        state["tokens"] += tokens_per_step
+        steps_here += 1
+        last_loss = total
+        if use_amp:
+            torch.cuda.synchronize()
+        writer.writerow({"step": state["step"], "tokens": state["tokens"], "lr": lr, "loss": total,
+                         "grad_norm": grad_norm,
+                         "tok_per_s": tokens_per_step / (time.monotonic() - step_start),
+                         "mem_gb": torch.cuda.max_memory_allocated() / 1e9 if use_amp else 0.0})
+        log_file.flush()
+        if (time.monotonic() - last_ckpt) / 60 >= ckpt_minutes:
+            save_checkpoint(out, model, opt, scaler, state, cfg)
+            last_ckpt = time.monotonic()
+    log_file.close()
+    save_checkpoint(out, model, opt, scaler, state, cfg)
+    summary = {**state, "resumed_from_step": resumed_from, "steps_this_segment": steps_here,
+               "last_loss": last_loss, "finished": state["tokens"] >= cfg["total_tokens"],
+               "seconds": time.monotonic() - started, "device": device}
+    (out / "segment.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
+def default_config(**overrides):
+    cfg = dict(shape="nano_50m", vocab_size=49152, seq=1024, seed=0, micro_batch=8, accum=16,
+               peak_lr=1e-3, warmup_tokens=0, total_tokens=0, decay_start_tokens=None,
+               decay_shape="linear", decay_floor=0.0, weight_decay=0.1, grad_clip=1.0,
+               data_dir=None)
+    unknown = set(overrides) - set(cfg)
+    if unknown:
+        raise SystemExit(f"Unknown config keys: {sorted(unknown)}")
+    cfg.update(overrides)
+    return cfg
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--config", required=True, help="JSON file with default_config overrides")
+    p.add_argument("--out", required=True)
+    p.add_argument("--resume_from", nargs="*", default=[])
+    p.add_argument("--max_minutes", type=float, default=660.0)
+    p.add_argument("--max_steps_this_segment", type=int)
+    p.add_argument("--ckpt_minutes", type=float, default=15.0)
+    args = p.parse_args()
+    cfg = default_config(**json.loads(Path(args.config).read_text()))
+    print(json.dumps(train(cfg, args.out, args.resume_from, args.max_minutes,
+                           args.max_steps_this_segment, args.ckpt_minutes)))
+
+
+if __name__ == "__main__":
+    main()

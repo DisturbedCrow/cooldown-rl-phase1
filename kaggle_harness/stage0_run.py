@@ -39,14 +39,18 @@ if __BENCHMARK__:
     from train.benchmark import run
     info["benchmarks"] = run()
 if __VLLM__:
-    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "vllm==0.35.0"], check=True)
-    from vllm import LLM, SamplingParams
-    llm = LLM(model="HuggingFaceTB/SmolLM2-135M", dtype="float16",
-              max_model_len=128, gpu_memory_utilization=0.3,
-              enforce_eager=True, attention_backend="TRITON_ATTN")
-    outputs = llm.generate(["2 + 2 ="], SamplingParams(max_tokens=16, temperature=0))
-    info["vllm"] = {"version": __import__("vllm").__version__,
-                    "generated_tokens": len(outputs[0].outputs[0].token_ids)}
+    # Fresh process: the install swaps PyTorch, so it must not share this one.
+    subprocess.run([sys.executable, str(code / "kaggle_harness/vllm_probe.py"), str(out / "vllm.json")], check=False)
+    info["vllm"] = json.loads((out / "vllm.json").read_text()) if (out / "vllm.json").exists() else {"ok": False, "error": "probe wrote nothing"}
+if __RESUME__:
+    # Real checkpoint-resume chain: each segment trains 30 steps of the nano
+    # model and stops; a child kernel finds the parent's ckpt.pt in /kaggle/input.
+    sys.path.insert(0, str(code))
+    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "transformers==4.57.6"], check=True)
+    from train.pretrain import default_config, train
+    cfg = default_config(shape="nano_50m", micro_batch=8, accum=2, peak_lr=1e-3,
+                         warmup_tokens=10 * 8 * 2 * 1024, total_tokens=60 * 8 * 2 * 1024)
+    info["resume"] = train(cfg, out, resume_from=["/kaggle/input"], max_steps_this_segment=30, ckpt_minutes=1.0)
 info["elapsed_seconds"] = time.monotonic() - start
 (out / "stage0.json").write_text(json.dumps(info, indent=2) + "\n")
 print(json.dumps(info))
