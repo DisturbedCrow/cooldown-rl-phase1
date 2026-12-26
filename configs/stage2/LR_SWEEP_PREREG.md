@@ -24,3 +24,21 @@ final loss to the baseline (10.894 vs 10.894 nano, 10.888 vs 10.888 135M on rand
 peak memory falls from 9.5 to 5.9 GB. Training data is copied to the session's local disk before training
 (`train/run_pair.py --stage_root`), because the first smoke read it at about 7.5k tok/s from the input mount.
 Neither change touches the selection rule above.
+
+**Amendment 2026-12-27 00:20 IST, written before any sweep run started** (the only Stage 2 runs so far are two
+10-step Kaggle smokes, `s2-sweep-smoke` and the queued `s2-sweep-smoke2`; no 100M-token sweep run has begun):
+
+1. **Warmup 1M → 8M tokens** (human decision). 1M tokens is about 8 optimizer steps at 131,072 tokens/step, which
+   could make 4e-3 look unstable for a reason the stable run (1% of 0.8B = 8M warmup) will not have. With matching
+   warmup, the seed-0 sweep run at the chosen LR is the first 100M tokens of the seed-0 stable run.
+2. **Hardware moves to one Runpod RTX 4090** (human decision: one track = one hardware class). Every Track N run
+   uses micro-batch 32 × accumulation 4 (131,072 tokens/step, unchanged), fused AdamW and `torch.compile`, chosen
+   by the Stage 0b benchmark (176,015 tok/s; `results/stage0/runpod-bench-rtx-4090.json`). The hardware does not
+   enter the selection rule.
+3. **Added stability clause 4:** *No upward drift: the mean training loss over the final 20% of the run is not above
+   the mean over the preceding 20%.*
+4. **Resume into the stable run:** the seed-0 sweep run for the chosen LR is resumed (not restarted) into the
+   seed-0 stable run by raising `total_tokens` from 100M to 0.8B, which `train/pretrain.py` permits (only
+   `total_tokens` may differ on resume). Seeds 1 and 2 start their stable runs from scratch with the same config.
+
+Clauses 1–3 of the rule above are otherwise unchanged; the tolerance and noise-run rules are unchanged.
