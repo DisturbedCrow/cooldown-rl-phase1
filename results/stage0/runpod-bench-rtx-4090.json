@@ -1,0 +1,180 @@
+{
+  "pod": {
+    "id": "bngn0a62i2ndw4",
+    "name": "cooldown-step0b-bench-4090",
+    "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+    "driver": "595.112.13",
+    "image": "runpod/pytorch:3.1.1-cu1300-torch280-ubuntu2404",
+    "torch": "2.8.0+cu129",
+    "usd_per_hour": 0.89,
+    "container_disk_gb": 20,
+    "pricing": "On-Demand (console shows a single on-demand price; no Community/Secure toggle in the 2026-12 UI)",
+    "terminated": true,
+    "spend_usd": 0.41,
+    "spend_basis": "account balance $10.00 before deploy, $9.59 after terminate"
+  },
+  "official": {
+    "code_sha": "a7389f6",
+    "script": "runpod/bench.sh verbatim from the prompt (benchmark_gpu defaults: 30 steps, median from step 10)",
+    "n": {
+      "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+      "usd_per_hour": 0.89,
+      "tokens_per_step": 131072,
+      "runs": {
+        "nano_50m/mb8/baseline": {
+          "accum": 16,
+          "tok_per_s": 98841.02660234983,
+          "peak_gb": 9.493664768,
+          "steps": 30,
+          "wall_s": 46.19146327598719
+        },
+        "nano_50m/mb8/compile": {
+          "accum": 16,
+          "tok_per_s": 166555.41684167745,
+          "peak_gb": 5.863223296,
+          "steps": 30,
+          "wall_s": 34.04022451501805
+        },
+        "nano_50m/mb16/baseline": {
+          "accum": 8,
+          "tok_per_s": 96053.76718036596,
+          "peak_gb": 17.432925184,
+          "steps": 30,
+          "wall_s": 47.26571650401456
+        },
+        "nano_50m/mb16/compile": {
+          "accum": 8,
+          "tok_per_s": 171401.91695464362,
+          "peak_gb": 10.197553152,
+          "steps": 30,
+          "wall_s": 33.242350572953
+        },
+        "nano_50m/mb32/baseline": {
+          "accum": 4,
+          "error": "OOM",
+          "returncode": 1,
+          "wall_s": 5.577950984996278
+        },
+        "nano_50m/mb32/compile": {
+          "accum": 4,
+          "tok_per_s": 176014.5736044924,
+          "peak_gb": 18.908336128,
+          "steps": 30,
+          "wall_s": 32.75259611295769
+        },
+        "nano_50m/mb64/baseline": {
+          "skipped": "a smaller micro-batch ran out of memory"
+        },
+        "nano_50m/mb64/compile": {
+          "accum": 2,
+          "error": "OOM",
+          "returncode": 1,
+          "wall_s": 15.054955605999567
+        },
+        "nano_50m/mb128/baseline": {
+          "skipped": "a smaller micro-batch ran out of memory"
+        },
+        "nano_50m/mb128/compile": {
+          "skipped": "a smaller micro-batch ran out of memory"
+        }
+      },
+      "best": {
+        "nano_50m": {
+          "config": "nano_50m/mb32/compile",
+          "tok_per_s": 176014.5736044924,
+          "track_tokens": 7600000000.0,
+          "gpu_hours": 11.993956340540368,
+          "usd": 10.674621143080929
+        }
+      }
+    },
+    "s": {
+      "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+      "usd_per_hour": 0.89,
+      "tokens_per_step": 131072,
+      "runs": {
+        "smollm2_135m/mb4/baseline": {
+          "accum": 32,
+          "tok_per_s": 42117.128654685854,
+          "peak_gb": 9.151419392,
+          "steps": 30,
+          "wall_s": 101.0578122290317
+        },
+        "smollm2_135m/mb4/compile": {
+          "accum": 32,
+          "tok_per_s": 73161.79664045869,
+          "peak_gb": 6.297044992,
+          "steps": 30,
+          "wall_s": 67.96425561601063
+        },
+        "smollm2_135m/mb8/baseline": {
+          "accum": 16,
+          "tok_per_s": 51619.23618171815,
+          "peak_gb": 15.787594752,
+          "steps": 30,
+          "wall_s": 83.70837304298766
+        },
+        "smollm2_135m/mb8/compile": {
+          "accum": 16,
+          "tok_per_s": 80364.93810282412,
+          "peak_gb": 10.122532864,
+          "steps": 30,
+          "wall_s": 62.96567114198115
+        },
+        "smollm2_135m/mb16/baseline": {
+          "accum": 8,
+          "error": "OOM",
+          "returncode": 1,
+          "wall_s": 6.3170874519855715
+        },
+        "smollm2_135m/mb16/compile": {
+          "accum": 8,
+          "tok_per_s": 85184.30234387095,
+          "peak_gb": 17.613142016,
+          "steps": 30,
+          "wall_s": 60.0772863549646
+        },
+        "smollm2_135m/mb32/baseline": {
+          "skipped": "a smaller micro-batch ran out of memory"
+        },
+        "smollm2_135m/mb32/compile": {
+          "accum": 4,
+          "error": "OOM",
+          "returncode": 1,
+          "wall_s": 30.457784136990085
+        },
+        "smollm2_135m/mb64/baseline": {
+          "skipped": "a smaller micro-batch ran out of memory"
+        },
+        "smollm2_135m/mb64/compile": {
+          "skipped": "a smaller micro-batch ran out of memory"
+        }
+      },
+      "best": {
+        "smollm2_135m": {
+          "config": "smollm2_135m/mb16/compile",
+          "tok_per_s": 85184.30234387095,
+          "track_tokens": 1000000000.0,
+          "gpu_hours": 3.260903360532881,
+          "usd": 2.9022039908742645
+        }
+      }
+    }
+  },
+  "preliminary": {
+    "code_sha": "f0a694b",
+    "note": "same pod, STEPS=12 TIMED_FROM=5 (not the prompt's procedure); superseded by 'official', kept for the repeatability check",
+    "tok_per_s": {
+      "nano_50m/mb8/baseline": 99022.0506529119,
+      "nano_50m/mb8/compile": 166460.62181946644,
+      "nano_50m/mb16/baseline": 95971.04689868451,
+      "nano_50m/mb16/compile": 171594.30480208277,
+      "nano_50m/mb32/compile": 175375.70647405297,
+      "smollm2_135m/mb4/baseline": 38603.47507541491,
+      "smollm2_135m/mb4/compile": 71152.21529507567,
+      "smollm2_135m/mb8/baseline": 49883.20473198997,
+      "smollm2_135m/mb8/compile": 80303.84639718925,
+      "smollm2_135m/mb16/compile": 85273.74180970529
+    }
+  }
+}

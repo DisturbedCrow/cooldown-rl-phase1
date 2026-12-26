@@ -1,0 +1,16 @@
+{
+  "purpose": "GPU verification of train/benchmark_gpu.py before any paid Runpod run (transcribed from the Colab cell output, 2026-12-26 ~23:10 IST)",
+  "code_sha": "f0a694b",
+  "gpu": "Tesla T4, 15360 MiB (Colab free tier)",
+  "command": "python -m train.benchmark_gpu --shapes nano_50m smollm2_135m --micro_batches 8 64 --variants baseline compile --steps 6 --timed_from 3 --gpu_usd_per_hour 0.34 --out /content/bench",
+  "rows": [
+    {"shape": "nano_50m", "micro_batch": 8, "accum": 16, "variant": "baseline", "tok_per_s": 16597, "peak_gb": 9.5, "wall_s": 89},
+    {"shape": "nano_50m", "micro_batch": 8, "accum": 16, "variant": "compile", "tok_per_s": 25114, "peak_gb": 5.9, "wall_s": 98},
+    {"shape": "nano_50m", "micro_batch": 64, "accum": 2, "variant": "baseline", "error": "OOM"},
+    {"shape": "nano_50m", "micro_batch": 64, "accum": 2, "variant": "compile", "error": "OOM"},
+    {"shape": "smollm2_135m", "micro_batch": 8, "accum": 16, "variant": "baseline", "error": "OOM"},
+    {"shape": "smollm2_135m", "micro_batch": 8, "accum": 16, "variant": "compile", "tok_per_s": 11951, "peak_gb": 10.1, "wall_s": 192},
+    {"shape": "smollm2_135m", "micro_batch": 64, "accum": 2, "variant": "compile", "error": "OOM"}
+  ],
+  "checks": ["nano baseline matches Kaggle T4 (16,085-16,485 tok/s)", "OOM recorded and larger micro-batches skipped per variant", "summary printed", "disk use 348 MB after the run (checkpoints deleted)"]
+}

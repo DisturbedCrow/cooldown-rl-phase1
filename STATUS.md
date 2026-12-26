@@ -1,13 +1,13 @@
 # Phase 1 status
 
-Updated: 2026-12-26 17:45 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md).
+Updated: 2026-12-27 00:05 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md).
 
 ## Done since last update
 
-- Stage 1 done (`analysis/STAGE1.md`): Track N 1.225B tokens (16 shards), Track S 620M (12 shards), 0 leaked test questions, the two Track N builds are byte-identical across accounts. Risk logged: FineMath uses `####` (our answer marker) as a heading.
-- All 19 finished Kaggle notebooks made public (save without run; outputs and kernel inputs unaffected, tested).
-- Notion update page moved to the user's own workspace (link in `docs/UPDATES.md`), editable by link.
-- LR-sweep selection rule pre-registered: `configs/stage2/LR_SWEEP_PREREG.md`.
+- Stage 0b (Runpod move): `train/benchmark_gpu.py` added unchanged (`d81c8d8`), then fixed (`f0a694b`): delete each run's ~1 GB checkpoint (a 20 GB container disk would fill), skip larger micro-batches after an OOM. CPU test `tests/test_benchmark_gpu.py`.
+- Verified on a free Colab T4 before paying: nano mb8 16,597 tok/s baseline (matches Kaggle T4), 25,114 compile; OOM handling and summary work (`results/stage0/colab-t4-verify-benchmark.json`).
+- **RTX 4090 benchmark done and pod terminated** (`results/stage0/runpod-bench-rtx-4090.json`, prompt's `bench.sh` verbatim at `a7389f6`): nano best mb32/accum4/compile **176,015 tok/s** (Track N 7.6B tokens = 12.0 GPU-h = **$10.67** at $0.89/h); 135M best mb16/accum8/compile **85,184 tok/s** (Track S 1.0B = 3.3 GPU-h = **$2.90**). A shortened preliminary pass on the same pod agrees within 0.4% on every best row.
+- Earlier today: Stage 1 done; LR-sweep rule pre-registered; Kaggle sweep smoke 1 passed; profile kernel done.
 
 ## Running now (kernel ids, account, ETA)
 
@@ -20,7 +20,13 @@ Updated: 2026-12-26 17:45 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Needs human decision
 
+- Approve the A100 80GB PCIe benchmark: $2.09/h on demand (not the ~$1.19 the prompt assumed), ~25 min ≈ $0.90, which takes Step 0 spend to ~$1.31, over the $1 cap.
+
 - None required. Reviewer questions 1-6 are in the Notion page / `docs/UPDATES.md`; question 6 (exploratory SmolLM2 pre- vs post-cooldown RL) is waiting on the human.
+
+## Spend
+
+Runpod: **$0.41 used of the $50 cap** (RTX 4090 benchmark pod `bngn0a62i2ndw4`, ~28 min at $0.89/h; balance $10.00 -> $9.59). Step 0 allowance: $1, $0.59 left.
 
 ## Quota used per account this week
 
