@@ -13,6 +13,10 @@ RES = ROOT / "results"
 FIG = ROOT / "analysis/fig"
 INK, INK2, GRID, SURFACE = "#191919", "#666666", "#e6e6e6", "#ffffff"
 S1, S2 = "#257de0", "#f47230"   # categorical slots 1 and 2 (reference palette, light)
+S3, S4, S5 = "#00b894", "#f2a600", "#ee7fac"  # slots 3-5
+SOURCE_COLOR = {"fineweb_edu": S1, "tasks": S2, "smollm_fwe_dedup": S3, "cosmopedia_v2": S4, "finemath_4plus": S5}
+SOURCE_NAME = {"fineweb_edu": "FineWeb-Edu", "tasks": "Synthetic tasks", "smollm_fwe_dedup": "FineWeb-Edu-dedup",
+               "cosmopedia_v2": "Cosmopedia-v2", "finemath_4plus": "FineMath-4+"}
 FONT = "font-family='Inter, Helvetica, Arial, sans-serif'"
 
 
@@ -130,10 +134,66 @@ def budget():
                "168 h at measured speed vs 51 h in the brief; two arms per session halve the session-hours.")
 
 
+def manifest(track):
+    return json.loads((RES / f"stage1/{track}-manifest.json").read_text())
+
+
+def data_mix():
+    """100% stacked bar per track: share of training tokens by source, with a 2px surface gap."""
+    W, H, x0, x1 = 760, 300, 150, 720
+    body = []
+    for i, track in enumerate("NS"):
+        m = manifest(track)
+        train = {k.split("/")[1]: v["written"] for k, v in m["counts"].items() if k.startswith("train/")}
+        total = sum(train.values())
+        y = 96 + i * 92
+        body.append(text(24, y + 20, f"Track {track}", 14, INK, weight="600"))
+        body.append(text(24, y + 38, f"{total / 1e9:.2f}B train tokens", 12, INK2))
+        x = x0
+        for k, (source, tokens) in enumerate(train.items()):
+            width = (x1 - x0) * tokens / total
+            gap = 2 if k < len(train) - 1 else 0
+            body.append(f"<rect x='{x:.1f}' y='{y}' width='{max(width - gap, 1):.1f}' height='30' "
+                        f"rx='{4 if k in (0, len(train) - 1) else 0}' fill='{SOURCE_COLOR[source]}'/>")
+            lx = 150 + sum(len(SOURCE_NAME[src]) * 6.2 + 62 for src in list(train)[:k])
+            body.append(f"<rect x='{lx:.1f}' y='{y + 42}' width='12' height='12' rx='2' fill='{SOURCE_COLOR[source]}'/>")
+            body.append(text(lx + 17, y + 52, f"{SOURCE_NAME[source]} {100 * tokens / total:.1f}%", 12, INK))
+            x += width
+    body.append(text(24, 290, "Shares are exact token quotas; the training reader samples shards in proportion "
+                     "to their size, so these are also the sampling shares.", 11, INK2))
+    return svg(W, H, body, "Stage 1 data mix per track",
+               "Synthetic verifiable tasks are 7.5% of training tokens in both tracks.")
+
+
+def tokenizer_stats():
+    """Characters per token and tokens per document, per source (one series each, no legend)."""
+    rows = []
+    for track in "NS":
+        for key, v in manifest(track)["counts"].items():
+            if key.startswith("train/"):
+                source = key.split("/")[1]
+                if any(r[0] == source for r in rows):
+                    continue
+                rows.append((source, v["chars"] / v["tokens"], v["tokens"] / v["docs"]))
+    W, H = 760, 90 + 44 * len(rows)
+    xa0, xa1, xb0, xb1 = 200, 430, 470, 720
+    body = [text(xa0, 84, "characters per token", 12, INK2), text(xb0, 84, "tokens per document", 12, INK2)]
+    max_c, max_t = 6, max(r[2] for r in rows) * 1.15
+    for i, (source, cpt, tpd) in enumerate(rows):
+        y = 96 + i * 44
+        body.append(text(24, y + 17, SOURCE_NAME[source], 13))
+        body.append(hbar(xa0, y, (xa1 - xa0) * cpt / max_c, 22, S1))
+        body.append(text(xa0 + (xa1 - xa0) * cpt / max_c + 6, y + 16, f"{cpt:.2f}", 12, INK))
+        body.append(hbar(xb0, y, (xb1 - xb0) * tpd / max_t, 22, S1))
+        body.append(text(xb0 + (xb1 - xb0) * tpd / max_t + 6, y + 16, f"{tpd:,.0f}", 12, INK))
+    return svg(W, H, body, "Tokenizer statistics by source (SmolLM2 tokenizer)",
+               "Digits tokenize one per token, so synthetic tasks are short in characters per token.")
+
+
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     for name, fn in (("stage0_throughput", throughput), ("stage0_resume_chain", resume_chain),
-                     ("stage0_budget", budget)):
+                     ("stage0_budget", budget), ("stage1_mix", data_mix), ("stage1_tokenizer", tokenizer_stats)):
         (FIG / f"{name}.svg").write_text(fn())
         print(FIG / f"{name}.svg")
 

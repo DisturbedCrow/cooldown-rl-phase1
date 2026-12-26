@@ -1,0 +1,32 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='310' viewBox='0 0 760 310'>
+<rect width='760' height='310' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Tokenizer statistics by source (SmolLM2 tokenizer)</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'>Digits tokenize one per token, so synthetic tasks are short in characters per token.</text>
+<text x='200.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>characters per token</text>
+<text x='470.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>tokens per document</text>
+<text x='24.0' y='113.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>FineWeb-Edu</text>
+<path d='M200,96 h169.4 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-169.4 z' fill='#257de0'/>
+<text x='379.4' y='112.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>4.52</text>
+<path d='M470,96 h135.0 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-135.0 z' fill='#257de0'/>
+<text x='615.0' y='112.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>1,047</text>
+<text x='24.0' y='157.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>Synthetic tasks</text>
+<path d='M200,140 h46.2 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-46.2 z' fill='#257de0'/>
+<text x='256.2' y='156.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>1.31</text>
+<path d='M470,140 h8.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-8.1 z' fill='#257de0'/>
+<text x='488.1' y='156.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>91</text>
+<text x='24.0' y='201.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>FineWeb-Edu-dedup</text>
+<path d='M200,184 h167.7 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-167.7 z' fill='#257de0'/>
+<text x='377.7' y='200.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>4.48</text>
+<path d='M470,184 h138.9 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-138.9 z' fill='#257de0'/>
+<text x='618.9' y='200.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>1,076</text>
+<text x='24.0' y='245.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>Cosmopedia-v2</text>
+<path d='M200,228 h195.6 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-195.6 z' fill='#257de0'/>
+<text x='405.6' y='244.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>5.21</text>
+<path d='M470,228 h91.5 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-91.5 z' fill='#257de0'/>
+<text x='571.5' y='244.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>719</text>
+<text x='24.0' y='289.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>FineMath-4+</text>
+<path d='M200,272 h114.3 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-114.3 z' fill='#257de0'/>
+<text x='324.3' y='288.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>3.09</text>
+<path d='M470,272 h213.4 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-213.4 z' fill='#257de0'/>
+<text x='693.4' y='288.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>1,637</text>
+</svg>
