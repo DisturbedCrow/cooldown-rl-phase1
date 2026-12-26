@@ -52,7 +52,18 @@ class TaskTest(unittest.TestCase):
         self.assertEqual(verify.reward("#### 1 2  3 \nmore", "1 2 3"), 1.0)
         self.assertEqual(verify.reward("#### 41", "42"), 0.1)
         self.assertEqual(verify.reward("42", "42"), 0.0)
-        self.assertEqual(verify.extract("#### 7\n#### 8"), "7")
+        # The last #### field is the answer, not the first.
+        self.assertEqual(verify.extract("#### 7\n#### 8"), "8")
+        self.assertEqual(verify.reward("#### Explanation:\nwe add the digits #### 42", "42"), 1.0)
+        # A heading alone is not a well-formed answer: no format reward.
+        self.assertEqual(verify.reward("#### Explanation:", "42"), 0.0)
+        self.assertEqual(verify.reward("#### Explanation:\nsome text", "42"), 0.0)
+        # Trailing junk on the answer line: wrong, and no format reward because it does not parse.
+        self.assertEqual(verify.reward("#### 42 apples", "42"), 0.0)
+        self.assertEqual(verify.reward("#### 42.", "42"), 0.0)
+        # A wrong but well-formed list still earns the format reward.
+        self.assertEqual(verify.reward("#### 3 2 1", "1 2 3"), 0.1)
+        self.assertEqual(verify.reward("#### -5", "5"), 0.1)
 
 
 class FakeTokenizer:
