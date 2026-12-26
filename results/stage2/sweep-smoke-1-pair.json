@@ -1,0 +1,34 @@
+{
+  "returncodes": {
+    "n-sweep-lr1e-3-s0": 0,
+    "n-sweep-lr2e-3-s0": 0
+  },
+  "segments": {
+    "n-sweep-lr1e-3-s0": {
+      "step": 10,
+      "tokens": 1310720,
+      "nonfinite": 0,
+      "segments": 1,
+      "resumed_from_step": null,
+      "branched_from": null,
+      "steps_this_segment": 10,
+      "last_loss": 7.8024687469005585,
+      "finished": false,
+      "seconds": 278.737449356,
+      "device": "cuda"
+    },
+    "n-sweep-lr2e-3-s0": {
+      "step": 10,
+      "tokens": 1310720,
+      "nonfinite": 0,
+      "segments": 1,
+      "resumed_from_step": null,
+      "branched_from": null,
+      "steps_this_segment": 10,
+      "last_loss": 7.240609794855118,
+      "finished": false,
+      "seconds": 278.685431388,
+      "device": "cuda"
+    }
+  }
+}

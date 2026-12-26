@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -31,10 +32,31 @@ def find_dirs(root, name):
     return sorted(str(p) for p in Path(root).rglob(name) if p.is_dir())
 
 
-def resolve(job, input_root):
+def stage(data_dir, stage_root):
+    """Copy one data/<track> folder to local disk once per session; return the local copy.
+
+    Kaggle's /kaggle/input mount made the random-offset reads of the training
+    stream the bottleneck (about 7.5k vs 16.5k tok/s in the Stage 2 smoke). The
+    local copy is byte-identical, so data_id (from the copied manifest) is unchanged.
+    """
+    src, dst = Path(data_dir), Path(stage_root) / Path(data_dir).name
+    want = {p.relative_to(src): p.stat().st_size for p in src.rglob("*") if p.is_file()}
+    have = {p.relative_to(dst): p.stat().st_size for p in dst.rglob("*") if p.is_file()} if dst.exists() else {}
+    if have != want:
+        tmp = dst.with_name(dst.name + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.copytree(src, tmp)
+        shutil.rmtree(dst, ignore_errors=True)
+        os.replace(tmp, dst)
+    return str(dst)
+
+
+def resolve(job, input_root, stage_root=None):
     data = [d for d in find_dirs(input_root, job["track"]) if Path(d, "train").is_dir() and Path(d).parent.name == "data"]
     if job.get("track") and not data:
         raise SystemExit(f"No data/{job['track']} folder under {input_root}")
+    if data and stage_root:
+        data = [stage(data[0], stage_root)]
     cfg = dict(job["config"])
     if data:
         cfg["data_dir"] = str(Path(data[0]) / "train")
@@ -52,6 +74,8 @@ def main():
     p.add_argument("--spec", required=True)
     p.add_argument("--input_root", default="/kaggle/input")
     p.add_argument("--out", default="/kaggle/working")
+    p.add_argument("--stage_root", default="/kaggle/temp/data",
+                   help="Copy the data to this local folder first; empty string reads from the input mount")
     p.add_argument("--smoke", action="store_true", help="Each job trains 10 steps, ckpt every step")
     args = p.parse_args()
     spec = json.loads((ROOT / args.spec).read_text())
@@ -60,7 +84,10 @@ def main():
         raise SystemExit("A spec runs one or two uniquely named jobs")
     procs = []
     for gpu, job in enumerate(jobs):
-        cfg, resume, init = resolve(job, args.input_root)
+        started = time.monotonic()
+        cfg, resume, init = resolve(job, args.input_root, args.stage_root or None)
+        print(json.dumps({"job": job["name"], "data_dir": cfg.get("data_dir"),
+                          "resolve_seconds": round(time.monotonic() - started, 1)}), flush=True)
         out = Path(args.out) / job["name"]
         out.mkdir(parents=True, exist_ok=True)
         (out / "job_config.json").write_text(json.dumps(cfg, indent=2) + "\n")

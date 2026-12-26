@@ -17,3 +17,10 @@ clip 1.0, data stream seed 0. Plus 1e-3 with seed 1, to measure seed-to-seed noi
 run differs from seed 0 at 1e-3 by more than 2% in final val_mix loss, the 2% tolerance is below the noise floor:
 report that, and widen the tolerance to 3× the observed seed difference before picking (this is the only
 permitted change, and it is decided by the noise run, not by which LR it favours).
+
+**Amendment 2026-12-26 22:30 IST, still before any sweep run:** all sweep runs (and every later Stage 2/3 run) use
+`fused_adamw=True, compile=True`. The profile kernel measured +28% (nano) and +37% (135M) tokens/s with identical
+final loss to the baseline (10.894 vs 10.894 nano, 10.888 vs 10.888 135M on random tokens, 0 non-finite steps), and
+peak memory falls from 9.5 to 5.9 GB. Training data is copied to the session's local disk before training
+(`train/run_pair.py --stage_root`), because the first smoke read it at about 7.5k tok/s from the input mount.
+Neither change touches the selection rule above.

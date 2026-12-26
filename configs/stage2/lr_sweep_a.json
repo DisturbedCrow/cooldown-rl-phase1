@@ -14,7 +14,9 @@
         "eval_every_tokens": 10000000,
         "eval_batches": 20,
         "peak_lr": 0.001,
-        "seed": 0
+        "seed": 0,
+        "fused_adamw": true,
+        "compile": true
       }
     },
     {
@@ -31,7 +33,9 @@
         "eval_every_tokens": 10000000,
         "eval_batches": 20,
         "peak_lr": 0.002,
-        "seed": 0
+        "seed": 0,
+        "fused_adamw": true,
+        "compile": true
       }
     }
   ],

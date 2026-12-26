@@ -129,6 +129,13 @@ class BranchTest(unittest.TestCase):
             self.assertEqual((resume, len(init)), ([], 1))
             with self.assertRaises(SystemExit):
                 run_pair.resolve({**job, "init_from": "missing"}, inputs)
+            # Staging copies the data folder once to local disk and points the job at the copy.
+            staged_cfg, _, _ = run_pair.resolve(job, inputs, Path(tmp) / "local")
+            self.assertEqual(staged_cfg["data_dir"], str(Path(tmp) / "local/N/train"))
+            self.assertTrue((Path(tmp) / "local/N/manifest.json").exists())
+            again, _, _ = run_pair.resolve(job, inputs, Path(tmp) / "local")
+            self.assertEqual(again["data_dir"], staged_cfg["data_dir"])
+            self.assertEqual(pretrain.data_id(staged_cfg["data_dir"]), pretrain.data_id(cfg["data_dir"]))
 
 
 if __name__ == "__main__":
