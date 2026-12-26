@@ -36,23 +36,32 @@ Updated: 2026-12-27 03:16 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Blocked
 
-- Nothing blocked on the human. Pod 2 (seed 1) waits for its start condition (seed-0 stable past 0.4B tokens and healthy).
+- Nothing blocked on the human.
 
 ## Needs human decision
 
-- None open. (Track S, seed 2, arms B′/F/E and GRPO on a 4090 come back with measured numbers at the end of this round.)
+- None open. **Human instruction 2026-12-27 ~04:15 IST (verbatim):** "I added 10$ more, do the complete phase 1 since now
+  we have enough credits follow prompt properly, check code by running once in collab quickly before running in
+  runpod". Plan from that: all Track N pretraining on Runpod (seeds 0-2 × arms A, B, B′, C, D, E05-E50, F), pre-RL
+  measurements of every arm on the pods, fp16 weights exported to private Kaggle datasets for Stage 4, Track S if the
+  balance allows; Stage 4 GRPO on free Kaggle in the pre-registered order (calibration, seed-0 A/B/C first). Stage 4 in
+  full is ~66 GRPO runs (~200 T4-hours vs 60 free per week; ~$60 on a 4090), so its remainder comes back with
+  measured step times and prices. Code for pods 2-4 (`81124ea`) was checked on a Colab T4 first
+  (`colab/gpu_check.ipynb`: train fp16+fused+compile, branch, merge, measure, calibrate: ALL PASS).
 
 ## Spend
 
-Runpod billed before pod 1: **$0.44 of the $50 cap** (balance $10.00 → $9.56; the RTX 4090 benchmark pod $0.41 plus
-$0.03 billed after it). This round's limit
-without asking: **$5** (pod 1 ≈ $2.50, pod 2 ≈ $1.85, estimates at $0.89/h).
+Runpod balance **$18.91** at 2026-12-27 04:20 IST ($9.56 + $10 added by the human − $0.65 billed for pod 1 so far).
+Billed before pod 1: $0.44. Phase 1 cap $50.
 
 | Item | Estimate | Billed |
 | --- | ---: | ---: |
-| Stage 0b benchmark pod | — | $0.41 |
-| Pod 1 (seed0-a): sweep → stable s0 → B, C → D | $2.50 | running (balance read at the end) |
-| Pod 2 (seed1): stable s1 → B, C → D | $1.85 | — |
+| Stage 0b benchmark pod | — | $0.41 (+$0.03 after) |
+| Pod 1 seed0-a: sweep → stable s0 → B, C → D | $2.70 | running |
+| Pod 2 seed1: stable → B, C, D, B′, F, E05-E50 → measure → export | $4.40 | — |
+| Pod 3 seed2: same | $4.40 | — |
+| Pod 4 seed0-b: B′, F, E05-E50 → measure s0 → calibrate s0 → export s0 | $3.20 | — |
+| Track S (if the conversion is clean and the balance allows) | $3.50 | — |
 
 ## Quota used per account this week
 
