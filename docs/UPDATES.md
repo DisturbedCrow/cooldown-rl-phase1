@@ -6,7 +6,7 @@
 
 Recent papers show that the learning-rate cooldown at the end of pretraining lowers loss but leaves a sharper model that does **worse after supervised fine-tuning**. Nobody has tested whether the same holds for **reinforcement learning** (GRPO with verifiable rewards). Phase 1 is a small, free-GPU pilot (a 50M-parameter model trained from scratch, plus SmolLM2-135M) that asks one question in both directions: is a model that skipped its cooldown easier or harder to improve with RL? The arms differ only in their LR schedule; the hypotheses and decision rules were fixed before any RL result.
 
-**Where we are:** Stage 0 (infrastructure) is finished and Stage 1 (data) is running. Two free Kaggle accounts (30 GPU-hours per week each, 2 × T4 per session) work, checkpoints carry over between 12-hour sessions, and vLLM generation works on T4. Data builds started on 2026-12-26 and should finish within hours. The main finding so far is a planning one: measured T4 throughput is about 0.6× the brief's assumption, so pretraining needs about **168 single-GPU hours rather than 51**. That is roughly 1.5 calendar weeks of pretraining on two accounts before RL starts. No experimental result exists yet.
+**Where we are:** Stages 0 (infrastructure) and 1 (data) are finished; Stage 2 (pretraining) is starting with the learning-rate sweep. Two free Kaggle accounts (30 GPU-hours per week each, 2 × T4 per session) work, checkpoints carry over between 12-hour sessions, and vLLM generation works on T4. The data is built: 1.2B tokens for the from-scratch model and 0.6B for SmolLM2, with 0 test questions leaked into training and byte-identical builds on both accounts. Measured T4 throughput is about 0.6× the brief's assumption, so pretraining needs about **168 single-GPU hours rather than 51**, roughly 1.5 calendar weeks on two accounts before RL starts. **No result on the research question exists yet.**
 
 ---
 
@@ -15,8 +15,8 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | Stage | What it is | Status |
 | --- | --- | --- |
 | 0. Harness and verification | Kaggle job pushing, polling, resume chains, throughput, vLLM | **Done** (2 small items measured during Stage 2) |
-| 1. Data | Tokenized web/edu corpus + synthetic verifiable tasks, train/val/test splits | **Running** (smoke runs green; full builds on Kaggle CPU) |
-| 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | Code ready and tested; waits for Stage 1 data |
+| 1. Data | Tokenized web/edu corpus + synthetic verifiable tasks, train/val/test splits | **Done** (1.225B + 0.62B tokens, 0 leaks) |
+| 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | **Starting**: LR-sweep rule pre-registered, GPU smoke on real data running |
 | 3. Arms + G1 gate | Cooldown / constant / merge / cooldown-length arms, sharpness and solution-density measurements | Branching code ready and tested |
 | 4. RL (GRPO) | Same recipe on every arm, pre-registered RL-LR sweep | Not started |
 | 5. SFT arms, SFT→RL | Replicate the published SFT finding at our scale | Not started |
@@ -66,17 +66,30 @@ Two arms share each session (one per T4) and quota counts session time, so the 1
 
 ---
 
-## Phase 1 — Data (running)
+## Phase 1 — Data (done)
 
-### Design
+Full write-up: [analysis/STAGE1.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/STAGE1.md).
 
-- **Track N mix** (1.2B training tokens): 92.5% FineWeb-Edu (`sample-10BT`) + 7.5% synthetic verifiable tasks.
-- **Track S mix** (0.6B training tokens), a proxy for SmolLM2's own mix: 60% smollm-corpus FineWeb-Edu-dedup, 20% Cosmopedia-v2, 12.5% FineMath-4+, 7.5% synthetic tasks.
-- **Validation**: 20M held-out tokens of each track's mix and 5M tokens of pure FineWeb-Edu. A document is held out when a hash of its text lands in 4 of 100 buckets, so train and validation never share a document.
-- **Synthetic tasks**: multi-digit addition, subtraction and multiplication, list sorting, max/min and counting, each with a fixed scratchpad and a final `#### <answer>` line. A hash of the question text fixes its split (train 93%, val 2%, test 5%), so a test question can never appear in training at any difficulty or seed. The build checks this for every training question.
-- Every source is pinned to a Hugging Face revision; the SmolLM2 tokenizer is pinned to a model revision.
+### What was built
 
-Example training items:
+- **Track N** (from scratch): 1.225B tokens in 16 shards. Training stream: 1.11B FineWeb-Edu (`sample-10BT`) + 90M synthetic tasks (7.5%). Held out: 20M mixed validation + 5M pure FineWeb-Edu.
+- **Track S** (SmolLM2-135M continuation): 620M tokens in 12 shards. Training stream: 360M FineWeb-Edu-dedup, 120M Cosmopedia-v2, 75M FineMath-4+, 45M synthetic tasks; 20M mixed validation.
+- Every source is pinned to a Hugging Face revision, and the SmolLM2 tokenizer to a model revision.
+
+![Data mix](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage1_mix.png)
+
+### Checks
+
+| Check | Result |
+| --- | --- |
+| Synthetic test questions in training | **0** of 988,000 (N) and 494,000 (S) training questions fall outside the train split |
+| Web train vs validation | Held out by a hash of each document's text, so an exact duplicate is always on the same side |
+| Determinism | The two Track N builds (different accounts, different commits) are **byte-identical**: all 16 shard hashes match |
+| Build time (Kaggle CPU, no GPU quota) | 40 min (N), 37 min (N, second account), 21 min (S) |
+
+![Tokenizer statistics](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage1_tokenizer.png)
+
+Example training items (synthetic tasks):
 
 ```
 Q: 5854 * 68
@@ -88,22 +101,30 @@ A: take 1 -> 1; take 50 -> 1 50; take 59 -> 1 50 59; take 77 -> 1 50 59 77; take
 #### 1 50 59 77 77
 ```
 
-### Smoke results (1/1000 scale)
+### Sample inspection (20 documents per source)
 
-Both smoke builds produced exact token quotas per source, 0 leaked training questions, and identical output on repeat runs (CPU test). Characters per token: 4.5 for web/edu text, 3.2 for FineMath, 1.3 for synthetic tasks (the tokenizer splits digits).
+FineWeb-Edu: 20/20 English informational prose, some boilerplate. Cosmopedia-v2: 20/20 synthetic textbook and story text. FineMath-4+: 20/20 math (forum Q&A, LaTeX, worked problems), 1 in Spanish. Synthetic tasks: 40/40 well formed.
+
+**Risk found:** FineMath uses `####` as a markdown heading (3 of 20 samples), and `####` is also our answer marker. Track S could learn to write `####` before things that are not answers. This will be measured on the base model before any RL (open question 5).
+
+---
+
+## Phase 2 — Pretraining (starting)
+
+### Learning-rate sweep (pre-registered before it runs)
+
+The brief asks for the largest stable peak LR among 1e-3, 2e-3 and 4e-3, each trained on 100M tokens. Four runs, two per Kaggle session (one per T4): 1e-3, 2e-3 and 4e-3 with seed 0, plus 1e-3 with seed 1 to measure seed-to-seed noise. An LR counts as stable when at most 1% of steps are skipped for non-finite values, the training loss never exceeds 1.5× its running minimum after warmup, and its final validation loss is within 2% of the best. If the two 1e-3 seeds differ by more than 2%, the tolerance widens to 3× that difference. Rule: [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md).
+
+Each run takes about 1.8 hours on one T4. Before the sweep, a 10-step smoke run of the exact commit trains both arms on real data on both GPUs.
 
 ### Running now
 
 | Kernel | Account | Purpose |
 | --- | --- | --- |
-| `cooldown-phase1-s1-data-n` | vivekgupta008 | Track N data for the seeds on this account |
-| `cooldown-phase1-s1-data-n` | gvivek008 | Same build on the second account (private outputs cannot cross accounts); shard hashes must match |
-| `cooldown-phase1-s1-data-s` | gvivek008 | Track S data |
+| `cooldown-phase1-s2-sweep-smoke` | gvivek008 | 10-step smoke of the sweep spec on real data, both T4s |
 | `cooldown-phase1-s0-profile-opts` | vivekgupta008 | Fused AdamW / `torch.compile` throughput and two-arm contention (queued for a GPU) |
 
----
-
-## Phase 2 onward — what is ready
+### What is ready
 
 - **Branching** (`init_from`): an arm starts from the stable checkpoint with its weights, optimizer state, step and data position, and changes only the LR schedule. Any other config difference is refused (tested).
 - **Arm schedules** from one function: constant (A/C), linear to zero (B), 1-sqrt (B′), late-start cooldowns (E), decay to 0.1× (F) (tested).
@@ -119,10 +140,13 @@ All 12 CPU tests pass on Kaggle at commit `c60f941`.
 
 Please comment on any of these; answers will be applied and noted here.
 
-1. **Choosing the Track N peak LR.** The brief says "pick the largest stable one" of {1e-3, 2e-3, 4e-3} on 100M tokens. Proposed rule, to be fixed before the sweep runs: the largest LR with no non-finite steps, no loss spike (training loss above 1.5× its running minimum after warmup), and final validation loss within 2% of the best of the three. Is 2% the right tolerance?
+1. **Choosing the Track N peak LR.** Now pre-registered (Phase 2 above). One change from the first draft: "no non-finite steps" became "at most 1% of steps skipped", because fp16 loss scaling always skips a few steps early on. A second seed at 1e-3 measures noise; if it exceeds 2%, the tolerance widens. Does this rule look right?
 2. **Cooldown branch length.** T = 0.2B tokens is 25% of the stable phase for Track N, and 0.5B for Track S. The G1 gate (cooldown must lower val loss by ≥ 3× the seed std) protects against a too-short cooldown. Any reason to expect 25% to be too long for the "sharpness" effect to appear?
 3. **Calendar vs scope.** The full matrix takes about 3–4 calendar weeks on two accounts (GRPO time is not measured yet). Should we apply the pre-registered cuts now to reach an RL signal sooner, or keep the full matrix as planned?
 4. **Optimizer state for Track S.** The SmolLM2 pre-decay checkpoint comes with optimizer state; the brief allows a fresh AdamW state in Phase 1. Should we keep the original state when conversion allows it?
+5. **Answer marker vs FineMath headings.** `####` marks answers in our tasks but is also a heading in FineMath (Track S data). Plan: measure how often the base model writes `####` before a non-answer; if over 5% on arm A, change the marker before RL. Is there a reason to change it now instead?
+6. **Quick exploratory check.** SmolLM2-135M's public pre-cooldown and final checkpoints could get the same RL recipe now, giving a first direction in 1–2 days. It is confounded (the final model also saw more tokens and different data), so it would be labelled exploratory. Worth doing?
+
 ---
 
 ## Links and artifacts (everything a reviewer needs)
@@ -133,6 +157,8 @@ Please comment on any of these; answers will be applied and noted here.
 | --- | --- |
 | Repository | [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1) |
 | Pre-registration: hypotheses, arms, decision rules (frozen before any RL result) | [EXPERIMENT_SPEC.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/EXPERIMENT_SPEC.md) |
+| Stage 1 analysis (counts, leak check, samples, tokenizer) | [analysis/STAGE1.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/STAGE1.md) |
+| LR-sweep selection rule (pre-registered) | [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md) |
 | Stage 0 report (measured vs estimated) | [STAGE0_REPORT.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/STAGE0_REPORT.md) |
 | Live status (running kernels, blockers, quota) | [STATUS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/STATUS.md) |
 | This update as Markdown | [docs/UPDATES.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/UPDATES.md) |
@@ -168,14 +194,16 @@ Each notebook page shows its code, the exact commit it cloned, its log, and its 
 | 1 | [s1-data-s-smoke](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-smoke) | gvivek008 | Track S data smoke, first try | Failed (same; fixed) |
 | 1 | [s1-data-s-smoke2](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-smoke2) | gvivek008 | Track S data smoke | Passed, 0 leaks |
 | – | [cpu-tests-1](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-cpu-tests-1) | vivekgupta008 | All 12 unit tests on Kaggle | 12/12 pass |
-| 1 | [s1-data-n](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-data-n) | vivekgupta008 | Full Track N data build | Running (made public when finished) |
-| 1 | [s1-data-n](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-n) | gvivek008 | Same build on the second account | Running (made public when finished) |
-| 1 | [s1-data-s](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s) | gvivek008 | Full Track S data build | Running (made public when finished) |
+| 1 | [s1-data-n](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-data-n) | vivekgupta008 | Full Track N data build | 1.225B tokens, 0 leaks |
+| 1 | [s1-data-n](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-n) | gvivek008 | Same build on the second account | Byte-identical to the first |
+| 1 | [s1-data-s](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s) | gvivek008 | Full Track S data build | 620M tokens, 0 leaks |
+| 2 | [s2-sweep-smoke](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s2-sweep-smoke) | gvivek008 | 10-step smoke of the LR sweep, both T4s, real data | Running (public when finished) |
 | 0 | [s0-profile-opts](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s0-profile-opts) | vivekgupta008 | Fused AdamW / torch.compile / two-arm contention | Queued for a GPU |
 
-Running notebooks stay private until they finish, so the visibility change cannot disturb a live run or the inputs that later stages attach.
+Running notebooks stay private until they finish, so the visibility change cannot disturb a live run or the inputs that later stages attach. A later job still reads a public notebook's outputs as its input (tested).
 
 ## Log of updates
 
+- **2026-12-26 (evening)** — Stage 1 done: full builds on both accounts, byte-identical Track N, 0 leaks, STAGE1.md with figures; all finished Kaggle runs made public; LR-sweep rule pre-registered; Stage 2 GPU smoke launched.
 - **2026-12-26** — Stage 0 closed (vLLM and the real resume chain verified); Stage 1 code merged and tested; full data builds launched on both accounts; figures added.
 - **2026-12-21/22** — Harness built; T4 hardware, quota, throughput and the toy chain measured.
