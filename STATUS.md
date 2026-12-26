@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-27 03:16 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 05:10 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 
 ## Done since last update
 
@@ -23,16 +23,18 @@ Updated: 2026-12-27 03:16 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Running now (kernel ids, account, ETA)
 
-- **Runpod pod `seed0-a`** (id `hrgivl5txuoid9`, 1 × RTX 4090, 48 GB variant reported by `nvidia-smi`, $0.90/h
-  incl. 40 GB disk). Created 2026-12-27 03:20 IST (21:50 UTC); restarted once at ~22:00 UTC because the pod's
-  environment variables were not applied on creation (the console's raw env editor needs "Update Variables"; nothing
-  had run). All 7 pod start checks PASS on the pod: 1 GPU, 42.7 GB free, Hub write probe, Kaggle manifest match,
-  16 shards sha256 OK (179 s), eval token counts exact, **warm-up 171,571 tok/s** on real data with compile.
-  Chain `--plan launch1` started 22:03:25 UTC; ETA ≈ 2.6 h (sweep ≈ 45 min → pick → stable → B, C → D).
-- `vivekgupta008/cooldown-phase1-rl-smoke` — Kaggle T4 (free quota): 10 GRPO steps per backend (hf, vllm) on
-  SmolLM2-135M, the step-time table. Pushed 22:04:55 UTC; if not started by 00:05 UTC, say so here and price a 4090.
-- `vivekgupta008/cooldown-phase1-s1-marker-scan` — Kaggle CPU, marker counts in 20,000 docs per source. Free.
-- `gvivek008/cooldown-phase1-s2-sweep-smoke2` — queued Kaggle T4 smoke; no longer gates anything.
+- **Pod 1 `seed0-a`** (`hrgivl5txuoid9`): LR sweep done (pick 2e-3, `analysis/STAGE2.md`); seed-0 stable running
+  (0.40B tokens at 23:27 UTC, 0 non-finite, no spike, no drift, 168k tok/s), then B, C → D. ETA ≈ 00:55 UTC.
+- **Pod 2 `seed1`** (`urf4vlglxruygg`) and **pod 3 `seed2`** (`a9podngh0h0ymp`): created 23:28–23:30 UTC after
+  the start condition was met (seed-0 stable at 0.404B, healthy). Code `b0bfef4` (checked on a Colab T4 first).
+  All 7 pod checks PASS on both (warm-up 175.5k / 175.9k tok/s). Stable runs started 23:37 UTC; then B, C → D →
+  B′, F, E05, E10, E25, E50 → measurements (cap 4 min/model) → fp16 export to Kaggle. ETA ≈ 04:30 UTC.
+- **Pod 4 `seed0-b`** (not yet created): seed-0 B′, F, E05–E50 + seed-0 measurements + pass@k calibration +
+  export, created when seed-0 stable finishes (~00:05 UTC).
+- Kaggle (free): `vivekgupta008/cooldown-phase1-s2-convert-s` (CPU, Track S conversion, full check on 524k tokens);
+  `vivekgupta008/cooldown-phase1-rl-smoke` (T4, queued since 22:05 UTC); `vivekgupta008/cooldown-phase1-s1-marker-scan` (CPU).
+- Colab T4: the same GRPO step-time smoke (`rl.smoke`, code `b0bfef4`), running since 23:06 UTC because the Kaggle
+  copy was still queued.
 
 ## Blocked
 
@@ -58,8 +60,8 @@ Billed before pod 1: $0.44. Phase 1 cap $50.
 | --- | ---: | ---: |
 | Stage 0b benchmark pod | — | $0.41 (+$0.03 after) |
 | Pod 1 seed0-a: sweep → stable s0 → B, C → D | $2.70 | running |
-| Pod 2 seed1: stable → B, C, D, B′, F, E05-E50 → measure → export | $4.40 | — |
-| Pod 3 seed2: same | $4.40 | — |
+| Pod 2 seed1: stable → B, C, D, B′, F, E05-E50 → measure → export | $4.40 | running |
+| Pod 3 seed2: same | $4.40 | running |
 | Pod 4 seed0-b: B′, F, E05-E50 → measure s0 → calibrate s0 → export s0 | $3.20 | — |
 | Track S (if the conversion is clean and the balance allows) | $3.50 | — |
 
