@@ -63,6 +63,35 @@ class LrPickTest(unittest.TestCase):
             self.assertFalse(out["runs"]["0.004"]["rule1_nonfinite_ok"])
             self.assertEqual(out["pick"], 2e-3)
 
+    def test_a_spiking_run_with_the_lowest_loss_does_not_set_the_bar(self):
+        # Clause-3 amendment (2026-12-27 01:10 IST): 4e-3 spikes (fails clause 2) but ends lowest. Under the old
+        # wording its 3.50 would set the bar and reject 1e-3 (4.00) and 2e-3 (3.95), forcing a re-sweep.
+        with tempfile.TemporaryDirectory() as tmp:
+            r = Path(tmp)
+            fake_run(r / "n-sweep-lr1e-3-s0", decreasing(), 4.00)
+            fake_run(r / "n-sweep-lr2e-3-s0", decreasing(), 3.95)
+            spiky = decreasing()
+            spiky[150] = 9.0
+            fake_run(r / "n-sweep-lr4e-3-s0", spiky, 3.50)
+            fake_run(r / "n-sweep-lr1e-3-s1", decreasing(), 4.01)
+            out = lr_pick.pick(r)
+            self.assertFalse(out["runs"]["0.004"]["rule2_no_spike"])
+            self.assertEqual(out["best_final_val_mix"], 3.95, "the bar must come from a run passing clauses 1, 2, 4")
+            self.assertTrue(out["runs"]["0.001"]["rule3_within_tolerance"], "1e-3 is within 2% of 3.95")
+            self.assertEqual(out["pick"], 2e-3)
+
+    def test_no_eligible_run_means_no_pick(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = Path(tmp)
+            for name in ("n-sweep-lr1e-3-s0", "n-sweep-lr2e-3-s0", "n-sweep-lr4e-3-s0"):
+                spiky = decreasing()
+                spiky[150] = 9.0  # 9.0 > 1.5 x running min (~5.5): clause 2 fails
+                fake_run(r / name, spiky, 4.0)
+            out = lr_pick.pick(r)
+            self.assertIsNone(out["best_final_val_mix"])
+            self.assertIsNone(out["pick"])
+            self.assertIn("rerun the sweep", out["action"])
+
 
 if __name__ == "__main__":
     unittest.main()

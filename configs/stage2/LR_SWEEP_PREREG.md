@@ -42,3 +42,24 @@ Neither change touches the selection rule above.
    `total_tokens` may differ on resume). Seeds 1 and 2 start their stable runs from scratch with the same config.
 
 Clauses 1–3 of the rule above are otherwise unchanged; the tolerance and noise-run rules are unchanged.
+
+**Amendment 2026-12-27 01:10 IST, written before any sweep run started** (still only the two 10-step Kaggle
+smokes; no Runpod pod exists). Approved by the human in the launch-1 prompt (§1.4), after the agent found the flaw
+while coding the rule as `analysis/lr_pick.py`:
+
+5. **Clause 3 reworded.** It now reads: *final full `val_mix` loss within the tolerance of the best among the seed-0
+   runs that pass clauses 1, 2 and 4.* Reason: under the old wording an unstable run could set the bar. A 4e-3 run
+   that spiked (failing clause 2) yet ended with the lowest loss would have disqualified 1e-3 and 2e-3 and forced a
+   re-sweep, although neither of them had any problem. If no seed-0 run passes clauses 1, 2 and 4, no LR is stable,
+   and the existing "rerun at {5e-4, 1e-3}" rule applies. Tested in `tests/test_lr_pick.py`
+   (`test_a_spiking_run_with_the_lowest_loss_does_not_set_the_bar`, `test_no_eligible_run_means_no_pick`).
+6. **Pre-registered fallback for the stable run** (prompt §2.7). All four sweep runs' checkpoints stay in the
+   checkpoint repo (`vivek008g/cooldown-rl-phase1-ckpts`, private) until Phase 1 ends. When the seed-0 stable run
+   ends, clauses 1, 2 and 4 are applied to its whole 0–0.8B training log by the same code (`lr_pick.checks`); the
+   chain also stops it early on a clause-2 spike or once non-finite steps pass 1%. If the stable run at the chosen
+   LR fails any of them, its arms are not started. Instead, the fallback is to resume the **next-largest stable LR's**
+   seed-0 sweep checkpoint into a new stable run, with no re-sweep. That fallback is a new paid run, so it is
+   presented with its cost and waits for the human's yes. If no other LR was stable, the result is reported and the
+   sweep rule's rerun applies. The failed run stays in the record.
+
+Clauses 1, 2 and 4, the tolerance and the noise-run rule are unchanged by this amendment.
