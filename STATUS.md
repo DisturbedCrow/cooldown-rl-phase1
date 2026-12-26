@@ -1,36 +1,36 @@
 # Phase 1 status
 
-Updated: 2026-12-21 22:53 (Asia/Kolkata)
+Updated: 2026-12-26 17:10 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md).
 
 ## Done since last update
 
-- Read the experimental brief and created a local Stage 0 Kaggle smoke harness.
-- Verified Kaggle CLI metadata and T4 accelerator identifier against current documentation.
-- Confirmed this machine has no usable local GPU. Installed Kaggle CLI 2.2.5 in a local virtual environment.
-- Created the public GitHub repository `DisturbedCrow/cooldown-rl-phase1` for pinned-SHA kernel delivery.
-- Found that the brief's token-throughput targets imply longer runs than its budget table (see `STAGE0_REPORT.md`).
-- Both supplied Kaggle access tokens authenticated successfully; the human confirmed both accounts are phone verified.
-- Both smoke kernels completed with two Tesla T4 GPUs attached. The Kaggle quota API reports 30 GPU hours per account, resetting 2026-12-26 00:00 UTC.
-- The two-segment `kernel_sources` smoke chain completed; the child read the parent's `stage0.json`.
-- First model benchmark completed: 10.7k tokens/s nano, 5.2k tokens/s SmolLM2-135M on one T4, below half the brief's targets; larger-batch profiling is required before long runs.
-- Larger microbatches improved throughput to 16.4k tokens/s nano and 7.25k tokens/s SmolLM2-135M, with 9.17 GB and 8.59 GB peak allocated memory. Long runs will need more segments and quota weeks than the brief estimated.
+- Recovered the second agent session's (Duet) Kaggle runs and merged its patch unchanged (`dfae509`): vLLM 0.35.0 works on T4 in a fresh process (1,231 tok/s, 64 prompts); a real 2-kernel checkpoint-resume chain passed (step 30 -> 60, 0 non-finite).
+- Stage 0 closed; `STAGE0_REPORT.md` rewritten with the budget at measured speed (168 vs 51 single-T4 hours for pretraining).
+- Stage 1 code: `tasks/gen.py`, `tasks/verify.py`, `data/build.py`, generic `kaggle_harness/job_run.py`. Smoke builds green on both accounts.
+- Stage 2/3 code: periodic val eval, branching from a stable checkpoint, fp16 snapshots, data identity by manifest, `train/run_pair.py` (two arms per session). 12/12 CPU tests pass on Kaggle at `c60f941`.
+- Figures regenerable from committed logs: `analysis/figures.py`.
 
 ## Running now (kernel ids, account, ETA)
 
-`gvivek008/cooldown-phase1-stage0-vllm-b` (account `gvivek008`), vLLM 0.35.0 fp16 generation probe on T4; queued, ETA pending Kaggle scheduling.
+- `vivekgupta008/cooldown-phase1-s1-data-n` — Track N data (CPU), ETA ~2–4 h.
+- `gvivek008/cooldown-phase1-s1-data-n` — same build for the second account's seeds; hashes must match.
+- `gvivek008/cooldown-phase1-s1-data-s` — Track S data (CPU), ETA ~1.5–3 h.
+- `vivekgupta008/cooldown-phase1-s0-profile-opts` — fused AdamW / torch.compile profile (GPU, ~15 min once scheduled); queued.
 
 ## Blocked
 
-- vLLM operation, maximum session runtime, and per-account concurrency remain unmeasured.
+- Maximum session runtime: measured on the first long Stage 2 segment.
 
 ## Needs human decision
 
-None.
+- None required. Open methodology questions for reviewers are listed in `docs/UPDATES.md`.
 
 ## Quota used per account this week
 
-At last check: `vivekgupta008` used 0.01 / 30.00 GPU h, `gvivek008` used 0.01 / 30.00 GPU h. Refresh 2026-12-26 00:00 UTC.
+`vivekgupta008` 0.00 / 30.00 GPU h, `gvivek008` 0.00 / 30.00 GPU h at 16:35 IST; refresh 2027-01-02 00:00 UTC.
 
 ## Next 48 h
 
-- Pull the current benchmark output, decide whether the training budget fits, then test vLLM installation and generation on T4.
+- On data completion: compare Track N shard hashes across accounts, write `analysis/STAGE1.md`.
+- Apply the throughput profile result, pre-register the LR-sweep rule, smoke the two-GPU pair on real data, then launch the Track N LR sweep (3 × 100M tokens).
+- Acquire and convert the SmolLM2-135M pre-decay checkpoint for Track S.
