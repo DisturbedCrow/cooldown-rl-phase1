@@ -1,0 +1,53 @@
+{
+  "rule": "configs/stage2/LR_SWEEP_PREREG.md incl. amendments 2026-12-27 00:20 and 01:10 IST",
+  "tolerance": 0.02,
+  "seed_noise_fraction": 0.009014174497501123,
+  "best_final_val_mix": 3.9536352808635415,
+  "bar_set_by": "best final full val_mix among seed-0 runs passing clauses 1, 2 and 4",
+  "runs": {
+    "0.001": {
+      "steps": 763,
+      "nonfinite_fraction": 0.0,
+      "rule1_nonfinite_ok": true,
+      "rule2_no_spike": true,
+      "rule4_no_upward_drift": true,
+      "final_val_mix": 3.9987808470077777,
+      "finished": true,
+      "rule3_within_tolerance": true,
+      "stable": true
+    },
+    "0.002": {
+      "steps": 763,
+      "nonfinite_fraction": 0.0,
+      "rule1_nonfinite_ok": true,
+      "rule2_no_spike": true,
+      "rule4_no_upward_drift": true,
+      "final_val_mix": 3.9536352808635415,
+      "finished": true,
+      "rule3_within_tolerance": true,
+      "stable": true
+    },
+    "0.004": {
+      "steps": 763,
+      "nonfinite_fraction": 0.0,
+      "rule1_nonfinite_ok": true,
+      "rule2_no_spike": true,
+      "rule4_no_upward_drift": true,
+      "final_val_mix": 4.79223532075462,
+      "finished": true,
+      "rule3_within_tolerance": false,
+      "stable": false
+    }
+  },
+  "noise_run": {
+    "steps": 763,
+    "nonfinite_fraction": 0.0,
+    "rule1_nonfinite_ok": true,
+    "rule2_no_spike": true,
+    "rule4_no_upward_drift": true,
+    "final_val_mix": 3.9627351386755842,
+    "finished": true
+  },
+  "pick": 0.002,
+  "action": null
+}

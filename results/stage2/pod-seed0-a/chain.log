@@ -1,0 +1,32 @@
++ 2026-12-26T21:59:05Z trap terminate EXIT
++ 2026-12-26T21:59:05Z nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 49140 MiB, 595.112.13
++ 2026-12-26T21:59:05Z '[' -d /workspace/code ']'
++ 2026-12-26T21:59:05Z git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /workspace/code
++ 2026-12-26T21:59:06Z cd /workspace/code
++ 2026-12-26T21:59:06Z git fetch -q
++ 2026-12-26T21:59:06Z git checkout -q 3d1089ee39b460a6f8be5b472cd32421bc2f0cf0
++ 2026-12-26T21:59:06Z pip install -q transformers==4.57.6 huggingface_hub==0.36.2 hf-xet==1.8.2 kaggle==2.2.5 safetensors==0.8.0 pyyaml
++ 2026-12-26T21:59:33Z python -c 'import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)'
+2.8.0+cu129 12.9 4.57.6 0.36.2
++ 2026-12-26T21:59:35Z case "${POD_PLAN}" in
++ 2026-12-26T21:59:35Z PLAN_ARGS=(--plan launch1)
++ 2026-12-26T21:59:35Z python -m train.runpod_chain --plan launch1 --pod_checks --pod_tag seed0-a --hub_repo vivek008g/cooldown-rl-phase1-ckpts --data_dir /workspace/data/data/N --runs /workspace/runs
+[PREFLIGHT 1/7] gpu: PASS 1 GPU(s): ['NVIDIA GeForce RTX 4090']
+[PREFLIGHT 2/7] disk: PASS 42.7 GB free at /workspace/runs/pod-seed0-a (need 25)
+[PREFLIGHT 3/7] hf_write: PASS wrote and deleted runs/_probe/probe.txt
+[PREFLIGHT 4/7] kaggle: PASS vivekgupta008/cooldown-phase1-s1-data-n/1: manifest.json matches the committed manifest
+[PREFLIGHT 5/7] data: PASS 16 shards, sha256 all match (179 s)
+[PREFLIGHT 6/7] eval: PASS tokens per split {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000} (expected {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000})
+[PREFLIGHT 7/7] warmup: PASS median 171,571 tok/s over steps 11-20 (need 150,000), compile=True
+[2026-12-26T22:03:25Z] chain start {"plan": "launch1", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-26T22:03:26Z] job start {"job": "n-sweep-lr1e-3-s0", "args": [], "total_tokens": 100000000, "peak_lr": 0.001}
+[2026-12-26T22:16:19Z] job end {"job": "n-sweep-lr1e-3-s0", "returncode": 0, "failure": null, "segment": {"step": 763, "tokens": 100007936, "finished": true, "nonfinite": 0, "seconds": 752.5619265810819}}
+[2026-12-26T22:16:19Z] job start {"job": "n-sweep-lr2e-3-s0", "args": [], "total_tokens": 100000000, "peak_lr": 0.002}
+[2026-12-26T22:29:12Z] job end {"job": "n-sweep-lr2e-3-s0", "returncode": 0, "failure": null, "segment": {"step": 763, "tokens": 100007936, "finished": true, "nonfinite": 0, "seconds": 751.3076816370012}}
+[2026-12-26T22:29:12Z] job start {"job": "n-sweep-lr4e-3-s0", "args": [], "total_tokens": 100000000, "peak_lr": 0.004}
+[2026-12-26T22:42:01Z] job end {"job": "n-sweep-lr4e-3-s0", "returncode": 0, "failure": null, "segment": {"step": 763, "tokens": 100007936, "finished": true, "nonfinite": 0, "seconds": 748.5223408329766}}
+[2026-12-26T22:42:01Z] job start {"job": "n-sweep-lr1e-3-s1", "args": [], "total_tokens": 100000000, "peak_lr": 0.001}
+[2026-12-26T22:54:48Z] job end {"job": "n-sweep-lr1e-3-s1", "returncode": 0, "failure": null, "segment": {"step": 763, "tokens": 100007936, "finished": true, "nonfinite": 0, "seconds": 750.7964926190907}}
+[2026-12-26T22:54:48Z] LR PICK {"pick": 0.002, "tolerance": 0.02, "best": 3.9536352808635415, "stable": {"0.001": true, "0.002": true, "0.004": false}}
