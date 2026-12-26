@@ -27,7 +27,8 @@ LOG_FIELDS = ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb"
 # it (brief §5: arms differ only in the LR schedule). data_dir is a mount path
 # that differs between kernels; the data itself is compared by data_id.
 SCHEDULE_KEYS = ("total_tokens", "decay_start_tokens", "decay_shape", "decay_floor")
-NON_IDENTITY_KEYS = ("data_dir", "eval_dirs", "eval_every_tokens", "eval_batches", "snapshot_tokens")
+NON_IDENTITY_KEYS = ("data_dir", "eval_dirs", "eval_every_tokens", "eval_batches", "final_eval_batches",
+                     "snapshot_tokens")
 
 
 def data_id(data_dir):
@@ -124,6 +125,52 @@ def evaluate(model, cfg, device, use_amp):
                 with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
                     total += float(model(input_ids=ids, labels=ids).loss.float())
             results[name] = total / cfg["eval_batches"]
+    model.train(was_training)
+    return results
+
+
+def full_eval_windows(folder, seq):
+    """Every non-overlapping seq-token window of every shard in a folder, in file order."""
+    import numpy as np
+    windows = []
+    for path in sorted(Path(folder).rglob("*.bin")):
+        shard = np.memmap(path, dtype=np.uint16, mode="r")
+        for start in range(0, len(shard) - seq + 1, seq):
+            windows.append((shard, start))
+    return windows
+
+
+def evaluate_full(model, cfg, device, use_amp, max_batches=None):
+    """Token-weighted mean loss over the whole of each eval set (brief §4.2 G1 numbers).
+
+    Periodic evals use a few fixed random batches; this pass reads each eval set
+    once, front to back, so the G1 gate is decided on all 20M (or 5M) held-out
+    tokens. max_batches (config final_eval_batches) caps it for tests.
+    """
+    import numpy as np
+    import torch
+    results = {}
+    was_training = model.training
+    model.eval()
+    with torch.no_grad():
+        for name, folder in sorted((cfg.get("eval_dirs") or {}).items()):
+            windows = full_eval_windows(folder, cfg["seq"])
+            batch = cfg["micro_batch"]
+            n_batches = (len(windows) + batch - 1) // batch
+            if max_batches is not None:
+                n_batches = min(n_batches, max_batches)
+            loss_sum, tokens = 0.0, 0
+            for b in range(n_batches):
+                rows = [np.asarray(sh[st:st + cfg["seq"]], dtype=np.int64) for sh, st in windows[b * batch:(b + 1) * batch]]
+                ids = torch.from_numpy(np.stack(rows)).to(device)
+                with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+                    loss = float(model(input_ids=ids, labels=ids).loss.float())
+                predicted = ids.shape[0] * (ids.shape[1] - 1)  # labels are shifted by one inside the model
+                loss_sum += loss * predicted
+                tokens += predicted
+            results[name] = loss_sum / tokens if tokens else None
+            results[f"{name}_tokens"] = tokens
+            results[f"{name}_batches"] = n_batches
     model.train(was_training)
     return results
 
@@ -288,8 +335,9 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
     log_file.close()
     finished = state["tokens"] >= cfg["total_tokens"]
     if finished and cfg.get("eval_dirs"):
-        eval_log.write(json.dumps({"step": state["step"], "tokens": state["tokens"], "final": True,
-                                   **evaluate(model, cfg, device, use_amp)}) + "\n")
+        eval_log.write(json.dumps({"step": state["step"], "tokens": state["tokens"], "final": True, "full": True,
+                                   **evaluate_full(model, cfg, device, use_amp,
+                                                   cfg.get("final_eval_batches"))}) + "\n")
     eval_log.close()
     save_checkpoint(out, model, opt, scaler, state, cfg)
     summary = {**state, "resumed_from_step": resumed_from, "branched_from": branched_from,
@@ -304,7 +352,7 @@ def default_config(**overrides):
     cfg = dict(shape="nano_50m", vocab_size=49152, seq=1024, seed=0, micro_batch=8, accum=16,
                peak_lr=1e-3, warmup_tokens=0, total_tokens=0, decay_start_tokens=None,
                decay_shape="linear", decay_floor=0.0, weight_decay=0.1, grad_clip=1.0,
-               data_dir=None, eval_dirs=None, eval_every_tokens=0, eval_batches=20,
+               data_dir=None, eval_dirs=None, eval_every_tokens=0, eval_batches=20, final_eval_batches=None,
                snapshot_tokens=None, fused_adamw=False, compile=False)
     unknown = set(overrides) - set(cfg)
     if unknown:

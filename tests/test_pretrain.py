@@ -115,6 +115,29 @@ class BranchTest(unittest.TestCase):
                                  root / "B2", resume_from=[root / "B"], init_from=[root / "stable"], device="cpu")
             self.assertEqual((seg["resumed_from_step"], seg["step"], seg["branched_from"]), (8, 9, None))
 
+    def test_final_eval_reads_the_whole_eval_set(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = write_data(root / "data", n=2000)  # 2000 tokens: 62 windows of 32
+            evals = {"val_mix": str(data / "val_mix")}
+            cfg = tiny(total_tokens=2 * 128, data_dir=str(data / "train"), eval_dirs=evals,
+                       eval_every_tokens=128, eval_batches=2)
+            pretrain.train(cfg, root / "run", device="cpu")
+            lines = [json.loads(l) for l in (root / "run/eval.jsonl").read_text().splitlines()]
+            periodic, final = [l for l in lines if not l.get("final")], lines[-1]
+            self.assertTrue(final["final"] and final["full"])
+            windows = 2000 // 32
+            self.assertEqual(final["val_mix_batches"], (windows + 1) // 2)
+            self.assertGreater(final["val_mix_batches"], cfg["eval_batches"])
+            self.assertEqual(final["val_mix_tokens"], windows * 31, "each 32-token window predicts 31 tokens")
+            self.assertTrue(all("full" not in l for l in periodic))
+            # final_eval_batches caps the pass and is not part of the run identity.
+            capped = pretrain.train({**cfg, "final_eval_batches": 3}, root / "capped", device="cpu")
+            last = json.loads((root / "capped/eval.jsonl").read_text().splitlines()[-1])
+            self.assertEqual(last["val_mix_batches"], 3)
+            self.assertEqual(pretrain.identity(cfg), pretrain.identity({**cfg, "final_eval_batches": 3}))
+            self.assertTrue(capped["finished"])
+
     def test_run_pair_finds_inputs_by_name(self):
         from train import run_pair
         with tempfile.TemporaryDirectory() as tmp:
