@@ -20,14 +20,17 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUT = Path(os.environ.get("JOB_KAGGLE_ROOT", "/kaggle")) / "input"
 
 
-def find(name):
+def find(name, hub_ok=False):
+    """A path, a file name under /kaggle/input, or (hub_ok) a public Hugging Face model id like org/name."""
     p = Path(name)
     if p.exists():
         return p
-    hits = sorted(INPUT.rglob(name)) if INPUT.exists() else []
-    if not hits:
-        raise SystemExit(f"{name}: not found under {INPUT}")
-    return hits[0]
+    hits = sorted(INPUT.rglob(Path(name).name)) if INPUT.exists() and "/" not in name else []
+    if hits:
+        return hits[0]
+    if hub_ok and name.count("/") == 1 and not name.endswith((".pt", ".json")):
+        return name  # rl.grpo loads hub ids itself; pass the revision in the job's "args"
+    raise SystemExit(f"{name}: not found under {INPUT}")
 
 
 def previous_segment(name):
@@ -36,7 +39,7 @@ def previous_segment(name):
 
 
 def command(job, task_config, backend, out, max_minutes, extra=()):
-    cmd = [sys.executable, "-m", "rl.grpo", "--init", str(find(job["init"])), "--task-config", str(task_config),
+    cmd = [sys.executable, "-m", "rl.grpo", "--init", str(find(job["init"], hub_ok=True)), "--task-config", str(task_config),
            "--lr", str(job["lr"]), "--backend", backend, "--out", str(Path(out) / job["name"]),
            "--max_minutes", str(max_minutes), *extra, *job.get("args", [])]
     resume = previous_segment(job["name"])

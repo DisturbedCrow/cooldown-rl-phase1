@@ -27,6 +27,10 @@ class PairJobTest(unittest.TestCase):
                 fresh = pj.command({"name": "rl-n-s0-A-lr1e-5", "init": "n-s0-B.pt", "lr": 1e-5},
                                    root / "task_config.json", "hf", root / "out", 650)
                 self.assertNotIn("--resume_from", fresh)
+                hub = pj.command({"name": "x", "init": "HuggingFaceTB/SmolLM2-135M", "lr": 1e-5,
+                                  "args": ["--revision", "abc"]}, root / "task_config.json", "vllm", root / "out", 650)
+                self.assertEqual(hub[hub.index("--init") + 1], "HuggingFaceTB/SmolLM2-135M")
+                self.assertEqual(hub[-2:], ["--revision", "abc"])
                 self.assertEqual(pj.main(["--jobs", json.dumps([{"name": "a", "init": "n-s0-B.pt", "lr": 1e-5}]),
                                           "--task_config", str(root / "task_config.json"), "--dry_run"]), 0)
                 with self.assertRaises(SystemExit):
