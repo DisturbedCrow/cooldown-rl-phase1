@@ -21,7 +21,7 @@ SHAPES = {
     "nano_50m": dict(hidden_size=640, intermediate_size=1728, num_hidden_layers=10,
                      num_attention_heads=10, num_key_value_heads=10),
     "smollm2_135m": dict(hidden_size=576, intermediate_size=1536, num_hidden_layers=30,
-                         num_attention_heads=9, num_key_value_heads=3),
+                         num_attention_heads=9, num_key_value_heads=3, rms_norm_eps=1e-5),  # = SmolLM2's config
 }
 # nonfinite: cumulative count of non-finite steps so far; time: unix seconds at the end of the step.
 LOG_FIELDS = ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb", "nonfinite", "time"]

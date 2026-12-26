@@ -58,36 +58,32 @@ class PusherTest(unittest.TestCase):
             self.assertFalse(pusher.push_now(attempts=5))
             self.assertEqual((pusher.failures, pusher.fatal), (3, True))
 
-    def test_store_made_read_only_mid_run_stops_the_job_cleanly(self):
+    def test_store_failing_mid_run_stops_the_job_cleanly(self):
+        # The remote starts failing after the first successful push (a dead token, a Hub outage). Simulated in code,
+        # not with file permissions, so it also holds when the tests run as root (Colab, the pod).
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             from tests.test_pretrain import write_data
             write_data(root / "data")
-            (root / "hub").mkdir()
-            store = hub_store.open_store(f"file://{root / 'hub'}")
+            store = FlakyStore(root / "hub", failures=0)
             pusher = runpod_chain.Pusher(store, every=0.5, retry=0.3)
-            pusher.start()
             ctx = ctx_for(root, store, pusher)
             job = long_job()
             log = root / "runs" / job["name"] / "train_log.csv"
             import threading
 
-            def break_store_after_first_push():
+            def fail_after_first_push():
                 deadline = time.time() + 120
                 while time.time() < deadline and not (root / "hub/runs" / job["name"] / "train_log.csv").exists():
                     time.sleep(0.1)
-                for f in (root / "hub/runs" / job["name"]).rglob("*"):  # the remote goes read-only
-                    os.chmod(f, stat.S_IRUSR | (stat.S_IXUSR if f.is_dir() else 0))
-                os.chmod(root / "hub/runs" / job["name"], stat.S_IRUSR | stat.S_IXUSR)
+                store.failures = 10 ** 6
 
-            threading.Thread(target=break_store_after_first_push, daemon=True).start()
+            threading.Thread(target=fail_after_first_push, daemon=True).start()
+            pusher.start()
             try:
                 code, segment, failure = runpod_chain.run_job(job, ctx)
             finally:
                 pusher.stop()
-                os.chmod(root / "hub/runs" / job["name"], stat.S_IRWXU)
-                for f in (root / "hub/runs" / job["name"]).rglob("*"):
-                    os.chmod(f, stat.S_IRWXU)
             self.assertEqual(failure, "push_failed")
             self.assertTrue(pusher.fatal)
             self.assertEqual(code, 0, "the trainer stopped cleanly on SIGTERM")
