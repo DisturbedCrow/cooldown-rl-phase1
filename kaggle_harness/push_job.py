@@ -28,7 +28,7 @@ def account(name):
 
 def build(account_name, slug, source=None, benchmark=False, vllm=False, resume=False):
     item = account(account_name)
-    if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).strip():
         raise SystemExit("Commit and push code before generating a pinned kernel")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,62}", slug):
         raise SystemExit("Slug must be 3–63 lowercase letters, digits, or hyphens")
@@ -56,7 +56,7 @@ def build(account_name, slug, source=None, benchmark=False, vllm=False, resume=F
 def build_job(account_name, slug, module, args=(), pip=(), sources=(), gpu=True):
     """Render job_run.py for one stage: pinned SHA, pinned deps, one module invocation."""
     item = account(account_name)
-    if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip():
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).strip():
         raise SystemExit("Commit and push code before generating a pinned kernel")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,62}", slug):
         raise SystemExit("Slug must be 3–63 lowercase letters, digits, or hyphens")
