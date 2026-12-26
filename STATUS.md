@@ -23,10 +23,16 @@ Updated: 2026-12-27 03:16 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Running now (kernel ids, account, ETA)
 
-- `vivekgupta008/cooldown-phase1-s1-marker-scan` — Kaggle CPU, counts line-initial `####` and candidate markers in
-  20,000 docs each of FineWeb-Edu and FineMath-4+. Free.
+- **Runpod pod `seed0-a`** (id `hrgivl5txuoid9`, 1 × RTX 4090, 48 GB variant reported by `nvidia-smi`, $0.90/h
+  incl. 40 GB disk). Created 2026-12-27 03:20 IST (21:50 UTC); restarted once at ~22:00 UTC because the pod's
+  environment variables were not applied on creation (the console's raw env editor needs "Update Variables"; nothing
+  had run). All 7 pod start checks PASS on the pod: 1 GPU, 42.7 GB free, Hub write probe, Kaggle manifest match,
+  16 shards sha256 OK (179 s), eval token counts exact, **warm-up 171,571 tok/s** on real data with compile.
+  Chain `--plan launch1` started 22:03:25 UTC; ETA ≈ 2.6 h (sweep ≈ 45 min → pick → stable → B, C → D).
+- `vivekgupta008/cooldown-phase1-rl-smoke` — Kaggle T4 (free quota): 10 GRPO steps per backend (hf, vllm) on
+  SmolLM2-135M, the step-time table. Pushed 22:04:55 UTC; if not started by 00:05 UTC, say so here and price a 4090.
+- `vivekgupta008/cooldown-phase1-s1-marker-scan` — Kaggle CPU, marker counts in 20,000 docs per source. Free.
 - `gvivek008/cooldown-phase1-s2-sweep-smoke2` — queued Kaggle T4 smoke; no longer gates anything.
-- **No Runpod pods yet.** Pod 1 starts when `runpod/PREFLIGHT.md` is all PASS.
 
 ## Blocked
 
@@ -38,13 +44,14 @@ Updated: 2026-12-27 03:16 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Spend
 
-Runpod billed so far: **$0.41 of the $50 cap** (balance $10.00 → $9.59; RTX 4090 benchmark pod). This round's limit
+Runpod billed before pod 1: **$0.44 of the $50 cap** (balance $10.00 → $9.56; the RTX 4090 benchmark pod $0.41 plus
+$0.03 billed after it). This round's limit
 without asking: **$5** (pod 1 ≈ $2.50, pod 2 ≈ $1.85, estimates at $0.89/h).
 
 | Item | Estimate | Billed |
 | --- | ---: | ---: |
 | Stage 0b benchmark pod | — | $0.41 |
-| Pod 1 (seed0-a): sweep → stable s0 → B, C → D | $2.50 | — |
+| Pod 1 (seed0-a): sweep → stable s0 → B, C → D | $2.50 | running (balance read at the end) |
 | Pod 2 (seed1): stable s1 → B, C → D | $1.85 | — |
 
 ## Quota used per account this week
