@@ -1,6 +1,8 @@
 import json
+import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -61,6 +63,22 @@ class HarnessTest(unittest.TestCase):
             self.assertNotIn("__", script.replace("__file__", "").replace("__name__", ""))
             metadata = json.loads((folder / "kernel-metadata.json").read_text())
             self.assertFalse(metadata["enable_gpu"])
+            # Run the rendered kernel against the local repo, with no GPU and no pip step.
+            (root / "hello.py").write_text("import json, sys; json.dump(sys.argv[1:], open('/dev/stdout', 'w'))")
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "hello"], cwd=root, check=True)
+            sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            local = script.replace("https://example.com/repo.git", str(root)).replace(
+                push_job.subprocess.check_output(["git", "rev-parse", "HEAD~1"], cwd=root, text=True).strip(), sha)
+            local = local.replace('json.loads(\'["datasets==4.8.5"]\')', "[]").replace('"data.build"', '"hello"')
+            local = local.replace('"-m", "data.build"', '"-m", "hello"')
+            fake = root / "fake_kaggle"
+            (fake / "input/parent").mkdir(parents=True)
+            run = subprocess.run([sys.executable, "-c", local], env={**os.environ, "JOB_KAGGLE_ROOT": str(fake),
+                                 "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            job = json.loads((fake / "working/job.json").read_text())
+            self.assertEqual((job["returncode"], job["code_sha"] != "", job["module"]), (0, True, "hello"))
             self.assertNotIn("machine_shape", metadata)
             self.assertEqual(metadata["kernel_sources"], ["owner/parent"])
 
