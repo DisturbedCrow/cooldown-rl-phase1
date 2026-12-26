@@ -206,17 +206,26 @@ All 12 CPU tests pass on Kaggle at commit `c60f941`.
 
 ---
 
-## Open questions for reviewers
+## Reviewer answers (comments on the Notion page, 2026-12-26) and what was done
 
-Please comment on any of these; answers will be applied and noted here.
+| # | Reviewer answer (summary) | Status |
+| --- | --- | --- |
+| Q1 | The LR rule is right; add 8M-token warmup (same as the stable run) and a no-upward-drift clause over the final 20% | **Done** — dated amendment in `LR_SWEEP_PREREG.md`, specs updated, `tests/test_stage2_specs.py` |
+| Q2 | 25% cooldown is not too long (most of the gain is inside 10–20%); state in the write-up that E at 5% is a 10M-token decay, ~76 optimizer steps | Accepted; noted for the write-up |
+| Q3 | Don't cut; run seed 0 first (stable → B, C → calibrate → GRPO on A/B/C) and move Track N pretraining to Runpod ($50); GRPO is ~150 single-T4 hours | **Done** — order pre-registered above; 4090 benchmarked and chosen |
+| Q4 | Try the nanotron conversion of SmolLM2's pre-decay checkpoint for one day; if it isn't clean, use fresh AdamW with the 200-step re-warm and document it | Next for Track S (not started) |
+| Q5 | Decide the answer marker now, while a data rebuild costs ~1 h of free CPU; harden the verifier either way; count line-initial `####` against 2–3 candidate markers and switch to the rarest if `####` is common | Verifier **done**; sample count done (3/20 FineMath, 0 elsewhere); 20,000-document Hub scan running; recommendation follows it |
+| Q6 | Exploratory SmolLM2 RL approved as the Stage 4 dress rehearsal: step-1440000 vs final, 2–3 solved examples in the prompt, deliverables = working T4 GRPO loop, measured step time, plot labelled exploratory | Next (`rl/`, not started) |
+| Code (a) | The final eval (164k tokens) is too small for G1; add a full-val pass at the end of every arm | **Done** — the last eval reads all 20M + 5M held-out tokens |
+| Code (b) | Checkpoints must cross accounts/providers: public kernels or a private HF Hub repo | **Done** — `train/hub_push.py` / `hub_pull.py`; repo name needed |
+| Code (c) | `rl/`, `sft/`, `paper/` and the Stage 3 measurement code (Hessian trace, λ_max, solution density, pass@k, interpolation, spectra) don't exist; ~2 weeks of CPU work that should overlap with pretraining | Planned to start now, in parallel with launch 1 |
 
-1. **Choosing the Track N peak LR.** Pre-registered and now coded. While coding it, a weakness showed up: clause 3 compares each LR with the best final loss of *all three* seed-0 runs, including unstable ones, so a 4e-3 run that spikes yet ends lowest would disqualify 1e-3 and 2e-3 and force a re-sweep. Proposed amendment (needs the human's yes, before the sweep): take the best among runs that pass clauses 1, 2 and 4. Agree?
-2. **Cooldown branch length.** T = 0.2B tokens is 25% of the stable phase for Track N, and 0.5B for Track S. The G1 gate (cooldown must lower val loss by ≥ 3× the seed std) protects against a too-short cooldown. Any reason to expect 25% to be too long for the "sharpness" effect to appear?
-3. **Calendar vs scope.** Resolved by the move to Runpod: Track N pretraining is ~5 hours of wall-clock on 4090s, so the full matrix is kept. GRPO time is still unmeasured (the exploratory SmolLM2 run will measure it).
-4. **Optimizer state for Track S.** The SmolLM2 pre-decay checkpoint comes with optimizer state; the brief allows a fresh AdamW state in Phase 1. Should we keep the original state when conversion allows it?
-5. **Answer marker vs FineMath headings.** `####` marks answers in our tasks but is also a heading in FineMath (Track S data). Plan: measure how often the base model writes `####` before a non-answer; if over 5% on arm A, change the marker before RL. Is there a reason to change it now instead?
-6. **Quick exploratory check.** Approved by the human: SmolLM2-135M's pre-decay (step 1,440,000) and final checkpoints get the same GRPO recipe on a Kaggle T4, labelled exploratory (confounded by tokens and data). Code comes next, after the launch plan.
-7. **A100 benchmark:** skip it (recommended above), or spend $0.90 to measure it anyway?
+### Still open (need the human)
+
+1. **Approve launch 1** (one RTX 4090 pod, ≈ $2.50; `runpod/PLAN.md`).
+2. **Hugging Face checkpoint repo** name (private recommended) and the Runpod secrets `hf_token` and `kaggle_api_token`.
+3. **LR rule, clause 3:** while coding it, a weakness showed up: it compares each LR with the best final loss of *all three* seed-0 runs, including unstable ones, so a 4e-3 run that spikes yet ends lowest would disqualify 1e-3 and 2e-3 and force a re-sweep. Proposed amendment (before the sweep): take the best among runs that pass clauses 1, 2 and 4. Agree?
+4. **A100 benchmark:** skip it (recommended; the decision rule cannot pick it), or spend $0.90?
 
 ---
 
@@ -281,6 +290,7 @@ Running notebooks stay private until they finish, so the visibility change canno
 
 ## Log of updates
 
+- **2026-12-27 (reviewer pass)** — Read the 7 reviewer comments on the Notion page; Q1, Q3 and code (a)/(b) were already implemented, Q2 accepted, Q4/Q6/code (c) scheduled, Q5 decision waiting on the Hub scan.
 - **2026-12-27 (early)** — Hardware decided (RTX 4090 for both tracks, compile on); all pre-launch fixes done with 30 CPU tests passing (8M warmup amendment, full-val final eval, verifier hardening, Hub transport, chain runner, arm specs, LR rule as code); seed-0-first order pre-registered; launch plan written, launch 1 (≈ $2.50) waiting for approval.
 - **2026-12-26 (night)** — Track N moves to Runpod (decision by Vivek, $50 cap). Benchmark script verified on a free Colab T4, then run on an RTX 4090: nano 176k tok/s, 135M 85k tok/s; Track N ≈ $10.67, Track S ≈ $2.90; pod terminated, $0.41 spent. Kaggle sweep smoke and compile profile done. A100 benchmark awaiting approval.
 - **2026-12-26 (evening)** — Stage 1 done: full builds on both accounts, byte-identical Track N, 0 leaks, STAGE1.md with figures; all finished Kaggle runs made public; LR-sweep rule pre-registered; Stage 2 GPU smoke launched.
