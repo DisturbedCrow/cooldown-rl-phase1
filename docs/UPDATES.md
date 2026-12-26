@@ -141,6 +141,14 @@ FineWeb-Edu: 20/20 English informational prose, some boilerplate. Cosmopedia-v2:
 
 **Open decision:** the A100 80GB benchmark would cost about $0.90 (≈25 minutes at $2.09/h), taking Step 0 spend to about $1.31, over its $1 allowance. Waiting for approval.
 
+### Execution order (pre-registered 2026-12-27, before any Stage 2 run)
+
+Track N runs **seed 0 first**: the LR sweep, then the seed-0 stable run (which continues the seed-0 sweep run at the
+chosen LR), then seed-0 arms **B** and **C** (and the merge D from C's snapshots), then the RL difficulty calibration and
+**GRPO on seed-0 arms A, B and C**, all before seeds 1–2 and before arms B′, F and E. This is an execution order chosen
+so the first RL signal arrives early; it does not change any hypothesis, arm definition, seed count or decision rule,
+and every pre-registered run still happens. Launch plan and costs: [runpod/PLAN.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PLAN.md).
+
 ### Learning-rate sweep (pre-registered before it runs)
 
 The brief asks for the largest stable peak LR among 1e-3, 2e-3 and 4e-3, each trained on 100M tokens. Four runs: 1e-3, 2e-3 and 4e-3 with seed 0, plus 1e-3 with seed 1 to measure seed-to-seed noise. They now run on the Runpod RTX 4090 (compute plan above) instead of Kaggle. An LR counts as stable when at most 1% of steps are skipped for non-finite values, the training loss never exceeds 1.5× its running minimum after warmup, and its final validation loss is within 2% of the best. If the two 1e-3 seeds differ by more than 2%, the tolerance widens to 3× that difference. Rule: [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md).
