@@ -46,6 +46,8 @@ def run_one(shape, micro_batch, variant, steps, timed_from, out):
     if accum * micro_batch * SEQ != TOKENS_PER_STEP:
         return {"skipped": f"micro_batch {micro_batch} does not divide {TOKENS_PER_STEP} tokens/step"}
     folder = out / f"{shape}-mb{micro_batch}-{variant}"
+    # A reused folder would make train.pretrain resume or append to the old log.
+    __import__("shutil").rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True, exist_ok=True)
     cfg = {"shape": shape, "seq": SEQ, "micro_batch": micro_batch, "accum": accum,
            "peak_lr": 1e-3, "warmup_tokens": 0, "total_tokens": steps * TOKENS_PER_STEP,
@@ -58,6 +60,10 @@ def run_one(shape, micro_batch, variant, steps, timed_from, out):
                            "--max_steps_this_segment", str(steps)],
                           cwd=ROOT, env=env, capture_output=True, text=True)
     wall = time.monotonic() - started
+    # Each run's checkpoint (~1 GB nano, ~1.6 GB 135M) is never reused; twenty of them
+    # would fill a 20 GB container disk partway through the benchmark.
+    for name in ("ckpt.pt", "ckpt.pt.tmp"):
+        (folder / name).unlink(missing_ok=True)
     log = folder / "train_log.csv"
     if proc.returncode != 0 or not log.exists():
         tail = (proc.stdout + proc.stderr)[-800:]
@@ -94,8 +100,12 @@ def main():
     print(f"GPU: {gpu}", flush=True)
     print(f"{'shape':14} {'mb':>4} {'accum':>5} {'variant':9} {'tok/s':>9} {'peak GB':>8} {'wall s':>7}", flush=True)
     for shape in args.shapes:
-        for mb in args.micro_batches:
+        out_of_memory = set()  # variants that already ran out of memory at a smaller micro-batch
+        for mb in sorted(args.micro_batches):
             for variant in args.variants:
+                if variant in out_of_memory:
+                    results["runs"][f"{shape}/mb{mb}/{variant}"] = {"skipped": "a smaller micro-batch ran out of memory"}
+                    continue
                 r = run_one(shape, mb, variant, args.steps, args.timed_from, out)
                 results["runs"][f"{shape}/mb{mb}/{variant}"] = r
                 if "tok_per_s" in r:
@@ -106,7 +116,7 @@ def main():
                           f"{r.get('error') or r.get('skipped')}", flush=True)
                 (out / "benchmark.json").write_text(json.dumps(results, indent=2) + "\n")
                 if r.get("error") == "OOM":
-                    break  # larger micro-batches will not fit either
+                    out_of_memory.add(variant)  # larger micro-batches will not fit either
     # Best configuration per shape and what the track costs at that rate.
     print("\nBest per shape (tokens/s, and the track's pretraining at that rate):", flush=True)
     for shape in args.shapes:
