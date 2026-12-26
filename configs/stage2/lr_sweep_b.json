@@ -1,0 +1,40 @@
+{
+  "jobs": [
+    {
+      "name": "n-sweep-lr4e-3-s0",
+      "track": "N",
+      "config": {
+        "shape": "nano_50m",
+        "micro_batch": 8,
+        "accum": 16,
+        "warmup_tokens": 1000000,
+        "total_tokens": 100000000,
+        "weight_decay": 0.1,
+        "grad_clip": 1.0,
+        "eval_every_tokens": 10000000,
+        "eval_batches": 20,
+        "peak_lr": 0.004,
+        "seed": 0
+      }
+    },
+    {
+      "name": "n-sweep-lr1e-3-s1",
+      "track": "N",
+      "config": {
+        "shape": "nano_50m",
+        "micro_batch": 8,
+        "accum": 16,
+        "warmup_tokens": 1000000,
+        "total_tokens": 100000000,
+        "weight_decay": 0.1,
+        "grad_clip": 1.0,
+        "eval_every_tokens": 10000000,
+        "eval_batches": 20,
+        "peak_lr": 0.001,
+        "seed": 1
+      }
+    }
+  ],
+  "max_minutes": 660,
+  "ckpt_minutes": 15
+}
