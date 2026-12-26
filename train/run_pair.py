@@ -51,7 +51,16 @@ def stage(data_dir, stage_root):
     return str(dst)
 
 
-def resolve(job, input_root, stage_root=None):
+def from_hub(name, hub_repo, hub_cache):
+    """Pull runs/<name>/ from the checkpoint repo into hub_cache/<name> once; [] when absent there."""
+    from train.hub_store import open_store, pull
+    local = Path(hub_cache) / name
+    if not list(local.glob("ckpt.pt")):
+        pull(open_store(hub_repo), name, local)
+    return [str(local)] if list(local.glob("ckpt.pt")) else []
+
+
+def resolve(job, input_root, stage_root=None, hub_repo=None, hub_cache=None):
     data = [d for d in find_dirs(input_root, job["track"]) if Path(d, "train").is_dir() and Path(d).parent.name == "data"]
     if job.get("track") and not data:
         raise SystemExit(f"No data/{job['track']} folder under {input_root}")
@@ -62,8 +71,12 @@ def resolve(job, input_root, stage_root=None):
         cfg["data_dir"] = str(Path(data[0]) / "train")
         cfg["eval_dirs"] = {n: str(Path(data[0]) / n) for n in ("val_mix", "val_fwe") if Path(data[0], n).is_dir()}
     resume = [d for d in find_dirs(input_root, job["name"]) if list(Path(d).glob("ckpt.pt"))]
+    if not resume and hub_repo:
+        resume = from_hub(job["name"], hub_repo, hub_cache)  # a killed pod's last pushed segment
     init = [d for d in find_dirs(input_root, job["init_from"]) if list(Path(d).glob("ckpt.pt"))] \
         if job.get("init_from") else []
+    if job.get("init_from") and not init and not resume and hub_repo:
+        init = from_hub(job["init_from"], hub_repo, hub_cache)
     if job.get("init_from") and not init and not resume:
         raise SystemExit(f"{job['name']}: init_from {job['init_from']} is not attached")
     return cfg, resume, init
@@ -77,6 +90,8 @@ def main():
     p.add_argument("--stage_root", default="/kaggle/temp/data",
                    help="Copy the data to this local folder first; empty string reads from the input mount")
     p.add_argument("--smoke", action="store_true", help="Each job trains 10 steps, ckpt every step")
+    p.add_argument("--hub_repo", help="Checkpoint repo (org/name, or file:///dir) to pull missing parents from")
+    p.add_argument("--hub_cache", default="/kaggle/temp/hub", help="Where pulled runs are stored")
     args = p.parse_args()
     spec = json.loads((ROOT / args.spec).read_text())
     jobs = spec["jobs"]
@@ -85,7 +100,7 @@ def main():
     procs = []
     for gpu, job in enumerate(jobs):
         started = time.monotonic()
-        cfg, resume, init = resolve(job, args.input_root, args.stage_root or None)
+        cfg, resume, init = resolve(job, args.input_root, args.stage_root or None, args.hub_repo, args.hub_cache)
         print(json.dumps({"job": job["name"], "data_dir": cfg.get("data_dir"),
                           "resolve_seconds": round(time.monotonic() - started, 1)}), flush=True)
         out = Path(args.out) / job["name"]
