@@ -310,6 +310,7 @@ class Ctx:
         self.max_minutes, self.ckpt_minutes, self.max_steps = args.max_minutes, args.ckpt_minutes, args.max_steps
         self.rehearsal, self.poll_seconds = args.rehearsal, args.poll_seconds
         self.order = []
+        self.hub_repo = getattr(args, "hub_repo", None)
 
     def pod_folders(self):
         return [(self.pod.folder, self.pod.folder.name)] if self.pod else []
@@ -387,7 +388,24 @@ def do_merge(ctx, seed):
     return "ok"
 
 
-def seed_chain(ctx, seed, peak_lr):
+def run_arms(ctx, seed, peak_lr, arms):
+    """B and C first, then D (merge of C's snapshots), then the remaining arms, so the G1 numbers come first."""
+    first = [a for a in arms if a in ("B", "C")]
+    rest = [a for a in arms if a not in ("B", "C")]
+    if first:
+        status = run_jobs(load_jobs("arms", seed, peak_lr, ctx.rehearsal, only=arm_names(seed, first)), ctx)
+        if status != "ok":
+            return status
+    if "C" in first:
+        status = do_merge(ctx, seed)
+        if status != "ok":
+            return status
+    if rest:
+        return run_jobs(load_jobs("arms", seed, peak_lr, ctx.rehearsal, only=arm_names(seed, rest)), ctx)
+    return "ok"
+
+
+def seed_chain(ctx, seed, peak_lr, arms=LAUNCH_ARMS):
     status = run_jobs(load_jobs("stable", seed, peak_lr, ctx.rehearsal), ctx, watch_stability=True)
     if status != "ok":
         return status
@@ -397,10 +415,7 @@ def seed_chain(ctx, seed, peak_lr):
     if not clauses["passed"]:
         log("STABLE RUN FAILED A STABILITY CLAUSE: ARMS NOT STARTED (fallback needs the human's yes)")
         return "stable_failed"
-    status = run_jobs(load_jobs("arms", seed, peak_lr, ctx.rehearsal, only=arm_names(seed)), ctx)
-    if status != "ok":
-        return status
-    return do_merge(ctx, seed)
+    return run_arms(ctx, seed, peak_lr, arms)
 
 
 def run_capped(cmd, minutes, log_path):
@@ -419,14 +434,23 @@ def run_capped(cmd, minutes, log_path):
             return None, True
 
 
-def arm_paths(ctx, seed):
-    """Local paths of seed k's A (stable), B, C, D, pulled from the store when missing; None if any is absent."""
+ALL_ARMS = ("B", "Bp", "C", "F", "E05", "E10", "E25", "E50")
+
+
+def arm_paths(ctx, seed, optional=()):
+    """Local paths of seed k's A (stable), B, C, D, pulled from the store when missing; None if any is absent.
+
+    Arms in `optional` (B', F, E...) are added when the store holds a finished run of them."""
     paths = {}
     for arm, run in (("A", f"n-s{seed}-stable"), ("B", f"n-s{seed}-B"), ("C", f"n-s{seed}-C")):
         folder = ensure_local(run, ctx.runs, ctx.store)
         if folder is None:
             return None
         paths[arm] = folder / "ckpt.pt"
+    for arm in optional:
+        folder = ensure_local(f"n-s{seed}-{arm}", ctx.runs, ctx.store)
+        if folder is not None and already_done(folder, json.loads((folder / "ckpt.json").read_text())["config"]):
+            paths[arm] = folder / "ckpt.pt"
     d = Path(ctx.runs) / f"n-s{seed}-D"
     if not (d / "merge.json").exists() and ctx.store is not None:
         from train.hub_store import pull
@@ -440,16 +464,17 @@ def arm_paths(ctx, seed):
 def post_measure(ctx, seeds, minutes, extra=()):
     """analysis.measure.run on each seed's A, B, C, D (time-capped; partial JSON is kept), pushed to runs/measure-*."""
     for seed in seeds:
-        paths = arm_paths(ctx, seed)
+        paths = arm_paths(ctx, seed, optional=[a for a in ALL_ARMS if a not in ("B", "C")])
         out = Path(ctx.runs) / f"measure-n-s{seed}"
         out.mkdir(parents=True, exist_ok=True)
         if paths is None:
             log("measure skipped: arms missing", seed=seed)
             continue
+        cap = minutes * len(paths)  # minutes is per model
         cmd = [sys.executable, "-m", "analysis.measure.run", "--models", *[f"{a}={p}" for a, p in paths.items()],
                "--eval_dir", str(Path(ctx.data_dir) / "val_mix"), "--out", str(out / "measure.json"), *extra]
-        log("measure start", seed=seed, cap_minutes=minutes)
-        code, timed_out = run_capped(cmd, minutes, out / "stdout.log")
+        log("measure start", seed=seed, models=sorted(paths), cap_minutes=cap)
+        code, timed_out = run_capped(cmd, cap, out / "stdout.log")
         log("measure end", seed=seed, returncode=code, timed_out=timed_out)
         ctx.order.append({"job": out.name, "skipped": False, "timed_out": timed_out})
         if ctx.pusher:
@@ -491,8 +516,22 @@ def post_calibrate(ctx, seed, minutes, extra=CALIB_ARGS):
 MEASURE_ARGS = ("--loss_sets", "val_mix")  # on the pod: the val_mix loss set at the spec's sizes (tasks set later)
 
 
+def post_export(ctx, seeds):
+    """fp16 weights of each seed's finished models to a private Kaggle dataset (train/export_kaggle.py)."""
+    for seed in seeds:
+        out = Path(ctx.runs) / f"kaggle-n-s{seed}"
+        cmd = [sys.executable, "-m", "train.export_kaggle", "--seed", str(seed), "--runs", str(ctx.runs)]
+        if ctx.hub_repo:
+            cmd += ["--hub_repo", ctx.hub_repo]
+        code, timed_out = run_capped(cmd, 20, Path(ctx.runs) / f"export-n-s{seed}.log")
+        log("kaggle export end", seed=seed, returncode=code, timed_out=timed_out)
+        ctx.order.append({"job": out.name, "skipped": False, "returncode": code})
+
+
 def post_stage(ctx, args):
     """After a successful plan: time-capped measurements and calibration on this pod (prompt §6.1 on the 4090)."""
+    if args.export_seeds:
+        post_export(ctx, args.export_seeds)
     if args.measure_seeds:
         post_measure(ctx, args.measure_seeds, args.measure_minutes, MEASURE_ARGS)
     if args.calibrate_seed is not None:
@@ -517,7 +556,9 @@ def describe(args):
         stages = [("sweep", 0, None, None), ("stable", 0, "<pick>", None), ("arms", 0, "<pick>", arm_names(0))]
     elif args.plan == "seed":
         stages = [("stable", args.seed, args.peak_lr or "<pick>", None),
-                  ("arms", args.seed, args.peak_lr or "<pick>", arm_names(args.seed))]
+                  ("arms", args.seed, args.peak_lr or "<pick>", arm_names(args.seed, args.arms))]
+    elif args.plan == "arms":
+        stages = [("arms", args.seed, args.peak_lr, arm_names(args.seed, args.arms))]
     else:
         stages = [(args.phase, args.seed, args.peak_lr, args.only)]
     rows, total_tokens = [], 0
@@ -538,7 +579,7 @@ def describe(args):
                          "config": {k: cfg.get(k) for k in ("seed", "total_tokens", "warmup_tokens",
                                                             "decay_start_tokens", "decay_shape", "decay_floor",
                                                             "micro_batch", "accum", "compile", "eval_every_tokens")}})
-    if args.plan in ("launch1", "seed"):
+    if args.plan == "launch1" or (args.plan in ("seed", "arms") and "C" in args.arms):
         seed = 0 if args.plan == "launch1" else args.seed
         rows.append({"job": f"n-s{seed}-D", "phase": "merge", "from": f"uniform average of n-s{seed}-C's 20 snapshots",
                      "tokens_to_train": 0, "repo_path": f"runs/n-s{seed}-D/"})
@@ -557,7 +598,7 @@ def describe(args):
 
 def parse(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--plan", choices=["launch1", "seed"])
+    p.add_argument("--plan", choices=["launch1", "seed", "arms"])
     p.add_argument("--phase", choices=sorted(PHASES))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--peak_lr", type=float)
@@ -577,7 +618,11 @@ def parse(argv=None):
     p.add_argument("--pod_checks", action="store_true", help="Run train/pod_checks.py first (fail fast)")
     p.add_argument("--measure_seeds", nargs="*", type=int, default=[],
                    help="After a successful plan: analysis.measure.run on these seeds' A, B, C, D")
-    p.add_argument("--measure_minutes", type=float, default=30, help="Time cap per seed's measurement run")
+    p.add_argument("--measure_minutes", type=float, default=6, help="Time cap per model in a measurement run")
+    p.add_argument("--export_seeds", nargs="*", type=int, default=[],
+                   help="After a successful plan: fp16 weights of these seeds to private Kaggle datasets")
+    p.add_argument("--arms", nargs="*", default=list(LAUNCH_ARMS),
+                   help="Arms for --plan seed / --plan arms (B C first, then D, then the rest)")
     p.add_argument("--calibrate_seed", type=int, help="After a successful plan: rl.calibrate on this seed's arms")
     p.add_argument("--calibrate_minutes", type=float, default=25, help="Time cap for calibration + pass@k reports")
     args = p.parse_args(argv)
@@ -585,6 +630,8 @@ def parse(argv=None):
         p.error("give exactly one of --plan or --phase")
     if args.plan == "seed" and (args.seed == 0 or args.peak_lr is None):
         p.error("--plan seed needs --seed 1|2 and --peak_lr (seed 0 runs inside --plan launch1)")
+    if args.plan == "arms" and args.peak_lr is None:
+        p.error("--plan arms needs --peak_lr (it branches from the seed's finished stable run)")
     return args
 
 
@@ -620,7 +667,11 @@ def main(argv=None):
         if args.plan == "launch1":
             status = plan_launch1(ctx)
         elif args.plan == "seed":
-            status = seed_chain(ctx, args.seed, args.peak_lr)
+            status = seed_chain(ctx, args.seed, args.peak_lr, args.arms)
+            if status == "ok":
+                post_stage(ctx, args)
+        elif args.plan == "arms":
+            status = run_arms(ctx, args.seed, args.peak_lr, args.arms)
             if status == "ok":
                 post_stage(ctx, args)
         else:

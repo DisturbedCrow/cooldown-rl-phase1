@@ -3,9 +3,10 @@
 #   nohup bash -c 'curl -sL https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/$CODE_SHA/runpod/track_n.sh | bash' \
 #     > /workspace/track_n.out 2>&1 &
 # Pod environment (set at pod creation; tokens as Runpod secrets, never typed):
-#   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed  POD_TAG=seed0-a|seed1
+#   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed|arms  POD_TAG=seed0-a|seed1
 #   SEED=<1|2, plan seed only>  PEAK_LR=<the pick, plan seed only>  HUB_REPO=vivek008g/cooldown-rl-phase1-ckpts
-#   POST_ARGS="--measure_seeds 0 1 --calibrate_seed 0"   (optional, plan seed: time-capped post stage)
+#   ARMS="B C Bp F E05 E10 E25 E50" (plan seed; required for plan arms)
+#   POST_ARGS="--export_seeds 1 --measure_seeds 1 --calibrate_seed 0"   (optional: post stage after the plan)
 #   HF_TOKEN={{ RUNPOD_SECRET_hf_token }}  KAGGLE_API_TOKEN={{ RUNPOD_SECRET_kaggle_api_token }}
 # What it does: clone at CODE_SHA, pinned pip installs, then train/runpod_chain.py with --pod_checks (GPU, disk,
 # Hub write probe, Kaggle read, data download + sha256, eval token counts, 20-step warm-up >= 150k tok/s), then the
@@ -40,7 +41,8 @@ pip install -q "transformers==4.57.6" "huggingface_hub==0.36.2" "hf-xet==1.8.2" 
 python -c "import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)"
 case "${POD_PLAN}" in
   launch1) PLAN_ARGS=(--plan launch1) ;;
-  seed)    PLAN_ARGS=(--plan seed --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}") ;;
+  seed)    PLAN_ARGS=(--plan seed --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:-B C}) ;;
+  arms)    PLAN_ARGS=(--plan arms --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:?}) ;;
   *) echo "unknown POD_PLAN ${POD_PLAN}"; exit 2 ;;
 esac
 python -m train.runpod_chain "${PLAN_ARGS[@]}" --pod_checks --pod_tag "${POD_TAG}" --hub_repo "${HUB_REPO}" \
