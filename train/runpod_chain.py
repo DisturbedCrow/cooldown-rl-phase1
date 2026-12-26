@@ -1,31 +1,73 @@
-"""Run one Track N phase on one rented GPU, sequentially, resumably (Stage 0b prompt §4.5).
+"""Run Track N on one rented GPU, sequentially and resumably (Stage 0b §4.5; launch-1 prompt §2-§3, §8).
 
-    python -m train.runpod_chain --phase sweep  --hub_repo <org/name>
-    python -m train.runpod_chain --phase stable --seed 0 --peak_lr 2e-3 --hub_repo <org/name>
-    python -m train.runpod_chain --phase arms   --seed 0 --peak_lr 2e-3 --hub_repo <org/name>
+Whole-pod plans (what runpod/track_n.sh runs):
 
-Each job trains with `train.pretrain` into <runs>/<job> and resumes from that
-folder, so a restarted pod continues from its last 15-minute checkpoint. If the
-folder is missing (a new pod), the job's own run is pulled from the checkpoint
-repo first, then its init_from parent. While a job trains, its folder is pushed
-to the repo every --push_minutes (idempotent: only changed files upload), and
-once more when it ends, so progress is visible remotely (segment.json, eval.jsonl).
+    python -m train.runpod_chain --plan launch1 --hub_repo <org/name> --pod_tag seed0-a --pod_checks
+        LR sweep (4 runs) -> analysis/lr_pick.py (pre-registered rule) -> seed-0 stable (resumes the winner's sweep
+        run by raising total_tokens) -> stability clauses on the stable run -> seed-0 arms B, C -> train/merge.py D
+    python -m train.runpod_chain --plan seed --seed 1 --peak_lr <pick> --hub_repo <org/name> --pod_tag seed1
+        seed-k stable from scratch -> stability clauses -> arms B, C -> D
+
+Single phases (as before): --phase sweep | stable | arms [--only <job names>].
+
+Each job trains with `train.pretrain` into <runs>/<job> and resumes from that folder, so a restarted pod continues
+from its last checkpoint. A missing folder (a new pod) is pulled from the checkpoint repo first. A job whose
+checkpoint already holds its full token budget is skipped. While a job trains, a background thread pushes the job
+folder and the pod folder (runs/pod-<tag>/: pod.json, gpu.csv, disk.csv, chain.log) every --push_minutes as one Hub
+commit; a failed push is logged and retried after a minute, and three consecutive failures stop the chain (a dead
+token must not burn a pod for hours with nothing saved). Stable runs are stopped early, by SIGTERM, only once a
+pre-registered stability clause has certainly failed (a clause-2 spike, or non-finite steps above 1% of the run's
+planned steps); the record stays, and the arms of a failed stable run are not started (LR_SWEEP_PREREG.md
+amendment 6: the fallback needs the human's yes).
+
+--rehearsal changes only shape, token counts and eval size (tiny model, 250 tokens/step, every token quantity /10,000,
+2 eval batches), so the whole launch-1 chain runs on a CPU in the test suite. --dry_run prints the plan and exits.
+
+Exit codes: 0 done; 1 a job failed; 2 pod start checks failed; 3 no stable LR; 4 the stable run failed a stability
+clause; 5 pushes failed three times in a row.
 """
 import argparse
+import csv
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "analysis"))
 PHASES = {
     "sweep": ["configs/stage2/lr_sweep_a.json", "configs/stage2/lr_sweep_b.json"],
     "stable": ["configs/stage2/stable_seed{seed}.json"],
     "arms": ["configs/stage3/arms_seed{seed}.json"],
 }
+LAUNCH_ARMS = ("B", "C")  # this round (launch-1 prompt §3); B', F, E come with launch 3
+BENCH_TOK_S = 176_015      # results/stage0/runpod-bench-rtx-4090.json, nano mb32 x accum4, compile
+RATE_PER_H = 0.89          # RTX 4090 on-demand, Runpod console 2026-12-26
+REHEARSAL_DIV = 10_000
+TOKEN_KEYS = ("warmup_tokens", "total_tokens", "decay_start_tokens", "eval_every_tokens")
+EXIT = {"ok": 0, "job_failed": 1, "pod_checks": 2, "no_stable_lr": 3, "stable_failed": 4, "push_failed": 5}
+
+
+def log(msg, **fields):
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    print(f"[{stamp}] {msg}" + (f" {json.dumps(fields)}" if fields else ""), flush=True)
+
+
+def rehearsal_config(cfg):
+    """Shape and token counts only: tiny model, 125 x 1 x 2 = 250 tokens/step, token quantities / 10,000."""
+    cfg = dict(cfg)
+    cfg.update(shape="tiny", seq=125, micro_batch=1, accum=2, eval_batches=2)
+    for key in TOKEN_KEYS:
+        if cfg.get(key) is not None:
+            cfg[key] = cfg[key] // REHEARSAL_DIV
+    if cfg.get("snapshot_tokens"):
+        cfg["snapshot_tokens"] = [t // REHEARSAL_DIV for t in cfg["snapshot_tokens"]]
+    return cfg
 
 
 def sweep_run_name(peak_lr, seed=0):
@@ -37,17 +79,122 @@ def sweep_run_name(peak_lr, seed=0):
     raise SystemExit(f"No sweep job with peak_lr={peak_lr} seed={seed}")
 
 
-def load_jobs(phase, seed, peak_lr):
+def load_jobs(phase, seed, peak_lr, rehearsal=False, only=None):
     jobs = []
     for spec in PHASES[phase]:
         for job in json.loads((ROOT / spec.format(seed=seed)).read_text())["jobs"]:
             job = json.loads(json.dumps(job))
+            if only and job["name"] not in only:
+                continue
             if job["config"].get("peak_lr") == "FROM_SWEEP":
                 if peak_lr is None:
                     raise SystemExit(f"{job['name']}: pass --peak_lr (the LR picked by LR_SWEEP_PREREG.md)")
                 job["config"]["peak_lr"] = peak_lr
+            if rehearsal:
+                job["config"] = rehearsal_config(job["config"])
+            job["phase"] = phase
             jobs.append(job)
     return jobs
+
+
+def arm_names(seed, arms=LAUNCH_ARMS):
+    return [f"n-s{seed}-{a}" for a in arms]
+
+
+class Pusher(threading.Thread):
+    """Pushes the active folders every `every` seconds without blocking training; tracks consecutive failures."""
+
+    def __init__(self, store, every, retry=60.0, max_failures=3):
+        super().__init__(daemon=True)
+        self.store, self.every, self.retry, self.max_failures = store, every, retry, max_failures
+        self.folders = []          # [(path, run_name)], replaced by the chain as jobs change
+        self.failures, self.fatal, self.pushes = 0, False, 0
+        self.lock, self.stopping = threading.Lock(), threading.Event()
+        self.next_due = time.monotonic() + every
+
+    def push_all(self):
+        from train.hub_store import push
+        with self.lock:
+            try:
+                for folder, name in list(self.folders):
+                    if Path(folder).is_dir():
+                        push(folder, self.store, name)
+            except Exception as exc:  # network, auth, quota, read-only store: never fatal on its own
+                self.failures += 1
+                log("PUSH FAILED", failures=self.failures, error=f"{type(exc).__name__}: {exc}"[:300])
+                if self.failures >= self.max_failures:
+                    self.fatal = True
+                    log("PUSH FAILED 3 TIMES IN A ROW: STOPPING THE CHAIN")
+                self.next_due = time.monotonic() + self.retry
+                return False
+            self.failures = 0
+            self.pushes += 1
+            self.next_due = time.monotonic() + self.every
+            return True
+
+    def run(self):
+        while not self.stopping.wait(1.0):
+            if not self.fatal and time.monotonic() >= self.next_due:
+                self.push_all()
+
+    def push_now(self, attempts=3):
+        """Synchronous push (job end, plan end), retried; counts toward the same failure limit."""
+        for _ in range(attempts):
+            if self.fatal:
+                return False
+            if self.push_all():
+                return True
+            time.sleep(self.retry)
+        return False
+
+    def stop(self):
+        self.stopping.set()
+
+
+class PodLog:
+    """runs/pod-<tag>/: pod.json, gpu.csv (nvidia-smi every 30 s), disk.csv (every 5 min)."""
+
+    def __init__(self, runs, tag, plan, seed, disk_root, gpu_cmd=None):
+        self.folder = Path(runs) / f"pod-{tag}"
+        self.folder.mkdir(parents=True, exist_ok=True)
+        meta = self.folder / "pod.json"
+        if not meta.exists():  # a restarted pod keeps the first start time, so spend stays cumulative
+            meta.write_text(json.dumps({"tag": tag, "phase": plan, "seed": seed, "gpu": gpu_name(),
+                                        "rate_per_h": RATE_PER_H, "started_unix": time.time(),
+                                        "pod_id": os.environ.get("RUNPOD_POD_ID")}, indent=2) + "\n")
+        self.disk_root, self.stopping = disk_root, threading.Event()
+        self.gpu = None
+        cmd = gpu_cmd or (["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used,temperature.gpu,"
+                           "power.draw", "--format=csv", "-l", "30"] if shutil.which("nvidia-smi") else None)
+        if cmd:
+            self.gpu_file = (self.folder / "gpu.csv").open("a")
+            self.gpu = subprocess.Popen(cmd, stdout=self.gpu_file, stderr=subprocess.DEVNULL)
+        self.disk_thread = threading.Thread(target=self._disk, daemon=True)
+        self.disk_thread.start()
+
+    def _disk(self):
+        path = self.folder / "disk.csv"
+        if not path.exists():
+            path.write_text("time,used_gb,total_gb\n")
+        while True:
+            usage = shutil.disk_usage(self.disk_root)
+            with path.open("a") as f:
+                f.write(f"{time.time():.0f},{usage.used / 1e9:.2f},{usage.total / 1e9:.2f}\n")
+            if self.stopping.wait(300):
+                return
+
+    def close(self):
+        self.stopping.set()
+        if self.gpu:
+            self.gpu.terminate()
+            self.gpu_file.close()
+
+
+def gpu_name():
+    if not shutil.which("nvidia-smi"):
+        return None
+    out = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True)
+    return out.stdout.strip() or None
 
 
 def ensure_local(name, runs, store):
@@ -73,7 +220,7 @@ def prepare(job, runs, data_dir, store):
         src = ensure_local(sweep_run_name(cfg["peak_lr"], cfg["seed"]), runs, store)
         if src is None:
             raise SystemExit(f"{job['name']}: the seed-0 sweep run for lr={cfg['peak_lr']} is missing")
-        shutil.copytree(src, own, ignore=shutil.ignore_patterns("snapshots"))
+        shutil.copytree(src, own, ignore=shutil.ignore_patterns("snapshots", "segment.json", "stdout.log"))
         args += ["--resume_from", str(own)]
     if job.get("init_from") and "--resume_from" not in args:
         parent = ensure_local(job["init_from"], runs, store)
@@ -83,64 +230,311 @@ def prepare(job, runs, data_dir, store):
     return cfg, args
 
 
-def run_job(job, runs, data_dir, store, max_minutes, ckpt_minutes, push_minutes, max_steps=None, push=None):
-    from train.hub_store import push as hub_push
-    push = push or hub_push
-    cfg, extra = prepare(job, runs, data_dir, store)
-    out = Path(runs) / job["name"]
+def already_done(folder, cfg):
+    meta = Path(folder) / "ckpt.json"
+    return meta.exists() and json.loads(meta.read_text())["tokens"] >= cfg["total_tokens"] \
+        and (Path(folder) / "segment.json").exists()
+
+
+def certain_failure(log_path, warmup_tokens, total_tokens):
+    """A pre-registered stability clause that has already failed for good, or None (stable runs only)."""
+    if not Path(log_path).exists():
+        return None
+    with Path(log_path).open() as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return None
+    tokens_per_step = float(rows[0]["tokens"]) / float(rows[0]["step"])
+    planned_steps = total_tokens / tokens_per_step
+    nonfinite = float(rows[-1].get("nonfinite") or 0)
+    if nonfinite > 0.01 * planned_steps:
+        return f"clause 1: {nonfinite:.0f} non-finite steps > 1% of {planned_steps:.0f} planned steps"
+    running = float("inf")
+    for r in rows:
+        loss = float(r["loss"])
+        if float(r["tokens"]) <= warmup_tokens or loss != loss:
+            continue
+        running = min(running, loss)
+        if loss > 1.5 * running:
+            return f"clause 2: step {r['step']} loss {loss:.4f} > 1.5 x running min {running:.4f}"
+    return None
+
+
+def run_job(job, ctx, watch_stability=False):
+    cfg, extra = prepare(job, ctx.runs, ctx.data_dir, ctx.store)
+    out = Path(ctx.runs) / job["name"]
     out.mkdir(parents=True, exist_ok=True)
+    if already_done(out, cfg):
+        log("job already finished, skipped", job=job["name"])
+        ctx.order.append({"job": job["name"], "skipped": True})
+        return 0, json.loads((out / "segment.json").read_text()), None
     (out / "job_config.json").write_text(json.dumps(cfg, indent=2) + "\n")
     cmd = [sys.executable, "-m", "train.pretrain", "--config", str(out / "job_config.json"), "--out", str(out),
-           "--max_minutes", str(max_minutes), "--ckpt_minutes", str(ckpt_minutes), *extra]
-    if max_steps is not None:
-        cmd += ["--max_steps_this_segment", str(max_steps)]
-    print(json.dumps({"job": job["name"], "cmd_extra": extra}), flush=True)
-    log = (out / "stdout.log").open("a")
-    proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=log,
+           "--max_minutes", str(ctx.max_minutes), "--ckpt_minutes", str(ctx.ckpt_minutes), "--log_every", "20", *extra]
+    if ctx.max_steps is not None:
+        cmd += ["--max_steps_this_segment", str(ctx.max_steps)]
+    log("job start", job=job["name"], args=extra, total_tokens=cfg["total_tokens"], peak_lr=cfg["peak_lr"])
+    ctx.order.append({"job": job["name"], "skipped": False})
+    if ctx.pusher:
+        ctx.pusher.folders = [(out, job["name"])] + ctx.pod_folders()
+    stdout = (out / "stdout.log").open("a")
+    proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=stdout,
                             stderr=subprocess.STDOUT)
-    last_push = time.monotonic()
+    failure = None
     while proc.poll() is None:
-        time.sleep(5)
-        if store is not None and (time.monotonic() - last_push) / 60 >= push_minutes:
-            push(out, store)
-            last_push = time.monotonic()
-    log.close()
-    if store is not None:
-        push(out, store)
+        time.sleep(ctx.poll_seconds)
+        if ctx.pusher and ctx.pusher.fatal:
+            failure = "push_failed"
+            proc.send_signal(signal.SIGTERM)
+            break
+        if watch_stability:
+            reason = certain_failure(out / "train_log.csv", cfg["warmup_tokens"], cfg["total_tokens"])
+            if reason:
+                failure = f"stable_failed: {reason}"
+                log("STABILITY CLAUSE FAILED: STOPPING THE STABLE RUN", job=job["name"], reason=reason)
+                proc.send_signal(signal.SIGTERM)
+                break
+    code = proc.wait()
+    stdout.close()
+    if ctx.pusher and not ctx.pusher.push_now():
+        failure = failure or "push_failed"
     segment = json.loads((out / "segment.json").read_text()) if (out / "segment.json").exists() else None
-    return proc.returncode, segment
+    log("job end", job=job["name"], returncode=code, failure=failure,
+        segment={k: segment.get(k) for k in ("step", "tokens", "finished", "nonfinite", "seconds")} if segment else None)
+    return code, segment, failure
 
 
-def main():
+class Ctx:
+    def __init__(self, args, store, pusher, pod):
+        self.runs, self.data_dir, self.store, self.pusher, self.pod = args.runs, args.data_dir, store, pusher, pod
+        self.max_minutes, self.ckpt_minutes, self.max_steps = args.max_minutes, args.ckpt_minutes, args.max_steps
+        self.rehearsal, self.poll_seconds = args.rehearsal, args.poll_seconds
+        self.order = []
+
+    def pod_folders(self):
+        return [(self.pod.folder, self.pod.folder.name)] if self.pod else []
+
+
+def run_jobs(jobs, ctx, watch_stability=False):
+    for job in jobs:
+        code, segment, failure = run_job(job, ctx, watch_stability)
+        if failure and failure.startswith("push_failed"):
+            return "push_failed"
+        if failure:
+            return "stable_failed"
+        if code != 0:
+            return "job_failed"
+        if not (segment or {}).get("finished"):
+            log("job stopped before its token budget (time/step limit); the chain stops here", job=job["name"])
+            return "job_failed"
+    return "ok"
+
+
+def stable_clauses(run_dir):
+    """Clauses 1, 2 and 4 of LR_SWEEP_PREREG.md applied to a whole stable run (amendment 6)."""
+    import lr_pick
+    rows, final, segment, warmup = lr_pick.load(Path(run_dir))
+    result = lr_pick.checks(rows, final, segment, warmup)
+    result["passed"] = result["rule1_nonfinite_ok"] and result["rule2_no_spike"] and result["rule4_no_upward_drift"]
+    (Path(run_dir) / "stability.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+def do_pick(ctx):
+    import lr_pick
+    out = lr_pick.pick(ctx.runs)
+    folder = Path(ctx.runs) / "stage2-lr-pick"
+    folder.mkdir(exist_ok=True)
+    (folder / "lr_pick.json").write_text(json.dumps(out, indent=2) + "\n")
+    log("LR PICK", pick=out["pick"], tolerance=out["tolerance"], best=out["best_final_val_mix"],
+        stable={lr: r["stable"] for lr, r in out["runs"].items()})
+    if ctx.pusher:
+        ctx.pusher.folders = [(folder, folder.name)] + ctx.pod_folders()
+        ctx.pusher.push_now()
+    return out
+
+
+def free_sweep_disk(ctx, keep):
+    """Delete local sweep checkpoints except `keep`, only once the repo holds the identical file (§2.6)."""
+    from train.hub_store import verified
+    import lr_pick
+    for name in [*lr_pick.SEED0.values(), lr_pick.NOISE]:
+        folder = Path(ctx.runs) / name
+        if name == keep or not (folder / "ckpt.pt").exists():
+            continue
+        if ctx.store is not None and verified(folder, ctx.store, "ckpt.pt"):
+            (folder / "ckpt.pt").unlink()
+            log("freed local sweep checkpoint (identical copy in the repo)", run=name)
+
+
+def do_merge(ctx, seed):
+    from train.hub_store import push
+    from train.merge import merge
+    c_run, d_run = Path(ctx.runs) / f"n-s{seed}-C", Path(ctx.runs) / f"n-s{seed}-D"
+    if (d_run / "merge.json").exists():
+        log("merge already done, skipped", run=d_run.name)
+        return "ok"
+    import torch
+    record = merge(c_run, d_run, k=20, device="cuda" if torch.cuda.is_available() else "cpu")
+    log("merge D done", eval=record.get("eval"), seconds=record["seconds"])
+    ctx.order.append({"job": d_run.name, "skipped": False})
+    if ctx.pusher:
+        ctx.pusher.folders = [(d_run, d_run.name), (c_run, c_run.name)] + ctx.pod_folders()
+        if not ctx.pusher.push_now():
+            return "push_failed"
+    elif ctx.store is not None:
+        push(d_run, ctx.store)
+    return "ok"
+
+
+def seed_chain(ctx, seed, peak_lr):
+    status = run_jobs(load_jobs("stable", seed, peak_lr, ctx.rehearsal), ctx, watch_stability=True)
+    if status != "ok":
+        return status
+    clauses = stable_clauses(Path(ctx.runs) / f"n-s{seed}-stable")
+    log("stable run clauses", seed=seed, **{k: clauses[k] for k in ("rule1_nonfinite_ok", "rule2_no_spike",
+                                                                   "rule4_no_upward_drift", "passed")})
+    if not clauses["passed"]:
+        log("STABLE RUN FAILED A STABILITY CLAUSE: ARMS NOT STARTED (fallback needs the human's yes)")
+        return "stable_failed"
+    status = run_jobs(load_jobs("arms", seed, peak_lr, ctx.rehearsal, only=arm_names(seed)), ctx)
+    if status != "ok":
+        return status
+    return do_merge(ctx, seed)
+
+
+def plan_launch1(ctx):
+    status = run_jobs(load_jobs("sweep", 0, None, ctx.rehearsal), ctx)
+    if status != "ok":
+        return status
+    out = do_pick(ctx)
+    if out["pick"] is None:
+        log("NO STABLE LR: the chain stops (LR_SWEEP_PREREG.md: rerun the sweep at {5e-4, 1e-3} and report)")
+        return "no_stable_lr"
+    free_sweep_disk(ctx, keep=sweep_run_name(out["pick"], 0))
+    return seed_chain(ctx, 0, out["pick"])
+
+
+def describe(args):
+    """--dry_run: the plan as jobs, configs, token counts, minutes at the benchmark rate, repo paths, pod env."""
+    if args.plan == "launch1":
+        stages = [("sweep", 0, None, None), ("stable", 0, "<pick>", None), ("arms", 0, "<pick>", arm_names(0))]
+    elif args.plan == "seed":
+        stages = [("stable", args.seed, args.peak_lr or "<pick>", None),
+                  ("arms", args.seed, args.peak_lr or "<pick>", arm_names(args.seed))]
+    else:
+        stages = [(args.phase, args.seed, args.peak_lr, args.only)]
+    rows, total_tokens = [], 0
+    for phase, seed, lr, only in stages:
+        jobs = load_jobs(phase, seed, 1.0 if isinstance(lr, str) else lr, args.rehearsal, only)
+        for job in jobs:
+            cfg = job["config"]
+            start = 100_000_000 // (REHEARSAL_DIV if args.rehearsal else 1) if job.get("resume_from_sweep") else 0
+            if job.get("init_from"):
+                start = 800_000_000 // (REHEARSAL_DIV if args.rehearsal else 1)
+            new = cfg["total_tokens"] - start
+            total_tokens += new
+            rows.append({"job": job["name"], "phase": phase, "peak_lr": lr if isinstance(lr, str) else cfg["peak_lr"],
+                         "from": job.get("init_from") or ("sweep run at the pick" if job.get("resume_from_sweep")
+                                                          else "scratch"),
+                         "tokens_to_train": new, "est_minutes_at_176k": round(new / BENCH_TOK_S / 60, 1),
+                         "repo_path": f"runs/{job['name']}/",
+                         "config": {k: cfg.get(k) for k in ("seed", "total_tokens", "warmup_tokens",
+                                                            "decay_start_tokens", "decay_shape", "decay_floor",
+                                                            "micro_batch", "accum", "compile", "eval_every_tokens")}})
+    if args.plan in ("launch1", "seed"):
+        seed = 0 if args.plan == "launch1" else args.seed
+        rows.append({"job": f"n-s{seed}-D", "phase": "merge", "from": f"uniform average of n-s{seed}-C's 20 snapshots",
+                     "tokens_to_train": 0, "repo_path": f"runs/n-s{seed}-D/"})
+    hours = total_tokens / BENCH_TOK_S / 3600
+    return {"plan": args.plan or args.phase, "hub_repo": args.hub_repo, "rehearsal": args.rehearsal, "jobs": rows,
+            "tokens_to_train": total_tokens, "training_hours_at_176k": round(hours, 2),
+            "training_cost_at_0.89_per_h": round(hours * RATE_PER_H, 2),
+            "not_included": "setup (~15 min), one compile warm-up per job (~1-1.5 min), full-val pass per job (~1 min),"
+                            " merge + snapshot evals (~5 min)",
+            "pod_env_expected": {"HF_TOKEN": "{{ RUNPOD_SECRET_hf_token }} (write access to the repo)",
+                                 "KAGGLE_API_TOKEN": "{{ RUNPOD_SECRET_kaggle_api_token }}",
+                                 "CODE_SHA": "commit pinned in runpod/PREFLIGHT.md", "POD_PLAN": args.plan,
+                                 "POD_TAG": args.pod_tag, "HUB_REPO": args.hub_repo,
+                                 "RUNPOD_POD_ID": "set by Runpod (used to self-terminate)"}}
+
+
+def parse(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--phase", choices=sorted(PHASES), required=True)
+    p.add_argument("--plan", choices=["launch1", "seed"])
+    p.add_argument("--phase", choices=sorted(PHASES))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--peak_lr", type=float)
     p.add_argument("--hub_repo", help="Checkpoint repo (org/name or file:///dir); omit to keep runs local only")
     p.add_argument("--data_dir", default="/workspace/data/data/N")
     p.add_argument("--runs", default="/workspace/runs")
+    p.add_argument("--pod_tag", default="local")
     p.add_argument("--max_minutes", type=float, default=100000)
     p.add_argument("--ckpt_minutes", type=float, default=15)
     p.add_argument("--push_minutes", type=float, default=15)
-    p.add_argument("--max_steps", type=int, help="Smoke: train at most this many steps per job")
-    p.add_argument("--only", nargs="*", help="Run only these job names")
-    args = p.parse_args()
+    p.add_argument("--push_retry_seconds", type=float, default=60)
+    p.add_argument("--poll_seconds", type=float, default=5)
+    p.add_argument("--max_steps", type=int, help="Train at most this many steps per job segment (smoke/rehearsal)")
+    p.add_argument("--only", nargs="*", help="With --phase: run only these job names")
+    p.add_argument("--rehearsal", action="store_true", help="Tiny shape and token counts / 10,000 (CPU rehearsal)")
+    p.add_argument("--dry_run", action="store_true")
+    p.add_argument("--pod_checks", action="store_true", help="Run train/pod_checks.py first (fail fast)")
+    args = p.parse_args(argv)
+    if bool(args.plan) == bool(args.phase):
+        p.error("give exactly one of --plan or --phase")
+    if args.plan == "seed" and (args.seed == 0 or args.peak_lr is None):
+        p.error("--plan seed needs --seed 1|2 and --peak_lr (seed 0 runs inside --plan launch1)")
+    return args
+
+
+def main(argv=None):
+    args = parse(argv)
+    if args.dry_run:
+        print(json.dumps(describe(args), indent=2))
+        return 0
     from train.hub_store import open_store
     store = open_store(args.hub_repo, private=True) if args.hub_repo else None
-    results = {}
-    for job in load_jobs(args.phase, args.seed, args.peak_lr):
-        if args.only and job["name"] not in args.only:
-            continue
-        code, segment = run_job(job, args.runs, args.data_dir, store, args.max_minutes, args.ckpt_minutes,
-                                args.push_minutes, args.max_steps)
-        results[job["name"]] = {"returncode": code, "segment": segment}
-        print(json.dumps({"job": job["name"], "returncode": code, "segment": segment}), flush=True)
-        if code != 0:
-            break
     Path(args.runs).mkdir(parents=True, exist_ok=True)
-    (Path(args.runs) / f"chain-{args.phase}-s{args.seed}.json").write_text(json.dumps(results, indent=2) + "\n")
-    sys.exit(max([r["returncode"] for r in results.values()] or [0]))
+    pod = PodLog(args.runs, args.pod_tag, args.plan or args.phase, args.seed, args.runs)
+    if args.pod_checks:
+        from train import pod_checks
+        if not pod_checks.run_all(store=store, data_root=Path(args.data_dir).parent.parent, runs=pod.folder):
+            pod.close()
+            if store is not None:
+                try:  # record the failure remotely when the repo is writable at all
+                    from train.hub_store import push
+                    push(pod.folder, store)
+                except Exception as exc:
+                    log("could not push the pod folder", error=str(exc)[:200])
+            return EXIT["pod_checks"]
+    pusher = None
+    if store is not None:
+        pusher = Pusher(store, args.push_minutes * 60, args.push_retry_seconds)
+        pusher.folders = [(pod.folder, pod.folder.name)]
+        pusher.start()
+    ctx = Ctx(args, store, pusher, pod)
+    log("chain start", plan=args.plan, phase=args.phase, seed=args.seed, peak_lr=args.peak_lr, hub=args.hub_repo,
+        rehearsal=args.rehearsal)
+    try:
+        if args.plan == "launch1":
+            status = plan_launch1(ctx)
+        elif args.plan == "seed":
+            status = seed_chain(ctx, args.seed, args.peak_lr)
+        else:
+            status = run_jobs(load_jobs(args.phase, args.seed, args.peak_lr, args.rehearsal, args.only), ctx,
+                              watch_stability=args.phase == "stable")
+    finally:
+        pod.close()
+        summary = {"plan": args.plan, "phase": args.phase, "seed": args.seed, "order": ctx.order,
+                   "status": locals().get("status", "crashed"), "pushes": pusher.pushes if pusher else 0}
+        (pod.folder / "chain.json").write_text(json.dumps(summary, indent=2) + "\n")
+        if pusher:
+            pusher.folders = ctx.pod_folders()
+            pusher.push_now()
+            pusher.stop()
+    log("chain end", status=status, order=[o["job"] for o in ctx.order])
+    return EXIT[status]
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

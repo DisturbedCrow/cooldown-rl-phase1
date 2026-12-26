@@ -163,3 +163,61 @@ class BranchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PreflightPretrainTest(unittest.TestCase):
+    def test_resume_with_raised_total_tokens_equals_one_uninterrupted_run(self):
+        # Prompt §2.3: the seed-0 stable run continues the seed-0 sweep run by raising total_tokens.
+        step_tokens = 2 * 2 * 32
+        x = 60 * step_tokens
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            whole = pretrain.train(tiny(total_tokens=2 * x), root / "whole", device="cpu", log_every=0)
+            first = pretrain.train(tiny(total_tokens=x), root / "sweep", device="cpu", log_every=0)
+            self.assertEqual((first["step"], first["finished"]), (60, True))
+            second = pretrain.train(tiny(total_tokens=2 * x), root / "sweep", resume_from=[root / "sweep"],
+                                    device="cpu", log_every=0)
+            self.assertEqual((second["resumed_from_step"], second["step"], second["finished"]), (60, 120, True))
+            a = torch.load(root / "whole/ckpt.pt", weights_only=False)
+            b = torch.load(root / "sweep/ckpt.pt", weights_only=False)
+            for key in a["model"]:
+                self.assertTrue(torch.allclose(a["model"][key], b["model"][key], atol=1e-6), key)
+            self.assertEqual(a["tokens"], b["tokens"])
+            rows = (root / "sweep/train_log.csv").read_text().strip().splitlines()
+            self.assertEqual(len(rows), 1 + 120, "one log row per step across both segments")
+
+    def test_log_columns_and_progress_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pretrain.train(tiny(), Path(tmp) / "run", device="cpu", log_every=0)
+            header = (Path(tmp) / "run/train_log.csv").read_text().splitlines()[0].split(",")
+            self.assertEqual(header, ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb",
+                                      "nonfinite", "time"])
+        line = pretrain.progress_line(step=120, tokens=15_728_640, total_tokens=100_000_000, loss_ema=6.54321,
+                                      loss=6.5, lr=2e-3, grad_norm=0.8123, tok_per_s=176_000, mem_gb=18.94,
+                                      nonfinite=2, now=1798761600)
+        self.assertEqual(line, "[2027-01-01T00:00:00Z] step=120 tokens=0.0157B loss_ema=6.5432 loss=6.5000 "
+                               "lr=2.000e-03 grad_norm=0.812 tok_s=176,000 mem_gb=18.9 nonfinite=2 eta_min=8.0")
+
+    def test_sigterm_ends_the_segment_cleanly(self):
+        import subprocess
+        import sys
+        import time
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "cfg.json"
+            cfg.write_text(json.dumps(dict(shape="tiny", vocab_size=256, seq=32, micro_batch=2, accum=2,
+                                           peak_lr=1e-3, warmup_tokens=128, total_tokens=10 ** 9)))
+            out = Path(tmp) / "run"
+            proc = subprocess.Popen([sys.executable, "-m", "train.pretrain", "--config", str(cfg), "--out", str(out),
+                                     "--log_every", "0"], cwd=Path(__file__).resolve().parents[1],
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            log = out / "train_log.csv"
+            deadline = time.time() + 120
+            while time.time() < deadline and (not log.exists() or len(log.read_text().splitlines()) < 5):
+                time.sleep(0.2)
+            proc.terminate()
+            self.assertEqual(proc.wait(timeout=60), 0)
+            segment = json.loads((out / "segment.json").read_text())
+            self.assertFalse(segment["finished"])
+            self.assertEqual(segment["stopped_by_signal"], 15)
+            self.assertTrue((out / "ckpt.pt").exists())
+            self.assertEqual(json.loads((out / "ckpt.json").read_text())["step"], segment["step"])

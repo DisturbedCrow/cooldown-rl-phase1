@@ -12,6 +12,7 @@ import math
 import os
 from pathlib import Path
 import shutil
+import signal
 import time
 
 SHAPES = {
@@ -22,7 +23,8 @@ SHAPES = {
     "smollm2_135m": dict(hidden_size=576, intermediate_size=1536, num_hidden_layers=30,
                          num_attention_heads=9, num_key_value_heads=3),
 }
-LOG_FIELDS = ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb"]
+# nonfinite: cumulative count of non-finite steps so far; time: unix seconds at the end of the step.
+LOG_FIELDS = ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb", "nonfinite", "time"]
 # Keys that may differ between a stable checkpoint and the branches made from
 # it (brief §5: arms differ only in the LR schedule). data_dir is a mount path
 # that differs between kernels; the data itself is compared by data_id.
@@ -175,6 +177,16 @@ def evaluate_full(model, cfg, device, use_amp, max_batches=None):
     return results
 
 
+def progress_line(step, tokens, total_tokens, loss_ema, loss, lr, grad_norm, tok_per_s, mem_gb, nonfinite, now=None):
+    """One timestamped stdout line (every --log_every steps); tok_per_s is over the last log_every steps."""
+    now = time.time() if now is None else now
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))
+    eta_min = (total_tokens - tokens) / tok_per_s / 60 if tok_per_s > 0 else float("inf")
+    return (f"[{stamp}] step={step} tokens={tokens / 1e9:.4f}B loss_ema={loss_ema:.4f} loss={loss:.4f} "
+            f"lr={lr:.3e} grad_norm={grad_norm:.3f} tok_s={tok_per_s:,.0f} mem_gb={mem_gb:.1f} "
+            f"nonfinite={nonfinite} eta_min={eta_min:.1f}")
+
+
 def save_snapshot(out, model, tokens):
     import torch
     folder = out / "snapshots"
@@ -208,13 +220,18 @@ def save_checkpoint(out, model, opt, scaler, state, cfg):
 
 
 def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=None,
-          ckpt_minutes=15.0, device=None, init_from=()):
+          ckpt_minutes=15.0, device=None, init_from=(), log_every=20):
     """Train until cfg's token budget, the time limit or the step limit.
 
     resume_from: continue this same run from its newest checkpoint (any config
     difference except total_tokens is refused). init_from: start a branch from
     a stable checkpoint; only SCHEDULE_KEYS may differ. resume_from wins when
     both find a checkpoint, so a branch's later segments resume normally.
+    SIGTERM ends the segment cleanly after the current step (checkpoint and
+    segment.json are written, finished=False); train/runpod_chain.py uses it to
+    stop a run that has already failed a pre-registered stability clause.
+    log_every: print progress_line() every that many steps (0 = never); the
+    loss EMA (0.98) starts again at each segment's first step.
     """
     import torch
     started = time.monotonic()
@@ -283,8 +300,14 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
     if new_log:
         writer.writeheader()
     last_ckpt = time.monotonic()
-    steps_here, last_loss = 0, None
+    steps_here, last_loss, loss_ema = 0, None, None
+    window_start, window_tokens = time.monotonic(), 0
+    stop = {"signal": None}
+    previous_handler = signal.signal(signal.SIGTERM, lambda signum, frame: stop.update(signal=signum)) \
+        if __import__("threading").current_thread() is __import__("threading").main_thread() else None
     while state["tokens"] < cfg["total_tokens"]:
+        if stop["signal"] is not None:
+            break
         if (time.monotonic() - started) / 60 >= max_minutes:
             break
         if max_steps_this_segment is not None and steps_here >= max_steps_this_segment:
@@ -317,11 +340,21 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         last_loss = total
         if use_amp:
             torch.cuda.synchronize()
+        mem_gb = torch.cuda.max_memory_allocated() / 1e9 if use_amp else 0.0
         writer.writerow({"step": state["step"], "tokens": state["tokens"], "lr": lr, "loss": total,
                          "grad_norm": grad_norm,
                          "tok_per_s": tokens_per_step / (time.monotonic() - step_start),
-                         "mem_gb": torch.cuda.max_memory_allocated() / 1e9 if use_amp else 0.0})
+                         "mem_gb": mem_gb, "nonfinite": state["nonfinite"], "time": round(time.time(), 3)})
         log_file.flush()
+        if math.isfinite(total):
+            loss_ema = total if loss_ema is None else 0.98 * loss_ema + 0.02 * total
+        window_tokens += tokens_per_step
+        if log_every and steps_here % log_every == 0:
+            rate = window_tokens / max(time.monotonic() - window_start, 1e-9)
+            print(progress_line(state["step"], state["tokens"], cfg["total_tokens"],
+                                loss_ema if loss_ema is not None else float("nan"), total, lr, grad_norm,
+                                rate, mem_gb, state["nonfinite"]), flush=True)
+            window_start, window_tokens = time.monotonic(), 0
         while snapshots and state["tokens"] >= snapshots[0]:
             save_snapshot(out, model, snapshots.pop(0))
         if next_eval is not None and state["tokens"] >= next_eval:
@@ -333,6 +366,8 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
             save_checkpoint(out, model, opt, scaler, state, cfg)
             last_ckpt = time.monotonic()
     log_file.close()
+    if previous_handler is not None:
+        signal.signal(signal.SIGTERM, previous_handler)
     finished = state["tokens"] >= cfg["total_tokens"]
     if finished and cfg.get("eval_dirs"):
         eval_log.write(json.dumps({"step": state["step"], "tokens": state["tokens"], "final": True, "full": True,
@@ -343,7 +378,8 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
     summary = {**state, "resumed_from_step": resumed_from, "branched_from": branched_from,
                "steps_this_segment": steps_here,
                "last_loss": last_loss, "finished": state["tokens"] >= cfg["total_tokens"],
-               "seconds": time.monotonic() - started, "device": device}
+               "seconds": time.monotonic() - started, "device": device,
+               "stopped_by_signal": stop["signal"]}
     (out / "segment.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -370,10 +406,12 @@ def main():
     p.add_argument("--max_minutes", type=float, default=660.0)
     p.add_argument("--max_steps_this_segment", type=int)
     p.add_argument("--ckpt_minutes", type=float, default=15.0)
+    p.add_argument("--log_every", type=int, default=20, help="Progress line every N steps (0 = off)")
     args = p.parse_args()
     cfg = default_config(**json.loads(Path(args.config).read_text()))
     print(json.dumps(train(cfg, args.out, args.resume_from, args.max_minutes,
-                           args.max_steps_this_segment, args.ckpt_minutes, init_from=args.init_from)))
+                           args.max_steps_this_segment, args.ckpt_minutes, init_from=args.init_from,
+                           log_every=args.log_every)))
 
 
 if __name__ == "__main__":

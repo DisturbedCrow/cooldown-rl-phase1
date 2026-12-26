@@ -69,13 +69,18 @@ class ChainTest(unittest.TestCase):
             data = write_data(root / "data")
             store = hub_store.open_store(f"file://{root / 'hub'}")
             job = {"name": "n-s0-stable", "track": "N", "config": tiny(total_tokens=6 * 128)}
-            code, seg = runpod_chain.run_job(job, root / "runs", data, store, 60, 0, 0, max_steps=2)
-            self.assertEqual((code, seg["step"], seg["segments"]), (0, 2, 1))
+            from tests.test_chain import ctx_for
+            pusher = runpod_chain.Pusher(store, every=3600, retry=0.0)
+            ctx = ctx_for(root, store, pusher)
+            ctx.data_dir, ctx.max_steps = str(data), 2
+            code, seg, failure = runpod_chain.run_job(job, ctx)
+            self.assertEqual((code, seg["step"], seg["segments"], failure), (0, 2, 1, None))
             self.assertIn("runs/n-s0-stable/ckpt.pt", store.list("runs/n-s0-stable"))
             # A fresh pod: local folder gone, the run comes back from the store and resumes.
             import shutil
             shutil.rmtree(root / "runs")
-            code, seg = runpod_chain.run_job(job, root / "runs", data, store, 60, 0, 0)
+            ctx.max_steps = None
+            code, seg, failure = runpod_chain.run_job(job, ctx)
             self.assertEqual((code, seg["resumed_from_step"], seg["step"], seg["finished"]), (0, 2, 6, True))
 
     def test_seed0_stable_continues_the_chosen_sweep_run(self):

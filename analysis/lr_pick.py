@@ -25,13 +25,15 @@ def load(run):
     evals = [json.loads(l) for l in (run / "eval.jsonl").read_text().splitlines() if l.strip()]
     final = [e for e in evals if e.get("final")]
     segment = json.loads((run / "segment.json").read_text())
-    return rows, (final[-1] if final else None), segment
+    config = run / "config.json"
+    warmup = json.loads(config.read_text()).get("warmup_tokens", WARMUP_TOKENS) if config.exists() else WARMUP_TOKENS
+    return rows, (final[-1] if final else None), segment, warmup
 
 
-def checks(rows, final, segment):
+def checks(rows, final, segment, warmup_tokens=WARMUP_TOKENS):
     steps = len(rows)
     nonfinite = segment.get("nonfinite", 0) / max(steps, 1)
-    after = [r["loss"] for r in rows if r["tokens"] > WARMUP_TOKENS]
+    after = [r["loss"] for r in rows if r["tokens"] > warmup_tokens]
     spike, running = False, float("inf")
     for loss in after:
         running = min(running, loss)

@@ -1,4 +1,9 @@
-# Track N on Runpod — launch plan (needs the human's "go")
+# Track N on Runpod — launch plan
+
+**Status 2026-12-27:** launch 1 approved by the human (launch-1 prompt §1.1), gated on `runpod/PREFLIGHT.md`.
+Pod 2 (seed 1: stable → B, C → D, ≈ $1.85) is approved for this round and starts only when seed-0 stable has passed
+0.4B tokens with non-finite < 0.5%, no clause-2 spike, no clause-4 drift so far and ≥ 150k tok/s on real data.
+Checkpoint repo: `vivek008g/cooldown-rl-phase1-ckpts` (private; the Hugging Face account is vivek008g).
 
 Hardware and config are fixed by `analysis/STAGE0B_RUNPOD.md`: **one RTX 4090 per pod**, on-demand $0.89/h,
 image `runpod/pytorch:3.1.1-cu1300-torch280-ubuntu2404` (PyTorch 2.8 template, CUDA 13.1.1), every run at micro-batch 32 ×
@@ -11,8 +16,9 @@ accumulation 4 (131,072 tokens/step), fused AdamW + `torch.compile`, fp16 autoca
 | GPU | 1 × RTX 4090 (24 GB), On-Demand |
 | Template | PyTorch 2.8.0, version CUDA 13.1.1 · Ubuntu 24.04 · 3.1.1-2.8.0 |
 | Container disk | 30 GB (data 2.45 GB + up to ~14 GB of checkpoints and C's 20 snapshots + pip), no network volume |
-| Environment | `CODE_SHA`, `PHASE`, `SEED`, `PEAK_LR`, `HUB_REPO`; `HF_TOKEN` and `KAGGLE_API_TOKEN` as Runpod **secrets** |
-| Command | Web Terminal: `curl -sL https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/$CODE_SHA/runpod/track_n.sh \| bash` |
+| Environment | `CODE_SHA`, `POD_PLAN` (`launch1` or `seed`), `POD_TAG`, `SEED`, `PEAK_LR`, `HUB_REPO=vivek008g/cooldown-rl-phase1-ckpts`; `HF_TOKEN` and `KAGGLE_API_TOKEN` as Runpod **secrets** |
+| Command | Web Terminal: `nohup bash -c "curl -sL https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/$CODE_SHA/runpod/track_n.sh \| bash" > /workspace/track_n.out 2>&1 &` (see `runpod/README.md`) |
+| Fail-fast | seven pod start checks (`train/pod_checks.py`) before any training; the pod terminates itself when the chain ends |
 
 Tokens are never typed by the agent: the human adds two Runpod secrets once (Settings → Secrets: `hf_token`,
 `kaggle_api_token`) and the pod environment references them as `{{ RUNPOD_SECRET_hf_token }}` and

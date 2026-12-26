@@ -42,7 +42,7 @@ def load_model(path, device="cpu", dtype=None, revision=None):
         cfg.pop("branched_from", None)
         return _from_state(blob, cfg, device, dtype), cfg
     from transformers import AutoModelForCausalLM
-    model = AutoModelForCausalLM.from_pretrained(str(path), revision=revision, torch_dtype=dtype)
+    model = AutoModelForCausalLM.from_pretrained(str(path), revision=revision, dtype=dtype)
     return model.to(device).eval(), None
 
 
