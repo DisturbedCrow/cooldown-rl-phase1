@@ -1,31 +1,43 @@
-# Stage 0 report — in progress
+# Stage 0 report
 
-The live Kaggle checks have not run. No throughput, quota, runtime, or vLLM claim is established yet.
+Status: **done** for every check that a probe can answer. Maximum session runtime and the concurrent-kernel limit are measured in Stage 1–2 runs, not with a dedicated probe (a 12 h probe would spend 12 GPU-hours to learn one number).
 
-The brief's budget estimates are optimistic relative to its own throughput targets: at 25k tokens/s, 0.8B tokens take 8.9 hours on one T4; at 12k tokens/s, 0.5B tokens take 11.6 hours. These are arithmetic estimates, not measurements. Both fit tightly or not at all within one 11-hour segment once setup and evaluation are included, so resumable segments are required.
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Accelerator attached | Both accounts: 2 × Tesla T4, 15,360 MiB each; PyTorch sees 2 GPUs. | `smoke-a`, `smoke-b`, every later kernel's `nvidia-smi` |
+| Nano (49.6M non-embedding, 81.0M total) fp16 tokens/s, one T4 | 16,429 (profile-a) and 15,741 (profile-a2) at micro-batch 8 × 1024, no checkpointing; 15.2k–16.4k inside the real training loop (resume-a1/a2) | `profile-a`, `profile-a2`, `resume-a*` `train_log.csv` |
+| SmolLM2-135M fp16 tokens/s, one T4 | 7,250 (profile-a) and 7,415 (profile-a2) at micro-batch 4 × 1024 | same |
+| Peak memory | 9.17 GB nano, 8.59 GB 135M (benchmark); 9.83 GB nano in the training loop | same |
+| Quota | 30.00 GPU h + 20.00 TPU h per account per week. On 2026-12-26 both accounts show 0.00 h used; next refresh 2027-01-02 00:00 UTC. | `kaggle quota` |
+| Concurrency per account | At least 1 GPU kernel; the higher limit is still to be measured (planned: two queued GPU kernels in Stage 2). | pending |
+| Maximum observed runtime | Longest so far 6 min (vllm-a2). Measured on the first long Stage 2 segment. | pending |
+| 2-segment `kernel_sources` chain (toy) | Passed: the child read the parent's `stage0.json`. | `chain-a2` |
+| 2-segment chain with a real checkpoint | **Passed**: `resume-a2` found `resume-a1`'s `ckpt.pt` (step 30) in `/kaggle/input`, resumed at step 30 and finished at step 60, 0 non-finite steps, log continued in one CSV. A CPU test also checks that two segments give the same weights as one uninterrupted run. | `resume-a1`, `resume-a2`, `tests/test_pretrain.py` |
+| vLLM on T4 | **Works**: vLLM 0.35.0 (pulls PyTorch 2.14.0+cu130) loaded SmolLM2-135M in fp16 in 73 s and generated 3,670 tokens for 64 prompts in 2.98 s (1,231 tokens/s, eager mode, one T4). Install takes 241 s. | `vllm-a2` `vllm.json` |
 
-| Check | Status |
-| --- | --- |
-| Actual T4 attachment | Both accounts: two Tesla T4s, 15,360 MiB each, PyTorch reports two GPUs. |
-| 50M and 135M fp16 tokens/s | 16,429 and 7,250 tokens/s on one T4 at microbatches 8 × 1024 and 4 × 1024, respectively. |
-| Peak memory | 9.17 GB (nano) and 8.59 GB (135M) allocated. |
-| Quota and concurrency per account | CLI `kaggle quota` returned 30.00 GPU h and 20.00 TPU h per account; next refresh 2026-12-26 00:00 UTC. Concurrent-kernel limit pending. |
-| Maximum observed runtime | Pending live run |
-| Two-segment kernel_sources chain | Passed: child found exactly one parent `stage0.json` in `/kaggle/input`. |
-| vLLM on T4 | Current vLLM docs list T4 (sm75) as supported; live install and generation test pending. |
+## What failed and why
 
-The first private smoke kernel completed at code SHA `e51d76a806db3fce72a913c4bf0e0e0ba78473c6`. Its test matmul took 0.334 s for 20 iterations and peak allocated memory was 0.025 GB. The second completed at SHA `a9cf6a95d0abc80b3c5b8323bd543521c9960aac`, with 0.213 s and 0.025 GB. These are hardware and pinned-clone checks, **not** model-training throughput measurements.
+- `gvivek008/...-vllm-b` and `vivekgupta008/...-vllm-a` failed with `ImportError: cannot import name '_chunk_or_narrow_cat'`. The kernel imported the image's PyTorch, then `pip install vllm` replaced PyTorch on disk, and vLLM loaded against the mixed versions. `kaggle_harness/vllm_probe.py` now installs and imports in a fresh process; that run (`vllm-a2`) passed.
+- The first smoke run cloned the repository under `/kaggle/working`, so source files leaked into outputs. Clones now go to `/kaggle/temp`.
 
-The first run cloned the repository under `/kaggle/working`, causing its source files to be included in downloaded outputs. The subsequent kernel uses `/kaggle/temp` for the clone.
+## Provenance note
 
-The chained child `vivekgupta008/cooldown-phase1-stage0-chain-a2` completed at SHA `2b2d3d59a61fc6c5660e92786752d20f2a3c8aa7` and found one parent output. It produced only `stage0.json` plus the Kaggle log. Its `parent_ids` value is `src` because the first smoke script recorded its filename stem; the presence and successful parse of the parent JSON establishes that `kernel_sources` worked.
+`vllm-a2`, `profile-a2`, `resume-a1` and `resume-a2` were run on 2026-12-21 by a second agent session from notebooks that applied a patch (sha256 `fecd5455…`) on top of commit `e1ff337`. That patch is now merged unchanged as commit `dfae509`, so those results map to code in the repository.
 
-The current [vLLM GPU requirements](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/) explicitly include T4. This is documentation support, not proof that the Kaggle image can install and run our chosen vLLM version.
+## Consequence for the plan: measured speed vs the brief's budget
 
-The first training benchmark used `transformers==4.57.6`, PyTorch 2.11.0+cu130, fp16 autocast, GradScaler, AdamW, gradient checkpointing, context 1024, three timed steps after one warmup step. Nano is 49.6M non-embedding and 81.0M total parameters; SmolLM2 shape is 134.5M total. At those measured rates, 0.8B tokens would take 20.7 h per nano seed and 0.5B tokens would take 26.7 h for 135M on one T4, excluding all evaluation and setup. These are short-sample extrapolations, so the next profile uses larger microbatches and 20 timed steps without gradient checkpointing.
+Measured speeds are about 0.65× (nano) and 0.6× (135M) the brief's targets. Single-T4 hours at measured speed, before evaluation and data-loading overhead:
 
-The follow-up profile used 20 timed steps without gradient checkpointing and completed at SHA `a297a0a3493bf0aa9f76f2e46622c75a4689e36a`. It reached 16,429 tokens/s for nano (batch 8) and 7,250 tokens/s for SmolLM2-135M (batch 4). At those rates, the 0.8B-token nano stable phase needs at least 13.5 single-T4 hours per seed, each 0.2B nano branch at least 3.4 hours, and each 0.5B SmolLM2 branch at least 19.2 hours. These exclude data loading, evaluation, checkpointing, and RL. Segmentation is mandatory, and the brief's 130 GPU-hour budget is too low at measured speed.
+| Block | Brief | At measured speed |
+| --- | --- | --- |
+| Track N LR sweep, 3 × 100M | 1.5 | 5.2 |
+| Track N stable, 3 × 0.8B | 10.5 | 41.7 |
+| Track N arms B, B′, C, F, E×4 (E 100% = B), 3 seeds × 0.2B | 27 | 83 |
+| Track S branches B, C, 0.5B each | 12 | 38 |
+| Pretraining subtotal | 51 | **168** |
+
+Because two arms share one session (one per T4) and quota counts session time, 168 single-T4 hours are about 84 session hours, about 1.4 account-weeks. Two accounts give 60 session hours a week, so pretraining alone takes about 1.5 calendar weeks. GRPO time is not yet measured. **Decision:** keep the full pre-registered matrix and apply the §9 cut order (E to 3 lengths, then B′, then F) only if the projected end date passes four calendar weeks after Stage 3 starts. A throughput profile with fused AdamW and `torch.compile` runs before Stage 2; any speedup applies to every arm identically.
 
 ## What would change my mind
 
-A green two-segment Kaggle run with the specified T4 shape and measured throughput would establish that the execution plan is viable.
+A 12 h Stage 2 segment that is killed before `max_minutes` would mean the 660-minute segment length is wrong and every chain must be cut shorter.
