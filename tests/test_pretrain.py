@@ -70,5 +70,66 @@ class ResumeTest(unittest.TestCase):
             self.assertTrue(torch.equal(row, torch.arange(int(row[0]), int(row[0]) + 32)))
 
 
+def write_data(root, n=20000):
+    for split in ("train", "val_mix", "val_fwe"):
+        (root / "N" / split).mkdir(parents=True)
+        (np.arange(n, dtype=np.uint16) % 256).tofile(root / "N" / split / "x_000.bin")
+    (root / "N/manifest.json").write_text(json.dumps({"files": [{"file": "N/train/x_000.bin", "sha256": "abc"}]}))
+    return root / "N"
+
+
+class BranchTest(unittest.TestCase):
+    def test_branches_differ_only_in_schedule(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = write_data(root / "data")
+            evals = {"val_mix": str(data / "val_mix"), "val_fwe": str(data / "val_fwe")}
+            stable_cfg = tiny(total_tokens=4 * 128, data_dir=str(data / "train"), eval_dirs=evals,
+                              eval_every_tokens=256, eval_batches=2)
+            stable = pretrain.train(stable_cfg, root / "stable", device="cpu")
+            self.assertTrue(stable["finished"])
+            evals_logged = [json.loads(l) for l in (root / "stable/eval.jsonl").read_text().splitlines()]
+            self.assertEqual([e["tokens"] for e in evals_logged], [0, 256, 512, 512])
+            self.assertTrue(all({"val_mix", "val_fwe"} <= set(e) for e in evals_logged))
+            T = 4 * 128
+            arms = {"B": dict(decay_start_tokens=512), "C": dict(snapshot_tokens=[640, 768, 1024])}
+            out = {}
+            for name, extra in arms.items():
+                cfg = {**stable_cfg, "total_tokens": 512 + T, **extra}
+                out[name] = pretrain.train(cfg, root / name, init_from=[root / "stable"], device="cpu")
+                self.assertEqual(out[name]["branched_from"], str(root / "stable/ckpt.pt"))
+                self.assertEqual((out[name]["step"], out[name]["steps_this_segment"]), (8, 4))
+            b_log = (root / "B/train_log.csv").read_text().splitlines()[1:]
+            c_log = (root / "C/train_log.csv").read_text().splitlines()[1:]
+            # Same first branch batch and weights, so the same first loss; then the LRs part.
+            self.assertEqual(b_log[0].split(",")[3], c_log[0].split(",")[3])
+            self.assertAlmostEqual(float(b_log[-1].split(",")[2]), 1e-3 * (1 - 3 / 4))
+            self.assertEqual(float(c_log[-1].split(",")[2]), 1e-3)
+            snaps = sorted(p.name for p in (root / "C/snapshots").iterdir())
+            self.assertEqual(snaps, ["tokens_000000000640.pt", "tokens_000000000768.pt", "tokens_000000001024.pt"])
+            with self.assertRaises(SystemExit):
+                pretrain.train({**stable_cfg, "total_tokens": 1024, "weight_decay": 0.0}, root / "bad",
+                               init_from=[root / "stable"], device="cpu")
+            # A second segment of a branch resumes the branch, not the stable checkpoint.
+            seg = pretrain.train({**stable_cfg, "total_tokens": 1024 + 128, "decay_start_tokens": 512},
+                                 root / "B2", resume_from=[root / "B"], init_from=[root / "stable"], device="cpu")
+            self.assertEqual((seg["resumed_from_step"], seg["step"], seg["branched_from"]), (8, 9, None))
+
+    def test_run_pair_finds_inputs_by_name(self):
+        from train import run_pair
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = Path(tmp) / "input"
+            write_data(inputs / "data-kernel/data")
+            (inputs / "stable-kernel/n-s0-stable").mkdir(parents=True)
+            (inputs / "stable-kernel/n-s0-stable/ckpt.pt").write_bytes(b"x")
+            job = {"name": "n-s0-B", "track": "N", "init_from": "n-s0-stable", "config": {"seed": 0}}
+            cfg, resume, init = run_pair.resolve(job, inputs)
+            self.assertTrue(cfg["data_dir"].endswith("data/N/train"))
+            self.assertEqual(sorted(cfg["eval_dirs"]), ["val_fwe", "val_mix"])
+            self.assertEqual((resume, len(init)), ([], 1))
+            with self.assertRaises(SystemExit):
+                run_pair.resolve({**job, "init_from": "missing"}, inputs)
+
+
 if __name__ == "__main__":
     unittest.main()

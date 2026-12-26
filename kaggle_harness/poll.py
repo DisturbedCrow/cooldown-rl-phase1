@@ -14,6 +14,8 @@ def main():
     p.add_argument("--account", required=True)
     p.add_argument("--kernel", required=True)
     p.add_argument("--interval", type=int, default=60)
+    p.add_argument("--file-pattern", default=r".*\.(json|jsonl|csv|log|txt|md)$",
+                   help="Regex of output files to download; shards and checkpoints stay on Kaggle by default")
     args = p.parse_args()
     item = account(args.account)
     env = {**os.environ, "KAGGLE_API_TOKEN": item["token"]}
@@ -26,13 +28,13 @@ def main():
             dest = ROOT / "runs" / args.kernel.replace("/", "_")
             dest.mkdir(parents=True, exist_ok=True)
             subprocess.run([sys.executable, "-m", "kaggle", "kernels", "output", args.kernel,
-                            "-p", str(dest)], env=env, check=True)
+                            "-p", str(dest), "--file-pattern", args.file_pattern], env=env, check=True)
             return
         if "error" in message.lower() or "cancel" in message.lower():
             dest = ROOT / "runs" / args.kernel.replace("/", "_")
             dest.mkdir(parents=True, exist_ok=True)
             subprocess.run([sys.executable, "-m", "kaggle", "kernels", "output", args.kernel,
-                            "-p", str(dest)], env=env, check=False)
+                            "-p", str(dest), "--file-pattern", args.file_pattern], env=env, check=False)
             raise SystemExit(f"Kernel failed; inspect output in {dest}: {message}")
         time.sleep(args.interval)
     raise SystemExit("Polling timed out")

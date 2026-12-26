@@ -23,6 +23,24 @@ SHAPES = {
                          num_attention_heads=9, num_key_value_heads=3),
 }
 LOG_FIELDS = ["step", "tokens", "lr", "loss", "grad_norm", "tok_per_s", "mem_gb"]
+# Keys that may differ between a stable checkpoint and the branches made from
+# it (brief §5: arms differ only in the LR schedule). data_dir is a mount path
+# that differs between kernels; the data itself is compared by data_id.
+SCHEDULE_KEYS = ("total_tokens", "decay_start_tokens", "decay_shape", "decay_floor")
+NON_IDENTITY_KEYS = ("data_dir", "eval_dirs", "eval_every_tokens", "eval_batches", "snapshot_tokens")
+
+
+def data_id(data_dir):
+    """sha256 over the shard hashes in the track manifest, or None without data."""
+    import hashlib
+    if not data_dir:
+        return None
+    for manifest in [Path(data_dir).parent / "manifest.json", *Path(data_dir).rglob("manifest.json")]:
+        if manifest.exists():
+            files = json.loads(manifest.read_text())["files"]
+            joined = "".join(f["file"] + f["sha256"] for f in files if "/train/" in "/" + f["file"])
+            return hashlib.sha256(joined.encode()).hexdigest()
+    return None
 
 
 def lr_at(tokens, cfg):
@@ -82,6 +100,42 @@ def build_model(cfg):
     return LlamaForCausalLM(config)
 
 
+def identity(cfg, ignore=()):
+    return {k: v for k, v in cfg.items() if k not in NON_IDENTITY_KEYS and k not in ignore}
+
+
+@__import__("functools").lru_cache(maxsize=None)
+def _eval_stream(folder, vocab_size, seq):
+    return TokenStream(folder, vocab_size, seq, seed=10_007)
+
+
+def evaluate(model, cfg, device, use_amp):
+    """Mean loss on fixed batches of each eval set (same batches for every arm)."""
+    import torch
+    results = {}
+    was_training = model.training
+    model.eval()
+    with torch.no_grad():
+        for name, folder in sorted((cfg.get("eval_dirs") or {}).items()):
+            stream = _eval_stream(str(folder), cfg["vocab_size"], cfg["seq"])
+            total = 0.0
+            for index in range(cfg["eval_batches"]):
+                ids = stream.batch(index, cfg["micro_batch"]).to(device)
+                with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+                    total += float(model(input_ids=ids, labels=ids).loss.float())
+            results[name] = total / cfg["eval_batches"]
+    model.train(was_training)
+    return results
+
+
+def save_snapshot(out, model, tokens):
+    import torch
+    folder = out / "snapshots"
+    folder.mkdir(exist_ok=True)
+    torch.save({k: v.detach().to("cpu", torch.float16) for k, v in model.state_dict().items()},
+               folder / f"tokens_{tokens:012d}.pt")
+
+
 def find_checkpoint(folders):
     """Newest checkpoint by step among ckpt.pt files under the given folders."""
     import torch
@@ -107,7 +161,14 @@ def save_checkpoint(out, model, opt, scaler, state, cfg):
 
 
 def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=None,
-          ckpt_minutes=15.0, device=None):
+          ckpt_minutes=15.0, device=None, init_from=()):
+    """Train until cfg's token budget, the time limit or the step limit.
+
+    resume_from: continue this same run from its newest checkpoint (any config
+    difference except total_tokens is refused). init_from: start a branch from
+    a stable checkpoint; only SCHEDULE_KEYS may differ. resume_from wins when
+    both find a checkpoint, so a branch's later segments resume normally.
+    """
     import torch
     started = time.monotonic()
     out = Path(out)
@@ -124,24 +185,45 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
                             lr=cfg["peak_lr"], betas=(0.9, 0.95))
     scaler = torch.amp.GradScaler("cuda") if use_amp else None
     state = {"step": 0, "tokens": 0, "nonfinite": 0, "segments": 0}
-    resumed_from = None
+    resumed_from, branched_from = None, None
+    cfg = {**cfg, "data_id": data_id(cfg.get("data_dir"))} if "data_id" not in cfg else cfg
     parent = find_checkpoint(resume_from)
+    allowed = ("total_tokens",)
+    if parent is None:
+        parent = find_checkpoint(init_from)
+        allowed = SCHEDULE_KEYS
+        branched_from = str(parent) if parent is not None else None
     if parent is not None:
         ckpt = torch.load(parent, map_location=device, weights_only=False)
-        same = {k: ckpt["config"][k] for k in cfg if k not in ("total_tokens",)}
-        if same != {k: cfg[k] for k in same}:
-            raise SystemExit("Parent checkpoint was trained with a different config")
+        theirs = identity({"data_id": None, **ckpt["config"]}, allowed)
+        ours = identity(cfg, allowed)
+        if theirs != ours:
+            diff = sorted(k for k in set(theirs) | set(ours) if theirs.get(k) != ours.get(k))
+            raise SystemExit(f"Parent checkpoint was trained with a different config: {diff}")
         model.load_state_dict(ckpt["model"])
         opt.load_state_dict(ckpt["opt"])
         if scaler and ckpt["scaler"]:
             scaler.load_state_dict(ckpt["scaler"])
         state = {k: ckpt[k] for k in state}
-        resumed_from = state["step"]
+        if branched_from is None:
+            resumed_from = state["step"]
+        else:
+            state["segments"] = 0
+            if state["tokens"] >= cfg["total_tokens"]:
+                raise SystemExit("Branch budget ends before the stable checkpoint")
         parent_log = parent.with_name("train_log.csv")
         if parent_log.exists() and parent_log.resolve() != (out / "train_log.csv").resolve():
             shutil.copy(parent_log, out / "train_log.csv")
     state["segments"] += 1
-    (out / "config.json").write_text(json.dumps(cfg, indent=2) + "\n")
+    (out / "config.json").write_text(json.dumps({**cfg, "branched_from": branched_from}, indent=2) + "\n")
+    eval_every = cfg.get("eval_every_tokens") or 0
+    next_eval = (state["tokens"] // eval_every + 1) * eval_every if eval_every else None
+    snapshots = sorted(t for t in (cfg.get("snapshot_tokens") or []) if t > state["tokens"])
+    eval_log = (out / "eval.jsonl").open("a")
+    if cfg.get("eval_dirs") and branched_from is not None or (cfg.get("eval_dirs") and state["step"] == 0):
+        eval_log.write(json.dumps({"step": state["step"], "tokens": state["tokens"],
+                                   **evaluate(model, cfg, device, use_amp)}) + "\n")
+        eval_log.flush()
     stream = TokenStream(cfg.get("data_dir"), cfg["vocab_size"], cfg["seq"], cfg["seed"])
     tokens_per_step = cfg["micro_batch"] * cfg["accum"] * cfg["seq"]
     log_path = out / "train_log.csv"
@@ -190,12 +272,25 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
                          "tok_per_s": tokens_per_step / (time.monotonic() - step_start),
                          "mem_gb": torch.cuda.max_memory_allocated() / 1e9 if use_amp else 0.0})
         log_file.flush()
+        while snapshots and state["tokens"] >= snapshots[0]:
+            save_snapshot(out, model, snapshots.pop(0))
+        if next_eval is not None and state["tokens"] >= next_eval:
+            eval_log.write(json.dumps({"step": state["step"], "tokens": state["tokens"], "lr": lr,
+                                       **evaluate(model, cfg, device, use_amp)}) + "\n")
+            eval_log.flush()
+            next_eval += eval_every
         if (time.monotonic() - last_ckpt) / 60 >= ckpt_minutes:
             save_checkpoint(out, model, opt, scaler, state, cfg)
             last_ckpt = time.monotonic()
     log_file.close()
+    finished = state["tokens"] >= cfg["total_tokens"]
+    if finished and cfg.get("eval_dirs"):
+        eval_log.write(json.dumps({"step": state["step"], "tokens": state["tokens"], "final": True,
+                                   **evaluate(model, cfg, device, use_amp)}) + "\n")
+    eval_log.close()
     save_checkpoint(out, model, opt, scaler, state, cfg)
-    summary = {**state, "resumed_from_step": resumed_from, "steps_this_segment": steps_here,
+    summary = {**state, "resumed_from_step": resumed_from, "branched_from": branched_from,
+               "steps_this_segment": steps_here,
                "last_loss": last_loss, "finished": state["tokens"] >= cfg["total_tokens"],
                "seconds": time.monotonic() - started, "device": device}
     (out / "segment.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -206,7 +301,8 @@ def default_config(**overrides):
     cfg = dict(shape="nano_50m", vocab_size=49152, seq=1024, seed=0, micro_batch=8, accum=16,
                peak_lr=1e-3, warmup_tokens=0, total_tokens=0, decay_start_tokens=None,
                decay_shape="linear", decay_floor=0.0, weight_decay=0.1, grad_clip=1.0,
-               data_dir=None)
+               data_dir=None, eval_dirs=None, eval_every_tokens=0, eval_batches=20,
+               snapshot_tokens=None)
     unknown = set(overrides) - set(cfg)
     if unknown:
         raise SystemExit(f"Unknown config keys: {sorted(unknown)}")
@@ -219,13 +315,14 @@ def main():
     p.add_argument("--config", required=True, help="JSON file with default_config overrides")
     p.add_argument("--out", required=True)
     p.add_argument("--resume_from", nargs="*", default=[])
+    p.add_argument("--init_from", nargs="*", default=[])
     p.add_argument("--max_minutes", type=float, default=660.0)
     p.add_argument("--max_steps_this_segment", type=int)
     p.add_argument("--ckpt_minutes", type=float, default=15.0)
     args = p.parse_args()
     cfg = default_config(**json.loads(Path(args.config).read_text()))
     print(json.dumps(train(cfg, args.out, args.resume_from, args.max_minutes,
-                           args.max_steps_this_segment, args.ckpt_minutes)))
+                           args.max_steps_this_segment, args.ckpt_minutes, init_from=args.init_from)))
 
 
 if __name__ == "__main__":
