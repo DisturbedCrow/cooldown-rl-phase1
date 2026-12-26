@@ -1,0 +1,185 @@
+{
+  "track": "S",
+  "scale": 0.001,
+  "tokenizer": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "vocab_size": 49152,
+    "eos_token_id": 0
+  },
+  "sources": {
+    "smollm_fwe_dedup": {
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "config": "fineweb-edu-dedup",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f"
+    },
+    "cosmopedia_v2": {
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "config": "cosmopedia-v2",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f"
+    },
+    "finemath_4plus": {
+      "repo": "HuggingFaceTB/finemath",
+      "config": "finemath-4plus",
+      "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594"
+    }
+  },
+  "tasks": {
+    "seed": 0,
+    "split_buckets": {
+      "test": [
+        0,
+        5
+      ],
+      "val": [
+        5,
+        7
+      ],
+      "train": [
+        7,
+        100
+      ]
+    },
+    "sizes": {
+      "add": [
+        1,
+        9
+      ],
+      "sub": [
+        1,
+        9
+      ],
+      "mul": [
+        1,
+        6
+      ],
+      "sort": [
+        2,
+        11
+      ],
+      "max": [
+        2,
+        13
+      ],
+      "min": [
+        2,
+        13
+      ],
+      "count": [
+        3,
+        16
+      ]
+    }
+  },
+  "mix": {
+    "smollm_fwe_dedup": 0.6,
+    "cosmopedia_v2": 0.2,
+    "finemath_4plus": 0.125,
+    "tasks": 0.075
+  },
+  "val_doc_buckets": 4,
+  "counts": {
+    "train/smollm_fwe_dedup": {
+      "docs": 335,
+      "chars": 1638242,
+      "tokens": 364345,
+      "written": 360000
+    },
+    "val_mix/smollm_fwe_dedup": {
+      "docs": 11,
+      "chars": 53671,
+      "tokens": 12428,
+      "written": 12000
+    },
+    "train/cosmopedia_v2": {
+      "docs": 169,
+      "chars": 619552,
+      "tokens": 121050,
+      "written": 120000
+    },
+    "val_mix/cosmopedia_v2": {
+      "docs": 6,
+      "chars": 26598,
+      "tokens": 4714,
+      "written": 4000
+    },
+    "train/finemath_4plus": {
+      "docs": 51,
+      "chars": 243592,
+      "tokens": 75674,
+      "written": 75000
+    },
+    "val_mix/finemath_4plus": {
+      "docs": 4,
+      "chars": 11034,
+      "tokens": 2997,
+      "written": 2500
+    },
+    "train/tasks": {
+      "docs": 504,
+      "chars": 58852,
+      "tokens": 45004,
+      "written": 45000
+    },
+    "val_mix/tasks": {
+      "docs": 15,
+      "chars": 1971,
+      "tokens": 1509,
+      "written": 1500
+    }
+  },
+  "leak_check": {
+    "train_questions": 1000,
+    "train_questions_not_in_train_split": 0
+  },
+  "files": [
+    {
+      "file": "S/train/smollm_fwe_dedup_000.bin",
+      "tokens": 360000,
+      "sha256": "d2ec07e744cf182f7c6ae5b210f0eaec3e444359ccdeef6a9f80262da864e572"
+    },
+    {
+      "file": "S/val_mix/smollm_fwe_dedup_000.bin",
+      "tokens": 12000,
+      "sha256": "70b962c359172863a3bbc7ea236628bfb35084a64a46e7f8412428bcf1251f13"
+    },
+    {
+      "file": "S/train/cosmopedia_v2_000.bin",
+      "tokens": 120000,
+      "sha256": "3c3468854abfa62b5a1895af47c0be52622691454e96e29e22d1b7c1fb414d19"
+    },
+    {
+      "file": "S/val_mix/cosmopedia_v2_000.bin",
+      "tokens": 4000,
+      "sha256": "a414ea5b28a9589de8f3b6aae46333b5612b8ad653c6b293eb122cdfad6fd13c"
+    },
+    {
+      "file": "S/train/finemath_4plus_000.bin",
+      "tokens": 75000,
+      "sha256": "f914542ee487797b9cea56ba1aff5b0adff5fa22ef70487f996fddd82d1fbc22"
+    },
+    {
+      "file": "S/val_mix/finemath_4plus_000.bin",
+      "tokens": 2500,
+      "sha256": "a0dbc7639634d18945d12b7b2a935aba96a79e07dd7bc17f0805f71a2c704285"
+    },
+    {
+      "file": "S/train/tasks_000.bin",
+      "tokens": 45000,
+      "sha256": "cd18cb15b36beacf45f672cd00cf56554378a0aa8166507821999380eabb59f3"
+    },
+    {
+      "file": "S/val_mix/tasks_000.bin",
+      "tokens": 1500,
+      "sha256": "de6eff325eb080083a95f00f3138ebf70651f6dcbbfe818e3e9316e507070d30"
+    }
+  ],
+  "seconds": 18.059354068999994,
+  "versions": {
+    "datasets": "4.8.5",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "numpy": "2.1.3",
+    "huggingface_hub": "0.36.2"
+  }
+}

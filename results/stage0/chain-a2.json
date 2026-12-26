@@ -1,0 +1,15 @@
+{
+  "stage": 0,
+  "code_sha": "2b2d3d59a61fc6c5660e92786752d20f2a3c8aa7",
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "torch": "2.11.0+cu130",
+  "gpu_count": 2,
+  "matmul_seconds": 0.19332887100000562,
+  "peak_gb": 0.025296896,
+  "parent_stage0_files": 1,
+  "parent_ids": [
+    "src"
+  ],
+  "elapsed_seconds": 9.435231766000015,
+  "kernel_id": "vivekgupta008/cooldown-phase1-stage0-chain-a2"
+}

@@ -1,0 +1,140 @@
+{
+  "track": "N",
+  "scale": 0.001,
+  "tokenizer": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "vocab_size": 49152,
+    "eos_token_id": 0
+  },
+  "sources": {
+    "fineweb_edu": {
+      "repo": "HuggingFaceFW/fineweb-edu",
+      "config": "sample-10BT",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+    }
+  },
+  "tasks": {
+    "seed": 0,
+    "split_buckets": {
+      "test": [
+        0,
+        5
+      ],
+      "val": [
+        5,
+        7
+      ],
+      "train": [
+        7,
+        100
+      ]
+    },
+    "sizes": {
+      "add": [
+        1,
+        9
+      ],
+      "sub": [
+        1,
+        9
+      ],
+      "mul": [
+        1,
+        6
+      ],
+      "sort": [
+        2,
+        11
+      ],
+      "max": [
+        2,
+        13
+      ],
+      "min": [
+        2,
+        13
+      ],
+      "count": [
+        3,
+        16
+      ]
+    }
+  },
+  "mix": {
+    "fineweb_edu": 0.925,
+    "tasks": 0.075
+  },
+  "val_doc_buckets": 4,
+  "counts": {
+    "train/fineweb_edu": {
+      "docs": 1007,
+      "chars": 5017270,
+      "tokens": 1110150,
+      "written": 1110000
+    },
+    "val_mix/fineweb_edu": {
+      "docs": 29,
+      "chars": 94088,
+      "tokens": 20315,
+      "written": 18500
+    },
+    "val_fwe/fineweb_edu": {
+      "docs": 11,
+      "chars": 27049,
+      "tokens": 5444,
+      "written": 5000
+    },
+    "train/tasks": {
+      "docs": 1009,
+      "chars": 118014,
+      "tokens": 90064,
+      "written": 90000
+    },
+    "val_mix/tasks": {
+      "docs": 15,
+      "chars": 1971,
+      "tokens": 1509,
+      "written": 1500
+    }
+  },
+  "leak_check": {
+    "train_questions": 2000,
+    "train_questions_not_in_train_split": 0
+  },
+  "files": [
+    {
+      "file": "N/train/fineweb_edu_000.bin",
+      "tokens": 1110000,
+      "sha256": "efa4e70b9a597342f81d58706fc2d74887469eaa3cf153beed4adbb682e48eea"
+    },
+    {
+      "file": "N/val_mix/fineweb_edu_000.bin",
+      "tokens": 18500,
+      "sha256": "3cbe9f9e3c2e346a27434113f3b0fbd70311029db0d1dddf1be27ba13f6e9f69"
+    },
+    {
+      "file": "N/val_fwe/fineweb_edu_000.bin",
+      "tokens": 5000,
+      "sha256": "91e8076039d8892a09da700e0b0f2d7b03c8a0db982d4a2c9687f63fc62a4bc5"
+    },
+    {
+      "file": "N/train/tasks_000.bin",
+      "tokens": 90000,
+      "sha256": "626bbc9d933ee76036061eec0154b3c37464571444609b1524bcf3c2e4eae4a0"
+    },
+    {
+      "file": "N/val_mix/tasks_000.bin",
+      "tokens": 1500,
+      "sha256": "de6eff325eb080083a95f00f3138ebf70651f6dcbbfe818e3e9316e507070d30"
+    }
+  ],
+  "seconds": 13.427908551999963,
+  "versions": {
+    "datasets": "4.8.5",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "numpy": "2.1.3",
+    "huggingface_hub": "0.36.2"
+  }
+}

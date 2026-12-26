@@ -1,0 +1,37 @@
+{
+  "stage": 0,
+  "code_sha": "d9cf3e57f9aa8ea61d892cb2a026c7f01fe78b79",
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "torch": "2.11.0+cu130",
+  "gpu_count": 2,
+  "matmul_seconds": 0.22667635199999836,
+  "peak_gb": 0.025296896,
+  "parent_stage0_files": 0,
+  "parent_ids": [],
+  "kernel_id": "gvivek008/cooldown-phase1-stage0-benchmark-b",
+  "benchmarks": {
+    "nano_50m": {
+      "params": 81032320,
+      "nonembedding_params": 49575040,
+      "batch": 2,
+      "seq": 1024,
+      "steps": 3,
+      "tokens_per_second": 10719.665867177473,
+      "peak_gb": 2.346402304,
+      "seconds": 0.5731521929999985,
+      "loss": 10.238078117370605
+    },
+    "smollm2_135m": {
+      "params": 134515008,
+      "nonembedding_params": 106203456,
+      "batch": 2,
+      "seq": 1024,
+      "steps": 3,
+      "tokens_per_second": 5209.42675175498,
+      "peak_gb": 3.109590016,
+      "seconds": 1.1794004010000094,
+      "loss": 10.396390914916992
+    }
+  },
+  "elapsed_seconds": 65.68789284899998
+}

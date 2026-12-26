@@ -1,0 +1,13 @@
+{
+  "stage": 0,
+  "code_sha": "e51d76a806db3fce72a913c4bf0e0e0ba78473c6",
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "torch": "2.11.0+cu130",
+  "gpu_count": 2,
+  "matmul_seconds": 0.3341545220000057,
+  "peak_gb": 0.025296896,
+  "parent_stage0_files": 0,
+  "parent_ids": [],
+  "elapsed_seconds": 17.606738147000016,
+  "kernel_id": "src"
+}
