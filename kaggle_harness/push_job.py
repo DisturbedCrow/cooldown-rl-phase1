@@ -62,7 +62,7 @@ def build_job(account_name, slug, module, args=(), pip=(), sources=(), gpu=True)
         raise SystemExit("Slug must be 3–63 lowercase letters, digits, or hyphens")
     if not re.fullmatch(r"[a-z_][a-z0-9_.]*", module):
         raise SystemExit(f"Not a module path: {module}")
-    folder = ROOT / "runs" / slug
+    folder = ROOT / "runs" / "kernels" / item["username"] / slug
     folder.mkdir(parents=True, exist_ok=False)
     metadata = {
         "id": f"{item['username']}/{slug}", "title": slug,
