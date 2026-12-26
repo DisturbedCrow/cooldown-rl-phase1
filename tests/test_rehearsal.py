@@ -107,6 +107,21 @@ class RehearsalTest(unittest.TestCase):
             shutil.rmtree(runs / "n-s0-B")
             hub_store.pull(store, "n-s0-B", runs / "n-s0-B")
             self.assertEqual(json.loads((runs / "n-s0-B/ckpt.json").read_text())["step"], 400)
+            # 4) The committed-logs path: collect the small files from the store, then the figure script renders
+            #    every Stage 2/3 figure that seed 0 has logs for (into temp dirs; fixture data, never committed).
+            import sys
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
+            import collect_results
+            import fig_stage2
+            copied = collect_results.collect(store, root / "results")
+            self.assertFalse([c for c in copied if c.endswith((".pt", ".safetensors"))], "no weights leave the store")
+            self.assertTrue((root / "results/stage2/lr_pick.json").exists())
+            self.assertTrue((root / "results/stage3/n-s0-D/merge.json").exists())
+            skipped = []
+            written = fig_stage2.main(root / "fig", root / "results", out=lambda line: skipped.append(line))
+            names = {Path(w).stem for w in written}
+            for name in ("stage2_sweep", "stage2_stable_seed0", "stage3_arms_seed0", "stage3_merge_seed0"):
+                self.assertIn(name, names, skipped)
 
 
 if __name__ == "__main__":
