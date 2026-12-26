@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-26 19:20 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md).
+Updated: 2026-12-26 17:45 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md).
 
 ## Done since last update
 
@@ -12,11 +12,11 @@ Updated: 2026-12-26 19:20 (Asia/Kolkata). Narrative version with figures: [docs/
 ## Running now (kernel ids, account, ETA)
 
 - `gvivek008/cooldown-phase1-s2-sweep-smoke` — 10-step GPU smoke of the sweep spec on real data; queued for a T4 x2.
-- `vivekgupta008/cooldown-phase1-s0-profile-opts` — fused AdamW / torch.compile profile; queued for a T4 x2 since ~16:50 IST.
+- `vivekgupta008/cooldown-phase1-s0-profile-opts` — fused AdamW / torch.compile profile; queued for a T4 x2 since ~16:00 IST.
 
 ## Blocked
 
-- Kaggle T4 x2 queue: both GPU kernels queued (profile for ~2.5 h). Nothing else is blocked.
+- Kaggle T4 x2 queue: both GPU kernels queued (profile for ~1.75 h). Nothing else is blocked.
 
 ## Needs human decision
 
