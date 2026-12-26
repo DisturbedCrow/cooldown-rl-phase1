@@ -76,3 +76,18 @@ Not included in the training hours: setup (~15 min), one compile warm-up per job
 | n-s2-E50 | 2 | FROM_SWEEP | 8,000,000 | 1,000,000,000 | 900,000,000 | linear | 0.0 | nano_50m | 32x4 | True | True | 10,000,000 | 20 | full val (all tokens) | 0 |
 
 AUDIT PASS: 31 jobs, every invariant holds
+
+## Pods 2-4 (complete Phase 1, human instruction 2026-12-27 ~04:15 IST): code `b0bfef465658b2faa73f189549fe017626215340`
+
+Added since pod 1: `--arms` (B, C, D first, then B′, F, E05-E50), `--plan arms`, a time-capped post stage
+(pre-RL measurements of every finished arm, pass@k calibration sweeps on A, B, C, D), fp16 export to private Kaggle
+datasets, the `smollm2_135m` norm eps (Track S only). Checked on a **Colab T4** before any pod runs it
+([colab/gpu_check.ipynb](../colab/gpu_check.ipynb), opened from GitHub; Drive was full):
+
+| Check | Result |
+| --- | --- |
+| `tools/gpu_smoke.py` at `81124ea` and at `b0bfef4`: train on CUDA (fp16, fused AdamW, torch.compile), branch B and C, merge D with full val, `analysis.measure.run --smoke` on A-D, `rl.calibrate` (hf, real tokenizer) | ALL PASS (both commits) |
+| Launch-1 rehearsal on the T4 (`tests.test_rehearsal`, CUDA) at `81124ea` | OK (277 s) |
+| post stage, export, merge, chain tests on the T4 at `81124ea` | 1 failure: the read-only-store push test, because Colab runs as root and root ignores file permissions (a test artefact). Fixed in `b0bfef4` (outage simulated in code) |
+| chain, post stage, export tests on the T4 at `b0bfef4` | OK (8 tests) |
+| Local CPU suite | 107 tests OK at `81124ea`; changed test files rerun at `b0bfef4` |
