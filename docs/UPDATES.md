@@ -123,6 +123,57 @@ Please comment on any of these; answers will be applied and noted here.
 2. **Cooldown branch length.** T = 0.2B tokens is 25% of the stable phase for Track N, and 0.5B for Track S. The G1 gate (cooldown must lower val loss by ≥ 3× the seed std) protects against a too-short cooldown. Any reason to expect 25% to be too long for the "sharpness" effect to appear?
 3. **Calendar vs scope.** The full matrix takes about 3–4 calendar weeks on two accounts (GRPO time is not measured yet). Should we apply the pre-registered cuts now to reach an RL signal sooner, or keep the full matrix as planned?
 4. **Optimizer state for Track S.** The SmolLM2 pre-decay checkpoint comes with optimizer state; the brief allows a fresh AdamW state in Phase 1. Should we keep the original state when conversion allows it?
+---
+
+## Links and artifacts (everything a reviewer needs)
+
+### Code and documents (GitHub, public)
+
+| What | Link |
+| --- | --- |
+| Repository | [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1) |
+| Pre-registration: hypotheses, arms, decision rules (frozen before any RL result) | [EXPERIMENT_SPEC.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/EXPERIMENT_SPEC.md) |
+| Stage 0 report (measured vs estimated) | [STAGE0_REPORT.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/STAGE0_REPORT.md) |
+| Live status (running kernels, blockers, quota) | [STATUS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/STATUS.md) |
+| This update as Markdown | [docs/UPDATES.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/UPDATES.md) |
+| Training loop (resume, branching, eval, snapshots) | [train/pretrain.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/train/pretrain.py) |
+| Two arms per session runner | [train/run_pair.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/train/run_pair.py) |
+| Synthetic tasks and verifier | [tasks/gen.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tasks/gen.py), [tasks/verify.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tasks/verify.py) |
+| Data builder | [data/build.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/data/build.py) |
+| Kaggle harness | [kaggle_harness/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/kaggle_harness) |
+| CPU tests | [tests/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/tests) |
+| Figure script (regenerates every chart from logs) | [analysis/figures.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/figures.py) |
+| Raw logs behind the figures | [results/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/results) |
+| Full commit history | [commits](https://github.com/DisturbedCrow/cooldown-rl-phase1/commits/master) |
+
+### Kaggle runs (public notebooks; open "Logs" and "Output" on each)
+
+Each notebook page shows its code, the exact commit it cloned, its log, and its output files. Version 2 of each finished notebook only changed its visibility to public; the results are in version 1.
+
+| Stage | Notebook | Account | What it shows | Result |
+| --- | --- | --- | --- | --- |
+| 0 | [stage0-smoke-a](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-smoke-a) | vivekgupta008 | Hardware and pinned-clone smoke | 2 × T4 attached |
+| 0 | [stage0-smoke-b](https://www.kaggle.com/code/gvivek008/cooldown-phase1-stage0-smoke-b) | gvivek008 | Same on the second account | 2 × T4 attached |
+| 0 | [stage0-chain-a2](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-chain-a2) | vivekgupta008 | Toy 2-kernel chain via kernel inputs | Passed |
+| 0 | [stage0-benchmark-b](https://www.kaggle.com/code/gvivek008/cooldown-phase1-stage0-benchmark-b) | gvivek008 | First throughput benchmark (small batch) | 10.7k / 5.2k tok/s |
+| 0 | [stage0-profile-a](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-profile-a) | vivekgupta008 | Larger-batch profile | 16.4k / 7.25k tok/s |
+| 0 | [stage0-profile-a2](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-profile-a2) | vivekgupta008 | Repeat profile | 15.7k / 7.4k tok/s |
+| 0 | [stage0-vllm-b](https://www.kaggle.com/code/gvivek008/cooldown-phase1-stage0-vllm-b) | gvivek008 | First vLLM probe | Failed (PyTorch swapped mid-process) |
+| 0 | [stage0-vllm-a](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-vllm-a) | vivekgupta008 | Second vLLM probe | Failed (same cause) |
+| 0 | [stage0-vllm-a2](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-vllm-a2) | vivekgupta008 | vLLM in a fresh process | Works, 1,231 tok/s |
+| 0 | [stage0-resume-a1](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-resume-a1) | vivekgupta008 | Real training segment 1 (steps 1–30) | ckpt.pt saved |
+| 0 | [stage0-resume-a2](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-stage0-resume-a2) | vivekgupta008 | Segment 2 resumes from segment 1 | Steps 31–60, 0 non-finite |
+| 1 | [s1-data-n-smoke](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-data-n-smoke) | vivekgupta008 | Track N data smoke, first try | Failed (nvidia-smi on CPU; fixed) |
+| 1 | [s1-data-n-smoke2](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-data-n-smoke2) | vivekgupta008 | Track N data smoke | Passed, 0 leaks |
+| 1 | [s1-data-s-smoke](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-smoke) | gvivek008 | Track S data smoke, first try | Failed (same; fixed) |
+| 1 | [s1-data-s-smoke2](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-smoke2) | gvivek008 | Track S data smoke | Passed, 0 leaks |
+| – | [cpu-tests-1](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-cpu-tests-1) | vivekgupta008 | All 12 unit tests on Kaggle | 12/12 pass |
+| 1 | [s1-data-n](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-data-n) | vivekgupta008 | Full Track N data build | Running (made public when finished) |
+| 1 | [s1-data-n](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-n) | gvivek008 | Same build on the second account | Running (made public when finished) |
+| 1 | [s1-data-s](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s) | gvivek008 | Full Track S data build | Running (made public when finished) |
+| 0 | [s0-profile-opts](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s0-profile-opts) | vivekgupta008 | Fused AdamW / torch.compile / two-arm contention | Queued for a GPU |
+
+Running notebooks stay private until they finish, so the visibility change cannot disturb a live run or the inputs that later stages attach.
 
 ## Log of updates
 
