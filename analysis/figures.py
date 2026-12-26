@@ -224,10 +224,36 @@ def runpod_bench():
                "Real training loop, random tokens, 131,072 tokens per optimizer step; median of steps 11-30.")
 
 
+def track_hours():
+    """GPU-hours per track at the best measured config: free Kaggle/Colab T4 (compile) vs Runpod RTX 4090."""
+    t4 = json.loads((RES / "stage0/colab-t4-verify-benchmark.json").read_text())["rows"]
+    t4_rate = {r["shape"]: r["tok_per_s"] for r in t4 if r.get("variant") == "compile" and r.get("tok_per_s")}
+    gpu = json.loads((RES / "stage0/runpod-bench-rtx-4090.json").read_text())["official"]
+    rtx = {"nano_50m": gpu["n"]["best"]["nano_50m"]["tok_per_s"], "smollm2_135m": gpu["s"]["best"]["smollm2_135m"]["tok_per_s"]}
+    tracks = [("Track N (nano, 7.6B tokens)", "nano_50m", 7.6e9), ("Track S (135M, 1.0B tokens)", "smollm2_135m", 1.0e9)]
+    W, H, x0, x1 = 760, 300, 230, 690
+    scale = (x1 - x0) / 120
+    body = ticks(x0, x1, 96, 250, 120, 20, lambda v: f"{v:.0f} h", scale)
+    for k, (name, color) in enumerate((("T4, free (Kaggle/Colab)", S2), ("RTX 4090, $0.89/h", S1))):
+        body.append(f"<rect x='{24 + k * 200}' y='72' width='12' height='12' rx='2' fill='{color}'/>")
+        body.append(text(42 + k * 200, 82, name, 12, INK))
+    for i, (label, shape, tokens) in enumerate(tracks):
+        y = 108 + i * 64
+        body.append(text(24, y + 22, label, 13))
+        for j, (rate, color, usd) in enumerate(((t4_rate[shape], S2, 0.0), (rtx[shape], S1, 0.89))):
+            hours = tokens / rate / 3600
+            body.append(hbar(x0, y + j * 22, hours * scale, 18, color))
+            cost = "free quota" if not usd else f"${hours * usd:.2f}"
+            body.append(text(x0 + hours * scale + 6, y + j * 22 + 14, f"{hours:.1f} h · {cost}", 12, INK))
+    body.append(text(24, 290, "Single-GPU hours at the best compile config of each card; excludes evaluation and startup.", 11, INK2))
+    return svg(W, H, body, "Pretraining GPU-hours per track",
+               "One RTX 4090 does Track N in 12 GPU-hours for $10.67, versus 84 T4-hours of free quota.")
+
+
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     for name, fn in (("stage0_throughput", throughput), ("stage0_resume_chain", resume_chain),
-                     ("stage0_budget", budget), ("stage1_mix", data_mix), ("stage1_tokenizer", tokenizer_stats), ("stage0b_rtx4090", runpod_bench)):
+                     ("stage0_budget", budget), ("stage1_mix", data_mix), ("stage1_tokenizer", tokenizer_stats), ("stage0b_rtx4090", runpod_bench), ("stage0b_track_hours", track_hours)):
         (FIG / f"{name}.svg").write_text(fn())
         print(FIG / f"{name}.svg")
 
