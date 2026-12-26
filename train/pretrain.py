@@ -182,7 +182,8 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         (decay if param.dim() >= 2 else no_decay).append(param)
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": cfg["weight_decay"]},
                              {"params": no_decay, "weight_decay": 0.0}],
-                            lr=cfg["peak_lr"], betas=(0.9, 0.95))
+                            lr=cfg["peak_lr"], betas=(0.9, 0.95),
+                            fused=bool(cfg.get("fused_adamw")) and use_amp)
     scaler = torch.amp.GradScaler("cuda") if use_amp else None
     state = {"step": 0, "tokens": 0, "nonfinite": 0, "segments": 0}
     resumed_from, branched_from = None, None
@@ -215,6 +216,8 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         if parent_log.exists() and parent_log.resolve() != (out / "train_log.csv").resolve():
             shutil.copy(parent_log, out / "train_log.csv")
     state["segments"] += 1
+    # The compiled module shares parameters with ``model``; checkpoints and eval use ``model``.
+    forward = torch.compile(model) if cfg.get("compile") and use_amp else model
     (out / "config.json").write_text(json.dumps({**cfg, "branched_from": branched_from}, indent=2) + "\n")
     eval_every = cfg.get("eval_every_tokens") or 0
     next_eval = (state["tokens"] // eval_every + 1) * eval_every if eval_every else None
@@ -248,7 +251,7 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         for micro in range(cfg["accum"]):
             ids = stream.batch(state["step"] * cfg["accum"] + micro, cfg["micro_batch"]).to(device)
             with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-                loss = model(input_ids=ids, labels=ids).loss / cfg["accum"]
+                loss = forward(input_ids=ids, labels=ids).loss / cfg["accum"]
             (scaler.scale(loss) if scaler else loss).backward()
             total += float(loss.detach())
         if scaler:
@@ -302,7 +305,7 @@ def default_config(**overrides):
                peak_lr=1e-3, warmup_tokens=0, total_tokens=0, decay_start_tokens=None,
                decay_shape="linear", decay_floor=0.0, weight_decay=0.1, grad_clip=1.0,
                data_dir=None, eval_dirs=None, eval_every_tokens=0, eval_batches=20,
-               snapshot_tokens=None)
+               snapshot_tokens=None, fused_adamw=False, compile=False)
     unknown = set(overrides) - set(cfg)
     if unknown:
         raise SystemExit(f"Unknown config keys: {sorted(unknown)}")
