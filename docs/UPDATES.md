@@ -62,7 +62,7 @@ At measured speed, pretraining costs about 3.3× what the brief estimated:
 
 ![Budget](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage0_budget.png)
 
-Two arms share each session (one per T4) and quota counts session time, so the 168 single-GPU hours are about 84 session-hours. With two accounts (60 session-hours a week), pretraining alone takes about 1.5 calendar weeks. **Decision:** keep the full pre-registered matrix. Apply the brief's cut order (cooldown-length arm E down to 3 lengths, then the 1-sqrt cooldown B′, then the min-LR arm F) only if the projected end date passes four weeks after Stage 3 starts. A profile of fused AdamW and `torch.compile` is queued; any speedup applies to every arm identically.
+Two arms share each session (one per T4) and quota counts session time, so the 168 single-GPU hours are about 84 session-hours. With two accounts (60 session-hours a week), pretraining alone takes about 1.5 calendar weeks. **Decision:** keep the full pre-registered matrix. Apply the brief's cut order (cooldown-length arm E down to 3 lengths, then the 1-sqrt cooldown B′, then the min-LR arm F) only if the projected end date passes four weeks after Stage 3 starts. The fused AdamW + `torch.compile` profile then measured +28% (nano) and +37% (135M) on a T4 with identical loss, so every run now uses it.
 
 ---
 
@@ -143,16 +143,13 @@ FineWeb-Edu: 20/20 English informational prose, some boilerplate. Cosmopedia-v2:
 
 ### Learning-rate sweep (pre-registered before it runs)
 
-The brief asks for the largest stable peak LR among 1e-3, 2e-3 and 4e-3, each trained on 100M tokens. Four runs, two per Kaggle session (one per T4): 1e-3, 2e-3 and 4e-3 with seed 0, plus 1e-3 with seed 1 to measure seed-to-seed noise. An LR counts as stable when at most 1% of steps are skipped for non-finite values, the training loss never exceeds 1.5× its running minimum after warmup, and its final validation loss is within 2% of the best. If the two 1e-3 seeds differ by more than 2%, the tolerance widens to 3× that difference. Rule: [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md).
+The brief asks for the largest stable peak LR among 1e-3, 2e-3 and 4e-3, each trained on 100M tokens. Four runs: 1e-3, 2e-3 and 4e-3 with seed 0, plus 1e-3 with seed 1 to measure seed-to-seed noise. They now run on the Runpod RTX 4090 (compute plan above) instead of Kaggle. An LR counts as stable when at most 1% of steps are skipped for non-finite values, the training loss never exceeds 1.5× its running minimum after warmup, and its final validation loss is within 2% of the best. If the two 1e-3 seeds differ by more than 2%, the tolerance widens to 3× that difference. Rule: [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md).
 
-Each run takes about 1.8 hours on one T4. Before the sweep, a 10-step smoke run of the exact commit trains both arms on real data on both GPUs.
+Each run takes about 10 minutes on the 4090 (100M tokens at 176k tok/s). The 10-step Kaggle smoke of the sweep spec passed on real data (10/10 steps, 0 non-finite). Pending before launch, from the human's decisions: warmup 1M → 8M tokens (an amendment to the rule file), full-validation eval at the end of every run, the verifier fix for `####`, checkpoint transport via the Hugging Face Hub, and a launch plan for approval.
 
 ### Running now
 
-| Kernel | Account | Purpose |
-| --- | --- | --- |
-| `cooldown-phase1-s2-sweep-smoke` | gvivek008 | 10-step smoke of the sweep spec on real data, both T4s |
-| `cooldown-phase1-s0-profile-opts` | vivekgupta008 | Fused AdamW / `torch.compile` throughput and two-arm contention (queued for a GPU) |
+Nothing. No Runpod pods exist (the 4090 benchmark pod was terminated). The second Kaggle smoke (`s2-sweep-smoke2`, local-disk data staging) is queued but no longer gates anything, because Track N runs on Runpod.
 
 ### What is ready
 
