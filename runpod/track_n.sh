@@ -5,6 +5,7 @@
 # Pod environment (set at pod creation; tokens as Runpod secrets, never typed):
 #   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed  POD_TAG=seed0-a|seed1
 #   SEED=<1|2, plan seed only>  PEAK_LR=<the pick, plan seed only>  HUB_REPO=vivek008g/cooldown-rl-phase1-ckpts
+#   POST_ARGS="--measure_seeds 0 1 --calibrate_seed 0"   (optional, plan seed: time-capped post stage)
 #   HF_TOKEN={{ RUNPOD_SECRET_hf_token }}  KAGGLE_API_TOKEN={{ RUNPOD_SECRET_kaggle_api_token }}
 # What it does: clone at CODE_SHA, pinned pip installs, then train/runpod_chain.py with --pod_checks (GPU, disk,
 # Hub write probe, Kaggle read, data download + sha256, eval token counts, 20-step warm-up >= 150k tok/s), then the
@@ -43,4 +44,4 @@ case "${POD_PLAN}" in
   *) echo "unknown POD_PLAN ${POD_PLAN}"; exit 2 ;;
 esac
 python -m train.runpod_chain "${PLAN_ARGS[@]}" --pod_checks --pod_tag "${POD_TAG}" --hub_repo "${HUB_REPO}" \
-  --data_dir /workspace/data/data/N --runs /workspace/runs
+  --data_dir /workspace/data/data/N --runs /workspace/runs ${POST_ARGS:-}

@@ -403,6 +403,102 @@ def seed_chain(ctx, seed, peak_lr):
     return do_merge(ctx, seed)
 
 
+def run_capped(cmd, minutes, log_path):
+    """Run a post-stage command with a hard time cap (the pod bills by the hour); returns (code, timed_out)."""
+    with Path(log_path).open("a") as out:
+        proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=out,
+                                stderr=subprocess.STDOUT)
+        try:
+            return proc.wait(timeout=minutes * 60), False
+        except subprocess.TimeoutExpired:
+            proc.send_signal(signal.SIGTERM)
+            try:
+                proc.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            return None, True
+
+
+def arm_paths(ctx, seed):
+    """Local paths of seed k's A (stable), B, C, D, pulled from the store when missing; None if any is absent."""
+    paths = {}
+    for arm, run in (("A", f"n-s{seed}-stable"), ("B", f"n-s{seed}-B"), ("C", f"n-s{seed}-C")):
+        folder = ensure_local(run, ctx.runs, ctx.store)
+        if folder is None:
+            return None
+        paths[arm] = folder / "ckpt.pt"
+    d = Path(ctx.runs) / f"n-s{seed}-D"
+    if not (d / "merge.json").exists() and ctx.store is not None:
+        from train.hub_store import pull
+        pull(ctx.store, d.name, d)
+    if not (d / "model.safetensors").exists():
+        return None
+    paths["D"] = d
+    return paths
+
+
+def post_measure(ctx, seeds, minutes, extra=()):
+    """analysis.measure.run on each seed's A, B, C, D (time-capped; partial JSON is kept), pushed to runs/measure-*."""
+    for seed in seeds:
+        paths = arm_paths(ctx, seed)
+        out = Path(ctx.runs) / f"measure-n-s{seed}"
+        out.mkdir(parents=True, exist_ok=True)
+        if paths is None:
+            log("measure skipped: arms missing", seed=seed)
+            continue
+        cmd = [sys.executable, "-m", "analysis.measure.run", "--models", *[f"{a}={p}" for a, p in paths.items()],
+               "--eval_dir", str(Path(ctx.data_dir) / "val_mix"), "--out", str(out / "measure.json"), *extra]
+        log("measure start", seed=seed, cap_minutes=minutes)
+        code, timed_out = run_capped(cmd, minutes, out / "stdout.log")
+        log("measure end", seed=seed, returncode=code, timed_out=timed_out)
+        ctx.order.append({"job": out.name, "skipped": False, "timed_out": timed_out})
+        if ctx.pusher:
+            ctx.pusher.folders = [(out, out.name)] + ctx.pod_folders()
+            ctx.pusher.push_now()
+
+
+CALIB_ARGS = ("--problems", "16", "--n", "32")  # preliminary pass@k grid on every arm (the spec's table uses n=64)
+
+
+def post_calibrate(ctx, seed, minutes, extra=CALIB_ARGS):
+    """rl.calibrate sweep (brief §6.1) on seed k's A, then B, C, D with the same grid and sizes, time-capped.
+
+    A's sweep also writes the frozen task_config.json (exit 3 when no cell is in both difficulty bands; that is a
+    result, recorded, not an error). Running the same sweep on B, C and D gives the pre-RL pass@k of every arm on
+    identical problems, preliminary (val split, n=32) until the formal report on the frozen config.
+    """
+    paths = arm_paths(ctx, seed)
+    base = Path(ctx.runs) / f"calib-n-s{seed}"
+    base.mkdir(parents=True, exist_ok=True)
+    if paths is None:
+        log("calibration skipped: arms missing", seed=seed)
+        return
+    started = time.monotonic()
+    for arm in ("A", "B", "C", "D"):
+        left = minutes - (time.monotonic() - started) / 60
+        if left <= 1:
+            log("calibration stopped: time cap reached", arm=arm)
+            break
+        code, timed_out = run_capped([sys.executable, "-m", "rl.calibrate", "--model", str(paths[arm]), "--backend",
+                                      "hf", "--out", str(base / arm), *extra], left, base / "stdout.log")
+        log("calibration sweep end", seed=seed, arm=arm, returncode=code, timed_out=timed_out)
+        if ctx.pusher:
+            ctx.pusher.folders = [(base, base.name)] + ctx.pod_folders()
+            ctx.pusher.push_now()
+    ctx.order.append({"job": base.name, "skipped": False})
+
+
+MEASURE_ARGS = ("--loss_sets", "val_mix")  # on the pod: the val_mix loss set at the spec's sizes (tasks set later)
+
+
+def post_stage(ctx, args):
+    """After a successful plan: time-capped measurements and calibration on this pod (prompt §6.1 on the 4090)."""
+    if args.measure_seeds:
+        post_measure(ctx, args.measure_seeds, args.measure_minutes, MEASURE_ARGS)
+    if args.calibrate_seed is not None:
+        post_calibrate(ctx, args.calibrate_seed, args.calibrate_minutes)
+
+
 def plan_launch1(ctx):
     status = run_jobs(load_jobs("sweep", 0, None, ctx.rehearsal), ctx)
     if status != "ok":
@@ -479,6 +575,11 @@ def parse(argv=None):
     p.add_argument("--rehearsal", action="store_true", help="Tiny shape and token counts / 10,000 (CPU rehearsal)")
     p.add_argument("--dry_run", action="store_true")
     p.add_argument("--pod_checks", action="store_true", help="Run train/pod_checks.py first (fail fast)")
+    p.add_argument("--measure_seeds", nargs="*", type=int, default=[],
+                   help="After a successful plan: analysis.measure.run on these seeds' A, B, C, D")
+    p.add_argument("--measure_minutes", type=float, default=30, help="Time cap per seed's measurement run")
+    p.add_argument("--calibrate_seed", type=int, help="After a successful plan: rl.calibrate on this seed's arms")
+    p.add_argument("--calibrate_minutes", type=float, default=25, help="Time cap for calibration + pass@k reports")
     args = p.parse_args(argv)
     if bool(args.plan) == bool(args.phase):
         p.error("give exactly one of --plan or --phase")
@@ -520,6 +621,8 @@ def main(argv=None):
             status = plan_launch1(ctx)
         elif args.plan == "seed":
             status = seed_chain(ctx, args.seed, args.peak_lr)
+            if status == "ok":
+                post_stage(ctx, args)
         else:
             status = run_jobs(load_jobs(args.phase, args.seed, args.peak_lr, args.rehearsal, args.only), ctx,
                               watch_stability=args.phase == "stable")
