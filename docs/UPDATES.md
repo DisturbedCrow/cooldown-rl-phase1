@@ -1,12 +1,12 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-26 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-26 23:55 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
 Recent papers show that the learning-rate cooldown at the end of pretraining lowers loss but leaves a sharper model that does **worse after supervised fine-tuning**. Nobody has tested whether the same holds for **reinforcement learning** (GRPO with verifiable rewards). Phase 1 is a small, free-GPU pilot (a 50M-parameter model trained from scratch, plus SmolLM2-135M) that asks one question in both directions: is a model that skipped its cooldown easier or harder to improve with RL? The arms differ only in their LR schedule; the hypotheses and decision rules were fixed before any RL result.
 
-**Where we are:** Stages 0 (infrastructure) and 1 (data) are finished; Stage 2 (pretraining) is starting with the learning-rate sweep. Two free Kaggle accounts (30 GPU-hours per week each, 2 × T4 per session) work, checkpoints carry over between 12-hour sessions, and vLLM generation works on T4. The data is built: 1.2B tokens for the from-scratch model and 0.6B for SmolLM2, with 0 test questions leaked into training and byte-identical builds on both accounts. Measured T4 throughput is about 0.6× the brief's assumption, so pretraining needs about **168 single-GPU hours rather than 51**, roughly 1.5 calendar weeks on two accounts before RL starts. **No result on the research question exists yet.**
+**Where we are:** Stages 0 (infrastructure) and 1 (data) are finished; Stage 2 (pretraining) is starting with the learning-rate sweep. Two free Kaggle accounts (30 GPU-hours per week each, 2 × T4 per session) work, checkpoints carry over between 12-hour sessions, and vLLM generation works on T4. The data is built: 1.2B tokens for the from-scratch model and 0.6B for SmolLM2, with 0 test questions leaked into training and byte-identical builds on both accounts. On free Kaggle T4s, pretraining would take about 1.5 calendar weeks, so Track N is moving to a rented GPU: a Runpod RTX 4090 runs it at **176k tokens/s, about 12 GPU-hours and $10.67 for all of Track N** (benchmark done, $0.41 spent of a $50 cap). **No result on the research question exists yet.**
 
 ---
 
@@ -16,7 +16,7 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | --- | --- | --- |
 | 0. Harness and verification | Kaggle job pushing, polling, resume chains, throughput, vLLM | **Done** (2 small items measured during Stage 2) |
 | 1. Data | Tokenized web/edu corpus + synthetic verifiable tasks, train/val/test splits | **Done** (1.225B + 0.62B tokens, 0 leaks) |
-| 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | **Starting**: LR-sweep rule pre-registered, GPU smoke on real data running |
+| 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | **Starting**: LR-sweep rule pre-registered, Kaggle smoke passed, Runpod 4090 benchmarked; pre-launch fixes next |
 | 3. Arms + G1 gate | Cooldown / constant / merge / cooldown-length arms, sharpness and solution-density measurements | Branching code ready and tested |
 | 4. RL (GRPO) | Same recipe on every arm, pre-registered RL-LR sweep | Not started |
 | 5. SFT arms, SFT→RL | Replicate the published SFT finding at our scale | Not started |
@@ -111,6 +111,36 @@ FineWeb-Edu: 20/20 English informational prose, some boilerplate. Cosmopedia-v2:
 
 ## Phase 2 — Pretraining (starting)
 
+### Compute plan: Track N moves to a rented GPU (Stage 0b, 2026-12-26)
+
+**Decision (by Vivek):** Track N pretraining (LR sweep, 3 stable runs, all arms) moves from Kaggle T4s to one rented GPU type on Runpod, hard budget **$50** for all of Phase 1. Kaggle's free quota is kept for GRPO (Stage 4) and Track S. Every Track N run uses the same GPU model and the same micro-batch, accumulation and compile setting.
+
+**How it was measured.** `train/benchmark_gpu.py` runs the real training loop (`train.pretrain`) on random tokens for every (micro-batch, variant) at a fixed 131,072 tokens per optimizer step, each configuration in its own process, and reports the median tokens/s over steps 11–30.
+
+1. **CPU test** of the script (tiny model): passes, plus a unit test.
+2. **Free GPU check on Colab (Tesla T4)** before paying anything: nano baseline **16,597 tok/s**, matching the earlier Kaggle T4 numbers (16.1–16.5k), so the script measures the same thing; compile **25,114 tok/s**; out-of-memory runs were recorded and larger sizes skipped; the summary and cost lines printed.
+3. **Runpod RTX 4090** ($0.89/h on demand, PyTorch 2.8 image), using the prompt's `runpod/bench.sh` verbatim at commit `a7389f6`. Pod terminated afterwards.
+
+![RTX 4090 throughput](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage0b_rtx4090.png)
+
+| Shape | Best configuration on the 4090 | Tokens/s | vs Kaggle T4 | Track tokens | GPU-hours | Cost at $0.89/h |
+| --- | --- | --- | --- | --- | --- | --- |
+| nano_50m (Track N) | micro-batch 32 × accumulation 4, compile | **176,015** | 10.9× (16.1k) | 7.6B | **12.0** | **$10.67** |
+| smollm2_135m (Track S) | micro-batch 16 × accumulation 8, compile | **85,184** | 11.6× (7.3k) | 1.0B | **3.3** | **$2.90** |
+
+- **Compile** (fused AdamW + `torch.compile`) is 1.6–1.8× faster than baseline on the 4090 and also uses less memory, so larger micro-batches fit (nano mb 32 runs only with compile).
+- **Repeatability:** a shorter preliminary pass on the same pod agreed within 0.4% on every best configuration.
+- **What this changes:** Track N pretraining was ~84 session-hours on free Kaggle (about 1.5 calendar weeks). On one 4090 it is about 12 GPU-hours, and with one pod per seed (after the ~40-minute sweep) the pretraining wall-clock is about 5 hours.
+
+**Spend so far: $0.41 of $50** (one 4090 pod, ~28 minutes; account balance $10.00 → $9.59). Raw results: [results/stage0/runpod-bench-rtx-4090.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage0/runpod-bench-rtx-4090.json), Colab check: [results/stage0/colab-t4-verify-benchmark.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage0/colab-t4-verify-benchmark.json).
+
+**Deviations, stated plainly:**
+- The benchmark script was added unchanged, then fixed in a separate commit (`f0a694b`): unchanged, it kept a ~1 GB checkpoint per configuration and would have filled the 20 GB pod disk partway through, and it kept trying larger micro-batches after one ran out of memory.
+- A shortened 12-step pass ran first; the official numbers are the rerun with the prompt's exact script.
+- The 2026 Runpod console shows one on-demand price per GPU and no Community/Secure choice. Prices are higher than the brief assumed: RTX 4090 $0.89/h, A100 80GB PCIe $2.09/h.
+
+**Open decision:** the A100 80GB benchmark would cost about $0.90 (≈25 minutes at $2.09/h), taking Step 0 spend to about $1.31, over its $1 allowance. Waiting for approval.
+
 ### Learning-rate sweep (pre-registered before it runs)
 
 The brief asks for the largest stable peak LR among 1e-3, 2e-3 and 4e-3, each trained on 100M tokens. Four runs, two per Kaggle session (one per T4): 1e-3, 2e-3 and 4e-3 with seed 0, plus 1e-3 with seed 1 to measure seed-to-seed noise. An LR counts as stable when at most 1% of steps are skipped for non-finite values, the training loss never exceeds 1.5× its running minimum after warmup, and its final validation loss is within 2% of the best. If the two 1e-3 seeds differ by more than 2%, the tolerance widens to 3× that difference. Rule: [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md).
@@ -159,6 +189,8 @@ Please comment on any of these; answers will be applied and noted here.
 | Pre-registration: hypotheses, arms, decision rules (frozen before any RL result) | [EXPERIMENT_SPEC.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/EXPERIMENT_SPEC.md) |
 | Stage 1 analysis (counts, leak check, samples, tokenizer) | [analysis/STAGE1.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/STAGE1.md) |
 | LR-sweep selection rule (pre-registered) | [configs/stage2/LR_SWEEP_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage2/LR_SWEEP_PREREG.md) |
+| Runpod benchmark results (RTX 4090) | [results/stage0/runpod-bench-rtx-4090.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage0/runpod-bench-rtx-4090.json) |
+| GPU benchmark script and pod runbook | [train/benchmark_gpu.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/train/benchmark_gpu.py), [runpod/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/runpod) |
 | Stage 0 report (measured vs estimated) | [STAGE0_REPORT.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/STAGE0_REPORT.md) |
 | Live status (running kernels, blockers, quota) | [STATUS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/STATUS.md) |
 | This update as Markdown | [docs/UPDATES.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/UPDATES.md) |
@@ -197,13 +229,14 @@ Each notebook page shows its code, the exact commit it cloned, its log, and its 
 | 1 | [s1-data-n](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-data-n) | vivekgupta008 | Full Track N data build | 1.225B tokens, 0 leaks |
 | 1 | [s1-data-n](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-n) | gvivek008 | Same build on the second account | Byte-identical to the first |
 | 1 | [s1-data-s](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s) | gvivek008 | Full Track S data build | 620M tokens, 0 leaks |
-| 2 | [s2-sweep-smoke](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s2-sweep-smoke) | gvivek008 | 10-step smoke of the LR sweep, both T4s, real data | Running (public when finished) |
-| 0 | [s0-profile-opts](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s0-profile-opts) | vivekgupta008 | Fused AdamW / torch.compile / two-arm contention | Queued for a GPU |
+| 2 | [s2-sweep-smoke](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s2-sweep-smoke) | gvivek008 | 10-step smoke of the LR sweep, both T4s, real data | Passed (10/10 steps, 0 non-finite) but data reads slow, fixed |
+| 0 | [s0-profile-opts](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s0-profile-opts) | vivekgupta008 | Fused AdamW / torch.compile / two-arm contention | compile +28% (nano) / +37% (135M), same loss |
 
 Running notebooks stay private until they finish, so the visibility change cannot disturb a live run or the inputs that later stages attach. A later job still reads a public notebook's outputs as its input (tested).
 
 ## Log of updates
 
+- **2026-12-26 (night)** — Track N moves to Runpod (decision by Vivek, $50 cap). Benchmark script verified on a free Colab T4, then run on an RTX 4090: nano 176k tok/s, 135M 85k tok/s; Track N ≈ $10.67, Track S ≈ $2.90; pod terminated, $0.41 spent. Kaggle sweep smoke and compile profile done. A100 benchmark awaiting approval.
 - **2026-12-26 (evening)** — Stage 1 done: full builds on both accounts, byte-identical Track N, 0 leaks, STAGE1.md with figures; all finished Kaggle runs made public; LR-sweep rule pre-registered; Stage 2 GPU smoke launched.
 - **2026-12-26** — Stage 0 closed (vLLM and the real resume chain verified); Stage 1 code merged and tested; full data builds launched on both accounts; figures added.
 - **2026-12-21/22** — Harness built; T4 hardware, quota, throughput and the toy chain measured.

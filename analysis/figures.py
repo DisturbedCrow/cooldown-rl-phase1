@@ -190,10 +190,44 @@ def tokenizer_stats():
                "Digits tokenize one per token, so synthetic tasks are short in characters per token.")
 
 
+def runpod_bench():
+    """tok/s of every 4090 configuration that ran, per shape; compile vs baseline."""
+    doc = json.loads((RES / "stage0/runpod-bench-rtx-4090.json").read_text())["official"]
+    rows = []
+    for track in ("n", "s"):
+        for key, r in doc[track]["runs"].items():
+            shape, mb, variant = key.split("/")
+            label = ("nano " if shape == "nano_50m" else "135M ") + mb.replace("mb", "mb ")
+            rows.append((label, variant, r.get("tok_per_s"), r.get("error") or r.get("skipped")))
+    # Sizes where neither variant fit are listed in the caption, not drawn.
+    labels = [l for l in dict.fromkeys(r[0] for r in rows) if any(r[2] for r in rows if r[0] == l)]
+    dropped = [l for l in dict.fromkeys(r[0] for r in rows) if l not in labels]
+    W, H, x0, x1 = 760, 150 + 40 * len(labels), 150, 700
+    scale = (x1 - x0) / 200_000
+    body = ticks(x0, x1, 96, H - 60, 200_000, 40_000, lambda v: f"{v / 1000:.0f}k", scale)
+    for k, (name, color) in enumerate((("baseline", S2), ("compile (fused AdamW + torch.compile)", S1))):
+        body.append(f"<rect x='{24 + k * 120}' y='72' width='12' height='12' rx='2' fill='{color}'/>")
+        body.append(text(42 + k * 120, 82, name, 12, INK))
+    for i, label in enumerate(labels):
+        y = 104 + i * 40
+        body.append(text(24, y + 20, label, 13))
+        for j, variant in enumerate(("baseline", "compile")):
+            r = next((r for r in rows if r[0] == label and r[1] == variant), None)
+            yy = y + j * 16
+            if r and r[2]:
+                body.append(hbar(x0, yy, r[2] * scale, 13, S2 if variant == "baseline" else S1))
+                body.append(text(x0 + r[2] * scale + 6, yy + 11, f"{r[2]:,.0f}", 11, INK))
+            elif r:
+                body.append(text(x0 + 4, yy + 11, "out of memory" if r[3] == "OOM" else "skipped (smaller size OOM)", 11, INK2))
+    body.append(text(24, H - 14, "Did not fit on the 24 GB card (out of memory, or skipped after a smaller size ran out): " + ", ".join(dropped) + ".", 11, INK2))
+    return svg(W, H, body, "RTX 4090 training throughput (Runpod, $0.89/h)",
+               "Real training loop, random tokens, 131,072 tokens per optimizer step; median of steps 11-30.")
+
+
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     for name, fn in (("stage0_throughput", throughput), ("stage0_resume_chain", resume_chain),
-                     ("stage0_budget", budget), ("stage1_mix", data_mix), ("stage1_tokenizer", tokenizer_stats)):
+                     ("stage0_budget", budget), ("stage1_mix", data_mix), ("stage1_tokenizer", tokenizer_stats), ("stage0b_rtx4090", runpod_bench)):
         (FIG / f"{name}.svg").write_text(fn())
         print(FIG / f"{name}.svg")
 

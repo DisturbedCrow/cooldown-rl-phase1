@@ -1,0 +1,50 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='390' viewBox='0 0 760 390'>
+<rect width='760' height='390' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>RTX 4090 training throughput (Runpod, $0.89/h)</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'>Real training loop, random tokens, 131,072 tokens per optimizer step; median of steps 11-30.</text>
+<line x1='150.0' x2='150.0' y1='96' y2='330' stroke='#e6e6e6' stroke-width='1'/>
+<text x='150.0' y='348.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>0k</text>
+<line x1='260.0' x2='260.0' y1='96' y2='330' stroke='#e6e6e6' stroke-width='1'/>
+<text x='260.0' y='348.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>40k</text>
+<line x1='370.0' x2='370.0' y1='96' y2='330' stroke='#e6e6e6' stroke-width='1'/>
+<text x='370.0' y='348.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>80k</text>
+<line x1='480.0' x2='480.0' y1='96' y2='330' stroke='#e6e6e6' stroke-width='1'/>
+<text x='480.0' y='348.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>120k</text>
+<line x1='590.0' x2='590.0' y1='96' y2='330' stroke='#e6e6e6' stroke-width='1'/>
+<text x='590.0' y='348.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>160k</text>
+<line x1='700.0' x2='700.0' y1='96' y2='330' stroke='#e6e6e6' stroke-width='1'/>
+<text x='700.0' y='348.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>200k</text>
+<rect x='24' y='72' width='12' height='12' rx='2' fill='#f47230'/>
+<text x='42.0' y='82.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>baseline</text>
+<rect x='144' y='72' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='162.0' y='82.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>compile (fused AdamW + torch.compile)</text>
+<text x='24.0' y='124.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>nano mb 8</text>
+<path d='M150,104 h267.8 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-267.8 z' fill='#f47230'/>
+<text x='427.8' y='115.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>98,841</text>
+<path d='M150,120 h454.0 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-454.0 z' fill='#257de0'/>
+<text x='614.0' y='131.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>166,555</text>
+<text x='24.0' y='164.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>nano mb 16</text>
+<path d='M150,144 h260.1 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-260.1 z' fill='#f47230'/>
+<text x='420.1' y='155.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>96,054</text>
+<path d='M150,160 h467.4 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-467.4 z' fill='#257de0'/>
+<text x='627.4' y='171.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>171,402</text>
+<text x='24.0' y='204.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>nano mb 32</text>
+<text x='154.0' y='195.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>out of memory</text>
+<path d='M150,200 h480.0 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-480.0 z' fill='#257de0'/>
+<text x='640.0' y='211.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>176,015</text>
+<text x='24.0' y='244.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>135M mb 4</text>
+<path d='M150,224 h111.8 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-111.8 z' fill='#f47230'/>
+<text x='271.8' y='235.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>42,117</text>
+<path d='M150,240 h197.2 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-197.2 z' fill='#257de0'/>
+<text x='357.2' y='251.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>73,162</text>
+<text x='24.0' y='284.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>135M mb 8</text>
+<path d='M150,264 h138.0 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-138.0 z' fill='#f47230'/>
+<text x='298.0' y='275.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>51,619</text>
+<path d='M150,280 h217.0 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-217.0 z' fill='#257de0'/>
+<text x='377.0' y='291.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>80,365</text>
+<text x='24.0' y='324.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#191919' text-anchor='start' font-weight='normal'>135M mb 16</text>
+<text x='154.0' y='315.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>out of memory</text>
+<path d='M150,320 h230.3 a4,4 0 0 1 4,4 v5.0 a4,4 0 0 1 -4,4 h-230.3 z' fill='#257de0'/>
+<text x='390.3' y='331.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>85,184</text>
+<text x='24.0' y='376.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Did not fit on the 24 GB card (out of memory, or skipped after a smaller size ran out): nano mb 64, nano mb 128, 135M mb 32, 135M mb 64.</text>
+</svg>
