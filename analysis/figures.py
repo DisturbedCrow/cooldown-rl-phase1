@@ -256,6 +256,8 @@ def main():
                      ("stage0_budget", budget), ("stage1_mix", data_mix), ("stage1_tokenizer", tokenizer_stats), ("stage0b_rtx4090", runpod_bench), ("stage0b_track_hours", track_hours)):
         (FIG / f"{name}.svg").write_text(fn())
         print(FIG / f"{name}.svg")
+    import fig_stage2  # Stage 2/3 figures; each is skipped with one printed line until its logs are committed
+    fig_stage2.main(FIG, RES)
 
 
 if __name__ == "__main__":
