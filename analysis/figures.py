@@ -262,6 +262,8 @@ def main():
     fig_stage3.main(FIG, RES)
     import fig_stage4  # pre-RL measurements (three seeds) and the Stage 4 pilot
     fig_stage4.main(FIG, RES)
+    import fig_stage4_sweep  # Stage 4 wave 1: sweep curves, paired A vs B, mixed groups (skips until results exist)
+    fig_stage4_sweep.main(FIG, RES)
 
 
 if __name__ == "__main__":
