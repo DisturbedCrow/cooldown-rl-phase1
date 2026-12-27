@@ -3,7 +3,7 @@
 #   nohup bash -c 'curl -sL https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/$CODE_SHA/runpod/track_n.sh | bash' \
 #     > /workspace/track_n.out 2>&1 &
 # Pod environment (set at pod creation; tokens as Runpod secrets, never typed):
-#   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed|arms|tracks|measure  POD_TAG=seed0-a|seed1
+#   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed|arms|tracks|measure|rl  POD_TAG=seed0-a|seed1
 #   SEED=<1|2, plan seed only>  PEAK_LR=<the pick, plan seed only>  HUB_REPO=vivek008g/cooldown-rl-phase1-ckpts
 #   ARMS="B C Bp F E05 E10 E25 E50" (plan seed; required for plan arms)
 #   POST_ARGS="--export_seeds 1 --measure_seeds 1 --calibrate_seed 0"   (optional: post stage after the plan)
@@ -40,6 +40,11 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 cd /workspace/code && git fetch -q && git checkout -q "${CODE_SHA}"
 pip install -q "transformers==4.57.6" "huggingface_hub==0.36.2" "hf-xet==1.8.2" "kaggle==2.2.5" "safetensors==0.8.0" pyyaml
 python -c "import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)"
+if [ "${POD_PLAN}" = rl ]; then   # RL overflow (train/rl_pod.py): RL_JOBS empty = 10-step timing probe
+  pip install -q "vllm==0.35.0" "transformers==5.25.1"   # the pair every Kaggle/Colab lane uses
+  python -m train.rl_pod --hub_repo "${HUB_REPO}" --pod_tag "${POD_TAG}" --jobs "${RL_JOBS:-}" ${POST_ARGS:-}
+  exit $?
+fi
 if [ "${POD_PLAN}" = measure ]; then   # pod M (train/measure_pod.py): public Kaggle weights, no training data
   python -m train.measure_pod --pod_checks --pod_tag "${POD_TAG}" --hub_repo "${HUB_REPO}" --runs /workspace/runs \
     ${POST_ARGS:-}
