@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 22:35 IST",
+ "updated": "2026-12-27 22:45 IST",
  "lanes": [
   {
    "lane": "cooldown-phase1-s4-wave2-a",
@@ -54,7 +54,7 @@
   },
   {
    "lane": "cooldown-phase1-s4-wave2-d",
-   "where": "not pushed yet (needs a free Kaggle slot)",
+   "where": "not running: Kaggle memcode refused (\"account too new to run notebooks\", 22:45); vivekkkkgg same (22:25). Waits for a free slot (vivekgupta008) or RunPod (\u00a72.4)",
    "jobs": [
     "rl-n-s1-Bp-lr3e-5",
     "rl-n-s0-Bp-lr1e-5",
@@ -85,7 +85,7 @@
   },
   {
    "lane": "colab-memcode",
-   "where": "not started (memcodeoff has no Colab GPU today)",
+   "where": "not running: memcodeoff has no Colab GPU today; Kaggle memcode too new. Waits for the first free lane",
    "jobs": [
     "rl-n-s2-F-lr3e-5",
     "rl-n-s2-F-lr1e-5"
