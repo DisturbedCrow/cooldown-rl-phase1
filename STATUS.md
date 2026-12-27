@@ -20,6 +20,7 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Done since last update
 
+- **Azure GPU path found** (`analysis/AZURE_OPTIONS.md`): spot quota raised by auto-approved support requests (8 vCPU in scus/cin, 24 in sea). Spot **T4** scus 27,620 tok/s nano (Track N ≈ $13.7) and spot **A100 80 GB** sea 194,988 tok/s nano / 83,632 smollm2 (Track N ≈ $10.5, Track S ≈ $3.2) benchmarked and deleted; probe spend ≈ $0.35. H100/A10 are NotAvailableForSubscription; no 4090 on Azure. Results `results/stage0/azure-bench-*.json`.
 - **Every Track N arm is trained on all three seeds** (A, B, B′, F, C, D, E05, E10, E25, E50 × seeds 0-2; every run
   0 non-finite steps). Means of full val_mix: A 3.268, B 3.083, B′ 3.079, F 3.089, C 3.238, D 3.103.
 - **G1 PASSED** on three seeds (`analysis/STAGE3.md`, `analysis/fig/stage3_g1.png`): C − B = 0.1538 / 0.1557 / 0.1541

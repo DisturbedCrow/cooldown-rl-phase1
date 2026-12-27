@@ -1,8 +1,19 @@
 # Azure GPU options — sponsored subscription probe
 
-Status: **inventory complete (§2); no live test yet — every GPU path is blocked by a quota of 0–3 vCPUs.**
-Probe date: 2026-12-26 (UTC). Probe spend: **$0** (no resources created).
-Raw data: `runs/azure/inv/`, every `az` call logged in `runs/azure/log/` (gitignored). Scripts: `scripts/azure_probe/`.
+Status: **Path A works.** Spot quota raised by portal support request (auto-approved in minutes); a spot **T4** (South Central US) and a spot **A100 80 GB** (Southeast Asia) were deployed and benchmarked, then deleted.
+Probe dates: 2026-12-26 → 2026-12-27 (UTC). Probe spend: **≈ $0.35** (see §8). All `rg-cooldown-probe-*` groups deleted.
+Raw data: `runs/azure/inv/`, every `az` call logged in `runs/azure/log/` (gitignored). Scripts: `scripts/azure_probe/`. Benchmarks: `results/stage0/azure-bench-*.json`.
+
+## 0. Headline
+
+| GPU (spot) | Region | $/h | nano_50m best (tok/s) | Track N 7.6B tok | smollm2_135m best (tok/s) | Track S 1.0B tok |
+|---|---|---|---|---|---|---|
+| T4 16 GB `NC4as_T4_v3` | southcentralus | 0.179 | 27,620 (mb16, compile) | 76.4 h ≈ **$13.7** | 12,761 (mb8, compile) | 21.8 h ≈ $3.9 |
+| A100 80 GB `NC24ads_A100_v4` | southeastasia | 0.970 | 194,988 (mb64, compile) | 10.8 h ≈ **$10.5** | 83,632 (mb32, compile) | 3.3 h ≈ $3.2 |
+
+The A100 is 7× faster than the T4 and *cheaper per token*. Both measured with `--steps 6 --timed_from 3` (short; indicative, ±10%). No eviction during either run. Deploy time 72 s (T4), 69 s (A100). Benchmark code `df68e5a`, torch 2.14.1+cu130 on `microsoft-dsvm:ubuntu-hpc:2204`.
+
+Not available on Azure at all: **RTX 4090** (consumer GeForce; no Azure SKU). **H100 (`NC40ads_H100_v5`) and A10 (`NV36ads_A10_v5`) are `NotAvailableForSubscription`** in every region checked (A10 is open only in centralus).
 
 ## 1. Subscription
 
@@ -14,7 +25,9 @@ Raw data: `runs/azure/inv/`, every `az` call logged in `runs/azure/log/` (gitign
 | Providers | MachineLearningServices and Batch registered during the probe (free); App, Compute already registered |
 | Existing resources | 2 CPU VMs in centralindia (`gemini-cli-dev-1` D8as_v5, `memcode-build-1` D32ads_v5), both deallocated — not GPU, untouched |
 
-## 2. Quota picture (all 15 regions checked)
+## 2. Quota picture at the start of the probe (all 15 regions checked)
+
+> After the support requests (§7): Spot vCPUs = **8** in southcentralus / centralindia, **24** in southeastasia; AML low-priority = **24** in southcentralus.
 
 Regions: southcentralus eastus eastus2 westus2 westus3 northcentralus centralus westeurope northeurope uksouth swedencentral southeastasia centralindia japaneast australiaeast.
 
@@ -32,13 +45,22 @@ Notes:
 - Per-family AML low-priority rows show `-1` (no per-family cap), so AML low-priority is governed only by the regional total — which is 0 on this offer.
 - The spot quota (`lowPriorityCores`) is reported `isQuotaApplicable = True` (adjustable via the Quota API) in eastus, southcentralus, westus2.
 
-## 3. SKU availability (restrictions for this subscription)
+## 3. SKU availability (location restrictions for this subscription, Compute SKUs API)
 
-| SKU | southcentralus | southeastasia | centralindia |
-|---|---|---|---|
-| Standard_NC4as_T4_v3 | available, zones 1/2/3 | available, zones 1/2/3 | available, zones 1/2/3 |
+| Region | NC4as/NC8as T4 | NC24ads A100 v4 | NV36ads A10 v5 | NC40ads H100 v5 |
+|---|---|---|---|---|
+| southcentralus | ok | **blocked** | blocked | blocked |
+| eastus | ok | blocked | blocked | blocked |
+| eastus2 | — | ok | blocked | blocked |
+| westus2 | — | blocked | blocked | blocked |
+| westus3 | — | ok | blocked | blocked |
+| centralus | — | ok | ok | blocked |
+| southeastasia | ok | **ok** | blocked | blocked |
+| centralindia | ok | blocked | blocked | blocked |
+| swedencentral / westeurope / japaneast | — | ok | blocked | blocked |
+| uksouth / australiaeast | — | blocked | blocked | blocked |
 
-Other regions/SKUs not enumerated: the full `az vm list-skus` catalogue call hung repeatedly (>10 min) and was abandoned.
+"blocked" = `NotAvailableForSubscription`. Raw: `runs/azure/inv/skus-<region>.json`.
 
 ## 4. Retail prices (USD/h, Linux, public price API)
 
@@ -61,29 +83,62 @@ Planning estimate at the Kaggle T4 rate (not yet measured on Azure): Track N 7.6
 | 19:18, 20:21, 21:41 | Single retry each | `RequestThrottled` every time — throttle persists beyond its stated hour |
 | 12-27 10:42 | Quota REST PUT, all three regions, 13 h after the last try | `RequestThrottled` |
 | 12-27 10:43 | Legacy `Microsoft.Capacity` serviceLimits PUT, southcentralus | `RequestThrottled` — both quota APIs blocked for this subscription |
+| 12-27 | **Portal support request filed: SR 2612270030000567** — Compute-VM (cores-vCPUs), Spot vCPUs 3 → 8 (min 4) in Southeast Asia, Central India, South Central US; severity C, email contact | **Approved** within minutes (ticket Closed): Spot = 8 in all three regions |
+| 12-27 17:2x | AML Studio quota (needs a workspace: created `cooldownprobe-ws` in `rg-cooldown-probe-southcentralus`): low-priority 0 → 24, southcentralus | **Approved** (2612270030000572 Closed): AML low-priority = 24 |
+| 12-27 17:2x | AML Studio quota: NCASv3_T4 Family Cluster Dedicated 0 → 8, southcentralus | Open (2612270030000575) |
+| 12-27 17:29 | Support request, Container Apps: Managed Environment Consumption T4 Gpus → 2, westus3 | Open (2612270030000577) |
+| 12-27 17:30 | **Spot `NC4as_T4_v3`, southcentralus** | **Succeeded**, 72 s; benchmark 17:32–17:47; deleted 17:48 |
+| 12-27 17:5x | Support request (A100): Spot vCPUs → 24 (min 24) in southeastasia, eastus2 | southeastasia **approved** (24) within a minute; eastus2 still 3 (2612270030000589 Open) |
+| 12-27 17:5x | Support request (H100): Spot vCPUs → 40 (min 40) in eastus, alt SKU NCads H100 v5 | Open (2612270030000592); H100 is also SKU-blocked, so quota alone will not make it deployable |
+| 12-27 18:00 | **Spot `NC24ads_A100_v4`, southeastasia** | **Succeeded**, 69 s; benchmark 18:01–18:13; RG deleted 18:16 |
 
 Earlier (2026-11-18, before this probe) the Quota API recorded failed requests `STANDARDNCADSA100V4FAMILY` 24 (southcentralus, centralindia) and `STANDARDNVADSA10V5FAMILY` 36 (centralindia), error `ContactSupport`.
 
-## 6. Verdict so far
+## 6. Verdict
 
-| Path | Quota found | Deployment | GPU obtained | Spend |
+| Path | Quota now | Deployment | GPU obtained | Spend |
 |---|---|---|---|---|
-| A. Spot VM | 3 vCPU spot (needs 4) | not attempted (below SKU size) | no | $0 |
-| B. AML low-priority | 0 | not attempted | no | $0 |
-| C. Container Apps GPU | 0 / none | not attempted | no | $0 |
+| A. Spot VM | 8 (scus, cin), 24 (sea) | T4 scus **Succeeded**; A100 sea **Succeeded** | **yes — T4 and A100** | ≈ $0.31 |
+| B. AML low-priority | 24 low-pri (scus) | not run (time box); A100 is SKU-blocked in scus for VMs, untested for AML | not tested | ≈ $0.02 (workspace) |
+| C. Container Apps GPU | 0 (request open) | not attempted | no | $0 |
 
 Claims tested:
-1. *"Per-family 0 does not apply to Spot"* — untestable as-is: the spot regional cap (3) is below the smallest GPU VM (4 vCPU), so it blocks first.
-2. *"AML low-priority is a separate nonzero quota"* — **false on this offer**: it is a separate quota, but 0 in all 15 regions.
+1. *"Per-family 0 does not apply to Spot"* — **true.** Standard NCASv3_T4 and NCADS_A100_v4 family quotas are still 0, yet spot T4 and spot A100 deployed. Spot is governed only by the regional low-priority total.
+2. *"AML low-priority is a separate quota"* — true; it was 0 and was raised to 24 by an auto-approved request through AML Studio.
+3. The capacity-desk refusal (SR 2611180030004963) covered standard family quota only; the **spot quota desk auto-approves** small requests.
 
-**Unblock:** raise Total Regional Low-priority vCPUs to 8 in southcentralus (or southeastasia / centralindia) via the portal (Quotas → Compute → region → Total Regional Low-priority vCPUs → New quota request → 8). The API path is throttled. Once ≥ 4, run §3 of the probe prompt (one spot NC4as_T4_v3, ≤ 25 min, < $1).
+Recommendation: run Track N / Track S pretraining on **spot A100 in southeastasia** (≈ $10.5 + $3.2 of credits at the measured rate, checkpointed for eviction). Spot quota 24 = one A100 at a time; ask for more spot vCPUs in southeastasia (and eastus2/westus3 as fallbacks) to run several.
 
-## 7. Drafts (not filed)
+## 7. Requests (all filed 2026-12-27 with the human's approval)
 
-**Spot quota (if the portal request goes to support):** Subscription faf17491-…, Compute-VM (cores-vCPUs), region South Central US, quota "Total Regional Low-priority vCPUs" 3 → 8. Justification: Research pretraining pilot on checkpointed, preemptible jobs; Spot VMs only, so no dedicated GPU capacity is requested.
+| Ticket | What | Status at 18:16 UTC |
+|---|---|---|
+| 2612270030000567 | Spot vCPUs 3 → 8: southeastasia, centralindia, southcentralus | Closed — approved |
+| 2612270030000572 | AML low-priority 0 → 24, southcentralus | Closed — approved |
+| 2612270030000575 | AML NCASv3_T4 dedicated 0 → 8, southcentralus | Open |
+| 2612270030000577 | Container Apps T4 GPUs → 2, westus3 | Open |
+| 2612270030000589 | Spot vCPUs → 24: southeastasia (approved), eastus2 (pending) — for A100 | Open |
+| 2612270030000592 | Spot vCPUs → 40, eastus, alt SKU NCads H100 v5 — for H100 | Open |
+
+Original drafts, kept for reference:
+
+**Spot quota — FILED as SR 2612270030000567 (12-27):** Subscription faf17491-…, Compute-VM (cores-vCPUs), region South Central US, quota "Total Regional Low-priority vCPUs" 3 → 8. Justification: Research pretraining pilot on checkpointed, preemptible jobs; Spot VMs only, so no dedicated GPU capacity is requested.
 
 **Azure ML (Service type: Machine Learning, problem type Quota):** South Central US — Total Cluster Low Priority Regional vCPUs 0 → 24; Standard NCASv3_T4 Family Cluster Dedicated vCPUs 0 → 8; Standard NCADSA100v4 Family Cluster Dedicated vCPUs 0 → 24. Same justification, low-priority preferred.
 
 **Container Apps:** Quota Management System → Azure Container Apps → West US 3 — "Managed Environment Consumption T4 Gpus" 0 → 2; "Subscription NCA 100 GPUs" 0 → 1. Justification as above.
 
 **Note to YC's Microsoft partnership contact:** "Our Microsoft for Startups sponsored subscription (faf17491-…) has GPU quotas of 0 (and Spot capped at 3 vCPUs), and capacity support declined GPU allocations for this offer type (SR 2611180030004963). Could the startup programme grant an exception — ideally Spot/low-priority T4 or A100 quota in South Central US — so we can use our credits for checkpointed pretraining runs?"
+
+## 8. Resources created and cost
+
+| Resource | Where | Up (UTC) | Approx. cost |
+|---|---|---|---|
+| Spot VM `probe-nc4t4` (NC4as_T4_v3) + disk/NIC/IP/VNet/NSG | rg-cooldown-probe-southcentralus | 17:30–17:48 | 0.3 h × $0.179 ≈ $0.05 |
+| AML workspace `cooldownprobe-ws` + storage, key vault, app insights, log analytics | rg-cooldown-probe-southcentralus | 17:2x–18:2x | < $0.05 |
+| Spot VM `probe-a100` (NC24ads_A100_v4) + network/disk | rg-cooldown-probe-southeastasia | 18:00–18:16 | 0.27 h × $0.970 ≈ $0.26 |
+| **Total** | | | **≈ $0.35** (cap $10) |
+
+Cleanup verified 18:2x UTC: `az group list` shows no `rg-cooldown-probe-*`; `az vm list -d` shows no probe VMs. SSH key `~/.ssh/cooldown_probe` (probe-only) left on the local machine.
+
+Not created by this probe and left untouched: spot T4 VMs `crl-t4-01..04` (rg-cooldown-rl-scus, rg-cooldown-rl-ci), created 18:02–18:05 UTC by another session, running. They use the new spot quota (8 vCPU per region = 2 × NC4as_T4_v3 each in scus and cin).

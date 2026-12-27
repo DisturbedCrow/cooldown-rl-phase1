@@ -1,0 +1,144 @@
+{
+ "purpose": "Azure Path A live test: spot Standard_NC24ads_A100_v4, southeastasia, sponsored subscription (2026-12-27)",
+ "sku": "Standard_NC24ads_A100_v4",
+ "region": "southeastasia",
+ "priority": "Spot (eviction Deallocate, max-price -1)",
+ "spot_usd_per_hour": 0.97,
+ "image": "microsoft-dsvm:ubuntu-hpc:2204:latest",
+ "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB",
+ "torch": "2.14.1+cu130",
+ "code_sha": "df68e5a",
+ "deploy_seconds": 69,
+ "eviction": "none observed",
+ "command_note": "--steps 6 --timed_from 3; nano mb 8 16 32 64, smollm2 mb 8 16 32 (fits the 25-min GPU cap)",
+ "nano_50m": {
+  "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB",
+  "usd_per_hour": 0.97,
+  "tokens_per_step": 131072,
+  "runs": {
+   "nano_50m/mb8/baseline": {
+    "accum": 16,
+    "tok_per_s": 100630.06781636052,
+    "peak_gb": 9.494248448,
+    "steps": 6,
+    "wall_s": 29.580034820999998
+   },
+   "nano_50m/mb8/compile": {
+    "accum": 16,
+    "tok_per_s": 173695.68694812403,
+    "peak_gb": 5.863160832,
+    "steps": 6,
+    "wall_s": 35.17711343100001
+   },
+   "nano_50m/mb16/baseline": {
+    "accum": 8,
+    "tok_per_s": 106285.53080119804,
+    "peak_gb": 17.429740544,
+    "steps": 6,
+    "wall_s": 14.415531953999988
+   },
+   "nano_50m/mb16/compile": {
+    "accum": 8,
+    "tok_per_s": 184415.6098983667,
+    "peak_gb": 10.200334336,
+    "steps": 6,
+    "wall_s": 35.268035045000005
+   },
+   "nano_50m/mb32/baseline": {
+    "accum": 4,
+    "tok_per_s": 111345.66221045407,
+    "peak_gb": 33.381809152,
+    "steps": 6,
+    "wall_s": 14.278880479000009
+   },
+   "nano_50m/mb32/compile": {
+    "accum": 4,
+    "tok_per_s": 189633.3633108308,
+    "peak_gb": 18.91308544,
+    "steps": 6,
+    "wall_s": 34.41603395499999
+   },
+   "nano_50m/mb64/baseline": {
+    "accum": 2,
+    "tok_per_s": 113935.14189023226,
+    "peak_gb": 65.26780928,
+    "steps": 6,
+    "wall_s": 13.990028510999991
+   },
+   "nano_50m/mb64/compile": {
+    "accum": 2,
+    "tok_per_s": 194987.5698399471,
+    "peak_gb": 36.342126592,
+    "steps": 6,
+    "wall_s": 35.25385436200003
+   }
+  },
+  "best": {
+   "nano_50m": {
+    "config": "nano_50m/mb64/compile",
+    "tok_per_s": 194987.5698399471,
+    "track_tokens": 7600000000.0,
+    "gpu_hours": 10.826900980631677,
+    "usd": 10.502093951212727
+   }
+  }
+ },
+ "smollm2_135m": {
+  "gpu": "NVIDIA A100 80GB PCIe, 81920 MiB",
+  "usd_per_hour": 0.97,
+  "tokens_per_step": 131072,
+  "runs": {
+   "smollm2_135m/mb8/baseline": {
+    "accum": 16,
+    "tok_per_s": 46502.30917126726,
+    "peak_gb": 15.8190336,
+    "steps": 6,
+    "wall_s": 25.877183961000014
+   },
+   "smollm2_135m/mb8/compile": {
+    "accum": 16,
+    "tok_per_s": 77120.09947476239,
+    "peak_gb": 10.123604992,
+    "steps": 6,
+    "wall_s": 88.24447014000003
+   },
+   "smollm2_135m/mb16/baseline": {
+    "accum": 8,
+    "tok_per_s": 49194.06198681997,
+    "peak_gb": 28.959017984,
+    "steps": 6,
+    "wall_s": 24.77088722100001
+   },
+   "smollm2_135m/mb16/compile": {
+    "accum": 8,
+    "tok_per_s": 81013.29314710206,
+    "peak_gb": 17.613191168,
+    "steps": 6,
+    "wall_s": 85.30706330199996
+   },
+   "smollm2_135m/mb32/baseline": {
+    "accum": 4,
+    "tok_per_s": 51503.149873894625,
+    "peak_gb": 55.391030272,
+    "steps": 6,
+    "wall_s": 23.854556512000045
+   },
+   "smollm2_135m/mb32/compile": {
+    "accum": 4,
+    "tok_per_s": 83632.32373998921,
+    "peak_gb": 32.721567744,
+    "steps": 6,
+    "wall_s": 85.56096525800001
+   }
+  },
+  "best": {
+   "smollm2_135m": {
+    "config": "smollm2_135m/mb32/compile",
+    "tok_per_s": 83632.32373998921,
+    "track_tokens": 1000000000.0,
+    "gpu_hours": 3.3214164733887093,
+    "usd": 3.221773979187048
+   }
+  }
+ }
+}
