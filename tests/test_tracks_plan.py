@@ -53,6 +53,29 @@ class TracksPlanTest(unittest.TestCase):
             store = hub_store.open_store(hub)
             self.assertIn("runs/s-D/model.safetensors", set(store.list("runs/s-D")))
 
+            # --plan tracks_c2 (the C_S re-run) on a new machine: s-stable comes from the repo, s-C is not touched
+            s_c_before = sorted(store.list("runs/s-C"))
+            runs2 = root / "runs2"
+            code = runpod_chain.main(["--plan", "tracks_c2", "--rehearsal", "--hub_repo", hub, "--data_dir",
+                                      str(root / "data/S"), "--runs", str(runs2), "--pod_tag", "tracks-c2",
+                                      "--poll_seconds", "0.2", "--push_minutes", "0.05",
+                                      "--measure_minutes", "0", "--calibrate_minutes", "0"])
+            self.assertEqual(code, 0)
+            order = [o["job"] for o in json.loads((runs2 / "pod-tracks-c2/chain.json").read_text())["order"]]
+            self.assertEqual(order, ["s-C-r2", "s-D-r2"])
+            seg = json.loads((runs2 / "s-C-r2/segment.json").read_text())
+            self.assertTrue(seg["finished"] and seg["branched_from"].endswith("s-stable/ckpt.pt"))
+            cfg_c = json.loads((runs / "s-C/job_config.json").read_text())
+            cfg_r2 = json.loads((runs2 / "s-C-r2/job_config.json").read_text())
+            self.assertEqual({k: v for k, v in cfg_c.items() if k != "data_dir"},
+                             {k: v for k, v in cfg_r2.items() if k != "data_dir"}, "same recipe as s-C")
+            self.assertTrue(json.loads((runs2 / "s-D-r2/merge.json").read_text())["eval"]["full"])
+            self.assertIn("runs/s-D-r2/model.safetensors", set(store.list("runs/s-D-r2")))
+            self.assertEqual(sorted(store.list("runs/s-C")), s_c_before, "the diverged s-C record is unchanged")
+            paths = runpod_chain.arm_paths(runpod_chain.Ctx(runpod_chain.parse(
+                ["--plan", "tracks_c2", "--runs", str(runs2)]), store, None, None), "s", names=runpod_chain.TRACK_S_RERUN)
+            self.assertEqual((paths["C"].parent.name, paths["D"].name), ("s-C-r2", "s-D-r2"))
+
 
 if __name__ == "__main__":
     unittest.main()

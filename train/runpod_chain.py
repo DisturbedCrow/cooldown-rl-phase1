@@ -418,10 +418,11 @@ def free_sweep_disk(ctx, keep):
             log("freed local sweep checkpoint (identical copy in the repo)", run=name)
 
 
-def do_merge(ctx, seed):
+def do_merge(ctx, seed, c_name=None, d_name=None):
     from train.hub_store import push
     from train.merge import merge
-    c_run, d_run = Path(ctx.runs) / f"{pre(seed)}-C", Path(ctx.runs) / f"{pre(seed)}-D"
+    c_run = Path(ctx.runs) / (c_name or f"{pre(seed)}-C")
+    d_run = Path(ctx.runs) / (d_name or f"{pre(seed)}-D")
     if (d_run / "merge.json").exists():
         log("merge already done, skipped", run=d_run.name)
         return "ok"
@@ -487,12 +488,15 @@ def run_capped(cmd, minutes, log_path):
 ALL_ARMS = ("B", "Bp", "C", "F", "E05", "E10", "E25", "E50")
 
 
-def arm_paths(ctx, seed, optional=()):
+def arm_paths(ctx, seed, optional=(), names=None):
     """Local paths of seed k's A (stable), B, C, D, pulled from the store when missing; None if any is absent.
 
-    Arms in `optional` (B', F, E...) are added when the store holds a finished run of them."""
+    Arms in `optional` (B', F, E...) are added when the store holds a finished run of them. `names` overrides the run
+    folder of an arm (the Track S C_S re-run: {"C": "s-C-r2", "D": "s-D-r2"})."""
+    names = names or {}
     paths = {}
     for arm, run in (("A", f"{pre(seed)}-stable"), ("B", f"{pre(seed)}-B"), ("C", f"{pre(seed)}-C")):
+        run = names.get(arm, run)
         folder = ensure_local(run, ctx.runs, ctx.store)
         if folder is None:
             return None
@@ -501,7 +505,7 @@ def arm_paths(ctx, seed, optional=()):
         folder = ensure_local(f"{pre(seed)}-{arm}", ctx.runs, ctx.store)
         if folder is not None and already_done(folder, json.loads((folder / "ckpt.json").read_text())["config"]):
             paths[arm] = folder / "ckpt.pt"
-    d = Path(ctx.runs) / f"{pre(seed)}-D"
+    d = Path(ctx.runs) / names.get("D", f"{pre(seed)}-D")
     if not (d / "merge.json").exists() and ctx.store is not None:
         from train.hub_store import pull
         pull(ctx.store, d.name, d)
@@ -511,11 +515,12 @@ def arm_paths(ctx, seed, optional=()):
     return paths
 
 
-def post_measure(ctx, seeds, minutes, extra=()):
+def post_measure(ctx, seeds, minutes, extra=(), names=None, out_name=None):
     """analysis.measure.run on each seed's A, B, C, D (time-capped; partial JSON is kept), pushed to runs/measure-*."""
     for seed in seeds:
-        paths = arm_paths(ctx, seed, optional=[a for a in ALL_ARMS if a not in ("B", "C")])
-        out = Path(ctx.runs) / f"measure-{pre(seed)}"
+        paths = arm_paths(ctx, seed, optional=[] if names else [a for a in ALL_ARMS if a not in ("B", "C")],
+                          names=names)
+        out = Path(ctx.runs) / (out_name or f"measure-{pre(seed)}")
         out.mkdir(parents=True, exist_ok=True)
         if paths is None:
             log("measure skipped: arms missing", seed=seed)
@@ -537,21 +542,21 @@ def post_measure(ctx, seeds, minutes, extra=()):
 CALIB_ARGS = ("--problems", "16", "--n", "32")  # preliminary pass@k grid on every arm (the spec's table uses n=64)
 
 
-def post_calibrate(ctx, seed, minutes, extra=CALIB_ARGS):
+def post_calibrate(ctx, seed, minutes, extra=CALIB_ARGS, arms=("A", "B", "C", "D"), names=None, out_name=None):
     """rl.calibrate sweep (brief §6.1) on seed k's A, then B, C, D with the same grid and sizes, time-capped.
 
     A's sweep also writes the frozen task_config.json (exit 3 when no cell is in both difficulty bands; that is a
     result, recorded, not an error). Running the same sweep on B, C and D gives the pre-RL pass@k of every arm on
     identical problems, preliminary (val split, n=32) until the formal report on the frozen config.
     """
-    paths = arm_paths(ctx, seed)
-    base = Path(ctx.runs) / f"calib-{pre(seed)}"
+    paths = arm_paths(ctx, seed, names=names)
+    base = Path(ctx.runs) / (out_name or f"calib-{pre(seed)}")
     base.mkdir(parents=True, exist_ok=True)
     if paths is None:
         log("calibration skipped: arms missing", seed=seed)
         return
     started = time.monotonic()
-    for arm in ("A", "B", "C", "D"):
+    for arm in arms:
         left = minutes - (time.monotonic() - started) / 60
         if left <= 1:
             log("calibration stopped: time cap reached", arm=arm)
@@ -618,6 +623,34 @@ def plan_tracks(ctx):
     return do_merge(ctx, "s")
 
 
+TRACK_S_RERUN = {"C": "s-C-r2", "D": "s-D-r2"}  # configs/stage3/TRACK_S_C_RERUN.md
+
+
+def plan_tracks_c2(ctx):
+    """Track S C_S re-run (human, 2026-12-28, after s-C diverged at step 1,109; configs/stage3/TRACK_S_C_RERUN.md).
+
+    s-C's exact job (config, seed, data, branch point s-stable) under the new name s-C-r2, so s-C stays in the record
+    untouched; watched by the stable-run clauses (stopped early once one has certainly failed); then D = merge of
+    s-C-r2's 20 snapshots as s-D-r2."""
+    if ensure_local("s-stable", ctx.runs, ctx.store) is None:
+        log("s-stable not found locally or in the repo")
+        return "job_failed"
+    (job,) = [j for j in load_jobs("tracks", 0, None, ctx.rehearsal) if j["name"] == "s-C"]
+    job["name"] = TRACK_S_RERUN["C"]
+    status = run_jobs([job], ctx, watch_stability=True)
+    if status != "ok":
+        return status
+    return do_merge(ctx, "s", c_name=TRACK_S_RERUN["C"], d_name=TRACK_S_RERUN["D"])
+
+
+def post_tracks_c2(ctx, args):
+    """Measure A_S, B_S, C_S-r2, D_S-r2 (pod S's measurement failed: CUDA OOM) and calibrate the two new arms."""
+    if args.measure_minutes > 0:
+        post_measure(ctx, ["s"], args.measure_minutes, MEASURE_ARGS, names=TRACK_S_RERUN, out_name="measure-s-r2")
+    if args.calibrate_minutes > 0:
+        post_calibrate(ctx, "s", args.calibrate_minutes, arms=("C", "D"), names=TRACK_S_RERUN, out_name="calib-s-r2")
+
+
 def plan_launch1(ctx):
     status = run_jobs(load_jobs("sweep", 0, None, ctx.rehearsal), ctx)
     if status != "ok":
@@ -641,6 +674,8 @@ def describe(args):
         stages = [("arms", args.seed, args.peak_lr, arm_names(args.seed, args.arms))]
     elif args.plan == "tracks":
         stages = [("tracks", 0, None, None)]
+    elif args.plan == "tracks_c2":
+        stages = [("tracks", 0, None, ["s-C"])]
     else:
         stages = [(args.phase, args.seed, args.peak_lr, args.only)]
     rows, total_tokens = [], 0
@@ -680,7 +715,7 @@ def describe(args):
 
 def parse(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--plan", choices=["launch1", "seed", "arms", "tracks"])
+    p.add_argument("--plan", choices=["launch1", "seed", "arms", "tracks", "tracks_c2"])
     p.add_argument("--phase", choices=sorted(PHASES))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--peak_lr", type=float)
@@ -729,7 +764,7 @@ def main(argv=None):
     if args.pod_checks:
         from train import pod_checks
         extra = {}
-        if args.plan == "tracks":
+        if args.plan in ("tracks", "tracks_c2"):
             extra = dict(TRACK_S_CHECKS, warmup_config=__import__("train.pretrain", fromlist=["x"]).default_config(
                 **{k: v for k, v in load_jobs("tracks", 0, None)[0]["config"].items()}))
         if not pod_checks.run_all(store=store, data_root=Path(args.data_dir).parent.parent, runs=pod.folder, **extra):
@@ -764,6 +799,10 @@ def main(argv=None):
             status = plan_tracks(ctx)
             if status == "ok":
                 post_stage(ctx, args)
+        elif args.plan == "tracks_c2":
+            status = plan_tracks_c2(ctx)
+            if status == "ok":
+                post_tracks_c2(ctx, args)
         else:
             status = run_jobs(load_jobs(args.phase, args.seed, args.peak_lr, args.rehearsal, args.only), ctx,
                               watch_stability=args.phase == "stable")

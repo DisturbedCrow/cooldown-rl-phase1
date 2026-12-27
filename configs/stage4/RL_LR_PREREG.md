@@ -38,3 +38,17 @@ robustness runs on A and B.
 The 18 runs are split across both Kaggle accounts and run at the same time (seed-0 runs first in each lane), so the
 sweep finishes in one wave. `rl/pair_job.py` runs jobs one after another on each T4 until the session deadline; an
 unfinished run resumes in the next session; a finished run is never retrained.
+
+## Amendment 2026-12-28 01:52 IST: RL hardware (no rule, pick or cut changes)
+
+- **Why:** the human set an 11:00 IST deadline for all RL. Azure's Spot quota (40 vCPUs) cannot hold both the
+  remaining T4 work and the A100 the Track S re-run needs. So the RL jobs still to run are dispatched to whichever
+  Azure GPU frees first: the 4 Spot T4s or GRPO slots on the Spot A100 80 GB.
+- **What stays the same:** the code, the recipe, the seeds, fp16 autocast + fp16 vLLM (`rl/grpo.py`,
+  `rl/generation.py`), the counting rule (step 300, ≤ 1% skipped) and the picks.
+- **What changes:**
+  - Every run records its GPU.
+  - Stage 4 tables report it per run and mark A100 runs.
+  - The paired-by-seed differences are also given restricted to pairs run on the same GPU type.
+- **Hardware check (exploratory):** if capacity remains, one T4-finished job is repeated on the A100 to size the
+  hardware effect next to the seed-to-seed spread.
