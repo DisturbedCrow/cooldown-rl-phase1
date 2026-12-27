@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 18:40 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 20:00 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -24,21 +24,27 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-27 18:40 IST)
+## Running right now (2026-12-27 20:00 IST)
 
-| Job | Where | What it runs | Progress at 18:40 IST | Expected finish (estimate) |
+| Job | Where | What it runs | Progress at 20:00 IST | Expected finish (estimate) |
 | --- | --- | --- | --- | --- |
 | RL-LR sweep, part a | [Kaggle gvivek008, 2× T4](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | 10 GRPO runs in two lanes (GPU0 = A, GPU1 = B): seed 0 at LR 1e-5 → 3e-6 → 3e-5, then seed 1 at 1e-5 → 3e-6 | 2 runs finished (seed-0 A and B at 1e-5, 300 steps, return code 0, 77 min each); seed-0 A and B at 3e-6 running since ≈ 15:18 IST | ≈ 21:15 IST |
-| RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | Running. Its live log is visible only to the owner account, so progress shows when it ends | ≈ 19:50 IST |
+| RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | **Done** at 19:45 IST: all 8 runs reached step 300 with 0 skipped steps (kernel return code 0, 5.8 h). The pick waits for part a | done |
+| X1 cell check | [Kaggle](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-x1-verify-s0-b) T4s (the idle account) | pass@k of seed-0 A and B on mul 5 + sort 10 (256 problems × 64 samples per cell) | pushed 19:55 IST | ≈ 20:30 IST |
 | **Pod M** (Runpod RTX 4090, $0.89/h) | `cz2iqhl9mshw3k`, started 16:40 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_M.md) | Consistency recheck of seed-1 C → the 23 missing measurements → interpolation A→B, C→B per seed → density with both conditions, plus wider σ | Pod checks 3/3 PASS. **Consistency check: all five quantities agree** with Colab (table below). Seed-0 D done. 11.2 min per model | ≈ 22:30 IST (hard stop 7.5 h) |
 | Track S data rebuild | [Kaggle CPU gvivek008](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final) | Track S data with the answer marker `Final answer:` (D4) | **Done** 17:10 IST, 20 min, return code 0 (below) | done |
-| **Pod S** (Runpod RTX 4090, $0.89/h) | `n3g83y3fz5dpnq`, started 18:30 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_S.md) | Track S: re-warm (52M tokens) → B_S and C_S (0.5B tokens each) → D_S merge → export → measurements → calibration of A_S | Pre-flight 7/7 PASS (warm-up 82,978 tok/s on the 135M model) | ≈ 23:40 IST (≈ 5.2 h, ≈ $4.60) |
+| **Pod S**, attempt 2 (Runpod RTX 4090, $0.89/h) | `p6s4r6cbbkibu6`, started 19:52 IST | Track S: re-warm (52M tokens) → B_S, C_S (0.5B each) → D_S → export → measurements → calibration of A_S | Pre-flight 7/7 PASS. Re-warm training at 78,777 tok/s (loss 2.40 at step 20) | ≈ 00:30 IST |
 | Pre-RL pass@k | Colab T4 (nsut.ac.in Google account; account 2 hit its GPU limit) | the 18 models not yet collected, same code as the first 12 | restarted 18:35 IST | ≈ 21:00 IST |
 | Missing measurements | Colab T4 (Google account 3) | The same list as pod M **in reverse**, skipping any model already done | seed-1 C and seed-0 C done (76 min each). Restarted at 18:30 after the browser closed; now measuring seed-2 C | stops when it meets pod M |
 
 Runpod balance: **$13.08** before pod M; **$11.49** at 18:27 IST before pod S.
 
 **What went wrong:**
+- **Pod S attempt 1 failed at 18:39 IST (cost ≈ $0.35).**
+  - **Symptom:** the re-warm refused to start: *"Parent checkpoint was trained with a different config: ['data_id']"*.
+  - **Cause:** the converted SmolLM2 checkpoint still carried the old Track S data's id (49e67d…). The `Final answer:` rebuild changed it to 393e66….
+  - **Fix:** the checkpoint is at step 0 (0 tokens), so re-stamping its data id is correct. The chain now does that for step-0 checkpoints only, logs it, and the CPU rehearsal now reproduces the case.
+  - **Attempt 2** re-stamped the id and trains normally.
 - **Chrome closed at ≈ 17:45 IST, and both Colab runtimes died with it.**
   - **Lost:** about 11 pass@k results finished after 16:15 that were never collected (≈ 1.5 h of free T4), and ≈ 20 min of seed-2 C's measurement.
   - **Restarted:** both jobs, at 18:30. The measurement job skips finished models; pass@k runs only the models not yet collected.
@@ -722,6 +728,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-27 20:00 IST** — RL sweep part b done: 8 of 8 runs reached step 300 with 0 skipped steps. Pod S attempt 1 failed on a stale data id in the step-0 checkpoint (≈ $0.35); fixed, and attempt 2 is training. X1 cell check pushed to the idle Kaggle account.
 - **2026-12-27 18:40 IST** — Pod S (Track S) started: pre-flight 7/7 PASS, warm-up 82,978 tok/s. Chrome closed at ≈ 17:45 and both Colab runtimes died; ≈ 11 uncollected pass@k results were lost and are being re-run (cost $0).
 - **2026-12-27 17:35 IST** — Pod M's consistency check passed: Colab and pod agree on loss, trace, λ_max, entropy and ECE for the same model. Track S data rebuilt with `Final answer:` (leak check 0; only the task shards changed). Seed-0 D, the merge, measured: trace 893, the lowest of A, B, C, D on seed 0. The Colab measurement job was restarted in reverse list order.
 - **2026-12-27 17:00 IST** — Round 2 started with the human's decisions on D1–D4 and Q1–Q3, and a $10 top-up. X1 and the analysis additions were pre-registered (`996dd8a`) before any step-300 eval. Pod M (Runpod 4090) started: missing measurements, interpolation, density with both conditions. Track S rebuild with `Final answer:` pushed to Kaggle CPU. The off-the-shelf SmolLM2 RL is dropped (no cell in band; Track S is the controlled version).
