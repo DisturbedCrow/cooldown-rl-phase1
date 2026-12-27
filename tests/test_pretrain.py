@@ -238,3 +238,17 @@ class FusedFlagTest(unittest.TestCase):
             self.assertTrue(seg["finished"])
             groups = torch.load(root / "run/ckpt.pt", weights_only=False)["opt"]["param_groups"]
             self.assertEqual({g["fused"] for g in groups}, {False}, "the flag follows this device (CPU: no AMP)")
+
+
+class ChunkedEvalTest(unittest.TestCase):
+    def test_chunked_loss_equals_the_whole_batch_loss(self):
+        # Evals run EVAL_ROWS rows per forward (a 24 GB 4090 OOM'd on 32 x 1024 x 49,152 fp32 logits); the value must
+        # not change, so results stay comparable with runs evaluated before the change.
+        torch.manual_seed(0)
+        model = pretrain.build_model(tiny()).eval()
+        for rows in (8, 20, 32):
+            ids = torch.randint(0, 256, (rows, 32))
+            with torch.no_grad():
+                whole = float(model(input_ids=ids, labels=ids).loss)
+                chunked = pretrain._chunked_loss(model, ids, use_amp=False)
+            self.assertAlmostEqual(whole, chunked, places=5, msg=str(rows))

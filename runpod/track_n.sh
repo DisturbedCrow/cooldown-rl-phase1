@@ -18,6 +18,7 @@ for v in CODE_SHA POD_PLAN POD_TAG HUB_REPO HF_TOKEN KAGGLE_API_TOKEN; do
   if [ -z "${!v:-}" ]; then echo "MISSING ENV $v" >&2; exit 2; fi
 done
 export HF_HUB_DISABLE_PROGRESS_BARS=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True  # less fragmentation (an eval OOM showed 8.6 GB reserved-unused)
 export PS4='+ $(date -u +%Y-%m-%dT%H:%M:%SZ) '
 set -x
 mkdir -p "/workspace/runs/pod-${POD_TAG}"

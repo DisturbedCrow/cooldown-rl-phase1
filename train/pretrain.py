@@ -112,8 +112,22 @@ def _eval_stream(folder, vocab_size, seq):
     return TokenStream(folder, vocab_size, seq, seed=10_007)
 
 
+EVAL_ROWS = 8  # rows per eval forward: the fp32 logits of 32 x 1024 x 49,152 (6 GB) OOM'd a 24 GB 4090 mid-training
+
+
+def _chunked_loss(model, ids, use_amp):
+    """Mean token loss of a batch, computed EVAL_ROWS rows at a time (equal-size chunks: same mean, less memory)."""
+    import torch
+    losses, rows = [], ids.shape[0]
+    for start in range(0, rows, EVAL_ROWS):
+        part = ids[start:start + EVAL_ROWS]
+        with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+            losses.append((float(model(input_ids=part, labels=part).loss.float()), part.shape[0]))
+    return sum(l * n for l, n in losses) / rows
+
+
 def evaluate(model, cfg, device, use_amp):
-    """Mean loss on fixed batches of each eval set (same batches for every arm)."""
+    """Mean loss on fixed batches of each eval set (same batches for every arm), EVAL_ROWS rows per forward."""
     import torch
     results = {}
     was_training = model.training
@@ -124,8 +138,7 @@ def evaluate(model, cfg, device, use_amp):
             total = 0.0
             for index in range(cfg["eval_batches"]):
                 ids = stream.batch(index, cfg["micro_batch"]).to(device)
-                with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-                    total += float(model(input_ids=ids, labels=ids).loss.float())
+                total += _chunked_loss(model, ids, use_amp)
             results[name] = total / cfg["eval_batches"]
     model.train(was_training)
     return results
@@ -165,8 +178,7 @@ def evaluate_full(model, cfg, device, use_amp, max_batches=None):
             for b in range(n_batches):
                 rows = [np.asarray(sh[st:st + cfg["seq"]], dtype=np.int64) for sh, st in windows[b * batch:(b + 1) * batch]]
                 ids = torch.from_numpy(np.stack(rows)).to(device)
-                with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-                    loss = float(model(input_ids=ids, labels=ids).loss.float())
+                loss = _chunked_loss(model, ids, use_amp)  # every row has seq-1 targets, so the row mean is exact
                 predicted = ids.shape[0] * (ids.shape[1] - 1)  # labels are shifted by one inside the model
                 loss_sum += loss * predicted
                 tokens += predicted

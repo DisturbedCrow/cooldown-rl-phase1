@@ -120,10 +120,16 @@ def check_warmup(config, data_dir, runs, min_tok_s, steps=20):
     out = Path(runs) / "_warmup"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    cfg = {**config, "data_dir": str(Path(data_dir) / "train"), "eval_dirs": None, "eval_every_tokens": 0}
+    # Real-size evals inside the warm-up: one periodic eval at step 10 and a full-val slice at the end, so the eval
+    # memory on top of training memory is tested before any real job (a 24 GB 4090 OOM'd at the first eval).
+    evals = {n: str(Path(data_dir) / n) for n in ("val_mix", "val_fwe") if (Path(data_dir) / n).is_dir()}
+    step_tokens = config["micro_batch"] * config["accum"] * config["seq"]
+    cfg = {**config, "data_dir": str(Path(data_dir) / "train"), "eval_dirs": evals or None,
+           "eval_every_tokens": 10 * step_tokens if evals else 0, "total_tokens": steps * step_tokens,
+           "final_eval_batches": 2}
     (out / "cfg.json").write_text(json.dumps(cfg))
     proc = subprocess.run([sys.executable, "-m", "train.pretrain", "--config", str(out / "cfg.json"), "--out",
-                           str(out), "--max_steps_this_segment", str(steps), "--log_every", "0"],
+                           str(out), "--log_every", "0"],
                           cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, capture_output=True, text=True)
     if proc.returncode != 0:
         detail = f"warm-up failed (compile={cfg.get('compile')}): {proc.stdout[-300:]} {proc.stderr[-300:]}"
@@ -131,9 +137,12 @@ def check_warmup(config, data_dir, runs, min_tok_s, steps=20):
         return False, detail
     with (out / "train_log.csv").open() as f:
         rates = [float(r["tok_per_s"]) for r in csv.DictReader(f)][10:steps]
+    evals_run = len((out / "eval.jsonl").read_text().splitlines()) if (out / "eval.jsonl").exists() else 0
     shutil.rmtree(out, ignore_errors=True)
     rate = statistics.median(rates) if rates else 0.0
-    return rate >= min_tok_s, f"median {rate:,.0f} tok/s over steps 11-{steps} (need {min_tok_s:,}), compile={cfg.get('compile')}"
+    ok = rate >= min_tok_s and (evals_run >= 2 or not evals)
+    return ok, (f"median {rate:,.0f} tok/s over steps 11-{steps} (need {min_tok_s:,}), "
+                               f"compile={cfg.get('compile')}, evals at real size run: {evals_run}")
 
 
 def sweep_config():
