@@ -115,6 +115,7 @@ def parser():
     p.add_argument("--task_examples", type=int, default=512, help="size of the 'tasks' loss set")
     p.add_argument("--task_batch", type=int, default=32)
     p.add_argument("--task_seed", type=int, default=0)
+    p.add_argument("--task_marker", default="####", help="answer marker of the task examples (Track S: 'Final answer:')")
     p.add_argument("--task_kinds", nargs="+", help="default: every kind in tasks.gen.KINDS")
     p.add_argument("--task_sizes", help='JSON {kind: [sizes]}; default tasks.gen.PRETRAIN_SIZES')
     p.add_argument("--tokenizer", default="smollm2", choices=["smollm2", "bytes"],
@@ -203,13 +204,13 @@ def main(argv=None):
                                                          args.batch_size, seq, vocab, args.val_seed))
                 else:
                     ex, info = common.task_examples(tokenizer, args.task_examples, args.task_seed,
-                                                    args.task_kinds, sizes, max_len=seq)
+                                                    args.task_kinds, sizes, max_len=seq, marker=args.task_marker)
                     loss_sets.append(common.task_loss_set(ex, info, args.task_batch, tokenizer.eos_token_id))
             for ls in loss_sets:
                 result["loss_sets"][ls.name] = ls.describe()
             if "entropy" in args.measures:
                 entropy_examples, info = common.task_examples(tokenizer, args.entropy_examples, args.task_seed,
-                                                              args.task_kinds, sizes, max_len=seq)
+                                                              args.task_kinds, sizes, max_len=seq, marker=args.task_marker)
                 result["entropy_set"] = common.task_loss_set(entropy_examples, info, args.entropy_batch,
                                                              tokenizer.eos_token_id, name="entropy").describe()
         elif (vocab, seq) != shape:

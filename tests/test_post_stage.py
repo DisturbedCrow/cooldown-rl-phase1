@@ -75,3 +75,21 @@ class PostCalibrateTest(unittest.TestCase):
                 runpod_chain.arm_paths, runpod_chain.run_capped = orig_paths, orig_run
             self.assertEqual([c[c.index("--model") + 1].split("/")[-1] for c in calls], ["A", "B", "C", "D"])
             self.assertTrue(all(c[-4:] == ["--problems", "16", "--n", "32"] for c in calls), calls[0])
+
+
+class PostCalibrateTrackSTest(unittest.TestCase):
+    def test_track_s_calibration_uses_its_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            orig_paths, orig_run = runpod_chain.arm_paths, runpod_chain.run_capped
+            runpod_chain.arm_paths = lambda ctx, seed: {a: Path(tmp) / a for a in "ABCD"}
+            runpod_chain.run_capped = lambda cmd, minutes, log: (calls.append(cmd), (0, False))[1]
+            try:
+                args = types.SimpleNamespace(runs=tmp, data_dir=tmp, max_minutes=5, ckpt_minutes=15, max_steps=None,
+                                             rehearsal=False, poll_seconds=0.2)
+                runpod_chain.post_calibrate(runpod_chain.Ctx(args, None, None, None), "s", minutes=10)
+                runpod_chain.post_calibrate(runpod_chain.Ctx(args, None, None, None), 0, minutes=10)
+            finally:
+                runpod_chain.arm_paths, runpod_chain.run_capped = orig_paths, orig_run
+            self.assertTrue(all(c[-2:] == ["--marker", "Final answer:"] for c in calls[:4]), calls[0])
+            self.assertTrue(all("--marker" not in c for c in calls[4:]), "Track N calibration keeps ####")

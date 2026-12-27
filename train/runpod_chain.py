@@ -489,8 +489,10 @@ def post_measure(ctx, seeds, minutes, extra=()):
             log("measure skipped: arms missing", seed=seed)
             continue
         cap = minutes * len(paths)  # minutes is per model
+        track_s = ["--task_marker", "Final answer:", "--micro_batch", "2", "--no_spectra_values"] \
+            if str(seed) == "s" else []  # D4 marker; the 135M model needs half the pods' micro-batch on 24 GB
         cmd = [sys.executable, "-m", "analysis.measure.run", "--models", *[f"{a}={p}" for a, p in paths.items()],
-               "--eval_dir", str(Path(ctx.data_dir) / "val_mix"), "--out", str(out / "measure.json"), *extra]
+               "--eval_dir", str(Path(ctx.data_dir) / "val_mix"), "--out", str(out / "measure.json"), *extra, *track_s]
         log("measure start", seed=seed, models=sorted(paths), cap_minutes=cap)
         code, timed_out = run_capped(cmd, cap, out / "stdout.log")
         log("measure end", seed=seed, returncode=code, timed_out=timed_out)
@@ -522,8 +524,9 @@ def post_calibrate(ctx, seed, minutes, extra=CALIB_ARGS):
         if left <= 1:
             log("calibration stopped: time cap reached", arm=arm)
             break
+        marker = ["--marker", "Final answer:"] if str(seed) == "s" else []  # D4: Track S's answer marker
         code, timed_out = run_capped([sys.executable, "-m", "rl.calibrate", "--model", str(paths[arm]), "--backend",
-                                      "hf", "--out", str(base / arm), *extra], left, base / "stdout.log")
+                                      "hf", "--out", str(base / arm), *extra, *marker], left, base / "stdout.log")
         log("calibration sweep end", seed=seed, arm=arm, returncode=code, timed_out=timed_out)
         if ctx.pusher:
             ctx.pusher.folders = [(base, base.name)] + ctx.pod_folders()

@@ -117,7 +117,7 @@ def val_loss_set(eval_dir, n_batches, batch_size, seq, vocab_size, seed=VAL_SEED
     return LossSet(name, batches, {"source": str(eval_dir), "seed": seed, "seq": seq, "batch_size": batch_size})
 
 
-def task_examples(tokenizer, n, seed=0, kinds=None, sizes=None, max_len=1024, max_draws=None):
+def task_examples(tokenizer, n, seed=0, kinds=None, sizes=None, max_len=1024, max_draws=None, marker="####"):
     """First n test-split examples that fit in max_len tokens, encoded as in pretraining.
 
     Returns (examples, info). Each example: kind, size, ids (prompt + solution + EOS),
@@ -130,7 +130,7 @@ def task_examples(tokenizer, n, seed=0, kinds=None, sizes=None, max_len=1024, ma
     eos = tokenizer.eos_token_id
     examples, skipped, fallbacks = [], 0, 0
     max_draws = 50 * n + 100 if max_draws is None else max_draws
-    for index, ex in enumerate(gen.stream(seed, "test", kinds=kinds, sizes=sizes)):
+    for index, ex in enumerate(gen.stream(seed, "test", kinds=kinds, sizes=sizes, marker=marker)):
         if len(examples) >= n or index >= max_draws:
             break
         full, prompt = tokenizer.encode(ex["text"]), tokenizer.encode(ex["prompt"])
@@ -144,7 +144,7 @@ def task_examples(tokenizer, n, seed=0, kinds=None, sizes=None, max_len=1024, ma
         examples.append({"kind": ex["kind"], "size": ex["size"], "ids": ids, "n_prompt": len(prompt), "index": index})
     if len(examples) < n:
         raise SystemExit(f"Only {len(examples)} of {n} task examples fit in {max_len} tokens ({skipped} too long)")
-    info = {"split": "test", "task_seed": seed, "kinds": list(kinds), "sizes": sizes, "max_len": max_len,
+    info = {"split": "test", "task_seed": seed, "marker": marker, "kinds": list(kinds), "sizes": sizes, "max_len": max_len,
             "tokenizer": tokenizer.name, "skipped_too_long": skipped, "boundary_fallbacks": fallbacks,
             "n_examples": len(examples)}
     return examples, info
