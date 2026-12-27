@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 03:35 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 04:20 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,14 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **04:20.**
+  - **The Spot A100 was allocated at 03:36** (zone 2, HPC image, driver 580.196.11).
+    - The C_S re-run started at 03:50, after two quick fixes: the pod-check GPU name (`POD_EXPECT_GPU`) and a missing `six` for the Kaggle CLI.
+    - All 7 pod checks passed; the throughput warm-up gave **82,969 tok/s**, the same as the 4090.
+    - `s-C-r2` tracks s-C closely: at step 280, loss 2.3804 on both; at step 320, 2.3084 vs 2.3078. A repeat divergence near step 1,109 is possible, and the stability watch stops it if so.
+  - **Track S RL A_S (both LRs) and B_S 3e-5** have been running on 3 A100 slots since 03:52. They share the GPU with C_S, which drops to ≈ 34k tok/s; C_S's ETA is ≈ 07:50.
+  - **All 12 Kaggle q-lanes are RUNNING (04:15)**: 24 Track N runs, ETA ≈ 06:00.
+  - **crl-t4-03/04 were evicted again (≈ 04:10).** The dispatcher restarted them and resumed the earlier E05 runs from their checkpoints. The two E25 runs cut by this eviction are pinned to their own VMs, so they resume from checkpoint too.
 - **03:35 (human asleep: "use your best decision to move forward"). Decisions taken:**
   - **6 southeastasia T4s deleted (02:55–03:02).** The human said yes after every result was verified. All 9 finished runs: VM files = Hub (sizes), the 5 result files in `results/stage4/azure/` = VM. File manifests are kept in `runs/azure-vm-archive/`; nothing else was kept, as the human asked.
   - **Spot A100 (southeastasia): no capacity.** Every attempt 03:01–03:33 failed with `Overconstrained(Zonal)AllocationRequest`. The size is offered in zones 2 and 3 only.
