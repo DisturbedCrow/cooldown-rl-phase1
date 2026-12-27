@@ -36,6 +36,16 @@ T4, one run after another (≈ 85 min per run).
   3e-6, 3e-5, then seed 1 at 1e-5, 3e-6. ≈ 7.5 h after it leaves the queue.
 - `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4): seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5. ≈ 6 h.
 
+Free Colab T4s (Chrome, two of the human's Google accounts; no Kaggle quota, no money), started 14:35 IST:
+
+- `colab/prerl_passk.ipynb` (account guptavivek… Gmail): pre-RL pass@k on the frozen tasks for all 30 models
+  (512 test problems × 64 samples, k = 1..64, + greedy). ≈ 520 s per model → ETA ≈ 19:10 IST. First result: seed-0 A
+  mul 3 pass@1 0.261, sort 8 0.207 (pilot step-0 eval on the same problems: 0.229 overall).
+- `colab/prerl_measure.ipynb` (account Memcode Gmail): the 24 measurements the pods' 3-minute cap skipped (C, D,
+  E05–E50, B′, F), `--micro_batch 2` (the first try ran out of memory on the 15 GB T4 at the pods' 4). Several hours.
+- The vivekgupta0… Gmail has no free Colab GPU left today. Results come back as one downloaded text file per batch
+  (`tools/colab_collect.py`), with the human's permission.
+
 ## Blocked
 
 - **Failed first attempt, pods 2-4 (2026-12-27, recorded as required):** `seed1` (`urf4vlglxruygg`), `seed2`

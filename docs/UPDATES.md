@@ -578,6 +578,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-27 14:55 IST** — Two free Colab T4 jobs started (human's suggestion): pre-RL pass@k for all 30 models (first: seed-0 A mul 3 0.261 / sort 8 0.207) and the 24 skipped measurements. RL sweep running on both Kaggle accounts since ≈ 13:55 IST.
 - **2026-12-27 13:20 IST** — Page expanded: decisions and doubts with their numbers (D1–D4, Q1–Q3); seed 1 and 2 figures; pre-RL measurement and pilot figures; Appendix with every number (generated from the committed logs by `analysis/all_numbers.py`).
 - **2026-12-27 12:55 IST** — GRPO pilot passed (14.8 s/step on a T4; ≈ 85 min per 300-step run). RL-LR pick rule pre-registered. **All 18 RL-LR sweep runs launched** on both Kaggle accounts (lanes of 4–5 runs per T4).
 - **2026-12-27 12:15 IST** — **Every Track N arm done on all three seeds**; all four pods finished and are gone (balance $3.08). Dose-response identical across seeds (5 / 10 / 25 / 50% of decay → 42 / 57 / 76 / 89% of B's gain). B sharper than A on every seed (trace +33–35%, λ_max +12–32%); C as flat as A. Weights of all 30 models public on Kaggle. Marker scan: `####` in 16% of FineMath docs, 0 in FineWeb-Edu. GRPO pilot still running.
