@@ -1,0 +1,110 @@
+{
+ "updated": "2026-12-27 22:35 IST",
+ "lanes": [
+  {
+   "lane": "cooldown-phase1-s4-wave2-a",
+   "where": "Kaggle gvivek008/cooldown-phase1-s4-wave2-a (pushed 21:50; on gvivek008 because vivekgupta008's slots were held)",
+   "jobs": [
+    "rl-n-s0-C-lr3e-5",
+    "rl-n-s2-C-lr3e-5",
+    "rl-n-s1-C-lr1e-5",
+    "rl-n-s0-D-lr3e-5",
+    "rl-n-s2-D-lr3e-5",
+    "rl-n-s1-D-lr1e-5",
+    "rl-n-s0-E50-lr3e-5",
+    "rl-n-s2-E50-lr3e-5",
+    "rl-n-s1-E50-lr1e-5",
+    "rl-n-s0-E05-lr3e-5",
+    "rl-n-s2-E05-lr3e-5",
+    "rl-n-s1-E05-lr1e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-c",
+   "where": "Kaggle vivek00889/cooldown-phase1-s4-wave2-c (pushed 22:35)",
+   "jobs": [
+    "rl-n-s0-Bp-lr3e-5",
+    "rl-n-s2-Bp-lr3e-5",
+    "rl-n-s1-Bp-lr1e-5",
+    "rl-n-s0-E25-lr3e-5",
+    "rl-n-s2-E25-lr3e-5",
+    "rl-n-s1-E25-lr1e-5",
+    "rl-n-s0-E10-lr3e-5",
+    "rl-n-s2-E10-lr3e-5",
+    "rl-n-s1-E10-lr1e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-b",
+   "where": "Kaggle gvivek008/cooldown-phase1-s4-wave2-b (pushed 21:38)",
+   "jobs": [
+    "rl-n-s1-C-lr3e-5",
+    "rl-n-s0-C-lr1e-5",
+    "rl-n-s2-C-lr1e-5",
+    "rl-n-s1-D-lr3e-5",
+    "rl-n-s0-D-lr1e-5",
+    "rl-n-s2-D-lr1e-5",
+    "rl-n-s1-E50-lr3e-5",
+    "rl-n-s0-E50-lr1e-5",
+    "rl-n-s2-E50-lr1e-5",
+    "rl-n-s1-E05-lr3e-5",
+    "rl-n-s0-E05-lr1e-5",
+    "rl-n-s2-E05-lr1e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-d",
+   "where": "not pushed yet (needs a free Kaggle slot)",
+   "jobs": [
+    "rl-n-s1-Bp-lr3e-5",
+    "rl-n-s0-Bp-lr1e-5",
+    "rl-n-s2-Bp-lr1e-5",
+    "rl-n-s1-E25-lr3e-5",
+    "rl-n-s0-E25-lr1e-5",
+    "rl-n-s2-E25-lr1e-5",
+    "rl-n-s1-E10-lr3e-5",
+    "rl-n-s0-E10-lr1e-5",
+    "rl-n-s2-E10-lr1e-5"
+   ]
+  },
+  {
+   "lane": "colab-nsut",
+   "where": "Colab lane nsut (colab/rl_lane_nsut.ipynb, running since 21:40)",
+   "jobs": [
+    "rl-n-s0-F-lr3e-5",
+    "rl-n-s0-F-lr1e-5"
+   ]
+  },
+  {
+   "lane": "colab-abhinav",
+   "where": "Colab lane Abhinav (colab/rl_lane_abhinav.ipynb, running since 21:42)",
+   "jobs": [
+    "rl-n-s1-F-lr3e-5",
+    "rl-n-s1-F-lr1e-5"
+   ]
+  },
+  {
+   "lane": "colab-memcode",
+   "where": "not started (memcodeoff has no Colab GPU today)",
+   "jobs": [
+    "rl-n-s2-F-lr3e-5",
+    "rl-n-s2-F-lr1e-5"
+   ]
+  },
+  {
+   "lane": "x1",
+   "where": "Kaggle vivek00889/cooldown-phase1-s4-x1 (pushed 22:33)",
+   "jobs": [
+    "rl-x1-n-s0-A-lr3e-5",
+    "rl-x1-n-s0-B-lr1e-5",
+    "rl-x1-n-s0-C-lr1e-5",
+    "rl-x1-n-s1-A-lr3e-5",
+    "rl-x1-n-s1-B-lr1e-5",
+    "rl-x1-n-s1-C-lr1e-5",
+    "rl-x1-n-s2-A-lr3e-5",
+    "rl-x1-n-s2-B-lr1e-5",
+    "rl-x1-n-s2-C-lr1e-5"
+   ]
+  }
+ ]
+}
