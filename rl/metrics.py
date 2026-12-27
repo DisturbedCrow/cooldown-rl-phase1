@@ -38,3 +38,33 @@ def completion_stats(completions, max_new_tokens, eos_id):
     return {"response_len": sum(len(c) for c in completions) / k,
             "max_len_frac": sum(hit_max_length(c, max_new_tokens, eos_id) for c in completions) / k,
             "repetition_rate": sum(has_repeated_ngram(c) for c in completions) / k}
+
+
+def mixed_group_frac(rewards):
+    """Fraction of prompts whose group rewards are not all equal: the prompts with a non-zero advantage under the
+    group-mean baseline (EXTENSIONS_PREREG.md addition 3). Equals 1 - zero_adv_group_frac of rl/grpo.py."""
+    if not rewards:
+        return None
+    return sum(len(set(row)) > 1 for row in rewards) / len(rewards)
+
+
+def correct_mixed_group_frac(rewards, correct=1.0):
+    """Fraction of prompts whose samples are neither all correct nor all incorrect (correctness only, so the 0.1
+    format reward does not count as a difference)."""
+    if not rewards:
+        return None
+    return sum(len({r == correct for r in row}) > 1 for row in rewards) / len(rewards)
+
+
+def text_after_marker(text, marker="####"):
+    """The completion text after the last answer marker ('' when there is none)."""
+    i = text.rfind(marker)
+    return "" if i < 0 else text[i + len(marker):]
+
+
+def repetition_after_marker(texts, encode, marker="####", n=4, times=3):
+    """Q2b: fraction of completions in which some token n-gram repeats >= ``times`` times in the text after the last
+    marker. ``encode(text) -> ids`` tokenizes that tail; completions without a marker count as not repeated."""
+    if not texts:
+        return None
+    return sum(has_repeated_ngram(encode(text_after_marker(t, marker)), n, times) for t in texts) / len(texts)

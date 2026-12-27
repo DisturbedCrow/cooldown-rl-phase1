@@ -461,3 +461,16 @@ class SmokeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PostHocMetricsTest(unittest.TestCase):
+    def test_mixed_groups_and_repetition_after_marker(self):
+        from rl import metrics as M
+        rewards = [[1.0] * 8, [0.0] * 8, [0.1, 0.0] + [0.0] * 6, [1.0, 0.0] + [0.1] * 6]
+        self.assertEqual(M.mixed_group_frac(rewards), 0.5, "groups 3 and 4 have unequal rewards")
+        self.assertEqual(M.correct_mixed_group_frac(rewards), 0.25, "only group 4 mixes correct and incorrect")
+        self.assertIsNone(M.mixed_group_frac([]))
+        enc = lambda s: s.split()  # noqa: E731
+        texts = ["a b c d a b c d a b c d\n#### 5", "#### 1 2 1 2 1 2 1 2 1 2 1 2", "no marker 1 2 1 2 1 2 1 2 1 2 1 2"]
+        self.assertEqual(M.repetition_after_marker(texts, enc), 1 / 3, "only the 2nd repeats after the marker")
+        self.assertEqual(M.text_after_marker("x Final answer: 3", "Final answer:"), " 3")

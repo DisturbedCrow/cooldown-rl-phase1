@@ -92,6 +92,7 @@ import time
 
 from rl import problems as P
 from rl.generation import make_generator, seed_of
+from rl import metrics as M
 from rl.metrics import completion_stats, pass_at_k
 from rl.policy import completion_logprobs, encode, hf_source, load_policy, max_positions, state_sha256
 from tasks import verify
@@ -120,7 +121,7 @@ NON_IDENTITY_KEYS = ("steps", "ckpt_every", "ckpt_minutes", "keep_checkpoints", 
                      "micro_batch", "gen_batch", "grad_ckpt", "vllm_gpu_memory_utilization", "vllm_enforce_eager",
                      "label")
 STEP_FIELDS = ["step", "lr", "loss", "reward_mean", "reward_std", "correct_frac", "format_frac",
-               "zero_adv_group_frac", "entropy", "kl", "kl_k1", "response_len", "max_len_frac", "repetition_rate",
+               "zero_adv_group_frac", "correct_mixed_group_frac", "repetition_after_marker", "entropy", "kl", "kl_k1", "response_len", "max_len_frac", "repetition_rate",
                "grad_norm", "update_norm", "clip_frac", "grad_scale", "skipped", "gen_tokens",
                "gen_s", "train_s", "sync_s", "step_s", "eval_s", "mem_alloc_gb", "mem_used_gb",
                "sync_err", "sync_err_ref", "eval_pass1_greedy", "eval_pass1", "eval_pass8"]
@@ -525,6 +526,9 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
                "correct_frac": sum(r == 1.0 for r in flat) / len(flat),
                "format_frac": sum(r > 0 for r in flat) / len(flat),
                "zero_adv_group_frac": sum(len(set(r)) == 1 for r in rewards) / len(rewards),
+               "correct_mixed_group_frac": M.correct_mixed_group_frac(rewards),
+               "repetition_after_marker": M.repetition_after_marker(
+                   [x for row in texts for x in row], lambda s: encode(tokenizer, s), marker),
                **completion_stats([c for row in completions for c in row], cfg["max_new_tokens"], eos_id),
                "gen_tokens": sum(len(c) for row in completions for c in row),
                "gen_s": t1 - t0, "train_s": t2 - t1, "sync_s": t3 - t2, "step_s": t3 - t0}
