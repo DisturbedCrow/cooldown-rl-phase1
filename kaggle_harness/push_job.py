@@ -53,7 +53,7 @@ def build(account_name, slug, source=None, benchmark=False, vllm=False, resume=F
     return folder, metadata["id"], item
 
 
-def build_job(account_name, slug, module, args=(), pip=(), sources=(), gpu=True):
+def build_job(account_name, slug, module, args=(), pip=(), sources=(), gpu=True, datasets=()):
     """Render job_run.py for one stage: pinned SHA, pinned deps, one module invocation."""
     item = account(account_name)
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).strip():
@@ -68,7 +68,7 @@ def build_job(account_name, slug, module, args=(), pip=(), sources=(), gpu=True)
         "id": f"{item['username']}/{slug}", "title": slug,
         "code_file": "run.py", "language": "python", "kernel_type": "script",
         "is_private": True, "enable_gpu": gpu, "enable_internet": True,
-        "dataset_sources": [], "kernel_sources": list(sources),
+        "dataset_sources": list(datasets), "kernel_sources": list(sources),
     }
     if gpu:
         metadata["machine_shape"] = "NvidiaTeslaT4"
@@ -103,10 +103,11 @@ def main():
     parser.add_argument("--pip", nargs="*", default=[], help="Pinned requirements to install in the kernel")
     parser.add_argument("--sources", nargs="*", default=[], help="Kernel ids whose outputs are inputs")
     parser.add_argument("--cpu", action="store_true", help="CPU kernel (no GPU quota)")
+    parser.add_argument("--datasets", nargs="*", default=[], help="Dataset ids attached as inputs (owner/slug)")
     args = parser.parse_args()
     if args.job:
         folder, kernel_id, item = build_job(args.account, args.slug, args.job, json.loads(args.job_args),
-                                            args.pip, args.sources, gpu=not args.cpu)
+                                            args.pip, args.sources, gpu=not args.cpu, datasets=args.datasets)
         print(kernel_id)
         if args.push:
             push(folder, item)
