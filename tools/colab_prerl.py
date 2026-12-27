@@ -98,17 +98,19 @@ def run(cmd, log):
     return code, time.time() - t
 
 
-def passk(model, extra):
+def passk(model, extra, task_config=TASK_CONFIG, tag=""):
     seed, arm, file = parse(model)
-    out = WORK / "passk" / f"n-s{seed}-{arm}"
+    out = WORK / f"passk{tag}" / f"n-s{seed}-{arm}"
     cmd = [sys.executable, "-m", "rl.calibrate", "--model", str(weights(seed, file)), "--backend", "vllm",
-           "--task-config", str(TASK_CONFIG), "--out", str(out), *extra]
-    code, secs = run(cmd, WORK / f"passk-n-s{seed}-{arm}.log")
+           "--task-config", str(task_config), "--out", str(out), *extra]
+    code, secs = run(cmd, WORK / f"passk{tag}-n-s{seed}-{arm}.log")
     payload = {"kind": "passk", "seed": seed, "arm": arm, "returncode": code, "seconds": secs, "cmd": cmd[1:],
-               "log_tail": (WORK / f"passk-n-s{seed}-{arm}.log").read_text()[-3000:]}
+               "task_config": str(Path(task_config).relative_to(ROOT)) if Path(task_config).is_relative_to(ROOT)
+               else str(task_config),
+               "log_tail": (WORK / f"passk{tag}-n-s{seed}-{arm}.log").read_text()[-3000:]}
     if code == 0:
         payload["calibration"] = json.loads((out / "calibration.json").read_text())
-    emit(f"passk-n-s{seed}-{arm}", payload)
+    emit(f"passk{tag}-n-s{seed}-{arm}", payload)
     return code
 
 
@@ -137,6 +139,8 @@ def main(argv=None):
                    help="measure: configs/stage3/measure_list.json in reverse, skipping a model whose measure.json "
                         "is already on GitHub master (results/stage3/measure-{pod,colab}/; pod M walks it forwards)")
     p.add_argument("--keep_weights", action="store_true")
+    p.add_argument("--task_config", help="passk: another frozen task config (e.g. configs/stage4/task_config_x1.json)")
+    p.add_argument("--tag", default="", help="passk: suffix of the result name, e.g. x1 -> @@RESULT passkx1-n-s0-B")
     argv = list(sys.argv[1:] if argv is None else argv)
     extra = argv[argv.index("--") + 1:] if "--" in argv else []  # after --: passed to the underlying tool
     args = p.parse_args(argv[:argv.index("--")] if "--" in argv else argv)
@@ -158,7 +162,10 @@ def main(argv=None):
                 print(f"@@SKIP {model} done: results/stage3/{where}/{name_of(model)}", flush=True)
                 continue
         t = time.time()
-        codes[model] = (passk if args.what == "passk" else measure)(model, extra)
+        if args.what == "passk":
+            codes[model] = passk(model, extra, ROOT / args.task_config if args.task_config else TASK_CONFIG, args.tag)
+        else:
+            codes[model] = measure(model, extra)
         print(f"@@DONE {model} rc={codes[model]} {time.time() - t:.0f}s", flush=True)
         if not args.keep_weights:
             for f in (WORK / "weights").glob("*.pt"):

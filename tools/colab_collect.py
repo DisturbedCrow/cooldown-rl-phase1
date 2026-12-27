@@ -22,8 +22,9 @@ def collect(text, results=ROOT / "results", account=None):
     for name, blob in LINE.findall(text):
         payload = json.loads(gzip.decompress(base64.b64decode(blob)))
         kind, rest = name.split("-", 1)
-        folder = results / "stage3" / ("passk-colab" if kind == "passk" else "measure-colab") / rest
-        main_name, main_key = ("calibration.json", "calibration") if kind == "passk" else ("measure.json", "measure")
+        sub = {"passk": "passk-colab", "measure": "measure-colab"}.get(kind) or f"{kind}-colab"  # e.g. passkx1-colab
+        folder = results / "stage3" / sub / rest
+        main_name, main_key = ("calibration.json", "calibration") if kind.startswith("passk") else ("measure.json", "measure")
         if (folder / "run.json").exists():
             skipped.append(name)
             continue
