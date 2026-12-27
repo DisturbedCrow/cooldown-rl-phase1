@@ -32,7 +32,7 @@ Stage 4 RL-LR sweep, wave 1: all 18 runs ({3e-6, 1e-5, 3e-5} × A, B × seeds 0-
 2026-12-27 12:50 IST. Pick rule pre-registered first: `configs/stage4/RL_LR_PREREG.md`. Each session runs one lane per
 T4, one run after another (≈ 85 min per run).
 
-- `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4): GPU 0 = A, GPU 1 = B; seed 0 at 1e-5 (resumes the pilot),
+- (both queued at 13:20 IST) `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4): GPU 0 = A, GPU 1 = B; seed 0 at 1e-5 (resumes the pilot),
   3e-6, 3e-5, then seed 1 at 1e-5, 3e-6. ≈ 7.5 h after it leaves the queue.
 - `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4): seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5. ≈ 6 h.
 

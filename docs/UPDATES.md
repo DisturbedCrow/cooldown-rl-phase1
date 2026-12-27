@@ -289,7 +289,7 @@ The pilot ([kernel](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4
   [configs/stage4/RL_LR_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage4/RL_LR_PREREG.md).
   For each of A and B, the best RL LR is the one with the highest mean over seeds of pass@1 (T = 1.0) at step 300,
   among LRs whose three seeds all finish. The other arms then run at both picks.
-- **Running now:** all 18 sweep runs ({3e-6, 1e-5, 3e-5} × A, B × seeds 0–2), split across
+- **Pushed 12:50 IST, waiting in the Kaggle GPU queue at 13:20 IST** (the pilot waited ≈ 65 min): all 18 sweep runs ({3e-6, 1e-5, 3e-5} × A, B × seeds 0–2), split across
   [sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) (gvivek008, 10 runs) and
   [sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) (vivekgupta008, 8 runs).
   `rl/pair_job.py` now runs a queue on each T4, never retrains a finished run, and keeps only the final weights of a
@@ -569,8 +569,8 @@ Each notebook page shows its code, the exact commit it cloned, its log, and its 
 | 2 | [s2-convert-s](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s2-convert-s) | vivekgupta008 | Track S: SmolLM2-135M pre-decay checkpoint conversion | Clean, optimizer state included |
 | 4 | [rl-smoke](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-rl-smoke) | vivekgupta008 | GRPO step time on a T4, HF vs vLLM backends | vLLM ≈ 58 s/step |
 | 4 | [s4-pilot-n-s0](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-pilot-n-s0) | vivekgupta008 | GRPO pilot, seed-0 A and B, LR 1e-5, 15 min (v1 failed at install; v2 ran) | 14.8 s/step, 0 skipped |
-| 4 | [s4-sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | gvivek008 | RL-LR sweep: seed 0 (3 LRs) + seed 1 (2 LRs), A and B | Running |
-| 4 | [s4-sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | vivekgupta008 | RL-LR sweep: seed 1 (3e-5) + seed 2 (3 LRs), A and B | Running |
+| 4 | [s4-sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | gvivek008 | RL-LR sweep: seed 0 (3 LRs) + seed 1 (2 LRs), A and B | Queued since 07:20 UTC (13:40 IST: still queued) |
+| 4 | [s4-sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | vivekgupta008 | RL-LR sweep: seed 1 (3e-5) + seed 2 (3 LRs), A and B | Queued since 07:20 UTC (13:40 IST: still queued) |
 
 **Model weights (public Kaggle datasets, every arm, ≈ 225 MB each):** [seed 0](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s0-weights) · [seed 1](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s1-weights) · [seed 2](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s2-weights): `n-s<k>-stable.pt` (A), `-B`, `-Bp`, `-C`, `-D`, `-E05`, `-E10`, `-E25`, `-E50`, `-F`.
 
