@@ -96,6 +96,24 @@
    "name": "n-s2-E25",
    "returncode": 0,
    "seconds": 671.1
+  },
+  {
+   "step": "list",
+   "name": "n-s0-E10",
+   "returncode": 0,
+   "seconds": 676.0
+  },
+  {
+   "step": "list",
+   "name": "n-s1-E10",
+   "returncode": 0,
+   "seconds": 671.2
+  },
+  {
+   "step": "list",
+   "name": "n-s2-E10",
+   "returncode": 0,
+   "seconds": 670.8
   }
  ]
 }
