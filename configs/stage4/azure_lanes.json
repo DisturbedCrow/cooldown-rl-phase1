@@ -1,0 +1,144 @@
+{
+ "written": "2026-12-28 00:00 IST",
+ "why": "human: run the queued runs on Azure; Azure Spot T4 quota = 4 GPUs (southeastasia's 24 vCPUs are held by another session's probe-a100 VM)",
+ "probe": "10-step GRPO on crl-t4-01: 11.64 s/step (gen 6.05, train 5.58), driver 580.196.07, torch 2.14.0+cu130, vllm 0.35.0",
+ "lanes": [
+  {
+   "vm": "crl-t4-01",
+   "ip": "20.97.126.159",
+   "region": "southcentralus",
+   "jobs": [
+    {
+     "name": "rl-n-s0-F-lr1e-5",
+     "init": "n-s0-F.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-E50-lr3e-5",
+     "init": "n-s2-E50.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s1-E05-lr3e-5",
+     "init": "n-s1-E05.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-kl-n-s0-B-lr1e-5",
+     "init": "n-s0-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    },
+    {
+     "name": "rl-kl-n-s2-B-lr1e-5",
+     "init": "n-s2-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-02",
+   "ip": "20.225.81.203",
+   "region": "southcentralus",
+   "jobs": [
+    {
+     "name": "rl-n-s2-F-lr3e-5",
+     "init": "n-s2-F.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E05-lr1e-5",
+     "init": "n-s0-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-E05-lr1e-5",
+     "init": "n-s2-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-kl-n-s1-A-lr3e-5",
+     "init": "n-s1-stable.pt",
+     "lr": 3e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-03",
+   "ip": "20.219.134.192",
+   "region": "centralindia",
+   "jobs": [
+    {
+     "name": "rl-n-s2-F-lr1e-5",
+     "init": "n-s2-F.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E05-lr3e-5",
+     "init": "n-s0-E05.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-E05-lr3e-5",
+     "init": "n-s2-E05.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-kl-n-s1-B-lr1e-5",
+     "init": "n-s1-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-04",
+   "ip": "104.211.92.92",
+   "region": "centralindia",
+   "jobs": [
+    {
+     "name": "rl-n-s2-E50-lr1e-5",
+     "init": "n-s2-E50.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E05-lr1e-5",
+     "init": "n-s1-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-kl-n-s0-A-lr3e-5",
+     "init": "n-s0-stable.pt",
+     "lr": 3e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    },
+    {
+     "name": "rl-kl-n-s2-A-lr3e-5",
+     "init": "n-s2-stable.pt",
+     "lr": 3e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  }
+ ]
+}
