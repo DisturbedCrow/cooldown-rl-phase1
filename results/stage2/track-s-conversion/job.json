@@ -1,0 +1,15 @@
+{
+  "kernel_id": "vivekgupta008/cooldown-phase1-s2-convert-s",
+  "code_sha": "b0bfef465658b2faa73f189549fe017626215340",
+  "module": "tracks_s.convert_job",
+  "args": [],
+  "pip": [
+    "transformers==4.57.6"
+  ],
+  "nvidia_smi": null,
+  "inputs": [
+    "/kaggle/input/notebooks/gvivek008"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 7384.554555267
+}

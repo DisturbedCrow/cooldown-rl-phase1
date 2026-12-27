@@ -1,0 +1,177 @@
+{
+  "nanotron": "/kaggle/temp/hub/nanotron/135M/pre-decay",
+  "step": 1600000,
+  "tokens": 1677721600000,
+  "metadata": {
+    "custom_metas": null,
+    "dp": 64,
+    "metas": {
+      "consumed_train_samples": 819200000,
+      "data_stages": [
+        {
+          "consumed_train_samples": 819200000,
+          "name": "stable",
+          "start_training_step": 1
+        }
+      ],
+      "last_stage_idx": 0,
+      "last_train_step": 1600000
+    },
+    "tp": 1,
+    "version": "1.4"
+  },
+  "model_config": {
+    "bos_token_id": 0,
+    "eos_token_id": 0,
+    "hidden_act": "silu",
+    "hidden_size": 576,
+    "initializer_range": 0.041666666666666664,
+    "intermediate_size": 1536,
+    "is_llama_config": true,
+    "max_position_embeddings": 2048,
+    "num_attention_heads": 9,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 3,
+    "pad_token_id": null,
+    "pretraining_tp": 1,
+    "rms_norm_eps": 1e-05,
+    "rope_scaling": null,
+    "rope_theta": 10000.0,
+    "rope_interleaved": false,
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 49152
+  },
+  "lr": {
+    "scheduler_file": [
+      0.003
+    ],
+    "config_yaml": 0.003,
+    "scheduler_last_epoch": 1600000,
+    "peak_lr": 0.003,
+    "peak_lr_source": "lr_scheduler/lr_scheduler.pt _last_lr"
+  },
+  "optimizer": {
+    "requested": "auto",
+    "used": "carry",
+    "clean": true,
+    "problems": [],
+    "stats": {
+      "param_groups": 182,
+      "group_hyperparameters": {
+        "weight_decay": 0.01,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "amsgrad": false,
+        "foreach": null,
+        "maximize": false,
+        "capturable": false,
+        "differentiable": false,
+        "fused": true
+      },
+      "adam_step": [
+        1600000.0
+      ],
+      "master_bf16_match_min_fraction": 1.0,
+      "master_vs_bf16_max_abs_diff": 0.028110504150390625
+    }
+  },
+  "weights_source": "fp32 master weights (optimizer gradient_accumulator)",
+  "shape": "smollm2_135m",
+  "config": {
+    "shape": "smollm2_135m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 0,
+    "micro_batch": 16,
+    "accum": 16,
+    "peak_lr": 0.003,
+    "warmup_tokens": 52428800,
+    "total_tokens": 52428800,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "data_dir": null,
+    "eval_dirs": null,
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "49e67d573f505cadd476a50585657296e4e7ee792d9108a72660078f4f4cbd56"
+  },
+  "fused_in_opt_groups": true,
+  "rms_norm_eps": {
+    "checkpoint": 1e-05,
+    "build_model": 1e-05,
+    "match": true
+  },
+  "rope_theta": {
+    "checkpoint": 10000.0,
+    "build_model": 10000.0,
+    "match": true
+  },
+  "outputs": {
+    "hf": "/kaggle/working/track_s/hf",
+    "ckpt": "/kaggle/working/track_s/ckpt/ckpt.pt"
+  },
+  "layout": [
+    [
+      "model.token_position_embeddings.pp_block.token_embedding.weight",
+      [
+        "model.embed_tokens.weight"
+      ]
+    ],
+    [
+      "model.decoder.0.pp_block.input_layernorm.weight",
+      [
+        "model.layers.0.input_layernorm.weight"
+      ]
+    ],
+    [
+      "model.decoder.0.pp_block.attn.qkv_proj.weight",
+      [
+        "model.layers.0.self_attn.q_proj.weight",
+        "model.layers.0.self_attn.k_proj.weight",
+        "model.layers.0.self_attn.v_proj.weight"
+      ]
+    ],
+    [
+      "model.decoder.0.pp_block.attn.o_proj.weight",
+      [
+        "model.layers.0.self_attn.o_proj.weight"
+      ]
+    ],
+    [
+      "model.decoder.0.pp_block.post_attention_layernorm.weight",
+      [
+        "model.layers.0.post_attention_layernorm.weight"
+      ]
+    ],
+    [
+      "model.decoder.0.pp_block.mlp.gate_up_proj.weight",
+      [
+        "model.layers.0.mlp.gate_proj.weight",
+        "model.layers.0.mlp.up_proj.weight"
+      ]
+    ],
+    [
+      "model.decoder.0.pp_block.mlp.down_proj.weight",
+      [
+        "model.layers.0.mlp.down_proj.weight"
+      ]
+    ],
+    [
+      "model.decoder.1.pp_block.input_layernorm.weight",
+      [
+        "model.layers.1.input_layernorm.weight"
+      ]
+    ]
+  ]
+}
