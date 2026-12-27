@@ -1,0 +1,21 @@
+{
+ "kind": "passk",
+ "seed": 1,
+ "arm": "C",
+ "returncode": 0,
+ "seconds": 527.7793545722961,
+ "cmd": [
+  "-m",
+  "rl.calibrate",
+  "--model",
+  "/content/prerl/weights/n-s1-C.pt",
+  "--backend",
+  "vllm",
+  "--task-config",
+  "/content/code/configs/stage4/task_config_track_n.json",
+  "--out",
+  "/content/prerl/passk/n-s1-C"
+ ],
+ "log_tail": "9].self_attn.attn\n(MainProcess pid=1377) INFO 12-27 13:11:12 [utils.py:415]   linear    |    42 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-9].self_attn.{o_proj,qkv_proj}, model.layers.[0-9].mlp.{down_proj,gate_up_proj}, lm_head\n(MainProcess pid=1377) INFO 12-27 13:11:12 [model_runner.py:461] Model loading took 0.15 GiB memory and 1.963435 seconds\n(MainProcess pid=1377) WARNING 12-27 13:11:12 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.\n(MainProcess pid=1377) INFO 12-27 13:11:12 [utils.py:428] Using LBNHC KV cache layout.\n(MainProcess pid=1377) INFO 12-27 13:11:25 [gpu_worker.py:866] Available KV cache memory: 4.01 GiB\n(MainProcess pid=1377) INFO 12-27 13:11:42 [gpu_worker.py:1237] Free memory on device (14.1/14.56 GiB) on startup. Desired GPU memory utilization is (0.3, 4.37 GiB). Actual usage is 0.24 GiB for consumed memory (weights + non-torch), 0.12 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4147435623` (3.86 GiB) to fit into requested memory, or `--kv-cache-memory=14595453440` (13.59 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.01 GiB.\n(MainProcess pid=1377) INFO 12-27 13:11:43 [extensible_kv_cache.py:710] Memory after warmup: 13.64 GiB free, 0.21 GiB committed to the KV cache, 0.13 GiB kept for transient activations (0.12 GiB allocated at peak, 0.13 GiB of torch reservation growth); 2611 KV cache blocks (3.98 GiB) fit within the requested 4.37 GiB. Torch may reserve up to 9.93 GiB.\n(MainProcess pid=1377) INFO 12-27 13:11:43 [kv_cache_utils.py:1218] GPU KV cache size: 167,104 tokens, Maximum concurrency for 1,024 tokens per request: 163.19x\n(MainProcess pid=1377) INFO 12-27 13:11:43 [extensible_kv_cache.py:546] Extended KV cache to 2611 blocks (3.98 GiB).\n(MainProcess pid=1377) INFO 12-27 13:11:43 [core.py:452] init engine (profile, create kv cache, warmup model) took 30.78 s\n(MainProcess pid=1377) INFO 12-27 13:11:43 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\n{\"kind\": \"mul\", \"size\": 3, \"problems\": 256, \"samples\": 64, \"pass1\": 0.30084228515625, \"pass2\": 0.4512803819444445, \"pass4\": 0.6069602573417158, \"pass8\": 0.7380890125591496, \"pass16\": 0.8309357701923538, \"pass32\": 0.8920842415221368, \"pass64\": 0.93359375, \"pass1_greedy\": 0.5078125, \"response_len\": 65.27178955078125, \"max_len_frac\": 0.00958251953125, \"repetition_rate\": 0.9169921875}\n{\"kind\": \"sort\", \"size\": 8, \"problems\": 256, \"samples\": 64, \"pass1\": 0.40655517578125, \"pass2\": 0.5595625620039683, \"pass4\": 0.6831829265761533, \"pass8\": 0.7752324999744917, \"pass16\": 0.8434613343883306, \"pass32\": 0.8919152147957272, \"pass64\": 0.9296875, \"pass1_greedy\": 0.5703125, \"response_len\": 177.8056640625, \"max_len_frac\": 0.0174560546875, \"repetition_rate\": 0.995849609375}\n",
+ "colab_account": "nsut"
+}
