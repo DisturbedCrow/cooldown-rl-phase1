@@ -84,6 +84,18 @@
    "name": "n-s0-E25",
    "returncode": 0,
    "seconds": 671.2
+  },
+  {
+   "step": "list",
+   "name": "n-s1-E25",
+   "returncode": 0,
+   "seconds": 670.6
+  },
+  {
+   "step": "list",
+   "name": "n-s2-E25",
+   "returncode": 0,
+   "seconds": 671.1
   }
  ]
 }
