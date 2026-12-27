@@ -12,11 +12,10 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 | RL wave 2, Colab lanes | Colab T4: nsut.ac.in, Abhinav (`colab/rl_lane_*.ipynb`, `0b8ec87`) | F × seeds 0, 1 × both picks = 4 runs | running since ≈ 21:40 | ≈ 00:45 |
 | RL wave 2, session 2 | Kaggle vivekgupta008 (`wave2-c`, `wave2-d` jobs) | B′, E25, E10 × 3 seeds × both picks = 18 runs + seed-2 F (2) | after session 1 / the X1 copies free slots | Dec 28 |
 | X1 cell check | Colab (Abhinav) | seed-0 A, B on mul 5 + sort 10 | **done**: B pass@1 0.255 / 0.573 (≤ 0.70: X1 proceeds); A 0.015 / 0.057. Kaggle copies still queued (duplicates; cross-check if they run) | done |
-| Pod M (measurements) | Runpod RTX 4090 `cz2iqhl9mshw3k`, started 16:40 IST | `train/measure_pod.py`: recheck s1 C → 23 missing models (list order) → interpolation → density (both conditions; wide σ) | pod checks 3/3 PASS; recheck s1 C done (**consistency ALL AGREE**), s0 D done; **11.2 min per model** | ≈ 22:30 IST (hard stop 7.5 h) |
+| Pod M (measurements) | Runpod `cz2iqhl9mshw3k` | | **done** 21:45: 49/49 steps, self-terminated (console checked) | done |
 | Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4) | **done** 17:10: rc 0, leak check 0, 10/12 shards byte-identical, marker scan clean (`analysis/STAGE1.md`) | done |
 | Pod S (Track S), attempt 2 | Runpod RTX 4090 `p6s4r6cbbkibu6`, started 19:52 IST (attempt 1 failed, see Blocked) | re-warm → s-B, s-C → s-D → export → measure → calibrate A_S (`134fe18`) | pre-flight 7/7 PASS; step-0 checkpoint re-stamped; re-warm training at 78,777 tok/s | ≈ 00:30 IST |
 | Pre-RL pass@k | Colab | 30 models | **done** 21:10 (`results/stage3/passk-colab/`) | done |
-| Missing measurements | Colab measured C (seeds 0, 1, 2), pod M the other 21 + recheck + interp + density | | Colab done; pod M 47/49 steps | ≈ 21:50 |
 
 ## Done since last update
 
@@ -88,13 +87,13 @@ queue, or quota short of the wave), with the probed 4090 step time and the per-r
 
 ## Spend
 
-Runpod balance **$13.08** at 16:35 IST before pod M (no pods; a $0.008/h residual storage charge). Phase 1 cap $50;
+Runpod balance **$6.64** at 21:45 IST (pod S running; $13.08 at 16:35 before pod M) (no pods; a $0.008/h residual storage charge). Phase 1 cap $50;
 billed so far ≈ $17.
 
 | Pod | What | Estimate | Running total | Billed |
 | --- | --- | ---: | ---: | ---: |
-| M | 23 missing models + recheck + interpolation + density (`runpod/PREFLIGHT_M.md`) | ≈ $5.80 (guard 7.5 h ≈ $6.70) | $5.80 | running since 16:40 |
-| S | Track S: re-warm → B_S, C_S → D_S → val → export → measure → calibrate A_S | ≈ $3.50 | $9.30 | — |
+| M | 21 models (3 by Colab) + recheck + interpolation + density (`runpod/PREFLIGHT_M.md`) | ≈ $5.80 | $5.80 | **≈ $4.54** (5.1 h; done 21:45) |
+| S | Track S: re-warm → B_S, C_S → D_S → val → export → measure → calibrate A_S | ≈ $4.60 (was $3.50; 85k tok/s) | $10.40 | attempt 1 ≈ $0.35 (failed); attempt 2 running since 19:52 |
 | Reserve | re-runs, or one RL overflow run after a timing probe (§2.4) | ≈ $3.78 | $13.08 | — |
 
 Rule: before each pod, balance − estimate ≥ $1.00 (pod M: $13.08 − $5.80 = $7.28, OK).

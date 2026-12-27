@@ -31,13 +31,12 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | RL-LR sweep | both Kaggle accounts | 18 runs | **Done** (part a 21:20, part b 19:45): 18/18 counted. Picks A 3e-5, B 1e-5 (section below) | done |
 | **RL wave 2, session 1** | Kaggle gvivek008: [wave2-a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-wave2-a), [wave2-b](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-wave2-b) (2 × T4 each) | C, D, E50, E05 × seeds 0–2 × both picks (24 runs) | Pushed 21:38–21:50. **Queued**: Kaggle's T4 queue is backed up (X1 copies queued since 19:55) | ≈ 9 h after they start |
 | **RL wave 2, Colab lanes** | Colab T4s: nsut.ac.in account, Abhinav's account | F × seeds 0, 1 × both picks (4 runs; seed-2 F waits for a free lane) | Both lanes running since ≈ 21:40 | ≈ 00:45 IST |
-| **Pod M** (Runpod RTX 4090, $0.89/h) | `cz2iqhl9mshw3k`, started 16:40 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_M.md) | Consistency recheck of seed-1 C → the 23 missing measurements → interpolation A→B, C→B per seed → density with both conditions, plus wider σ | Pod checks 3/3 PASS. **Consistency check: all five quantities agree** with Colab (table below). Seed-0 D done. 11.2 min per model | ≈ 22:30 IST (hard stop 7.5 h) |
+| **Pod M** (Runpod RTX 4090) | `cz2iqhl9mshw3k`, 16:40–21:45 IST | consistency recheck, 21 missing models, interpolation, density | **Done**: 49/49 steps (46 run, 3 done by Colab), self-terminated, ≈ $4.54 (5.1 h) | done |
 | Track S data rebuild | [Kaggle CPU gvivek008](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final) | Track S data with the answer marker `Final answer:` (D4) | **Done** 17:10 IST, 20 min, return code 0 (below) | done |
 | **Pod S**, attempt 2 (Runpod RTX 4090, $0.89/h) | `p6s4r6cbbkibu6`, started 19:52 IST | Track S: re-warm (52M tokens) → B_S, C_S (0.5B each) → D_S → export → measurements → calibration of A_S | Pre-flight 7/7 PASS. Re-warm training at 78,777 tok/s (loss 2.40 at step 20) | ≈ 00:30 IST |
 | Pre-RL pass@k | Colab | all 30 models | **Done** 21:10 IST | done |
-| Missing measurements | Colab (C on seeds 0, 1, 2) + pod M (the other 21) | | Colab part done; pod M doing interpolation and density now | — |
 
-Runpod balance: **$13.08** before pod M; **$11.49** at 18:27 IST before pod S.
+Runpod balance: **$13.08** before pod M; **$11.49** at 18:27; **$10.06** at 19:50 (pod S attempt 2); **$6.64** at 21:45 with pod S still running (≈ $2.40 left to go, ≈ $4.20 expected at the end).
 
 **What went wrong:**
 - **Pod S attempt 1 failed at 18:39 IST (cost ≈ $0.35).**

@@ -1,4 +1,4 @@
-*Last updated: 2026-12-27 20:00 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 21:45 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -22,20 +22,19 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-27 20:00 IST)
+## Running right now (2026-12-27 21:45 IST)
 
-| Job | Where | What it runs | Progress at 20:00 IST | Expected finish (estimate) |
+| Job | Where | What it runs | Progress at 21:45 IST | Expected finish (estimate) |
 | --- | --- | --- | --- | --- |
-| RL-LR sweep, part a | [Kaggle gvivek008, 2× T4](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | 10 GRPO runs in two lanes (GPU0 = A, GPU1 = B): seed 0 at LR 1e-5 → 3e-6 → 3e-5, then seed 1 at 1e-5 → 3e-6 | 2 runs finished (seed-0 A and B at 1e-5, 300 steps, return code 0, 77 min each); seed-0 A and B at 3e-6 running since ≈ 15:18 IST | ≈ 21:15 IST |
-| RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | **Done** at 19:45 IST: all 8 runs reached step 300 with 0 skipped steps (kernel return code 0, 5.8 h). The pick waits for part a | done |
-| X1 cell check | [Kaggle](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-x1-verify-s0-b) T4s (the idle account) | pass@k of seed-0 A and B on mul 5 + sort 10 (256 problems × 64 samples per cell) | pushed 19:55 IST | ≈ 20:30 IST |
-| **Pod M** (Runpod RTX 4090, $0.89/h) | `cz2iqhl9mshw3k`, started 16:40 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_M.md) | Consistency recheck of seed-1 C → the 23 missing measurements → interpolation A→B, C→B per seed → density with both conditions, plus wider σ | Pod checks 3/3 PASS. **Consistency check: all five quantities agree** with Colab (table below). Seed-0 D done. 11.2 min per model | ≈ 22:30 IST (hard stop 7.5 h) |
+| RL-LR sweep | both Kaggle accounts | 18 runs | **Done** (part a 21:20, part b 19:45): 18/18 counted. Picks A 3e-5, B 1e-5 (section below) | done |
+| **RL wave 2, session 1** | Kaggle gvivek008: [wave2-a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-wave2-a), [wave2-b](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-wave2-b) (2 × T4 each) | C, D, E50, E05 × seeds 0–2 × both picks (24 runs) | Pushed 21:38–21:50. **Queued**: Kaggle's T4 queue is backed up (X1 copies queued since 19:55) | ≈ 9 h after they start |
+| **RL wave 2, Colab lanes** | Colab T4s: nsut.ac.in account, Abhinav's account | F × seeds 0, 1 × both picks (4 runs; seed-2 F waits for a free lane) | Both lanes running since ≈ 21:40 | ≈ 00:45 IST |
+| **Pod M** (Runpod RTX 4090) | `cz2iqhl9mshw3k`, 16:40–21:45 IST | consistency recheck, 21 missing models, interpolation, density | **Done**: 49/49 steps (46 run, 3 done by Colab), self-terminated, ≈ $4.54 (5.1 h) | done |
 | Track S data rebuild | [Kaggle CPU gvivek008](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final) | Track S data with the answer marker `Final answer:` (D4) | **Done** 17:10 IST, 20 min, return code 0 (below) | done |
 | **Pod S**, attempt 2 (Runpod RTX 4090, $0.89/h) | `p6s4r6cbbkibu6`, started 19:52 IST | Track S: re-warm (52M tokens) → B_S, C_S (0.5B each) → D_S → export → measurements → calibration of A_S | Pre-flight 7/7 PASS. Re-warm training at 78,777 tok/s (loss 2.40 at step 20) | ≈ 00:30 IST |
-| Pre-RL pass@k | Colab T4 (nsut.ac.in Google account; account 2 hit its GPU limit) | the 18 models not yet collected, same code as the first 12 | restarted 18:35 IST | ≈ 21:00 IST |
-| Missing measurements | Colab T4 (Google account 3) | The same list as pod M **in reverse**, skipping any model already done | seed-1 C and seed-0 C done (76 min each). Restarted at 18:30 after the browser closed; now measuring seed-2 C | stops when it meets pod M |
+| Pre-RL pass@k | Colab | all 30 models | **Done** 21:10 IST | done |
 
-Runpod balance: **$13.08** before pod M; **$11.49** at 18:27 IST before pod S.
+Runpod balance: **$13.08** before pod M; **$11.49** at 18:27; **$10.06** at 19:50 (pod S attempt 2); **$6.64** at 21:45 with pod S still running (≈ $2.40 left to go, ≈ $4.20 expected at the end).
 
 **What went wrong:**
 - **Pod S attempt 1 failed at 18:39 IST (cost ≈ $0.35).**
@@ -414,6 +413,126 @@ Two problems, both recorded:
   about 12. A and B are measured on every seed, C's trace on two; the other seven arms need ≈ 5 GPU-hours. All the
   weights are now on public Kaggle datasets, so the free T4s can do it.
 
+### Pre-RL measurements of all 30 models (pod M + Colab, 2026-12-27 21:45 IST)
+
+**Sources** ([`results/stage3/measures_all.json`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/measures_all.json), `analysis/measures_table.py`):
+- **Launch pods:** A, B, and C's trace.
+- **Colab:** C's λ_max and entropy (micro-batch 2).
+- **Pod M:** the other 21 models, at micro-batch 4.
+
+**Consistency check: all five quantities agree** between Colab and pod M on seed-1 C (`measure_consistency.json`).
+
+Values are listed as seed 0 / seed 1 / seed 2.
+
+| arm | Hessian trace | λ_max | task-token entropy |
+| --- | --- | --- | --- |
+| A | 1018 / 997 / 980 | 8.20 / 7.34 / 6.85 | 0.0201 / 0.0223 / 0.0251 |
+| C | 1011 / 998 / 974 | 8.03 / 8.07 / 6.94 | 0.0126 / 0.0158 / 0.0169 |
+| E05 | 1035 / 1030 / 993 | 7.90 / 8.21 / 6.64 | 0.0090 / 0.0086 / 0.0103 |
+| E10 | 1056 / 1053 / 1016 | 7.97 / 8.43 / 6.71 | 0.0070 / 0.0067 / 0.0096 |
+| E25 | 1118 / 1113 / 1070 | 8.12 / 8.69 / 6.90 | 0.0061 / 0.0056 / 0.0076 |
+| E50 | 1205 / 1199 / 1151 | 8.53 / 9.10 / 7.21 | 0.0056 / 0.0052 / 0.0079 |
+| D | 893 / 885 / 865 | 7.70 / 7.45 / 6.59 | 0.0059 / 0.0053 / 0.0078 |
+| F | 1362 / 1361 / 1314 | 9.22 / 9.73 / 8.23 | 0.0057 / 0.0053 / 0.0078 |
+| B′ | 1395 / 1382 / 1336 | 9.48 / 9.87 / 8.33 | 0.0053 / 0.0049 / 0.0076 |
+| B | 1356 / 1345 / 1300 | 9.19 / 9.72 / 7.93 | 0.0052 / 0.0050 / 0.0076 |
+
+![All 30 models](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_measures_all.png)
+
+- **Trace rises with cooldown length on every seed:** E05 < E10 < E25 < E50 < B. F and B′ are as sharp as B.
+- **The merge D has the lowest trace of all 10 arms on every seed:** 893 / 885 / 865, against A's 1018 / 997 / 980. C is as flat as A.
+- **Entropy:** every decayed arm, and D, sits at ≈ 0.005–0.010, against A's 0.020–0.025 and C's 0.013–0.017.
+
+#### Solution density (D1 amendment)
+
+At the pre-registered σ ∈ {1e-3, 3e-3, 1e-2}, density is **1.0 for every model, every σ and both conditions**. Task pass@1 never dropped below 90% of the clean value, so the pre-registered density carries no ranking information. As the amendment states in advance, H3 then uses trace, λ_max and entropy only.
+
+At the wider σ (10 draws; **exploratory**; all three wider σ reported), shown as loss / task / both, each per seed:
+
+| arm | σ 0.03 loss | task | both | σ 0.1 loss | task | both |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 1.0 / 1.0 / 1.0 | 0.9 / 0.9 / 0.6 | 0.9 / 0.9 / 0.6 | 0.6 / 0.7 / 0.8 | 0.0 / 0.1 / 0.1 | 0.0 / 0.0 / 0.1 |
+| C | 1.0 / 1.0 / 1.0 | 1.0 / 0.9 / 0.9 | 1.0 / 0.9 / 0.9 | 0.6 / 0.7 / 0.8 | 0.3 / 0.2 / 0.0 | 0.2 / 0.2 / 0.0 |
+| D | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 0.9 / 0.8 / 0.9 | 0.9 / 0.9 / 0.9 | 0.8 / 0.7 / 0.8 |
+| B | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 0.4 / 0.4 / 0.4 | 0.1 / 0.4 / 0.2 | 0.1 / 0.2 / 0.0 |
+
+At σ = 0.3, every model reads 0.0.
+
+**At σ = 0.1:**
+- **Loss condition alone:** A and C are more robust (0.6–0.8 of draws keep the loss) than B (0.4), consistent with B being sharper.
+- **Task condition:** A is the most fragile (0.0–0.1). Its task accuracy is lower to begin with, and a 10% relative drop is easier to hit.
+- **The merge D is the most robust on both** (0.7–0.9).
+
+#### Interpolation (Q3, pod M)
+
+Per seed, 11 points between the models, on the 8 × 16 × 1024 val_mix tokens:
+- **No barrier on any path.** Every A→B and C→B path lies on or below its straight chord (barrier 0.0000 on all 6).
+- **Minimum near α = 0.9.** The lowest loss sits about 0.002 nats below B itself (seed 0: 3.1794 for A→B and 3.1790 for C→B, against B's 3.1812).
+- **Distances:** B is 31.0% of ‖θ_A‖ away from A, and 30.7% of ‖θ_C‖ away from C.
+
+![Interpolation](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_interp.png)
+
+### Stage 4 wave 1 done: the RL learning-rate sweep and the pre-registered pick (2026-12-27 21:30 IST)
+
+All 18 runs ({3e-6, 1e-5, 3e-5} × A, B × seeds 0–2) reached step 300 with 0 skipped steps, so all count. Full table, every run, and the analysis: [analysis/STAGE4.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/STAGE4.md).
+
+| arm | RL LR | seeds counted | eligible | mean pass@1 at step 300 | std over seeds | |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 3e-06 | [0, 1, 2] | yes | 0.6332 | 0.0288 |  |
+| A | 1e-05 | [0, 1, 2] | yes | 0.7284 | 0.0289 |  |
+| A | 3e-05 | [0, 1, 2] | yes | 0.7760 | 0.0302 | **pick** |
+| B | 3e-06 | [0, 1, 2] | yes | 0.8155 | 0.0239 |  |
+| B | 1e-05 | [0, 1, 2] | yes | 0.8433 | 0.0144 | **pick** |
+| B | 3e-05 | [0, 1, 2] | yes | 0.8418 | 0.0216 |  |
+
+**Picks: A → 3e-5, B → 1e-5.**
+- **A's pick is the top of the grid**, so A's best RL LR may be higher.
+- **B's 1e-5 vs 3e-5 is a 0.0015 near-tie.** The rule has no tie-break.
+- **The picks differ**, so wave 2 runs the other 8 arms at both LRs: 48 runs.
+
+**A vs B at their picks, paired by seed:**
+
+| seed | A: pass@1 0 → 300 (Δ) | B: pass@1 0 → 300 (Δ) | ΔB − ΔA | pass@1(300) B − A | hn A / B |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0.229 → 0.786 (+0.558) | 0.712 → 0.849 (+0.137) | -0.420 | +0.063 | 0.723 / 0.477 |
+| 1 | 0.216 → 0.800 (+0.584) | 0.765 → 0.854 (+0.089) | -0.495 | +0.054 | 0.745 / 0.379 |
+| 2 | 0.192 → 0.742 (+0.550) | 0.696 → 0.827 (+0.131) | -0.418 | +0.085 | 0.680 / 0.431 |
+| mean ± std | | | -0.444 ± 0.044 | +0.067 ± 0.016 | |
+
+![A vs B paired by seed](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage4_ab_paired.png)
+
+![Sweep curves, arm A](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage4_sweep_A.png)
+
+![Sweep curves, arm B](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage4_sweep_B.png)
+
+![Mixed-group fraction](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage4_mixed_groups.png)
+
+**What the pre-registered rules license:** only the picks. H2 needs wave 2. No hypothesis is read from this sweep.
+
+#### Exploratory (not a test of any hypothesis)
+
+- **B starts high:** at step 0, B's pass@1 is 0.70–0.77 and A's 0.19–0.23.
+  - At the picks, B's Δ is 0.42–0.50 smaller than A's on every seed.
+  - B still ends higher on every seed: pass@1(300) B − A is +0.063 / +0.054 / +0.085 (seeds 0 / 1 / 2).
+  - Headroom-normalised, A gains 0.68–0.75 of its headroom and B 0.38–0.48.
+  - Headroom does not account for all of the gap, but this is one task config on which B starts near the ceiling. X1 (mul 5 + sort 10, cells chosen for B's headroom) is the pre-registered check.
+- **The mixed-group fraction does not show the pattern the ceiling explanation predicted** ("B's much lower from step 0").
+  - At step 1, B's is **higher**: 0.64 / 0.64 / 0.72, against A's 0.55 / 0.56 / 0.48 (seeds 0 / 1 / 2).
+  - Over steps 1–10, B's is lower: 0.53–0.59, against A's 0.66–0.70.
+  - Averaged over the whole run, it is 0.43–0.48 for B at 1e-5 and 0.49–0.51 for A at 3e-5.
+  - Caveat: this definition counts the 0.1 format reward as a difference. The correctness-only fraction is logged from wave 2 on.
+- **KL** at step 300 is 0.001–0.004 for B and 0.01–0.13 for A.
+- **Step time:** 14.4–15.5 s per step on a T4 (vLLM), ≈ 90 min per 300-step run including 13 evals.
+
+**X1 cell check** (seed 0, Colab, 256 problems × 64 samples per cell):
+
+| | mul 5 pass@1 | pass@8 | pass@64 | sort 10 pass@1 | pass@8 | pass@64 |
+| --- | --- | --- | --- | --- | --- | --- |
+| B | 0.255 | 0.730 | 0.949 | 0.573 | 0.913 | 0.980 |
+| A | 0.015 | 0.088 | 0.316 | 0.057 | 0.276 | 0.605 |
+
+B's pass@1 is ≤ 0.70 on both cells, so X1 proceeds as pre-registered. A has little signal on mul 5, as the pre-registration warned.
+
 ### Stage 4 pilot passed; the RL learning-rate sweep is running (2026-12-27 12:50 IST)
 
 The pilot ([kernel](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-pilot-n-s0), logs in
@@ -726,6 +845,8 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-27 21:50 IST** — Pod M done: 21 models + consistency recheck + interpolation + density, 5.0 h, ≈ $4.54. All 30 models are now measured. Trace rises with cooldown length on every seed; the merge D is the flattest model on every seed. Pre-registered density is 1.0 everywhere; at σ = 0.1 D is the most robust. Interpolation paths have no barrier.
+- **2026-12-27 21:45 IST** — Wave 1 done (18/18 runs counted). Pre-registered picks: A 3e-5 (top of the grid), B 1e-5 (0.0015 ahead of 3e-5). Wave 2 (48 runs) pushed: 24 on Kaggle (queued), 4 on Colab lanes (running). X1 cell check passed (B pass@1 0.255 / 0.573 ≤ 0.70). Pre-RL pass@k done for all 30 models.
 - **2026-12-27 20:00 IST** — RL sweep part b done: 8 of 8 runs reached step 300 with 0 skipped steps. Pod S attempt 1 failed on a stale data id in the step-0 checkpoint (≈ $0.35); fixed, and attempt 2 is training. X1 cell check pushed to the idle Kaggle account.
 - **2026-12-27 18:40 IST** — Pod S (Track S) started: pre-flight 7/7 PASS, warm-up 82,978 tok/s. Chrome closed at ≈ 17:45 and both Colab runtimes died; ≈ 11 uncollected pass@k results were lost and are being re-run (cost $0).
 - **2026-12-27 17:35 IST** — Pod M's consistency check passed: Colab and pod agree on loss, trace, λ_max, entropy and ECE for the same model. Track S data rebuilt with `Final answer:` (leak check 0; only the task shards changed). Seed-0 D, the merge, measured: trace 893, the lowest of A, B, C, D on seed 0. The Colab measurement job was restarted in reverse list order.
