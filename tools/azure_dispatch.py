@@ -244,6 +244,9 @@ def main(argv=None):
                 continue
             if probes[vm]["fixed"]:
                 reserved |= set(probes[vm]["reserved"])
+        held = DIR / "held_jobs.json"  # jobs given to a non-Azure lane (Colab): never dispatched while held
+        if held.exists():
+            reserved |= set(json.loads(held.read_text()))
         # slot results
         for vm, pr in probes.items():
             for k, s in pr["slots"].items():
