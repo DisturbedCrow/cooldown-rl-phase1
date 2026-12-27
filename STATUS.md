@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 04:20 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 04:50 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,11 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **04:50 — the checkpoint repo refuses uploads** (`vivek008g/cooldown-rl-phase1-ckpts`: *403 Private storage limit reached*, from 04:38).
+  - The C_S chain stopped at step 612 by design (3 failed pushes). It now runs with `--no_push` and has resumed from its checkpoint; the A100's disk survives a Spot eviction.
+  - RL results no longer go through the Hub: the dispatcher copies each finished run's 5 result files from the VM into `results/stage4/azure/`.
+  - **What this means:** final RL weights of runs finishing from now on stay on the VMs' disks (and in Kaggle outputs). Nothing is lost while the VMs exist.
+  - **Needs your call (not done without you):** free Hub space (e.g. s-C's NaN weights and snapshots), make the repo public, or upgrade the plan. No Hub file was deleted.
 - **04:20.**
   - **The Spot A100 was allocated at 03:36** (zone 2, HPC image, driver 580.196.11).
     - The C_S re-run started at 03:50, after two quick fixes: the pod-check GPU name (`POD_EXPECT_GPU`) and a missing `six` for the Kaggle CLI.
