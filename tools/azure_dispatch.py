@@ -248,9 +248,11 @@ def main(argv=None):
                 continue
             if probes[vm]["fixed"]:
                 reserved |= set(probes[vm]["reserved"])
-        held = DIR / "held_jobs.json"  # jobs given to a non-Azure lane (Colab): never dispatched while held
-        if held.exists():
-            reserved |= set(json.loads(held.read_text()))
+        held_file = DIR / "held_jobs.json"  # jobs given to a Kaggle/Colab lane: dispatched only when a slot has nothing else
+        held = set(json.loads(held_file.read_text())) if held_file.exists() else set()
+        stolen_file = DIR / "stolen.json"  # held jobs taken by an idle Azure slot; tools/kaggle_q.py deletes their kernel
+        stolen = set(json.loads(stolen_file.read_text())) if stolen_file.exists() else set()
+        held -= stolen
         # slot results
         for vm, pr in probes.items():
             for k, s in pr["slots"].items():
@@ -276,7 +278,8 @@ def main(argv=None):
                         log("JOB FAILED: queued again", job=name, vm=vm, attempt=a, rc=s["rc"], tail=tail)
         busy = {(v, k) for n, (v, k) in state["running"].items()}
         todo = [n for n in jobs if n not in done and n not in reserved and n not in state["running"]
-                and n not in state["failed_for_good"]]
+                and n not in state["failed_for_good"] and n not in held]
+        spare = [n for n in jobs if n in held and n not in done and n not in state["running"]]
         hand = json.loads((DIR / "prefer.json").read_text()) if (DIR / "prefer.json").exists() else {}
         prefer = {n: v for n, (v, t0) in state["prefer"].items() if time.time() - t0 < PREFER_MINUTES * 60}
         prefer.update(hand)
@@ -295,6 +298,13 @@ def main(argv=None):
                 if pick is None and w["gpu"] == "A100":
                     pick = next((n for n in ok if jobs[n].get("gpu") == "A100"), None)
                 pick = pick or (ok[0] if ok else None)
+                if pick is None and w["gpu"] == "T4":  # nothing else: take a job a Kaggle/Colab lane still holds
+                    pick = next((n for n in reversed(spare) if n not in state["running"]), None)
+                    if pick is not None:
+                        stolen.add(pick)
+                        stolen_file.write_text(json.dumps(sorted(stolen)))
+                        spare.remove(pick)
+                        log("took a held job (its Kaggle kernel is deleted if still queued)", job=pick, vm=vm)
                 if pick is None:
                     break
                 if args.dry_run:
@@ -309,7 +319,8 @@ def main(argv=None):
                 if start(w["ip"], k, jobs[pick], w["gpu"]):
                     state["attempts"][pick] = state["attempts"].get(pick, 0) + 1
                     state["running"][pick] = [vm, k]
-                    todo.remove(pick)
+                    if pick in todo:
+                        todo.remove(pick)
                     started.append([pick, vm, k])
                     log("job started", job=pick, vm=vm, slot=k, gpu=w["gpu"], attempt=state["attempts"][pick])
         # idle workers with nothing left for them: deallocate (never delete)
@@ -318,7 +329,7 @@ def main(argv=None):
             if args.dry_run or pr is None or pr["fixed"] or pr["chain"] or vm in state["deallocated"] \
                     or w.get("slots", 0) <= 0:
                 continue
-            mine = [n for n in todo if jobs[n].get("gpu") in (None, w["gpu"])]
+            mine = [n for n in todo + spare if jobs[n].get("gpu") in (None, w["gpu"])]
             running_here = [n for n, (v, _) in state["running"].items() if v == vm]
             pending_extra = (DIR / f"hold_{vm}").exists()  # a hold file keeps a worker up for jobs not queued yet
             if not mine and not running_here and not pending_extra and not reserved:
@@ -330,13 +341,14 @@ def main(argv=None):
                     log("deallocate failed", vm=vm, error=str(exc)[:200])
         state_path.write_text(json.dumps(state, indent=1))
         summary = {"done": len(done), "of": len(jobs), "running": len(state["running"]), "queued": len(todo),
-                   "reserved_by_fixed_lanes": len(reserved - done), "failed_for_good": state["failed_for_good"]}
+                   "reserved_by_fixed_lanes": len(reserved - done), "held_for_kaggle": len(spare),
+                   "failed_for_good": state["failed_for_good"]}
         if args.dry_run:
             print(json.dumps({**summary, "would_start": started, "todo_head": todo[:8]}, indent=1))
             return summary
         if rounds % 5 == 1 or started:
             log("round", **summary)
-        if not todo and not state["running"] and not reserved:
+        if not todo and not spare and not state["running"] and not reserved:
             log("ALL JOBS DONE", **summary)
             return summary
         time.sleep(args.every)

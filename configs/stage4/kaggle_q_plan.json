@@ -1,20 +1,38 @@
 {
- "written": "2026-12-28 02:20 IST",
- "why": "human: if Azure is busy use the Kaggle and Colab accounts too; the last 24 queue jobs, held from tools/azure_dispatch.py while these kernels run (a kernel still QUEUED after ~40 min is deleted, no outputs, and its jobs released)",
+ "written": "2026-12-28 03:35 IST",
+ "why": "round 2: the q-a/q-b kernels never left the queue and were deleted at 02:52 with no outputs; these hold the queue's last 24 jobs until an idle Azure T4 takes one (runs/dispatch/stolen.json: tools/kaggle_q.py then deletes that still-queued kernel) or 08:30",
+ "previous": {
+  "written": "2026-12-28 02:20 IST",
+  "kernels": [
+   "vivekgupta008/cooldown-phase1-s4-qa",
+   "gvivek008/cooldown-phase1-s4-qa",
+   "vivekkkkgg/cooldown-phase1-s4-qa",
+   "vivek00889/cooldown-phase1-s4-qa",
+   "memcode/cooldown-phase1-s4-qa",
+   "vivekkgg/cooldown-phase1-s4-qa",
+   "vivekgupta008/cooldown-phase1-s4-qb",
+   "gvivek008/cooldown-phase1-s4-qb",
+   "vivekkkkgg/cooldown-phase1-s4-qb",
+   "vivek00889/cooldown-phase1-s4-qb",
+   "memcode/cooldown-phase1-s4-qb",
+   "vivekkgg/cooldown-phase1-s4-qb"
+  ],
+  "outcome": "all 12 QUEUED 02:07-02:52, deleted 02:52 (no outputs), jobs released"
+ },
  "kernels": [
   {
    "account": "first",
    "user": "vivekgupta008",
-   "slug": "cooldown-phase1-s4-qa",
+   "slug": "cooldown-phase1-s4-qc",
    "jobs": [
     {
-     "name": "rl-n-s2-D-lr1e-5",
-     "init": "n-s2-D.pt",
-     "lr": 1e-05
+     "name": "rl-n-s1-D-lr3e-5",
+     "init": "n-s1-D.pt",
+     "lr": 3e-05
     },
     {
-     "name": "rl-n-s0-E50-lr3e-5",
-     "init": "n-s0-E50.pt",
+     "name": "rl-n-s2-D-lr3e-5",
+     "init": "n-s2-D.pt",
      "lr": 3e-05
     }
    ]
@@ -22,16 +40,16 @@
   {
    "account": "second",
    "user": "gvivek008",
-   "slug": "cooldown-phase1-s4-qa",
+   "slug": "cooldown-phase1-s4-qc",
    "jobs": [
     {
-     "name": "rl-n-s1-E50-lr3e-5",
-     "init": "n-s1-E50.pt",
-     "lr": 3e-05
+     "name": "rl-n-s0-D-lr1e-5",
+     "init": "n-s0-D.pt",
+     "lr": 1e-05
     },
     {
-     "name": "rl-n-s0-E50-lr1e-5",
-     "init": "n-s0-E50.pt",
+     "name": "rl-n-s1-D-lr1e-5",
+     "init": "n-s1-D.pt",
      "lr": 1e-05
     }
    ]
@@ -39,7 +57,24 @@
   {
    "account": "third",
    "user": "vivekkkkgg",
-   "slug": "cooldown-phase1-s4-qa",
+   "slug": "cooldown-phase1-s4-qc",
+   "jobs": [
+    {
+     "name": "rl-n-s2-D-lr1e-5",
+     "init": "n-s2-D.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E50-lr3e-5",
+     "init": "n-s1-E50.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "account": "fourth",
+   "user": "vivek00889",
+   "slug": "cooldown-phase1-s4-qc",
    "jobs": [
     {
      "name": "rl-n-s1-E50-lr1e-5",
@@ -54,9 +89,9 @@
    ]
   },
   {
-   "account": "fourth",
-   "user": "vivek00889",
-   "slug": "cooldown-phase1-s4-qa",
+   "account": "fifth",
+   "user": "memcode",
+   "slug": "cooldown-phase1-s4-qc",
    "jobs": [
     {
      "name": "rl-n-s2-E05-lr1e-5",
@@ -71,9 +106,9 @@
    ]
   },
   {
-   "account": "fifth",
-   "user": "memcode",
-   "slug": "cooldown-phase1-s4-qa",
+   "account": "sixth",
+   "user": "vivekkgg",
+   "slug": "cooldown-phase1-s4-qc",
    "jobs": [
     {
      "name": "rl-n-s0-Bp-lr1e-5",
@@ -88,31 +123,14 @@
    ]
   },
   {
-   "account": "sixth",
-   "user": "vivekkgg",
-   "slug": "cooldown-phase1-s4-qa",
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-phase1-s4-qd",
    "jobs": [
     {
      "name": "rl-n-s1-E25-lr3e-5",
      "init": "n-s1-E25.pt",
      "lr": 3e-05
-    },
-    {
-     "name": "rl-n-s0-E25-lr1e-5",
-     "init": "n-s0-E25.pt",
-     "lr": 1e-05
-    }
-   ]
-  },
-  {
-   "account": "first",
-   "user": "vivekgupta008",
-   "slug": "cooldown-phase1-s4-qb",
-   "jobs": [
-    {
-     "name": "rl-n-s2-E25-lr1e-5",
-     "init": "n-s2-E25.pt",
-     "lr": 1e-05
     },
     {
      "name": "rl-n-s0-E10-lr3e-5",
@@ -124,7 +142,7 @@
   {
    "account": "second",
    "user": "gvivek008",
-   "slug": "cooldown-phase1-s4-qb",
+   "slug": "cooldown-phase1-s4-qd",
    "jobs": [
     {
      "name": "rl-n-s1-E10-lr3e-5",
@@ -141,7 +159,7 @@
   {
    "account": "third",
    "user": "vivekkkkgg",
-   "slug": "cooldown-phase1-s4-qb",
+   "slug": "cooldown-phase1-s4-qd",
    "jobs": [
     {
      "name": "rl-n-s0-E10-lr1e-5",
@@ -158,7 +176,7 @@
   {
    "account": "fourth",
    "user": "vivek00889",
-   "slug": "cooldown-phase1-s4-qb",
+   "slug": "cooldown-phase1-s4-qd",
    "jobs": [
     {
      "name": "rl-n-s2-E10-lr1e-5",
@@ -179,7 +197,7 @@
   {
    "account": "fifth",
    "user": "memcode",
-   "slug": "cooldown-phase1-s4-qb",
+   "slug": "cooldown-phase1-s4-qd",
    "jobs": [
     {
      "name": "rl-kl-n-s1-A-lr3e-5",
@@ -204,7 +222,7 @@
   {
    "account": "sixth",
    "user": "vivekkgg",
-   "slug": "cooldown-phase1-s4-qb",
+   "slug": "cooldown-phase1-s4-qd",
    "jobs": [
     {
      "name": "rl-kl-n-s2-A-lr3e-5",

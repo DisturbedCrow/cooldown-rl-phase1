@@ -91,7 +91,9 @@ def main(argv=None):
                 continue
             s = status(k["account"], ref)
             report[ref] = s
-            if s == "QUEUED" and ist_now() >= args.release_at:
+            stolen_file = ROOT / "runs/dispatch/stolen.json"
+            stolen = set(json.loads(stolen_file.read_text())) if stolen_file.exists() else set()
+            if s == "QUEUED" and (ist_now() >= args.release_at or stolen & set(names)):
                 out = kaggle(k["account"], "kernels", "delete", "-y", ref)
                 unhold(names)
                 state[ref] = {"closed": f"deleted while queued at {ist_now()} ({out[-1][:60] if out else ''}); jobs released"}
