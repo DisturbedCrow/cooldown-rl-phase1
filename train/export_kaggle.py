@@ -1,4 +1,4 @@
-"""Export a seed's finished Track N models as fp16 weights to a private Kaggle dataset, from the pod.
+"""Export a seed's finished Track N models as fp16 weights to a public Kaggle dataset, from the pod.
 
     python -m train.export_kaggle --seed 0 --runs /workspace/runs --hub_repo vivek008g/cooldown-rl-phase1-ckpts \
         --owner vivekgupta008
@@ -89,7 +89,7 @@ def upload(out, owner, seed, kaggle_cmd=None):
     if exists.returncode == 0 and "404" not in exists.stdout + exists.stderr:
         cmd, action = [*kaggle_cmd, "datasets", "version", "-p", str(out), "-m", f"seed {seed} models", "-q"], "version"
     else:
-        cmd, action = [*kaggle_cmd, "datasets", "create", "-p", str(out), "-q"], "create"
+        cmd, action = [*kaggle_cmd, "datasets", "create", "-p", str(out), "-q", "--public"], "create"  # public by the human's request, 2026-12-27
     done = subprocess.run(cmd, capture_output=True, text=True)
     print(json.dumps({"dataset": f"{owner}/{slug}", "action": action, "returncode": done.returncode,
                       "stderr": done.stderr[-300:]}), flush=True)

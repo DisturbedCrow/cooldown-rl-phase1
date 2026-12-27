@@ -1,4 +1,4 @@
-"""train/export_kaggle.py: fp16 single-file models that train.load reads, uploaded as a private Kaggle dataset."""
+"""train/export_kaggle.py: fp16 single-file models that train.load reads, uploaded as a public Kaggle dataset."""
 import json
 from pathlib import Path
 import sys
@@ -59,7 +59,7 @@ class ExportTest(unittest.TestCase):
             meta = json.loads((root / "out/dataset-metadata.json").read_text())
             self.assertEqual(meta["id"], "owner/cooldown-phase1-n-s0-weights")
             calls = [json.loads(l) for l in (root / "calls.jsonl").read_text().splitlines()]
-            self.assertNotIn("--public", sum(calls, []), "the dataset stays private")
+            self.assertIn("--public", sum(calls, []), "the dataset is created public (human request 2026-12-27)")
 
 
 if __name__ == "__main__":

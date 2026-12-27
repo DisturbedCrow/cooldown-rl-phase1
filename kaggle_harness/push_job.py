@@ -67,7 +67,7 @@ def build_job(account_name, slug, module, args=(), pip=(), sources=(), gpu=True,
     metadata = {
         "id": f"{item['username']}/{slug}", "title": slug,
         "code_file": "run.py", "language": "python", "kernel_type": "script",
-        "is_private": True, "enable_gpu": gpu, "enable_internet": True,
+        "is_private": False, "enable_gpu": gpu, "enable_internet": True,  # public: the human asked for every project kernel to be public (2026-12-27)
         "dataset_sources": list(datasets), "kernel_sources": list(sources),
     }
     if gpu:
