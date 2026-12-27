@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 22:50 IST",
+ "updated": "2026-12-27 23:00 IST",
  "lanes": [
   {
    "lane": "cooldown-phase1-s4-wave2-a",
@@ -104,6 +104,18 @@
     "rl-x1-n-s2-A-lr3e-5",
     "rl-x1-n-s2-B-lr1e-5",
     "rl-x1-n-s2-C-lr1e-5"
+   ]
+  },
+  {
+   "lane": "kl",
+   "where": "Kaggle vivekkkkgg/cooldown-phase1-s4-kl (pushed 23:00; the nsut Kaggle account, accepted once its 'too new' block lifted)",
+   "jobs": [
+    "rl-kl-n-s0-A-lr3e-5",
+    "rl-kl-n-s0-B-lr1e-5",
+    "rl-kl-n-s1-A-lr3e-5",
+    "rl-kl-n-s1-B-lr1e-5",
+    "rl-kl-n-s2-A-lr3e-5",
+    "rl-kl-n-s2-B-lr1e-5"
    ]
   }
  ]

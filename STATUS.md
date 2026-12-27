@@ -56,7 +56,7 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
-- Kaggle accounts vivekkkkgg (nsut), memcode (memcodeoff) and vivekkgg (memcode.in) cannot run notebooks yet ("account too new", 22:25 / 22:45 / 22:50); retried later. (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
+- Kaggle: vivekkkkgg (nsut) works since ≈ 23:00 and runs the KL robustness kernel; memcode and vivekkgg still "too new" (23:00), retried later. (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
 
 - **§2.4 watch:** wave-2 kernels queued on Kaggle since 21:38. If a wave-2 run has waited ≥ 3 h (≈ 00:40), I will propose RunPod for it with the per-run cost after a 10-step timing probe (≈ $0.10).
 
