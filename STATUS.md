@@ -1,18 +1,19 @@
 # Phase 1 status
 
-Updated: 2026-12-28 00:45 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-28 00:42 (Asia/Kolkata). (The 00:45 stamps of the previous version were written at ≈ 00:20: forward-dated, corrected here.) Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (00:45 IST)
+## Running right now (00:42 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
 | RL-LR sweep (wave 1) | both Kaggle accounts | 18 runs | **done**: 18/18 counted; pre-registered picks **A 3e-5, B 1e-5** (`analysis/STAGE4.md`) | done |
-| RL wave 2: C, D, E50, E05 (24 runs) | Kaggle `wave2-p1..p6`: gvivek008 ×2, memcode ×2, vivekkgg ×2 (4 runs each, 2 lanes) | replaces wave2-a/b (deleted 23:08 while queued, no outputs; human approved) | pushed 23:12, queued | ≈ 3 h after each starts |
-| RL wave 2, Colab lanes | Colab T4: nsut.ac.in, Abhinav (`colab/rl_lane_*.ipynb`, `0b8ec87`) | F × seeds 0, 1 × both picks = 4 runs | running since ≈ 21:40 | ≈ 00:45 |
-| RL wave 2, session 2 | Kaggle vivek00889 (new account) `cooldown-phase1-s4-wave2-c` (9 runs: B′, E25, E10); `wave2-d` (9) + seed-2 F (2) not pushed yet | | wave2-c pushed 22:35, QUEUED | — |
-| X1 (9 runs) | Kaggle vivek00889 `cooldown-phase1-s4-x1` | A 3e-5, B 1e-5, C 1e-5 × seeds 0–2 on mul 5 + sort 10 (`configs/stage4/x1_plan.json`) | pushed 22:33, QUEUED | ≈ 7.5 h after start |
 | X1 cell check | Colab (Abhinav) | seed-0 A, B on mul 5 + sort 10 | **done**: B pass@1 0.255 / 0.573 (≤ 0.70: X1 proceeds); A 0.015 / 0.057. Kaggle copies still queued (duplicates; cross-check if they run) | done |
+| **All remaining RL: Azure, 10 Spot T4s** (human: "run them on azure", then "move the kaggle queued ones to azure too") | `crl-t4-01..04` (southcentralus, centralindia; started 23:59) and `crl-t4-05..10` (southeastasia; started 00:18); driver 580.196.07, torch 2.14+cu130, vLLM 0.35.0, same recipe and seeds as Kaggle/Colab | 60 runs (`configs/stage4/azure_lanes.json`): batch 1 = 35 (X1 ×9 on the X1 tasks, KL ×6, wave 2 ×20), batch 2 = the 25 wave-2 runs moved off Kaggle at 00:35 (starts on each VM when its batch 1 ends) | all 10 training (00:33: wave-2 runs at step ≈ 150 after 36 min = 72 min/run; X1 runs ≈ 130 min/run) | last lanes ≈ 07:30–08:45 IST |
+| RL wave 2, Colab | Abhinav's account (`colab/rl_lane_abhinav.ipynb`) | seed-1 F 1e-5 | running | ≈ 01:15 |
+| RL wave 2 done so far | Colab nsut + Abhinav | seed-0 F 3e-5, seed-1 F 3e-5 | **done** (300 steps, 0 skipped); pass@1 0.656 → 0.837, 0.755 → 0.848 (`results/stage4/colab/`) | done |
+| Kaggle | — | nothing left queued: the 11 kernels moved to Azure (kl, x1, wave2-c, -d, -e, -p1..p6) were all deleted while QUEUED with no outputs (≈23:58, ≈00:16, 00:35) | — | — |
+| Safety on Azure | `tools/azure_watchdog.py` every 10 min; `tools/pull_azure.py` every 15 min | restarts an evicted Spot VM and resumes its lane (finished runs skipped, unfinished resume from their checkpoint); deallocates a VM once all its runs are finished and on the Hub; copies finished runs to `results/stage4/azure/` | running | — |
 | Pod M (measurements) | Runpod `cz2iqhl9mshw3k` | | **done** 21:45: 49/49 steps, self-terminated (console checked) | done |
 | Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4) | **done** 17:10: rc 0, leak check 0, 10/12 shards byte-identical, marker scan clean (`analysis/STAGE1.md`) | done |
 | Pod S (Track S), attempt 2 | Runpod RTX 4090 `p6s4r6cbbkibu6`, started 19:52 IST (attempt 1 failed, see Blocked) | re-warm → s-B, s-C → s-D → export → measure → calibrate A_S (`134fe18`) | pre-flight 7/7 PASS; step-0 checkpoint re-stamped; re-warm training at 78,777 tok/s | ≈ 00:30 IST |
@@ -43,8 +44,6 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
   (checked from the second account). Every finished project kernel on both accounts is public; new kernels and
   datasets are public by default (`3c94d9f`).
 
-| **Azure, 10 Spot T4s** (human: Azure now allowed) | `crl-t4-01..04` (southcentralus, centralindia, from 00:00) and `crl-t4-05..10` (southeastasia, from 00:40); driver 580.196.07, torch 2.14+cu130, vLLM 0.35.0; probe 11.6 s/step | 35 runs (`configs/stage4/azure_lanes.json`): KL ×6, seed-2 F ×2, the lost seed-0 F 1e-5, p5/p6 ×8, X1 ×9 (X1 task config), wave2-c ×9 | all 10 training; each run pushed to the Hub when it ends, copied to `results/stage4/azure/` by `tools/pull_azure.py` | ≈ 05:00–06:30 IST |
-| Kaggle (still queued) | vivekgupta008 `wave2-d` (9); gvivek008 `wave2-p1`, `p2`; memcode `wave2-p3`, `p4` (16) | 25 runs | queued since 22:50 / 23:12 | — |
 
 ## Decisions applied (human, 2026-12-27 round 2)
 
@@ -62,7 +61,7 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 - Kaggle: all six accounts run notebooks since 23:05 (vivekgupta008, gvivek008, vivekkkkgg, vivek00889, memcode, vivekkgg). Lane map: `configs/stage4/lanes.json` (63 jobs, each once). (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
 
-- **§2.4 watch:** wave-2 kernels queued on Kaggle since 21:38. If a wave-2 run has waited ≥ 3 h (≈ 00:40), I will propose RunPod for it with the per-run cost after a 10-step timing probe (≈ $0.10).
+- **§2.4 overflow:** settled by the human's Azure decision (23:35): no Kaggle queue wait remains, and no RunPod money is spent on RL.
 
 Nothing right now. The next question comes only from the §2.4 RL-overflow rule (a run waiting ≥ 3 h in the Kaggle
 queue, or quota short of the wave), with the probed 4090 step time and the per-run cost.

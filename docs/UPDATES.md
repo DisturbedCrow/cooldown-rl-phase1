@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-28 00:45 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-28 00:42 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -24,20 +24,20 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-28 00:45 IST)
+## Running right now (2026-12-28 00:42 IST)
 
 | Job | Where | What it runs | Progress | Expected finish (estimate) |
 | --- | --- | --- | --- | --- |
 | RL wave 1 (LR sweep) | Kaggle | 18 runs | **Done**: picks A 3e-5, B 1e-5 (section below) | done |
-| **RL on Azure: 10 Spot T4s** | `crl-t4-01..10` (southcentralus, centralindia, southeastasia); same GPU, code and recipe as every other lane; 11.6 s/step | 35 runs: wave 2 (seed-2 F, seed-0 F at 1e-5, E50/E05 from p5–p6, B′/E25/E10 from wave2-c), **X1** (9, on the X1 tasks) and **KL = 1e-3** (6) | all 10 training since 00:00 / 00:40 | ≈ 05:00–06:30 IST |
-| RL wave 2 on Kaggle | vivekgupta008 `wave2-d` (9), gvivek008 `p1`, `p2`, memcode `p3`, `p4` (16) | 25 runs (C, D, E50, B′, E25, E10) | **queued** (Kaggle's T4 queue has been backed up since 21:30) | — |
+| **All remaining RL: Azure, 10 Spot T4s** | `crl-t4-01..10` in southcentralus, centralindia (started 23:59) and southeastasia (started 00:18); same GPU type, code, recipe and seeds as every other lane | 60 runs: wave 2 (45), **X1** (9, on the X1 tasks) and **KL = 1e-3** (6). The 25 wave-2 runs that were still queued on Kaggle moved here at 00:35 and start on each VM after its first list | all 10 training; a wave-2 run takes ≈ 72 min here, an X1 run ≈ 130 min (longer problems) | last VMs ≈ 07:30–08:45 IST |
 | RL wave 2 on Colab | Abhinav's account | seed-1 F at 1e-5 | running | ≈ 01:15 |
 | Wave-2 runs done | Colab | seed-0 F and seed-1 F at 3e-5 | **done** (300 steps, 0 skipped); pass@1 0.656 → 0.837 and 0.755 → 0.848 | done |
 | **Pod S** (Track S) | Runpod 4090 `p6s4r6cbbkibu6` | re-warm → B_S → C_S → D_S → export → measure → calibrate | B_S done (0 non-finite); C_S training | ≈ 00:50–01:15 |
 
 Lane map with every job once: [configs/stage4/lanes.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage4/lanes.json).
-- **Kaggle kernels deleted:** the ones moved to Azure were deleted while still queued with no outputs, so nothing runs twice.
-- **The Kaggle–Colab checks agree exactly:** the X1 check run on both gave identical per-problem counts.
+- **Nothing is left on Kaggle.** All 11 kernels moved to Azure were deleted while still queued, with no outputs, so no run happens twice and none was lost.
+- **Spot safety.** A watchdog restarts an evicted VM and resumes its lane: finished runs are skipped and an unfinished run resumes from its last checkpoint. It also stops each VM's compute billing once all its runs are on the Hub.
+- **Times corrected.** The previous version said the southeastasia VMs started at 00:40 and was stamped 00:45. They started at 00:18 and it was written at ≈ 00:20.
 
 Runpod balance: **$13.08** before pod M; **$11.49** at 18:27; **$10.06** at 19:50 (pod S attempt 2); **$6.64** at 21:45 with pod S still running (≈ $2.40 left to go, ≈ $4.20 expected at the end).
 
@@ -850,7 +850,8 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
-- **2026-12-28 00:45 IST** — Azure opened. 10 Spot T4 VMs (driver 580, the same vLLM/torch stack; 11.6 s per GRPO step) now run 35 RL runs, including all of X1 and KL. Wave 2 is spread over six Kaggle accounts, 25 of its runs still queued. The first 2 wave-2 runs are done on Colab.
+- **2026-12-28 00:42 IST** — The 25 wave-2 runs still queued on Kaggle moved to Azure, queued behind the current runs on the same 10 VMs: Kaggle is empty now. Added a Spot watchdog. An X1 run takes ≈ 130 min on a T4 against ≈ 72 min for a wave-2 run. Last VMs finish ≈ 07:30–08:45.
+- **2026-12-28 ≈ 00:20 IST** (was stamped 00:45 by mistake) — Azure opened. 10 Spot T4 VMs (driver 580, the same vLLM/torch stack; 11.6 s per GRPO step) now run 35 RL runs, including all of X1 and KL. Wave 2 is spread over six Kaggle accounts, 25 of its runs still queued. The first 2 wave-2 runs are done on Colab.
 - **2026-12-27 21:50 IST** — Pod M done: 21 models + consistency recheck + interpolation + density, 5.0 h, ≈ $4.54. All 30 models are now measured. Trace rises with cooldown length on every seed; the merge D is the flattest model on every seed. Pre-registered density is 1.0 everywhere; at σ = 0.1 D is the most robust. Interpolation paths have no barrier.
 - **2026-12-27 21:45 IST** — Wave 1 done (18/18 runs counted). Pre-registered picks: A 3e-5 (top of the grid), B 1e-5 (0.0015 ahead of 3e-5). Wave 2 (48 runs) pushed: 24 on Kaggle (queued), 4 on Colab lanes (running). X1 cell check passed (B pass@1 0.255 / 0.573 ≤ 0.70). Pre-RL pass@k done for all 30 models.
 - **2026-12-27 20:00 IST** — RL sweep part b done: 8 of 8 runs reached step 300 with 0 skipped steps. Pod S attempt 1 failed on a stale data id in the step-0 checkpoint (≈ $0.35); fixed, and attempt 2 is training. X1 cell check pushed to the idle Kaggle account.
