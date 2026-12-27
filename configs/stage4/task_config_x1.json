@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "kind": "mul",
+      "size": 5
+    },
+    {
+      "kind": "sort",
+      "size": 10
+    }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "extension": "X1 (configs/stage4/EXTENSIONS_PREREG.md): matched-headroom cells chosen on seed-0 B's calibration CSV, closest-to-constraints rule (no cell met both)",
+  "calibration": {
+    "source": [
+      "results/stage3/calib-n-s0/B/calibration.csv",
+      "results/stage3/calib-n-s0/A/calibration.csv"
+    ],
+    "rule": "per kind (mul, sort): B pass@1 in [0.10,0.40] and pass@32 in [0.60,0.90], A pass@8 >= 0.20; none met all -> minimum summed distance outside the ranges, then smaller size",
+    "chosen": {
+      "mul": {
+        "size": 5,
+        "distance": 0.157
+      },
+      "sort": {
+        "size": 10,
+        "distance": 0.247
+      }
+    }
+  }
+}
