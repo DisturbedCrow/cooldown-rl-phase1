@@ -1,0 +1,31 @@
+{
+ "kind": "measure",
+ "seed": 0,
+ "arm": "C",
+ "returncode": 0,
+ "seconds": 4564.420539140701,
+ "cmd": [
+  "-m",
+  "analysis.measure.run",
+  "--models",
+  "C=/content/prerl/weights/n-s0-C.pt",
+  "--eval_dir",
+  "/content/prerl/data/N/val_mix",
+  "--out",
+  "/content/prerl/measure/n-s0-C.json",
+  "--loss_sets",
+  "val_mix",
+  "--measures",
+  "trace",
+  "eig",
+  "density",
+  "entropy",
+  "spectra",
+  "--interp",
+  "--no_spectra_values",
+  "--micro_batch",
+  "2"
+ ],
+ "log_tail": "WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1798367932.490000   20400 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.\nTo enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.\n[measure 10:39:15] C: loaded /content/prerl/weights/n-s0-C.pt (81032320 params) losses {'val_mix': 3.339831793180076}\n[measure 11:10:50] C val_mix: trace 1011.39 +- 4.66 (1894s)\n[measure 11:42:18] C val_mix: lambda_max 8.03457 rel change 8.51e-06 (1888s)\n[measure 11:54:20] C val_mix: density [1.0, 1.0, 1.0] (722s)\n[measure 11:54:34] C: entropy 0.0126 ECE 0.0007 (14s)\n[measure 11:54:47] C: spectra of 71 matrices\n[measure 11:54:47] wrote /content/prerl/measure/n-s0-C.json in 4559s\n",
+ "colab_account": "memcodeoff"
+}
