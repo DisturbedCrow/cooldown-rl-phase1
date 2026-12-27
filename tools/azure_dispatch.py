@@ -121,11 +121,15 @@ import json, os, subprocess
 from pathlib import Path
 ps = subprocess.run(["ps", "-eo", "pid,args"], capture_output=True, text=True).stdout.splitlines()
 args = [l.strip().split(None, 1)[1] if len(l.strip().split(None, 1)) > 1 else "" for l in ps[1:]]
-fixed = any(a.startswith(("bash lane.sh", "bash lane2.sh", "bash resume.sh", "bash drain.sh")) for a in args)
-reserved = []
-for f in ("jobs.json", "jobs2.json"):
+first = any(a.startswith(("bash lane.sh", "bash resume.sh")) for a in args)
+second = any(a.startswith("bash lane2.sh") for a in args)
+fixed = first or second or any(a.startswith("bash drain.sh") for a in args)
+reserved = []  # only the list a live fixed lane can still reach: lane.sh/resume.sh -> both lists, lane2.sh -> its own
+for f in (("jobs.json", "jobs2.json") if first or not second else ("jobs2.json",)):
     if Path(f).exists():
         reserved += [j["name"] for j in json.load(open(f))]
+newest = sorted(Path("prerl/rl").glob("rl-*/"), key=lambda q: q.stat().st_mtime)[-1:] if Path("prerl/rl").exists() else []
+reserved += [q.name for q in newest] if fixed else []
 d = Path("dispatch"); slots = {}
 for jf in sorted(d.glob("slot*.job")) if d.exists() else []:
     k = jf.stem[4:]
