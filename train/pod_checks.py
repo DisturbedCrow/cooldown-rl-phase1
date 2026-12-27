@@ -151,7 +151,7 @@ def sweep_config():
     return default_config(**job["config"])
 
 
-def run_all(store, data_root, runs, gpu_cmd=None, expect_gpu="4090", min_disk_gb=25, kaggle_cmd=None,
+def run_all(store, data_root, runs, gpu_cmd=None, expect_gpu=None, min_disk_gb=25, kaggle_cmd=None,
             kernel=DATA_KERNEL, manifest_path=MANIFEST, expected_tokens=None, warmup_config=None,
             min_tok_s=150_000, disk_path=None):
     """Run checks 1-7 in order; stop at the first failure. Returns True when all pass."""
@@ -161,7 +161,7 @@ def run_all(store, data_root, runs, gpu_cmd=None, expect_gpu="4090", min_disk_gb
     data_dir = Path(data_root) / "data" / manifest["track"]
     Path(runs).mkdir(parents=True, exist_ok=True)
     checks = [
-        ("gpu", lambda: check_gpu(gpu_cmd, expect_gpu)),
+        ("gpu", lambda: check_gpu(gpu_cmd, expect_gpu or os.environ.get("POD_EXPECT_GPU", "4090"))),
         ("disk", lambda: check_disk(disk_path or runs, min_disk_gb)),
         ("hf_write", lambda: check_hf_write(store, runs)),
         ("kaggle", lambda: check_kaggle(kaggle_cmd, kernel, manifest)),
