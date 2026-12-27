@@ -207,6 +207,36 @@
    "name": "density-n-s2-A-prereg",
    "returncode": 0,
    "seconds": 169.4
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-B-prereg",
+   "returncode": 0,
+   "seconds": 168.6
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-C-prereg",
+   "returncode": 0,
+   "seconds": 197.7
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-A-wide",
+   "returncode": 0,
+   "seconds": 103.4
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-B-wide",
+   "returncode": 0,
+   "seconds": 95.3
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-C-wide",
+   "returncode": 0,
+   "seconds": 97.7
   }
  ]
 }

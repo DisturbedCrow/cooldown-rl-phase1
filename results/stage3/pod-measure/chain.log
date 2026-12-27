@@ -79,3 +79,13 @@ NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
 [2026-12-27T15:46:09Z] step end {"step": "density", "name": "density-n-s1-C-prereg", "returncode": 0, "seconds": 170.8}
 [2026-12-27T15:46:11Z] step start {"step": "density", "name": "density-n-s2-A-prereg", "models": {"A": "s2:A"}}
 [2026-12-27T15:49:00Z] step end {"step": "density", "name": "density-n-s2-A-prereg", "returncode": 0, "seconds": 169.4}
+[2026-12-27T15:49:02Z] step start {"step": "density", "name": "density-n-s2-B-prereg", "models": {"B": "s2:B"}}
+[2026-12-27T15:51:51Z] step end {"step": "density", "name": "density-n-s2-B-prereg", "returncode": 0, "seconds": 168.6}
+[2026-12-27T15:51:53Z] step start {"step": "density", "name": "density-n-s2-C-prereg", "models": {"C": "s2:C"}}
+[2026-12-27T15:55:10Z] step end {"step": "density", "name": "density-n-s2-C-prereg", "returncode": 0, "seconds": 197.7}
+[2026-12-27T15:55:12Z] step start {"step": "density", "name": "density-n-s0-A-wide", "models": {"A": "s0:A"}}
+[2026-12-27T15:56:55Z] step end {"step": "density", "name": "density-n-s0-A-wide", "returncode": 0, "seconds": 103.4}
+[2026-12-27T15:56:57Z] step start {"step": "density", "name": "density-n-s0-B-wide", "models": {"B": "s0:B"}}
+[2026-12-27T15:58:32Z] step end {"step": "density", "name": "density-n-s0-B-wide", "returncode": 0, "seconds": 95.3}
+[2026-12-27T15:58:34Z] step start {"step": "density", "name": "density-n-s0-C-wide", "models": {"C": "s0:C"}}
+[2026-12-27T16:00:12Z] step end {"step": "density", "name": "density-n-s0-C-wide", "returncode": 0, "seconds": 97.7}

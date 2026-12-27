@@ -1,0 +1,3 @@
+[measure 15:57:02] B: loaded /workspace/prerl/weights/n-s0-B.pt (81032320 params) losses {'val_mix': 3.181182093168167}
+[measure 15:58:32] B val_mix: density [1.0, 0.4, 0.0] both [1.0, 0.1, 0.0] base pass@1 0.890625 (89s)
+[measure 15:58:32] wrote /workspace/runs/measure-pod/density-n-s0-B-wide/measure.json in 94s

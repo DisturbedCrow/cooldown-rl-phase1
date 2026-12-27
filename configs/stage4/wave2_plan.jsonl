@@ -1,0 +1,7 @@
+{"slug": "vivekgupta008/cooldown-phase1-s4-wave2-a", "part": 0, "n": 12, "jobs": ["rl-n-s0-C-lr3e-5", "rl-n-s2-C-lr3e-5", "rl-n-s1-C-lr1e-5", "rl-n-s0-D-lr3e-5", "rl-n-s2-D-lr3e-5", "rl-n-s1-D-lr1e-5", "rl-n-s0-E50-lr3e-5", "rl-n-s2-E50-lr3e-5", "rl-n-s1-E50-lr1e-5", "rl-n-s0-E05-lr3e-5", "rl-n-s2-E05-lr3e-5", "rl-n-s1-E05-lr1e-5"]}
+{"slug": "vivekgupta008/cooldown-phase1-s4-wave2-c", "part": 1, "n": 9, "jobs": ["rl-n-s0-Bp-lr3e-5", "rl-n-s2-Bp-lr3e-5", "rl-n-s1-Bp-lr1e-5", "rl-n-s0-E25-lr3e-5", "rl-n-s2-E25-lr3e-5", "rl-n-s1-E25-lr1e-5", "rl-n-s0-E10-lr3e-5", "rl-n-s2-E10-lr3e-5", "rl-n-s1-E10-lr1e-5"]}
+{"slug": "gvivek008/cooldown-phase1-s4-wave2-b", "part": 0, "n": 12, "jobs": ["rl-n-s1-C-lr3e-5", "rl-n-s0-C-lr1e-5", "rl-n-s2-C-lr1e-5", "rl-n-s1-D-lr3e-5", "rl-n-s0-D-lr1e-5", "rl-n-s2-D-lr1e-5", "rl-n-s1-E50-lr3e-5", "rl-n-s0-E50-lr1e-5", "rl-n-s2-E50-lr1e-5", "rl-n-s1-E05-lr3e-5", "rl-n-s0-E05-lr1e-5", "rl-n-s2-E05-lr1e-5"]}
+{"slug": "gvivek008/cooldown-phase1-s4-wave2-d", "part": 1, "n": 9, "jobs": ["rl-n-s1-Bp-lr3e-5", "rl-n-s0-Bp-lr1e-5", "rl-n-s2-Bp-lr1e-5", "rl-n-s1-E25-lr3e-5", "rl-n-s0-E25-lr1e-5", "rl-n-s2-E25-lr1e-5", "rl-n-s1-E10-lr3e-5", "rl-n-s0-E10-lr1e-5", "rl-n-s2-E10-lr1e-5"]}
+{"slug": "colab/colab-nsut", "part": "colab", "n": 2, "jobs": ["rl-n-s0-F-lr3e-5", "rl-n-s0-F-lr1e-5"]}
+{"slug": "colab/colab-abhinav", "part": "colab", "n": 2, "jobs": ["rl-n-s1-F-lr3e-5", "rl-n-s1-F-lr1e-5"]}
+{"slug": "colab/colab-memcode", "part": "colab", "n": 2, "jobs": ["rl-n-s2-F-lr3e-5", "rl-n-s2-F-lr1e-5"]}

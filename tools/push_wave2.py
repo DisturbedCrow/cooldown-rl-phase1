@@ -28,9 +28,9 @@ def lr_tag(lr):
 
 def jobs(pick_a, pick_b):
     lrs = [pick_a] if pick_a == pick_b else [pick_a, pick_b]
-    out = []
-    for lr in lrs:
-        for arm in ORDER:
+    out = []  # arm-major, both picks inside each arm: whole arms (all seeds, both LRs) finish first
+    for arm in ORDER:
+        for lr in lrs:
             for seed in (0, 1, 2):
                 out.append({"name": f"rl-n-s{seed}-{arm}-lr{lr_tag(lr)}", "init": f"n-s{seed}-{arm}.pt", "lr": lr})
     return out
