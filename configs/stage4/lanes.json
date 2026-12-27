@@ -1,21 +1,6 @@
 {
- "updated": "2026-12-27 23:12 IST",
+ "updated": "2026-12-28 00:45 IST",
  "lanes": [
-  {
-   "lane": "cooldown-phase1-s4-wave2-c",
-   "where": "Kaggle vivek00889/cooldown-phase1-s4-wave2-c (pushed 22:35)",
-   "jobs": [
-    "rl-n-s0-Bp-lr3e-5",
-    "rl-n-s2-Bp-lr3e-5",
-    "rl-n-s1-Bp-lr1e-5",
-    "rl-n-s0-E25-lr3e-5",
-    "rl-n-s2-E25-lr3e-5",
-    "rl-n-s1-E25-lr1e-5",
-    "rl-n-s0-E10-lr3e-5",
-    "rl-n-s2-E10-lr3e-5",
-    "rl-n-s1-E10-lr1e-5"
-   ]
-  },
   {
    "lane": "cooldown-phase1-s4-wave2-d",
    "where": "Kaggle vivekgupta008/cooldown-phase1-s4-wave2-d (pushed 22:50, after the X1 copies freed the slots)",
@@ -33,10 +18,9 @@
   },
   {
    "lane": "colab-nsut",
-   "where": "Colab lane nsut (colab/rl_lane_nsut.ipynb, running since 21:40)",
+   "where": "Colab nsut: rl-n-s0-F-lr3e-5 done (results/stage4/colab); runtime disconnected during rl-n-s0-F-lr1e-5 (lost, moved to Azure crl-t4-01)",
    "jobs": [
-    "rl-n-s0-F-lr3e-5",
-    "rl-n-s0-F-lr1e-5"
+    "rl-n-s0-F-lr3e-5"
    ]
   },
   {
@@ -45,41 +29,6 @@
    "jobs": [
     "rl-n-s1-F-lr3e-5",
     "rl-n-s1-F-lr1e-5"
-   ]
-  },
-  {
-   "lane": "colab-memcode",
-   "where": "Kaggle vivekgupta008/cooldown-phase1-s4-wave2-e (pushed 22:50; memcodeoff had no Colab GPU)",
-   "jobs": [
-    "rl-n-s2-F-lr3e-5",
-    "rl-n-s2-F-lr1e-5"
-   ]
-  },
-  {
-   "lane": "x1",
-   "where": "Kaggle vivek00889/cooldown-phase1-s4-x1 (pushed 22:33)",
-   "jobs": [
-    "rl-x1-n-s0-A-lr3e-5",
-    "rl-x1-n-s0-B-lr1e-5",
-    "rl-x1-n-s0-C-lr1e-5",
-    "rl-x1-n-s1-A-lr3e-5",
-    "rl-x1-n-s1-B-lr1e-5",
-    "rl-x1-n-s1-C-lr1e-5",
-    "rl-x1-n-s2-A-lr3e-5",
-    "rl-x1-n-s2-B-lr1e-5",
-    "rl-x1-n-s2-C-lr1e-5"
-   ]
-  },
-  {
-   "lane": "kl",
-   "where": "Kaggle vivekkkkgg/cooldown-phase1-s4-kl (pushed 23:00; the nsut Kaggle account, accepted once its 'too new' block lifted)",
-   "jobs": [
-    "rl-kl-n-s0-A-lr3e-5",
-    "rl-kl-n-s0-B-lr1e-5",
-    "rl-kl-n-s1-A-lr3e-5",
-    "rl-kl-n-s1-B-lr1e-5",
-    "rl-kl-n-s2-A-lr3e-5",
-    "rl-kl-n-s2-B-lr1e-5"
    ]
   },
   {
@@ -123,27 +72,104 @@
    ]
   },
   {
-   "lane": "cooldown-phase1-s4-wave2-p5",
-   "where": "Kaggle vivekkgg/cooldown-phase1-s4-wave2-p5 (pushed 23:12)",
+   "lane": "azure-crl-t4-01",
+   "where": "Azure Spot T4 crl-t4-01 (southcentralus), task config task_config_track_n.json",
    "jobs": [
-    "rl-n-s2-E50-lr1e-5",
+    "rl-n-s0-F-lr1e-5",
     "rl-n-s2-E50-lr3e-5",
-    "rl-n-s0-E05-lr1e-5",
-    "rl-n-s0-E05-lr3e-5"
+    "rl-n-s1-E05-lr3e-5",
+    "rl-kl-n-s0-B-lr1e-5",
+    "rl-kl-n-s2-B-lr1e-5"
    ]
   },
   {
-   "lane": "cooldown-phase1-s4-wave2-p6",
-   "where": "Kaggle vivekkgg/cooldown-phase1-s4-wave2-p6 (pushed 23:12)",
+   "lane": "azure-crl-t4-02",
+   "where": "Azure Spot T4 crl-t4-02 (southcentralus), task config task_config_track_n.json",
    "jobs": [
-    "rl-n-s1-E05-lr1e-5",
-    "rl-n-s1-E05-lr3e-5",
+    "rl-n-s2-F-lr3e-5",
+    "rl-n-s0-E05-lr1e-5",
     "rl-n-s2-E05-lr1e-5",
-    "rl-n-s2-E05-lr3e-5"
+    "rl-kl-n-s1-A-lr3e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-03",
+   "where": "Azure Spot T4 crl-t4-03 (centralindia), task config task_config_track_n.json",
+   "jobs": [
+    "rl-n-s2-F-lr1e-5",
+    "rl-n-s0-E05-lr3e-5",
+    "rl-n-s2-E05-lr3e-5",
+    "rl-kl-n-s1-B-lr1e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-04",
+   "where": "Azure Spot T4 crl-t4-04 (centralindia), task config task_config_track_n.json",
+   "jobs": [
+    "rl-n-s2-E50-lr1e-5",
+    "rl-n-s1-E05-lr1e-5",
+    "rl-kl-n-s0-A-lr3e-5",
+    "rl-kl-n-s2-A-lr3e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-05",
+   "where": "Azure Spot T4 crl-t4-05 (southeastasia), task config task_config_x1.json",
+   "jobs": [
+    "rl-x1-n-s0-A-lr3e-5",
+    "rl-x1-n-s1-A-lr3e-5",
+    "rl-x1-n-s2-A-lr3e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-06",
+   "where": "Azure Spot T4 crl-t4-06 (southeastasia), task config task_config_x1.json",
+   "jobs": [
+    "rl-x1-n-s0-B-lr1e-5",
+    "rl-x1-n-s1-B-lr1e-5",
+    "rl-x1-n-s2-B-lr1e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-07",
+   "where": "Azure Spot T4 crl-t4-07 (southeastasia), task config task_config_x1.json",
+   "jobs": [
+    "rl-x1-n-s0-C-lr1e-5",
+    "rl-x1-n-s1-C-lr1e-5",
+    "rl-x1-n-s2-C-lr1e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-08",
+   "where": "Azure Spot T4 crl-t4-08 (southeastasia), task config task_config_track_n.json",
+   "jobs": [
+    "rl-n-s0-Bp-lr3e-5",
+    "rl-n-s0-E25-lr3e-5",
+    "rl-n-s0-E10-lr3e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-09",
+   "where": "Azure Spot T4 crl-t4-09 (southeastasia), task config task_config_track_n.json",
+   "jobs": [
+    "rl-n-s2-Bp-lr3e-5",
+    "rl-n-s2-E25-lr3e-5",
+    "rl-n-s2-E10-lr3e-5"
+   ]
+  },
+  {
+   "lane": "azure-crl-t4-10",
+   "where": "Azure Spot T4 crl-t4-10 (southeastasia), task config task_config_track_n.json",
+   "jobs": [
+    "rl-n-s1-Bp-lr1e-5",
+    "rl-n-s1-E25-lr1e-5",
+    "rl-n-s1-E10-lr1e-5"
    ]
   }
  ],
  "deleted": [
-  "gvivek008/cooldown-phase1-s4-wave2-a and -wave2-b: deleted 23:08 while QUEUED with no output files (human approved), their 24 runs moved to wave2-p1..p6"
+  "gvivek008/cooldown-phase1-s4-wave2-a and -wave2-b: deleted 23:08 while QUEUED with no output files (human approved), their 24 runs moved to wave2-p1..p6",
+  "00:00 IST: Kaggle vivekkkkgg/kl, vivekgupta008/wave2-e, vivekkgg/wave2-p5, -p6 (queued, no outputs) -> Azure",
+  "00:38 IST: Kaggle vivek00889/x1, -wave2-c (queued, no outputs) -> Azure"
  ]
 }

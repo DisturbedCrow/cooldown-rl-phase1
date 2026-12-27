@@ -1,9 +1,9 @@
 # Phase 1 status
 
-Updated: 2026-12-27 23:15 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-28 00:45 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (23:15 IST)
+## Running right now (00:45 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
@@ -42,6 +42,9 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 - **Weights of all 10 arms × 3 seeds are public on Kaggle**: `vivekgupta008/cooldown-phase1-n-s{0,1,2}-weights`
   (checked from the second account). Every finished project kernel on both accounts is public; new kernels and
   datasets are public by default (`3c94d9f`).
+
+| **Azure, 10 Spot T4s** (human: Azure now allowed) | `crl-t4-01..04` (southcentralus, centralindia, from 00:00) and `crl-t4-05..10` (southeastasia, from 00:40); driver 580.196.07, torch 2.14+cu130, vLLM 0.35.0; probe 11.6 s/step | 35 runs (`configs/stage4/azure_lanes.json`): KL ×6, seed-2 F ×2, the lost seed-0 F 1e-5, p5/p6 ×8, X1 ×9 (X1 task config), wave2-c ×9 | all 10 training; each run pushed to the Hub when it ends, copied to `results/stage4/azure/` by `tools/pull_azure.py` | ≈ 05:00–06:30 IST |
+| Kaggle (still queued) | vivekgupta008 `wave2-d` (9); gvivek008 `wave2-p1`, `p2`; memcode `wave2-p3`, `p4` (16) | 25 runs | queued since 22:50 / 23:12 | — |
 
 ## Decisions applied (human, 2026-12-27 round 2)
 
