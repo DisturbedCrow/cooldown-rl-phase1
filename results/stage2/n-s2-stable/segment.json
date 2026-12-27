@@ -1,0 +1,14 @@
+{
+  "step": 6104,
+  "tokens": 800063488,
+  "nonfinite": 0,
+  "segments": 1,
+  "resumed_from_step": null,
+  "branched_from": null,
+  "steps_this_segment": 6104,
+  "last_loss": 3.3189170360565186,
+  "finished": true,
+  "seconds": 5224.435915651033,
+  "device": "cuda",
+  "stopped_by_signal": null
+}

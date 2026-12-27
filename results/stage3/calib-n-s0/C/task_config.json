@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "kind": "mul",
+      "size": 4
+    },
+    {
+      "kind": "sort",
+      "size": 7
+    }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "calibration": {
+    "mode": "sweep",
+    "model": "/workspace/runs/n-s0-C/ckpt.pt",
+    "revision": null,
+    "backend": "hf",
+    "split": "val",
+    "samples_per_problem": 32,
+    "problems_per_cell": 16,
+    "temperature": 1.0,
+    "max_new_tokens": 256,
+    "few_shot": 0,
+    "few_shot_seed": 0,
+    "seed": 0,
+    "band": {
+      "pass1": [
+        0.1,
+        0.4
+      ],
+      "pass32": [
+        0.6,
+        0.9
+      ]
+    },
+    "target_pass1": 0.25,
+    "code_sha": "91da04effa04646ba50fe6f438d12a0719816ad7",
+    "decisions": {
+      "add": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "sub": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "mul": {
+        "size": 4,
+        "in_band": [
+          3,
+          4
+        ]
+      },
+      "sort": {
+        "size": 7,
+        "in_band": [
+          7,
+          9,
+          10
+        ]
+      },
+      "max": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "min": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "count": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      }
+    },
+    "rule": "per kind: pass@1 in band and pass@32 in band; nearest pass@1 0.25, then smaller size"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "tag": "seed1",
+  "phase": "seed",
+  "seed": 1,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "rate_per_h": 0.89,
+  "started_unix": 1798328053.4949884,
+  "pod_id": "urf4vlglxruygg"
+}

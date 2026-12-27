@@ -1,0 +1,46 @@
++ 2026-12-27T00:54:42Z trap terminate EXIT
++ 2026-12-27T00:54:42Z nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 49140 MiB, 595.112.13
++ 2026-12-27T00:54:42Z '[' -d /workspace/code ']'
++ 2026-12-27T00:54:42Z git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /workspace/code
++ 2026-12-27T00:54:43Z cd /workspace/code
++ 2026-12-27T00:54:43Z git fetch -q
++ 2026-12-27T00:54:44Z git checkout -q 91da04effa04646ba50fe6f438d12a0719816ad7
++ 2026-12-27T00:54:44Z pip install -q transformers==4.57.6 huggingface_hub==0.36.2 hf-xet==1.8.2 kaggle==2.2.5 safetensors==0.8.0 pyyaml
++ 2026-12-27T00:54:56Z python -c 'import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)'
+2.8.0+cu129 12.9 4.57.6 0.36.2
++ 2026-12-27T00:54:59Z DATA_TRACK=N
++ 2026-12-27T00:54:59Z '[' arms = tracks ']'
++ 2026-12-27T00:54:59Z case "${POD_PLAN}" in
++ 2026-12-27T00:54:59Z PLAN_ARGS=(--plan arms --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:?})
++ 2026-12-27T00:54:59Z python -m train.runpod_chain --plan arms --seed 0 --peak_lr 0.002 --arms Bp F E05 E10 E25 E50 --pod_checks --pod_tag seed0-b --hub_repo vivek008g/cooldown-rl-phase1-ckpts --data_dir /workspace/data/data/N --runs /workspace/runs --export_seeds 0 --measure_seeds 0 --measure_minutes 3 --calibrate_seed 0 --calibrate_minutes 20
+[PREFLIGHT 1/7] gpu: PASS 1 GPU(s): ['NVIDIA GeForce RTX 4090']
+[PREFLIGHT 2/7] disk: PASS 42.7 GB free at /workspace/runs/pod-seed0-b (need 25)
+[PREFLIGHT 3/7] hf_write: PASS wrote and deleted runs/_probe/probe.txt
+[PREFLIGHT 4/7] kaggle: PASS vivekgupta008/cooldown-phase1-s1-data-n/1: manifest.json matches the committed manifest
+[PREFLIGHT 5/7] data: PASS 16 shards, sha256 all match (192 s)
+[PREFLIGHT 6/7] eval: PASS tokens per split {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000} (expected {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000})
+[PREFLIGHT 7/7] warmup: PASS median 172,968 tok/s over steps 11-20 (need 150,000), compile=True, evals at real size run: 4
+[2026-12-27T00:59:19Z] chain start {"plan": "arms", "phase": null, "seed": 0, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-27T00:59:24Z] job start {"job": "n-s0-Bp", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T01:22:58Z] job end {"job": "n-s0-Bp", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1395.9871693499736}}
+[2026-12-27T01:22:59Z] job start {"job": "n-s0-F", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T01:46:35Z] job end {"job": "n-s0-F", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1396.6125600230298}}
+[2026-12-27T01:46:35Z] job start {"job": "n-s0-E05", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T02:10:16Z] job end {"job": "n-s0-E05", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1398.0935970239807}}
+[2026-12-27T02:10:16Z] job start {"job": "n-s0-E10", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T02:33:55Z] job end {"job": "n-s0-E10", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1398.305753226974}}
+[2026-12-27T02:33:55Z] job start {"job": "n-s0-E25", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T02:57:34Z] job end {"job": "n-s0-E25", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1400.8702244840097}}
+[2026-12-27T02:57:34Z] job start {"job": "n-s0-E50", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T03:21:12Z] job end {"job": "n-s0-E50", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1398.2522866530344}}
+[2026-12-27T03:24:11Z] kaggle export end {"seed": "0", "returncode": 0, "timed_out": false}
+[2026-12-27T03:24:11Z] measure start {"seed": "0", "models": ["A", "B", "Bp", "C", "D", "E05", "E10", "E25", "E50", "F"], "cap_minutes": 30.0}
+No files have been modified since last commit. Skipping to prevent empty commit.
+No files have been modified since last commit. Skipping to prevent empty commit.
+[2026-12-27T03:54:11Z] measure end {"seed": "0", "returncode": null, "timed_out": true}
+[2026-12-27T04:01:00Z] calibration sweep end {"seed": "0", "arm": "A", "returncode": 0, "timed_out": false}
+[2026-12-27T04:06:43Z] calibration sweep end {"seed": "0", "arm": "B", "returncode": 0, "timed_out": false}
+[2026-12-27T04:12:57Z] calibration sweep end {"seed": "0", "arm": "C", "returncode": 0, "timed_out": false}
+[2026-12-27T04:14:14Z] calibration sweep end {"seed": "0", "arm": "D", "returncode": null, "timed_out": true}

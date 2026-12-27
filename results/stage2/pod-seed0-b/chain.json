@@ -1,0 +1,47 @@
+{
+  "plan": "arms",
+  "phase": null,
+  "seed": 0,
+  "order": [
+    {
+      "job": "n-s0-Bp",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-F",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-E05",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-E10",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-E25",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-E50",
+      "skipped": false
+    },
+    {
+      "job": "kaggle-n-s0",
+      "skipped": false,
+      "returncode": 0
+    },
+    {
+      "job": "measure-n-s0",
+      "skipped": false,
+      "timed_out": true
+    },
+    {
+      "job": "calib-n-s0",
+      "skipped": false
+    }
+  ],
+  "status": "ok",
+  "pushes": 19
+}

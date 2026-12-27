@@ -1,0 +1,13 @@
+{
+  "plan": "seed",
+  "phase": null,
+  "seed": 2,
+  "order": [
+    {
+      "job": "n-s2-stable",
+      "skipped": false
+    }
+  ],
+  "status": "job_failed",
+  "pushes": 1
+}

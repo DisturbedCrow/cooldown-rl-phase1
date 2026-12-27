@@ -1,0 +1,74 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='502' viewBox='0 0 760 502'>
+<rect width='760' height='502' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Stage 3 merge, seed 2: C's snapshots and their running merge</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'>At 1.00B, on 20 fixed batches: merge of 20 snapshots 3.157 vs the last snapshot 3.293 (-0.136).</text>
+<rect x='24' y='74' width='12' height='12' rx='2' fill='#00b894'/>
+<text x='42.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>each C snapshot</text>
+<rect x='157.0' y='74' width='12' height='12' rx='2' fill='#f2a600'/>
+<text x='175.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>running uniform merge of C's snapshots so far</text>
+<rect x='24' y='94' width='10' height='10' rx='2' fill='#191919'/>
+<text x='42.0' y='104.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>D, merge of all 20 (merge.json, full validation)</text>
+<clipPath id='clip-merge2'><rect x='80' y='133' width='480' height='230'/></clipPath>
+<line x1='80' x2='560' y1='347.6' y2='347.6' stroke='#e6e6e6'/>
+<text x='72.0' y='351.6' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>3.1</text>
+<line x1='80' x2='560' y1='260.3' y2='260.3' stroke='#e6e6e6'/>
+<text x='72.0' y='264.3' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>3.2</text>
+<line x1='80' x2='560' y1='172.9' y2='172.9' stroke='#e6e6e6'/>
+<text x='72.0' y='176.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>3.3</text>
+<text x='80.0' y='126.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>val_mix loss (20 fixed batches, except D)</text>
+<text x='188.0' y='378.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>0.85B</text>
+<text x='308.0' y='378.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>0.90B</text>
+<text x='428.0' y='378.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>0.95B</text>
+<text x='548.0' y='378.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>1.00B</text>
+<text x='320.0' y='398.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>C snapshot (training tokens)</text>
+<polyline points='92.0,155.4 116.0,154.7 140.0,156.2 164.0,159.2 188.0,161.3 212.0,159.9 236.0,162.7 260.0,163.9 284.0,164.7 308.0,166.5 332.0,166.3 356.0,169.7 380.0,170.6 404.0,173.9 428.0,173.3 452.0,174.6 476.0,177.6 500.0,177.8 524.0,178.9 548.0,178.9' fill='none' stroke='#00b894' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-merge2)'/>
+<polyline points='92.0,155.4 116.0,210.7 140.0,232.4 164.0,245.1 188.0,254.0 212.0,260.5 236.0,265.8 260.0,270.1 284.0,273.8 308.0,276.9 332.0,279.7 356.0,282.3 380.0,284.7 404.0,287.1 428.0,289.2 452.0,291.0 476.0,292.8 500.0,294.6 524.0,296.2 548.0,297.7' fill='none' stroke='#f2a600' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-merge2)'/>
+<circle cx='92.0' cy='155.4' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='116.0' cy='154.7' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='140.0' cy='156.2' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='164.0' cy='159.2' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='188.0' cy='161.3' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='212.0' cy='159.9' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='236.0' cy='162.7' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='260.0' cy='163.9' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='284.0' cy='164.7' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='308.0' cy='166.5' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='332.0' cy='166.3' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='356.0' cy='169.7' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='380.0' cy='170.6' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='404.0' cy='173.9' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='428.0' cy='173.3' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='452.0' cy='174.6' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='476.0' cy='177.6' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='500.0' cy='177.8' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='524.0' cy='178.9' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='548.0' cy='178.9' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='92.0' cy='155.4' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='116.0' cy='210.7' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='140.0' cy='232.4' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='164.0' cy='245.1' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='188.0' cy='254.0' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='212.0' cy='260.5' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='236.0' cy='265.8' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='260.0' cy='270.1' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='284.0' cy='273.8' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='308.0' cy='276.9' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='332.0' cy='279.7' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='356.0' cy='282.3' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='380.0' cy='284.7' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='404.0' cy='287.1' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='428.0' cy='289.2' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='452.0' cy='291.0' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='476.0' cy='292.8' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='500.0' cy='294.6' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='524.0' cy='296.2' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='548.0' cy='297.7' r='4' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<rect x='543.0' y='336.3' width='10' height='10' rx='2' fill='#191919' stroke='#ffffff' stroke-width='2'/>
+<text x='568.0' y='182.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>last snapshot 3.293</text>
+<text x='568.0' y='301.7' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>merge of 20 3.157</text>
+<text x='568.0' y='345.3' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>D 3.107 (full val)</text>
+<text x='24.0' y='430.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Lines: cheap periodic eval on 20 fixed batches. The merge at a snapshot is the uniform average of every C snapshot up</text>
+<text x='24.0' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>to and including it (merge_last_k of them).</text>
+<text x='24.0' y='466.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>D's square is a full-validation number (every val_mix token), a different estimator from the lines: compare D with</text>
+<text x='24.0' y='484.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>arms A-C in the arms figure, not with these points.</text>
+</svg>

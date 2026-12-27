@@ -258,6 +258,8 @@ def main():
         print(FIG / f"{name}.svg")
     import fig_stage2  # Stage 2/3 figures; each is skipped with one printed line until its logs are committed
     fig_stage2.main(FIG, RES)
+    import fig_stage3  # Stage 3 summary figures (G1, dose-response, pre-RL pass@k)
+    fig_stage3.main(FIG, RES)
 
 
 if __name__ == "__main__":

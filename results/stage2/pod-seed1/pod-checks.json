@@ -1,0 +1,37 @@
+[
+  {
+    "check": "gpu",
+    "ok": true,
+    "detail": "1 GPU(s): ['NVIDIA GeForce RTX 4090']"
+  },
+  {
+    "check": "disk",
+    "ok": true,
+    "detail": "42.7 GB free at /workspace/runs/pod-seed1 (need 25)"
+  },
+  {
+    "check": "hf_write",
+    "ok": true,
+    "detail": "wrote and deleted runs/_probe/probe.txt"
+  },
+  {
+    "check": "kaggle",
+    "ok": true,
+    "detail": "vivekgupta008/cooldown-phase1-s1-data-n/1: manifest.json matches the committed manifest"
+  },
+  {
+    "check": "data",
+    "ok": true,
+    "detail": "16 shards, sha256 all match (130 s)"
+  },
+  {
+    "check": "eval",
+    "ok": true,
+    "detail": "tokens per split {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000} (expected {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000})"
+  },
+  {
+    "check": "warmup",
+    "ok": true,
+    "detail": "median 172,026 tok/s over steps 11-20 (need 150,000), compile=True, evals at real size run: 4"
+  }
+]

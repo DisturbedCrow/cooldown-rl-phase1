@@ -1,0 +1,13 @@
+{
+  "plan": "arms",
+  "phase": null,
+  "seed": 0,
+  "order": [
+    {
+      "job": "n-s0-Bp",
+      "skipped": false
+    }
+  ],
+  "status": "job_failed",
+  "pushes": 1
+}

@@ -1,0 +1,25 @@
++ 2026-12-26T23:33:52Z trap terminate EXIT
++ 2026-12-26T23:33:52Z nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
++ 2026-12-26T23:33:52Z '[' -d /workspace/code ']'
++ 2026-12-26T23:33:52Z git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /workspace/code
++ 2026-12-26T23:33:53Z cd /workspace/code
++ 2026-12-26T23:33:53Z git fetch -q
++ 2026-12-26T23:33:54Z git checkout -q b0bfef465658b2faa73f189549fe017626215340
++ 2026-12-26T23:33:54Z pip install -q transformers==4.57.6 huggingface_hub==0.36.2 hf-xet==1.8.2 kaggle==2.2.5 safetensors==0.8.0 pyyaml
++ 2026-12-26T23:34:10Z python -c 'import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)'
+2.8.0+cu129 12.9 4.57.6 0.36.2
++ 2026-12-26T23:34:12Z case "${POD_PLAN}" in
++ 2026-12-26T23:34:12Z PLAN_ARGS=(--plan seed --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:-B C})
++ 2026-12-26T23:34:12Z python -m train.runpod_chain --plan seed --seed 1 --peak_lr 0.002 --arms B C Bp F E05 E10 E25 E50 --pod_checks --pod_tag seed1 --hub_repo vivek008g/cooldown-rl-phase1-ckpts --data_dir /workspace/data/data/N --runs /workspace/runs --export_seeds 1 --measure_seeds 1 --measure_minutes 4
+[PREFLIGHT 1/7] gpu: PASS 1 GPU(s): ['NVIDIA GeForce RTX 4090']
+[PREFLIGHT 2/7] disk: PASS 42.7 GB free at /workspace/runs/pod-seed1 (need 25)
+[PREFLIGHT 3/7] hf_write: PASS wrote and deleted runs/_probe/probe.txt
+[PREFLIGHT 4/7] kaggle: PASS vivekgupta008/cooldown-phase1-s1-data-n/1: manifest.json matches the committed manifest
+[PREFLIGHT 5/7] data: PASS 16 shards, sha256 all match (131 s)
+[PREFLIGHT 6/7] eval: PASS tokens per split {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000} (expected {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000})
+[PREFLIGHT 7/7] warmup: PASS median 175,509 tok/s over steps 11-20 (need 150,000), compile=True
+[2026-12-26T23:37:18Z] chain start {"plan": "seed", "phase": null, "seed": 1, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-26T23:37:18Z] job start {"job": "n-s1-stable", "args": [], "total_tokens": 800000000, "peak_lr": 0.002}
+[2026-12-26T23:38:40Z] job end {"job": "n-s1-stable", "returncode": 1, "failure": null, "segment": null}

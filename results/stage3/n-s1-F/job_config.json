@@ -1,0 +1,23 @@
+{
+  "shape": "nano_50m",
+  "micro_batch": 32,
+  "accum": 4,
+  "warmup_tokens": 8000000,
+  "total_tokens": 1000000000,
+  "weight_decay": 0.1,
+  "grad_clip": 1.0,
+  "eval_every_tokens": 10000000,
+  "eval_batches": 20,
+  "peak_lr": 0.002,
+  "seed": 1,
+  "fused_adamw": true,
+  "compile": true,
+  "decay_start_tokens": 800000000,
+  "decay_shape": "linear",
+  "decay_floor": 0.1,
+  "data_dir": "/workspace/data/data/N/train",
+  "eval_dirs": {
+    "val_mix": "/workspace/data/data/N/val_mix",
+    "val_fwe": "/workspace/data/data/N/val_fwe"
+  }
+}

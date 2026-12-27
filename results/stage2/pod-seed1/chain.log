@@ -1,0 +1,36 @@
++ 2026-12-27T00:53:16Z trap terminate EXIT
++ 2026-12-27T00:53:16Z nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
++ 2026-12-27T00:53:16Z '[' -d /workspace/code ']'
++ 2026-12-27T00:53:16Z git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /workspace/code
++ 2026-12-27T00:53:17Z cd /workspace/code
++ 2026-12-27T00:53:17Z git fetch -q
++ 2026-12-27T00:53:18Z git checkout -q 91da04effa04646ba50fe6f438d12a0719816ad7
++ 2026-12-27T00:53:18Z pip install -q transformers==4.57.6 huggingface_hub==0.36.2 hf-xet==1.8.2 kaggle==2.2.5 safetensors==0.8.0 pyyaml
++ 2026-12-27T00:53:53Z python -c 'import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)'
+2.8.0+cu129 12.9 4.57.6 0.36.2
++ 2026-12-27T00:53:56Z DATA_TRACK=N
++ 2026-12-27T00:53:56Z '[' seed = tracks ']'
++ 2026-12-27T00:53:56Z case "${POD_PLAN}" in
++ 2026-12-27T00:53:56Z PLAN_ARGS=(--plan seed --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:-B C})
++ 2026-12-27T00:53:56Z python -m train.runpod_chain --plan seed --seed 1 --peak_lr 0.002 --arms B C Bp F E05 E10 E25 E50 --pod_checks --pod_tag seed1 --hub_repo vivek008g/cooldown-rl-phase1-ckpts --data_dir /workspace/data/data/N --runs /workspace/runs --export_seeds 1 --measure_seeds 1 --measure_minutes 3
+[PREFLIGHT 1/7] gpu: PASS 1 GPU(s): ['NVIDIA GeForce RTX 4090']
+[PREFLIGHT 2/7] disk: PASS 42.7 GB free at /workspace/runs/pod-seed1 (need 25)
+[PREFLIGHT 3/7] hf_write: PASS wrote and deleted runs/_probe/probe.txt
+[PREFLIGHT 4/7] kaggle: PASS vivekgupta008/cooldown-phase1-s1-data-n/1: manifest.json matches the committed manifest
+[PREFLIGHT 5/7] data: PASS 16 shards, sha256 all match (130 s)
+[PREFLIGHT 6/7] eval: PASS tokens per split {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000} (expected {'train': 1200000000, 'val_mix': 20000000, 'val_fwe': 5000000})
+[PREFLIGHT 7/7] warmup: PASS median 172,026 tok/s over steps 11-20 (need 150,000), compile=True, evals at real size run: 4
+[2026-12-27T00:57:22Z] chain start {"plan": "seed", "phase": null, "seed": 1, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-27T00:57:22Z] job start {"job": "n-s1-stable", "args": [], "total_tokens": 800000000, "peak_lr": 0.002}
+[2026-12-27T02:25:22Z] job end {"job": "n-s1-stable", "returncode": 0, "failure": null, "segment": {"step": 6104, "tokens": 800063488, "finished": true, "nonfinite": 0, "seconds": 5255.735966767999}}
+[2026-12-27T02:25:22Z] stable run clauses {"seed": 1, "rule1_nonfinite_ok": true, "rule2_no_spike": true, "rule4_no_upward_drift": true, "passed": true}
+[2026-12-27T02:25:22Z] job start {"job": "n-s1-B", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T02:49:04Z] job end {"job": "n-s1-B", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1388.6914208420203}}
+[2026-12-27T02:49:04Z] job start {"job": "n-s1-C", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T03:12:59Z] job end {"job": "n-s1-C", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1407.717438658001}}
+[2026-12-27T03:19:04Z] merge D done {"eval": {"full": true, "val_fwe": 3.3188623067347156, "val_fwe_tokens": 4994286, "val_fwe_batches": 153, "val_mix": 3.0980159782105936, "val_mix_tokens": 19979190, "val_mix_batches": 611}, "seconds": 364.0595472959685}
+[2026-12-27T03:19:21Z] job start {"job": "n-s1-Bp", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T03:42:51Z] job end {"job": "n-s1-Bp", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1388.1289418310043}}
+[2026-12-27T03:42:52Z] job start {"job": "n-s1-F", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
