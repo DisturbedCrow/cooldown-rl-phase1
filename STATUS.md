@@ -38,7 +38,16 @@ Updated: 2026-12-27 05:10 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Blocked
 
-- Nothing blocked on the human.
+- **Failed first attempt, pods 2-4 (2026-12-27, recorded as required):** `seed1` (`urf4vlglxruygg`), `seed2`
+  (`a9podngh0h0ymp`) and `seed0-b` (`r7gofa61uahash`) each died about a minute into their first job with
+  `torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.00 GiB` in `pretrain.evaluate` (the first periodic
+  eval: fp32 logits of 32 × 1024 × 49,152 on top of ~19 GB of training memory on a **24 GB** RTX 4090; pod 1 happens
+  to have a 48 GB variant and was unaffected). Logs: `runs/n-s1-stable/stdout.log`, `runs/n-s0-Bp/stdout.log` in the
+  checkpoint repo. The chains exited with code 1 and the pods terminated themselves after the 10-minute grace, as
+  designed (cost ≈ $1.00 for the three). Not caught earlier because the benchmark and the pod warm-up check ran
+  without evals and the rehearsals use a tiny model. **Fix (`91da04e`):** evals run 8 rows per forward (identical
+  values; test), the pod warm-up check now runs real-size evals, `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
+  Pods 2-4 are re-run with the fix after its Colab T4 check.
 
 ## Needs human decision
 
