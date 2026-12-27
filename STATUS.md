@@ -36,6 +36,10 @@ Updated: 2026-12-27 10:05 (Asia/Kolkata). Narrative version with figures: [docs/
 - **Measurement step under-budgeted (my error):** `--measure_minutes 3` per model, but one model takes ≈ 12 min on a
   4090. Seed 0 has A and B complete and C's trace only; seeds 1-2 will have the same. Finishing every arm needs
   ≈ 12 GPU-min × 27 models ≈ 5.4 h (≈ $4.90 on a 4090), or the free T4s at ≈ 3× the time.
+- **Stage 4 pilot v1 failed at install (2026-12-27 ~10:30 IST, < 1 GPU-min):** `pip install transformers==4.57.6
+  vllm==0.35.0` → `ResolutionImpossible` (vLLM 0.35.0 needs transformers 5.x; the T4 smoke had installed vLLM in a
+  separate step, which brought transformers 5.25.1). Re-pushed as v2 with `vllm==0.35.0 transformers==5.25.1`, the
+  exact pair the smoke's vLLM runs used.
 - **Seed-0 D calibration** hit the 20-minute cap; D's pre-RL pass@k comes from its RL run's step-0 eval.
 
 ## Needs human decision
