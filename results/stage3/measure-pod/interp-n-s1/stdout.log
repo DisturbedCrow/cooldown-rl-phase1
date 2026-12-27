@@ -1,0 +1,6 @@
+[measure 15:26:38] A: loaded /workspace/prerl/weights/n-s1-stable.pt (81032320 params) losses {'val_mix': 3.368001913628154}
+[measure 15:26:41] B: loaded /workspace/prerl/weights/n-s1-B.pt (81032320 params) losses {'val_mix': 3.1774778021162673}
+[measure 15:26:44] C: loaded /workspace/prerl/weights/n-s1-C.pt (81032320 params) losses {'val_mix': 3.3382015209626825}
+[measure 15:27:01] A->B: distance 233.71, barriers {'val_mix': 0.0}
+[measure 15:27:18] C->B: distance 236.951, barriers {'val_mix': 0.0}
+[measure 15:27:18] wrote /workspace/runs/measure-pod/interp-n-s1/measure.json in 43s

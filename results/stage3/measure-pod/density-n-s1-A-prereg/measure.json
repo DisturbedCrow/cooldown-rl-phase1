@@ -1,0 +1,353 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "A=/workspace/prerl/weights/n-s1-stable.pt",
+   "--eval_dir",
+   "/workspace/prerl/data/N/val_mix",
+   "--out",
+   "/workspace/runs/measure-pod/density-n-s1-A-prereg/measure.json",
+   "--loss_sets",
+   "val_mix",
+   "--measures",
+   "density",
+   "--micro_batch",
+   "4",
+   "--density_task_problems",
+   "64",
+   "--sigmas",
+   "1e-3",
+   "3e-3",
+   "1e-2",
+   "--draws",
+   "20"
+  ],
+  "code_sha": "fd4d264cc090c780a41f6a591a97b62fd7aa0558",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu129",
+  "transformers": "4.57.6",
+  "python": "3.12.3",
+  "started": "2026-12-27T15:37:38+0000",
+  "seconds": 167.56820012896787,
+  "peak_mem_gb": 2.591587328,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "A=/workspace/prerl/weights/n-s1-stable.pt"
+  ],
+  "eval_dir": "/workspace/prerl/data/N/val_mix",
+  "out": "/workspace/runs/measure-pod/density-n-s1-A-prereg/measure.json",
+  "measures": [
+   "density"
+  ],
+  "loss_sets": [
+   "val_mix"
+  ],
+  "batches": 8,
+  "batch_size": 16,
+  "seq": null,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 64,
+  "density_task_config": "/workspace/code/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "A": {
+   "path": "/workspace/prerl/weights/n-s1-stable.pt",
+   "local_path": "/workspace/prerl/weights/n-s1-stable.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 1,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 800000000,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "5150b42e0a88732cd14153baa5cf7ff1740978a2b5aeb109a4d97cd956de13d0",
+   "weights_norm": 753.3470769550994,
+   "losses": {
+    "val_mix": 3.368001913628154
+   },
+   "load_seconds": 3.0615750059951097
+  }
+ },
+ "loss_sets": {
+  "val_mix": {
+   "name": "val_mix",
+   "n_batches": 8,
+   "rows": 128,
+   "n_input_tokens": 131072,
+   "n_targets": 130944,
+   "tokens_sha256": "a4cdb67e4483de4d2c2102cd6843c34191c695d1fd90162d41c77bb6c892f21d",
+   "source": "/workspace/prerl/data/N/val_mix",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": null,
+ "density": {
+  "A": {
+   "val_mix": {
+    "definition": "fraction of filter-normalised Gaussian perturbations theta + sigma d whose loss increase is <= threshold (ln(10/9): keeps >= 90% of exp(-L))",
+    "threshold": 0.10536051565782635,
+    "base_loss": 3.368001913628154,
+    "n_draws": 20,
+    "seed": 0,
+    "sigmas": [
+     0.001,
+     0.003,
+     0.01
+    ],
+    "by_sigma": [
+     {
+      "sigma": 0.001,
+      "density": 1.0,
+      "mean_delta": 4.60038320289069e-06,
+      "std_delta": 2.1622738550722926e-05,
+      "median_delta": -3.177049922031827e-06,
+      "min_delta": -2.3425149777711596e-05,
+      "max_delta": 4.535872682209785e-05,
+      "deltas": [
+       -1.5668971564242185e-05,
+       1.055287708862096e-05,
+       -9.046388627975688e-06,
+       -5.645602795922855e-06,
+       -3.0353505122704405e-06,
+       2.7415106839345782e-05,
+       4.535872682209785e-05,
+       4.444886745336163e-06,
+       -3.3187493317932137e-06,
+       -1.6936808387768565e-05,
+       -2.3425149777711596e-05,
+       8.956894264056103e-06,
+       3.640929042170171e-05,
+       2.8466665616733167e-05,
+       -1.4915727333697504e-05,
+       -8.472133125714265e-06,
+       4.268881162916571e-05,
+       -2.3201413867912635e-05,
+       -4.690996246559109e-06,
+       1.6071696202324404e-05
+      ],
+      "density_task": 1.0,
+      "density_both": 1.0,
+      "pass1s": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "mean_pass1": 0.5
+     },
+     {
+      "sigma": 0.003,
+      "density": 1.0,
+      "mean_delta": 6.427373354729315e-05,
+      "std_delta": 6.364846222935485e-05,
+      "median_delta": 5.158604298394209e-05,
+      "min_delta": -2.2619700501547158e-05,
+      "max_delta": 0.00018849750418103994,
+      "deltas": [
+       -5.198130975880844e-06,
+       7.283349657116744e-05,
+       3.340377136407113e-05,
+       3.1569136901943295e-05,
+       5.2980663489687885e-05,
+       0.00012562025560525214,
+       0.00017945857341672422,
+       6.002088679135653e-05,
+       5.01914224781963e-05,
+       -1.4811317242457989e-05,
+       -2.2619700501547158e-05,
+       6.113956634123952e-05,
+       0.00015275196362551924,
+       0.0001236588374609049,
+       3.6886593696383585e-05,
+       3.0107395623257815e-05,
+       0.00018849750418103994,
+       -2.1210164268925524e-05,
+       3.894496406875447e-05,
+       0.0001112489523191762
+      ],
+      "density_task": 1.0,
+      "density_both": 1.0,
+      "pass1s": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "mean_pass1": 0.5
+     },
+     {
+      "sigma": 0.01,
+      "density": 1.0,
+      "mean_delta": 0.0008030318095187284,
+      "std_delta": 0.0002492604438493885,
+      "median_delta": 0.0007855628825583771,
+      "min_delta": 0.000370029363697455,
+      "max_delta": 0.0013294164036725675,
+      "deltas": [
+       0.00046838366973656065,
+       0.0007218988293660189,
+       0.0008189181778086585,
+       0.0006698056516527551,
+       0.0009024909980603901,
+       0.0009291155713508914,
+       0.0011029658312904367,
+       0.000747434554561277,
+       0.0008722419030271489,
+       0.000370029363697455,
+       0.0004821359703384154,
+       0.0006034903279266146,
+       0.001011793447962539,
+       0.0008598021864307803,
+       0.0010726197840296159,
+       0.0007522075873080958,
+       0.0013294164036725675,
+       0.000491435926331274,
+       0.0007498658181170903,
+       0.0011045841877059814
+      ],
+      "density_task": 1.0,
+      "density_both": 1.0,
+      "pass1s": [
+       0.484375,
+       0.515625,
+       0.484375,
+       0.484375,
+       0.515625,
+       0.5,
+       0.515625,
+       0.453125,
+       0.5,
+       0.515625,
+       0.515625,
+       0.5,
+       0.5,
+       0.484375,
+       0.484375,
+       0.515625,
+       0.5,
+       0.515625,
+       0.484375,
+       0.484375
+      ],
+      "mean_pass1": 0.49765625
+     }
+    ],
+    "seconds": 163.36464253999293,
+    "task_retain": 0.9,
+    "base_pass1": 0.5,
+    "task": {
+     "definition": "greedy pass@1 (verifier reward 1.0) on held-out test-split problems of the task config",
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "tasks": [
+      {
+       "kind": "mul",
+       "size": 3
+      },
+      {
+       "kind": "sort",
+       "size": 8
+      }
+     ],
+     "n_problems": 64,
+     "seed": 0,
+     "max_new_tokens": 256,
+     "fp16_autocast": true,
+     "questions_sha256": "eb325f8f330e4f49c4af4a1627f0859531061445ad011f7105feab910f8044bc"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "A=/workspace/prerl/weights/n-s2-stable.pt",
+   "B=/workspace/prerl/weights/n-s2-B.pt",
+   "C=/workspace/prerl/weights/n-s2-C.pt",
+   "--eval_dir",
+   "/workspace/prerl/data/N/val_mix",
+   "--out",
+   "/workspace/runs/measure-pod/interp-n-s2/measure.json",
+   "--loss_sets",
+   "val_mix",
+   "--measures",
+   "interp",
+   "--interp",
+   "A:B",
+   "C:B",
+   "--interp_points",
+   "11",
+   "--micro_batch",
+   "4"
+  ],
+  "code_sha": "fd4d264cc090c780a41f6a591a97b62fd7aa0558",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu129",
+  "transformers": "4.57.6",
+  "python": "3.12.3",
+  "started": "2026-12-27T15:27:44+0000",
+  "seconds": 43.40786138700787,
+  "peak_mem_gb": 2.26745856,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "A=/workspace/prerl/weights/n-s2-stable.pt",
+   "B=/workspace/prerl/weights/n-s2-B.pt",
+   "C=/workspace/prerl/weights/n-s2-C.pt"
+  ],
+  "eval_dir": "/workspace/prerl/data/N/val_mix",
+  "out": "/workspace/runs/measure-pod/interp-n-s2/measure.json",
+  "measures": [
+   "interp"
+  ],
+  "loss_sets": [
+   "val_mix"
+  ],
+  "batches": 8,
+  "batch_size": 16,
+  "seq": null,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/workspace/code/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "A": {
+   "path": "/workspace/prerl/weights/n-s2-stable.pt",
+   "local_path": "/workspace/prerl/weights/n-s2-stable.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 2,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 800000000,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "ee54d2c06e14b56977380b60fe2423a2d869e78935ae0921e3266b3798487f1d",
+   "weights_norm": 749.8949648381027,
+   "losses": {
+    "val_mix": 3.3746345050174122
+   },
+   "load_seconds": 3.7429592290427536
+  },
+  "B": {
+   "path": "/workspace/prerl/weights/n-s2-B.pt",
+   "local_path": "/workspace/prerl/weights/n-s2-B.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 2,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 1000000000,
+    "decay_start_tokens": 800000000,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "9f65481ec01d38d7685865c8ac4b4a586b867c06c7c830eefa1649c2194d0e72",
+   "weights_norm": 722.253877029848,
+   "losses": {
+    "val_mix": 3.1869271913231993
+   },
+   "load_seconds": 2.7006142319878563
+  },
+  "C": {
+   "path": "/workspace/prerl/weights/n-s2-C.pt",
+   "local_path": "/workspace/prerl/weights/n-s2-C.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 2,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 1000000000,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": [
+     810000000,
+     820000000,
+     830000000,
+     840000000,
+     850000000,
+     860000000,
+     870000000,
+     880000000,
+     890000000,
+     900000000,
+     910000000,
+     920000000,
+     930000000,
+     940000000,
+     950000000,
+     960000000,
+     970000000,
+     980000000,
+     990000000,
+     1000000000
+    ],
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "32b4479dec40bd92ff16bc45ce1467453905dc82aa48ce98c3366aa4efeba69b",
+   "weights_norm": 770.1932288826638,
+   "losses": {
+    "val_mix": 3.3471623977258407
+   },
+   "load_seconds": 2.6788074650103226
+  }
+ },
+ "loss_sets": {
+  "val_mix": {
+   "name": "val_mix",
+   "n_batches": 8,
+   "rows": 128,
+   "n_input_tokens": 131072,
+   "n_targets": 130944,
+   "tokens_sha256": "a4cdb67e4483de4d2c2102cd6843c34191c695d1fd90162d41c77bb6c892f21d",
+   "source": "/workspace/prerl/data/N/val_mix",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": null,
+ "interpolation": {
+  "A->B": {
+   "definition": "L((1 - alpha) theta_from + alpha theta_to) on the fixed loss sets",
+   "from": "A",
+   "to": "B",
+   "alphas": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "distance_l2": 233.06086391951723,
+   "norm_from": 749.8949648381027,
+   "norm_to": 722.253877029848,
+   "distance_rel": 0.31079134391818924,
+   "by_loss_set": {
+    "val_mix": {
+     "losses": [
+      3.3746345050174122,
+      3.339223099127776,
+      3.307158819741168,
+      3.278396375251539,
+      3.252984517713679,
+      3.2310811301014173,
+      3.2129079570751617,
+      3.198799767219193,
+      3.189258735783522,
+      3.1849833289898735,
+      3.1869271913231993
+     ],
+     "endpoint_losses": [
+      3.3746345050174122,
+      3.1869271913231993
+     ],
+     "barrier": 0.0,
+     "barrier_alpha": 0.0,
+     "min_loss": 3.1849833289898735,
+     "argmin_alpha": 0.9
+    }
+   },
+   "seconds": 16.785209511988796
+  },
+  "C->B": {
+   "definition": "L((1 - alpha) theta_from + alpha theta_to) on the fixed loss sets",
+   "from": "C",
+   "to": "B",
+   "alphas": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "distance_l2": 236.4782541622248,
+   "norm_from": 770.1932288826638,
+   "norm_to": 722.253877029848,
+   "distance_rel": 0.3070375657616323,
+   "by_loss_set": {
+    "val_mix": {
+     "losses": [
+      3.3471623977258407,
+      3.316780590008897,
+      3.289280978116122,
+      3.2646238563813537,
+      3.2428386087874395,
+      3.224013670681742,
+      3.20850079220411,
+      3.196517638563527,
+      3.1885165142756637,
+      3.1850556255202607,
+      3.1869271913231993
+     ],
+     "endpoint_losses": [
+      3.3471623977258407,
+      3.1869271913231993
+     ],
+     "barrier": 0.0,
+     "barrier_alpha": 0.0,
+     "min_loss": 3.1850556255202607,
+     "argmin_alpha": 0.9
+    }
+   },
+   "seconds": 16.848880243953317
+  }
+ }
+}

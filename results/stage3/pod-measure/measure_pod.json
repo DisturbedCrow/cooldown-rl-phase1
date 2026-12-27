@@ -114,6 +114,99 @@
    "name": "n-s2-E10",
    "returncode": 0,
    "seconds": 670.8
+  },
+  {
+   "step": "list",
+   "name": "n-s0-F",
+   "returncode": 0,
+   "seconds": 684.2
+  },
+  {
+   "step": "list",
+   "name": "n-s1-F",
+   "returncode": 0,
+   "seconds": 671.3
+  },
+  {
+   "step": "list",
+   "name": "n-s2-F",
+   "returncode": 0,
+   "seconds": 670.8
+  },
+  {
+   "step": "list",
+   "name": "n-s0-C",
+   "skipped": "done: results/stage3/measure-colab/n-s0-C"
+  },
+  {
+   "step": "list",
+   "name": "n-s2-C",
+   "skipped": "done: results/stage3/measure-colab/n-s2-C"
+  },
+  {
+   "step": "list",
+   "name": "n-s1-C",
+   "skipped": "done: results/stage3/measure-colab/n-s1-C"
+  },
+  {
+   "step": "interp",
+   "name": "interp-n-s0",
+   "returncode": 0,
+   "seconds": 45.2
+  },
+  {
+   "step": "interp",
+   "name": "interp-n-s1",
+   "returncode": 0,
+   "seconds": 45.1
+  },
+  {
+   "step": "interp",
+   "name": "interp-n-s2",
+   "returncode": 0,
+   "seconds": 45.2
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-A-prereg",
+   "returncode": 0,
+   "seconds": 197.7
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-B-prereg",
+   "returncode": 0,
+   "seconds": 168.8
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-C-prereg",
+   "returncode": 0,
+   "seconds": 175.0
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-A-prereg",
+   "returncode": 0,
+   "seconds": 169.2
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-B-prereg",
+   "returncode": 0,
+   "seconds": 168.9
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-C-prereg",
+   "returncode": 0,
+   "seconds": 170.8
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-A-prereg",
+   "returncode": 0,
+   "seconds": 169.4
   }
  ]
 }

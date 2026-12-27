@@ -53,3 +53,29 @@ NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
 [2026-12-27T14:39:25Z] step end {"step": "list", "name": "n-s1-E10", "returncode": 0, "seconds": 671.2}
 [2026-12-27T14:39:35Z] step start {"step": "list", "name": "n-s2-E10", "models": {"E10": "s2:E10"}}
 [2026-12-27T14:50:45Z] step end {"step": "list", "name": "n-s2-E10", "returncode": 0, "seconds": 670.8}
+[2026-12-27T14:50:55Z] step start {"step": "list", "name": "n-s0-F", "models": {"F": "s0:F"}}
+[2026-12-27T15:02:19Z] step end {"step": "list", "name": "n-s0-F", "returncode": 0, "seconds": 684.2}
+[2026-12-27T15:02:29Z] step start {"step": "list", "name": "n-s1-F", "models": {"F": "s1:F"}}
+[2026-12-27T15:13:40Z] step end {"step": "list", "name": "n-s1-F", "returncode": 0, "seconds": 671.3}
+[2026-12-27T15:13:50Z] step start {"step": "list", "name": "n-s2-F", "models": {"F": "s2:F"}}
+[2026-12-27T15:25:00Z] step end {"step": "list", "name": "n-s2-F", "returncode": 0, "seconds": 670.8}
+[2026-12-27T15:25:31Z] step start {"step": "interp", "name": "interp-n-s0", "models": {"A": "s0:A", "B": "s0:B", "C": "s0:C"}}
+[2026-12-27T15:26:16Z] step end {"step": "interp", "name": "interp-n-s0", "returncode": 0, "seconds": 45.2}
+[2026-12-27T15:26:33Z] step start {"step": "interp", "name": "interp-n-s1", "models": {"A": "s1:A", "B": "s1:B", "C": "s1:C"}}
+[2026-12-27T15:27:18Z] step end {"step": "interp", "name": "interp-n-s1", "returncode": 0, "seconds": 45.1}
+[2026-12-27T15:27:43Z] step start {"step": "interp", "name": "interp-n-s2", "models": {"A": "s2:A", "B": "s2:B", "C": "s2:C"}}
+[2026-12-27T15:28:28Z] step end {"step": "interp", "name": "interp-n-s2", "returncode": 0, "seconds": 45.2}
+[2026-12-27T15:28:30Z] step start {"step": "density", "name": "density-n-s0-A-prereg", "models": {"A": "s0:A"}}
+[2026-12-27T15:31:47Z] step end {"step": "density", "name": "density-n-s0-A-prereg", "returncode": 0, "seconds": 197.7}
+[2026-12-27T15:31:49Z] step start {"step": "density", "name": "density-n-s0-B-prereg", "models": {"B": "s0:B"}}
+[2026-12-27T15:34:38Z] step end {"step": "density", "name": "density-n-s0-B-prereg", "returncode": 0, "seconds": 168.8}
+[2026-12-27T15:34:40Z] step start {"step": "density", "name": "density-n-s0-C-prereg", "models": {"C": "s0:C"}}
+[2026-12-27T15:37:35Z] step end {"step": "density", "name": "density-n-s0-C-prereg", "returncode": 0, "seconds": 175.0}
+[2026-12-27T15:37:36Z] step start {"step": "density", "name": "density-n-s1-A-prereg", "models": {"A": "s1:A"}}
+[2026-12-27T15:40:26Z] step end {"step": "density", "name": "density-n-s1-A-prereg", "returncode": 0, "seconds": 169.2}
+[2026-12-27T15:40:27Z] step start {"step": "density", "name": "density-n-s1-B-prereg", "models": {"B": "s1:B"}}
+[2026-12-27T15:43:16Z] step end {"step": "density", "name": "density-n-s1-B-prereg", "returncode": 0, "seconds": 168.9}
+[2026-12-27T15:43:18Z] step start {"step": "density", "name": "density-n-s1-C-prereg", "models": {"C": "s1:C"}}
+[2026-12-27T15:46:09Z] step end {"step": "density", "name": "density-n-s1-C-prereg", "returncode": 0, "seconds": 170.8}
+[2026-12-27T15:46:11Z] step start {"step": "density", "name": "density-n-s2-A-prereg", "models": {"A": "s2:A"}}
+[2026-12-27T15:49:00Z] step end {"step": "density", "name": "density-n-s2-A-prereg", "returncode": 0, "seconds": 169.4}
