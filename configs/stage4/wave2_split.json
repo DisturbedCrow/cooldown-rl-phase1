@@ -1,0 +1,168 @@
+{
+ "written": "2026-12-27 23:10 IST",
+ "why": "the 24 runs of the deleted queued kernels gvivek008/wave2-a and wave2-b (human approved), split 4 per kernel over 3 accounts",
+ "kernels": [
+  {
+   "slug": "cooldown-phase1-s4-wave2-p1",
+   "account": "second",
+   "user": "gvivek008",
+   "jobs": [
+    {
+     "name": "rl-n-s0-C-lr1e-5",
+     "init": "n-s0-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-C-lr3e-5",
+     "init": "n-s0-C.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s1-C-lr1e-5",
+     "init": "n-s1-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-C-lr3e-5",
+     "init": "n-s1-C.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "slug": "cooldown-phase1-s4-wave2-p2",
+   "account": "second",
+   "user": "gvivek008",
+   "jobs": [
+    {
+     "name": "rl-n-s2-C-lr1e-5",
+     "init": "n-s2-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-C-lr3e-5",
+     "init": "n-s2-C.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-D-lr1e-5",
+     "init": "n-s0-D.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-D-lr3e-5",
+     "init": "n-s0-D.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "slug": "cooldown-phase1-s4-wave2-p3",
+   "account": "fifth",
+   "user": "memcode",
+   "jobs": [
+    {
+     "name": "rl-n-s1-D-lr1e-5",
+     "init": "n-s1-D.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-D-lr3e-5",
+     "init": "n-s1-D.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-D-lr1e-5",
+     "init": "n-s2-D.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-D-lr3e-5",
+     "init": "n-s2-D.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "slug": "cooldown-phase1-s4-wave2-p4",
+   "account": "fifth",
+   "user": "memcode",
+   "jobs": [
+    {
+     "name": "rl-n-s0-E50-lr1e-5",
+     "init": "n-s0-E50.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E50-lr3e-5",
+     "init": "n-s0-E50.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s1-E50-lr1e-5",
+     "init": "n-s1-E50.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E50-lr3e-5",
+     "init": "n-s1-E50.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "slug": "cooldown-phase1-s4-wave2-p5",
+   "account": "sixth",
+   "user": "vivekkgg",
+   "jobs": [
+    {
+     "name": "rl-n-s2-E50-lr1e-5",
+     "init": "n-s2-E50.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-E50-lr3e-5",
+     "init": "n-s2-E50.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E05-lr1e-5",
+     "init": "n-s0-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E05-lr3e-5",
+     "init": "n-s0-E05.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "slug": "cooldown-phase1-s4-wave2-p6",
+   "account": "sixth",
+   "user": "vivekkgg",
+   "jobs": [
+    {
+     "name": "rl-n-s1-E05-lr1e-5",
+     "init": "n-s1-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E05-lr3e-5",
+     "init": "n-s1-E05.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-E05-lr1e-5",
+     "init": "n-s2-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-E05-lr3e-5",
+     "init": "n-s2-E05.pt",
+     "lr": 3e-05
+    }
+   ]
+  }
+ ]
+}
