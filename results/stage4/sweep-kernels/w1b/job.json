@@ -1,0 +1,27 @@
+{
+  "kernel_id": "vivekgupta008/cooldown-phase1-s4-sweep-w1b",
+  "code_sha": "141f0db534ee1756290f218304ff6ff234624f77",
+  "module": "rl.pair_job",
+  "args": [
+    "--jobs",
+    "[{\"name\": \"rl-n-s1-A-lr3e-5\", \"init\": \"n-s1-stable.pt\", \"lr\": 3e-05}, {\"name\": \"rl-n-s1-B-lr3e-5\", \"init\": \"n-s1-B.pt\", \"lr\": 3e-05}, {\"name\": \"rl-n-s2-A-lr1e-5\", \"init\": \"n-s2-stable.pt\", \"lr\": 1e-05}, {\"name\": \"rl-n-s2-B-lr1e-5\", \"init\": \"n-s2-B.pt\", \"lr\": 1e-05}, {\"name\": \"rl-n-s2-A-lr3e-6\", \"init\": \"n-s2-stable.pt\", \"lr\": 3e-06}, {\"name\": \"rl-n-s2-B-lr3e-6\", \"init\": \"n-s2-B.pt\", \"lr\": 3e-06}, {\"name\": \"rl-n-s2-A-lr3e-5\", \"init\": \"n-s2-stable.pt\", \"lr\": 3e-05}, {\"name\": \"rl-n-s2-B-lr3e-5\", \"init\": \"n-s2-B.pt\", \"lr\": 3e-05}]",
+    "--task_config",
+    "configs/stage4/task_config_track_n.json",
+    "--backend",
+    "vllm",
+    "--out",
+    "/kaggle/working",
+    "--max_minutes",
+    "650"
+  ],
+  "pip": [
+    "vllm==0.35.0",
+    "transformers==5.25.1"
+  ],
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "inputs": [
+    "/kaggle/input/datasets/vivekgupta008"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 20833.698574415
+}
