@@ -217,6 +217,35 @@ def ensure_local(name, runs, store):
     return folder if (folder / "ckpt.pt").exists() else None
 
 
+def restamp_step0(folder, train_dir):
+    """Track S only: a converted checkpoint at step 0 has trained on none of our data, so its config's data_id (from
+    the manifest used at conversion) is re-stamped with the data this pod trains on. Needed after the D4 rebuild
+    (2026-12-27): only the task shards changed, but data_id hashes every train shard. Never touches a checkpoint
+    past step 0 (train.pretrain then refuses a data change, as it should). Returns (old, new) when it re-stamped."""
+    import torch
+    from train.pretrain import data_id
+    ckpt_path = Path(folder) / "ckpt.pt"
+    if not ckpt_path.exists():
+        return None
+    new = data_id(train_dir)
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    old = ckpt["config"].get("data_id")
+    if ckpt.get("step") != 0 or old == new or new is None:
+        return None
+    ckpt["config"]["data_id"] = new
+    torch.save(ckpt, ckpt_path)
+    meta = Path(folder) / "ckpt.json"
+    if meta.exists():
+        info = json.loads(meta.read_text())
+        if isinstance(info.get("config"), dict):
+            info["config"]["data_id"] = new
+            meta.write_text(json.dumps(info, indent=2) + "\n")
+    (Path(folder) / "restamp.json").write_text(json.dumps({"step": 0, "old_data_id": old, "new_data_id": new,
+                                                           "why": "D4 rebuild of Track S data"}, indent=2) + "\n")
+    log("re-stamped the step-0 converted checkpoint's data_id", old=old, new=new)
+    return old, new
+
+
 def prepare(job, runs, data_dir, store):
     """Config with local data paths, plus --resume_from / --init_from arguments for train.pretrain."""
     cfg = dict(job["config"])
@@ -226,12 +255,15 @@ def prepare(job, runs, data_dir, store):
     args = []
     if ensure_local(job["name"], runs, store):
         args += ["--resume_from", str(own)]
+        if job.get("resume_from_converted"):
+            restamp_step0(own, cfg["data_dir"])
     elif job.get("resume_from_converted"):
         # Track S: start the re-warm from the converted SmolLM2 pre-decay checkpoint (fetched by plan_tracks).
         src = Path(runs) / "_converted" / "track_s" / "ckpt"
         if not (src / "ckpt.pt").exists():
             raise SystemExit(f"{job['name']}: converted checkpoint missing at {src}")
         shutil.copytree(src, own)
+        restamp_step0(own, cfg["data_dir"])
         args += ["--resume_from", str(own)]
     elif job.get("resume_from_sweep"):
         # Seed 0: continue the sweep run at the chosen LR (a copy, so the sweep folder stays intact).

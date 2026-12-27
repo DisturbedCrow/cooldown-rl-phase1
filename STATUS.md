@@ -58,6 +58,12 @@ queue, or quota short of the wave), with the probed 4090 step time and the per-r
 
 ## Blocked
 
+- **Pod S attempt 1 failed (2026-12-27 18:39 IST, recorded as required).**
+  - **What happened:** `n3g83y3fz5dpnq` passed all 7 pod checks, then the re-warm job `s-stable` exited after 20 s with `Parent checkpoint was trained with a different config: ['data_id']`. The pod self-terminated 10 min later, as designed. Cost ≈ $0.35.
+  - **Cause:** the converted SmolLM2 checkpoint (step 0) carries the `data_id` of the first Track S build. The D4 rebuild changed the task shards, so the id changed, and `train.pretrain`'s resume guard refused.
+  - **Why the rehearsal missed it:** its fixture checkpoint was made on the same data. It now uses an old-build `data_id`.
+  - **Fix:** `train/runpod_chain.restamp_step0` re-stamps the `data_id` of a converted checkpoint at **step 0 only** (it has trained on none of our data) and writes `restamp.json`. A checkpoint past step 0 is never touched (test).
+
 - **Chrome closed at ≈ 17:45 IST (2026-12-27); both Colab runtimes died with it.** Lost: the pass@k results after the first 12 models (≈ 11 models, ≈ 1.5 h of free T4, never collected) and ≈ 20 min of seed-2 C's measurement. Fix: Chrome reopened 18:25; both jobs restarted with skip-if-done (measure) and only the uncollected models (pass@k). From now on Colab results are collected every ≈ 1 h. Cost: $0.
 
 - **Failed first attempt, pods 2-4 (2026-12-27, recorded as required):** `seed1` (`urf4vlglxruygg`), `seed2`
