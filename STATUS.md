@@ -1,14 +1,14 @@
 # Phase 1 status
 
-Updated: 2026-12-27 22:35 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 23:15 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (22:35 IST)
+## Running right now (23:15 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
 | RL-LR sweep (wave 1) | both Kaggle accounts | 18 runs | **done**: 18/18 counted; pre-registered picks **A 3e-5, B 1e-5** (`analysis/STAGE4.md`) | done |
-| RL wave 2, session 1 | Kaggle gvivek008 `cooldown-phase1-s4-wave2-a`, `-wave2-b` (2 × T4 each; both on gvivek008 because vivekgupta008's 2 GPU slots are held by the queued X1 copies) | C, D, E50, E05 × 3 seeds × both picks = 24 runs | pushed 21:38 / 21:50; **QUEUED** (Kaggle T4 queue) | ≈ 9 h after start |
+| RL wave 2: C, D, E50, E05 (24 runs) | Kaggle `wave2-p1..p6`: gvivek008 ×2, memcode ×2, vivekkgg ×2 (4 runs each, 2 lanes) | replaces wave2-a/b (deleted 23:08 while queued, no outputs; human approved) | pushed 23:12, queued | ≈ 3 h after each starts |
 | RL wave 2, Colab lanes | Colab T4: nsut.ac.in, Abhinav (`colab/rl_lane_*.ipynb`, `0b8ec87`) | F × seeds 0, 1 × both picks = 4 runs | running since ≈ 21:40 | ≈ 00:45 |
 | RL wave 2, session 2 | Kaggle vivek00889 (new account) `cooldown-phase1-s4-wave2-c` (9 runs: B′, E25, E10); `wave2-d` (9) + seed-2 F (2) not pushed yet | | wave2-c pushed 22:35, QUEUED | — |
 | X1 (9 runs) | Kaggle vivek00889 `cooldown-phase1-s4-x1` | A 3e-5, B 1e-5, C 1e-5 × seeds 0–2 on mul 5 + sort 10 (`configs/stage4/x1_plan.json`) | pushed 22:33, QUEUED | ≈ 7.5 h after start |
@@ -56,7 +56,7 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
-- Kaggle: vivekkkkgg (nsut) works since ≈ 23:00 and runs the KL robustness kernel; memcode and vivekkgg still "too new" (23:00), retried later. (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
+- Kaggle: all six accounts run notebooks since 23:05 (vivekgupta008, gvivek008, vivekkkkgg, vivek00889, memcode, vivekkgg). Lane map: `configs/stage4/lanes.json` (63 jobs, each once). (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
 
 - **§2.4 watch:** wave-2 kernels queued on Kaggle since 21:38. If a wave-2 run has waited ≥ 3 h (≈ 00:40), I will propose RunPod for it with the per-run cost after a 10-step timing probe (≈ $0.10).
 
