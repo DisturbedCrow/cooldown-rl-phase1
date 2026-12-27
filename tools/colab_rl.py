@@ -7,7 +7,9 @@ Each run is exactly the command rl/pair_job.py gives a Kaggle lane (rl.pair_job.
 --task-config <config> --lr <lr> --backend vllm --out <dir> --max_minutes <left>), so a Colab run and a Kaggle run of
 the same job are the same recipe and the same seeds. Weights come anonymously from the public Kaggle datasets
 (tools/colab_prerl.py). Before starting a job it asks GitHub master whether results/stage4/<wave>/<name>/segment.json
-exists (any lane may have finished it) and skips it if so.
+exists (any lane may have finished it) and skips it if so. It also skips a job already finished in its own --work folder
+(a restarted Azure lane after a Spot eviction: a finished run is pruned to its final weights, so rl.grpo would find no
+checkpoint and retrain it from step 0); an unfinished one resumes from its newest checkpoint as before.
 
 When a run ends, one line ``@@RESULT rl-<name> <base64 of gzip(json)>`` carries config.json, segment.json, eval.jsonl,
 steps.jsonl and rollouts.jsonl (all the small files; the weights stay on Colab and are lost with the runtime, which
@@ -31,7 +33,7 @@ RAW = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master
 FILES = ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl")
 
 
-def done_elsewhere(name, folders=("sweep", "wave2", "colab", "x1", "kl")):
+def done_elsewhere(name, folders=("sweep", "wave2", "colab", "x1", "kl", "azure")):
     for folder in folders:
         try:
             req = urllib.request.Request(f"{RAW}/{folder}/{name}/segment.json", method="HEAD")
@@ -77,6 +79,10 @@ def main(argv=None):
     codes = {}
     for job in json.loads(args.jobs):
         name = job["name"]
+        local = out / name / "segment.json"
+        if local.exists() and json.loads(local.read_text()).get("finished"):
+            print(f"@@SKIP {name} done here: {local}", flush=True)
+            continue
         where = None if args.no_remote_check else done_elsewhere(name)
         if where:
             print(f"@@SKIP {name} done: results/stage4/{where}/{name}", flush=True)
