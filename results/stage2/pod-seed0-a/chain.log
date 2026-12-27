@@ -34,3 +34,10 @@ NVIDIA GeForce RTX 4090, 49140 MiB, 595.112.13
 [2026-12-26T22:54:51Z] freed local sweep checkpoint (identical copy in the repo) {"run": "n-sweep-lr4e-3-s0"}
 [2026-12-26T22:54:52Z] freed local sweep checkpoint (identical copy in the repo) {"run": "n-sweep-lr1e-3-s1"}
 [2026-12-26T22:54:53Z] job start {"job": "n-s0-stable", "args": ["--resume_from", "/workspace/runs/n-s0-stable"], "total_tokens": 800000000, "peak_lr": 0.002}
+[2026-12-27T00:12:01Z] job end {"job": "n-s0-stable", "returncode": 0, "failure": null, "segment": {"step": 6104, "tokens": 800063488, "finished": true, "nonfinite": 0, "seconds": 4621.870804038015}}
+[2026-12-27T00:12:01Z] stable run clauses {"seed": 0, "rule1_nonfinite_ok": true, "rule2_no_spike": true, "rule4_no_upward_drift": true, "passed": true}
+[2026-12-27T00:12:01Z] job start {"job": "n-s0-B", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T00:35:41Z] job end {"job": "n-s0-B", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1400.4317170289578}}
+[2026-12-27T00:35:41Z] job start {"job": "n-s0-C", "args": ["--init_from", "/workspace/runs/n-s0-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T00:59:44Z] job end {"job": "n-s0-C", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1420.9378439800348}}
+[2026-12-27T01:05:51Z] merge D done {"eval": {"full": true, "val_fwe": 3.324223425680377, "val_fwe_tokens": 4994286, "val_fwe_batches": 153, "val_mix": 3.103465830785338, "val_mix_tokens": 19979190, "val_mix_batches": 611}, "seconds": 365.8503287889762}

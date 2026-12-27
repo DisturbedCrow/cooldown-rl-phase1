@@ -1,0 +1,41 @@
+{
+  "plan": "launch1",
+  "phase": null,
+  "seed": 0,
+  "order": [
+    {
+      "job": "n-sweep-lr1e-3-s0",
+      "skipped": false
+    },
+    {
+      "job": "n-sweep-lr2e-3-s0",
+      "skipped": false
+    },
+    {
+      "job": "n-sweep-lr4e-3-s0",
+      "skipped": false
+    },
+    {
+      "job": "n-sweep-lr1e-3-s1",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-stable",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-B",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-C",
+      "skipped": false
+    },
+    {
+      "job": "n-s0-D",
+      "skipped": false
+    }
+  ],
+  "status": "ok",
+  "pushes": 16
+}
