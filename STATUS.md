@@ -1,16 +1,17 @@
 # Phase 1 status
 
-Updated: 2026-12-27 21:45 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 22:35 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (21:45 IST)
+## Running right now (22:35 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
 | RL-LR sweep (wave 1) | both Kaggle accounts | 18 runs | **done**: 18/18 counted; pre-registered picks **A 3e-5, B 1e-5** (`analysis/STAGE4.md`) | done |
 | RL wave 2, session 1 | Kaggle gvivek008 `cooldown-phase1-s4-wave2-a`, `-wave2-b` (2 × T4 each; both on gvivek008 because vivekgupta008's 2 GPU slots are held by the queued X1 copies) | C, D, E50, E05 × 3 seeds × both picks = 24 runs | pushed 21:38 / 21:50; **QUEUED** (Kaggle T4 queue) | ≈ 9 h after start |
 | RL wave 2, Colab lanes | Colab T4: nsut.ac.in, Abhinav (`colab/rl_lane_*.ipynb`, `0b8ec87`) | F × seeds 0, 1 × both picks = 4 runs | running since ≈ 21:40 | ≈ 00:45 |
-| RL wave 2, session 2 | Kaggle vivekgupta008 (`wave2-c`, `wave2-d` jobs) | B′, E25, E10 × 3 seeds × both picks = 18 runs + seed-2 F (2) | after session 1 / the X1 copies free slots | Dec 28 |
+| RL wave 2, session 2 | Kaggle vivek00889 (new account) `cooldown-phase1-s4-wave2-c` (9 runs: B′, E25, E10); `wave2-d` (9) + seed-2 F (2) not pushed yet | | wave2-c pushed 22:35, QUEUED | — |
+| X1 (9 runs) | Kaggle vivek00889 `cooldown-phase1-s4-x1` | A 3e-5, B 1e-5, C 1e-5 × seeds 0–2 on mul 5 + sort 10 (`configs/stage4/x1_plan.json`) | pushed 22:33, QUEUED | ≈ 7.5 h after start |
 | X1 cell check | Colab (Abhinav) | seed-0 A, B on mul 5 + sort 10 | **done**: B pass@1 0.255 / 0.573 (≤ 0.70: X1 proceeds); A 0.015 / 0.057. Kaggle copies still queued (duplicates; cross-check if they run) | done |
 | Pod M (measurements) | Runpod `cz2iqhl9mshw3k` | | **done** 21:45: 49/49 steps, self-terminated (console checked) | done |
 | Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4) | **done** 17:10: rc 0, leak check 0, 10/12 shards byte-identical, marker scan clean (`analysis/STAGE1.md`) | done |
@@ -54,6 +55,9 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 | Q3 interpolation | run on pod M | 3 × (A→B, C→B), 11 points |
 
 ## Needs human decision
+
+- **Delete the two never-run X1 copies on vivekgupta008?** (`cooldown-phase1-x1-verify-s0-{a,b}`, queued since 19:55; X1's check is done on Colab.) They hold that account's 2 GPU slots. Deleting is permanent, so I wait for a yes.
+- Kaggle account vivekkkkgg (nsut) cannot run notebooks yet ("account too new"); retried later.
 
 - **§2.4 watch:** wave-2 kernels queued on Kaggle since 21:38. If a wave-2 run has waited ≥ 3 h (≈ 00:40), I will propose RunPod for it with the per-run cost after a 10-step timing probe (≈ $0.10).
 
