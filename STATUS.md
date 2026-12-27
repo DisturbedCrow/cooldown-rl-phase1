@@ -1,20 +1,22 @@
 # Phase 1 status
 
-Updated: 2026-12-27 20:00 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 21:45 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (20:00 IST)
+## Running right now (21:45 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
-| RL-LR sweep part a | Kaggle `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4) | 10 GRPO runs, lanes GPU0 = A, GPU1 = B: s0 at 1e-5 → 3e-6 → 3e-5, then s1 at 1e-5 → 3e-6 | 2 of 10 finished (s0 A, B at 1e-5: return code 0, 77 min each); s0 at 3e-6 running since ≈ 15:18 | ≈ 21:15 IST |
-| RL-LR sweep part b | Kaggle `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4) | 8 runs: s1 at 3e-5, s2 at 1e-5, 3e-6, 3e-5 | **done** 19:45: all 8 runs 300 steps, 0 skipped, kernel rc 0, 5.8 h (`results/stage4/sweep/`) | done |
-| X1 cell check | Kaggle `vivekgupta008/cooldown-phase1-x1-verify-s0-{a,b}` (T4) | pass@k of seed-0 A and B on mul 5 + sort 10 (256 problems × 64 samples per cell) | pushed 19:55 (the account is idle until the pick) | ≈ 20:30 |
+| RL-LR sweep (wave 1) | both Kaggle accounts | 18 runs | **done**: 18/18 counted; pre-registered picks **A 3e-5, B 1e-5** (`analysis/STAGE4.md`) | done |
+| RL wave 2, session 1 | Kaggle gvivek008 `cooldown-phase1-s4-wave2-a`, `-wave2-b` (2 × T4 each; both on gvivek008 because vivekgupta008's 2 GPU slots are held by the queued X1 copies) | C, D, E50, E05 × 3 seeds × both picks = 24 runs | pushed 21:38 / 21:50; **QUEUED** (Kaggle T4 queue) | ≈ 9 h after start |
+| RL wave 2, Colab lanes | Colab T4: nsut.ac.in, Abhinav (`colab/rl_lane_*.ipynb`, `0b8ec87`) | F × seeds 0, 1 × both picks = 4 runs | running since ≈ 21:40 | ≈ 00:45 |
+| RL wave 2, session 2 | Kaggle vivekgupta008 (`wave2-c`, `wave2-d` jobs) | B′, E25, E10 × 3 seeds × both picks = 18 runs + seed-2 F (2) | after session 1 / the X1 copies free slots | Dec 28 |
+| X1 cell check | Colab (Abhinav) | seed-0 A, B on mul 5 + sort 10 | **done**: B pass@1 0.255 / 0.573 (≤ 0.70: X1 proceeds); A 0.015 / 0.057. Kaggle copies still queued (duplicates; cross-check if they run) | done |
 | Pod M (measurements) | Runpod RTX 4090 `cz2iqhl9mshw3k`, started 16:40 IST | `train/measure_pod.py`: recheck s1 C → 23 missing models (list order) → interpolation → density (both conditions; wide σ) | pod checks 3/3 PASS; recheck s1 C done (**consistency ALL AGREE**), s0 D done; **11.2 min per model** | ≈ 22:30 IST (hard stop 7.5 h) |
 | Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4) | **done** 17:10: rc 0, leak check 0, 10/12 shards byte-identical, marker scan clean (`analysis/STAGE1.md`) | done |
 | Pod S (Track S), attempt 2 | Runpod RTX 4090 `p6s4r6cbbkibu6`, started 19:52 IST (attempt 1 failed, see Blocked) | re-warm → s-B, s-C → s-D → export → measure → calibrate A_S (`134fe18`) | pre-flight 7/7 PASS; step-0 checkpoint re-stamped; re-warm training at 78,777 tok/s | ≈ 00:30 IST |
-| Pre-RL pass@k | Colab T4 (nsut.ac.in Google account; account 2 has hit its GPU limit) | the 18 models not yet collected (same code `b8d2852`) | restarted 18:35 | ≈ 21:00 IST |
-| Missing measurements | Colab T4 (Google account 3) | the list in **reverse**, skip-if-done (meets pod M); notebook pinned `fd4d264` | s1 C, s0 C done; restarted 18:30 (after the browser closed): measuring s2 C | stops when it meets pod M |
+| Pre-RL pass@k | Colab | 30 models | **done** 21:10 (`results/stage3/passk-colab/`) | done |
+| Missing measurements | Colab measured C (seeds 0, 1, 2), pod M the other 21 + recheck + interp + density | | Colab done; pod M 47/49 steps | ≈ 21:50 |
 
 ## Done since last update
 
@@ -53,6 +55,8 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 | Q3 interpolation | run on pod M | 3 × (A→B, C→B), 11 points |
 
 ## Needs human decision
+
+- **§2.4 watch:** wave-2 kernels queued on Kaggle since 21:38. If a wave-2 run has waited ≥ 3 h (≈ 00:40), I will propose RunPod for it with the per-run cost after a 10-step timing probe (≈ $0.10).
 
 Nothing right now. The next question comes only from the §2.4 RL-overflow rule (a run waiting ≥ 3 h in the Kaggle
 queue, or quota short of the wave), with the probed 4090 step time and the per-run cost.
