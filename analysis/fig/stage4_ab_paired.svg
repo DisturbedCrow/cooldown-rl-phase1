@@ -1,0 +1,82 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='660' viewBox='0 0 1000 660'>
+<rect width='1000' height='660' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Stage 4: A vs B at their picked RL LRs, paired by seed</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'>picks: A 3e-5, B 1e-5</text>
+<rect x='24' y='74' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='42.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>A no cooldown</text>
+<rect x='143.8' y='74' width='12' height='12' rx='2' fill='#f47230'/>
+<text x='161.8' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>B cooldown</text>
+<clipPath id='clip-pair0'><rect x='90' y='137' width='240' height='306'/></clipPath>
+<line x1='90' x2='330' y1='440.0' y2='440.0' stroke='#e6e6e6'/>
+<text x='82.0' y='444.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.00</text>
+<line x1='90' x2='330' y1='365.0' y2='365.0' stroke='#e6e6e6'/>
+<text x='82.0' y='369.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.25</text>
+<line x1='90' x2='330' y1='290.0' y2='290.0' stroke='#e6e6e6'/>
+<text x='82.0' y='294.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.50</text>
+<line x1='90' x2='330' y1='215.0' y2='215.0' stroke='#e6e6e6'/>
+<text x='82.0' y='219.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='90' x2='330' y1='140.0' y2='140.0' stroke='#e6e6e6'/>
+<text x='82.0' y='144.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1.00</text>
+<text x='90.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>pass@1 (T = 1), seed 0</text>
+<text x='135.0' y='458.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>step 0</text>
+<text x='285.0' y='458.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>step 300</text>
+<polyline points='135.0,371.4 285.0,204.2' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-pair0)'/>
+<circle cx='135.0' cy='371.4' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='285.0' cy='204.2' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='293.0' y='208.2' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>Δ +0.558</text>
+<polyline points='135.0,226.4 285.0,185.2' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-pair0)'/>
+<circle cx='135.0' cy='226.4' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='285.0' cy='185.2' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='293.0' y='189.2' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>Δ +0.137</text>
+<clipPath id='clip-pair1'><rect x='390' y='137' width='240' height='306'/></clipPath>
+<line x1='390' x2='630' y1='440.0' y2='440.0' stroke='#e6e6e6'/>
+<text x='382.0' y='444.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.00</text>
+<line x1='390' x2='630' y1='365.0' y2='365.0' stroke='#e6e6e6'/>
+<text x='382.0' y='369.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.25</text>
+<line x1='390' x2='630' y1='290.0' y2='290.0' stroke='#e6e6e6'/>
+<text x='382.0' y='294.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.50</text>
+<line x1='390' x2='630' y1='215.0' y2='215.0' stroke='#e6e6e6'/>
+<text x='382.0' y='219.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='390' x2='630' y1='140.0' y2='140.0' stroke='#e6e6e6'/>
+<text x='382.0' y='144.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1.00</text>
+<text x='390.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>pass@1 (T = 1), seed 1</text>
+<text x='435.0' y='458.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>step 0</text>
+<text x='585.0' y='458.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>step 300</text>
+<polyline points='435.0,375.3 585.0,200.1' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-pair1)'/>
+<circle cx='435.0' cy='375.3' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='585.0' cy='200.1' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='593.0' y='204.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>Δ +0.584</text>
+<polyline points='435.0,210.6 585.0,183.9' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-pair1)'/>
+<circle cx='435.0' cy='210.6' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='585.0' cy='183.9' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='593.0' y='187.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>Δ +0.089</text>
+<clipPath id='clip-pair2'><rect x='690' y='137' width='240' height='306'/></clipPath>
+<line x1='690' x2='930' y1='440.0' y2='440.0' stroke='#e6e6e6'/>
+<text x='682.0' y='444.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.00</text>
+<line x1='690' x2='930' y1='365.0' y2='365.0' stroke='#e6e6e6'/>
+<text x='682.0' y='369.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.25</text>
+<line x1='690' x2='930' y1='290.0' y2='290.0' stroke='#e6e6e6'/>
+<text x='682.0' y='294.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.50</text>
+<line x1='690' x2='930' y1='215.0' y2='215.0' stroke='#e6e6e6'/>
+<text x='682.0' y='219.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='690' x2='930' y1='140.0' y2='140.0' stroke='#e6e6e6'/>
+<text x='682.0' y='144.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1.00</text>
+<text x='690.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>pass@1 (T = 1), seed 2</text>
+<text x='735.0' y='458.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>step 0</text>
+<text x='885.0' y='458.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>step 300</text>
+<polyline points='735.0,382.3 885.0,217.4' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-pair2)'/>
+<circle cx='735.0' cy='382.3' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='885.0' cy='217.4' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='893.0' y='221.4' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>Δ +0.550</text>
+<polyline points='735.0,231.3 885.0,191.9' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-pair2)'/>
+<circle cx='735.0' cy='231.3' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='885.0' cy='191.9' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='893.0' y='195.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>Δ +0.131</text>
+<text x='24.0' y='490.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>seed 0 A (LR 3e-5): 0.229 → 0.786, Δ +0.558, headroom-normalised +0.723</text>
+<text x='24.0' y='508.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>seed 0 B (LR 1e-5): 0.712 → 0.849, Δ +0.137, headroom-normalised +0.477</text>
+<text x='24.0' y='526.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>seed 1 A (LR 3e-5): 0.216 → 0.800, Δ +0.584, headroom-normalised +0.745</text>
+<text x='24.0' y='544.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>seed 1 B (LR 1e-5): 0.765 → 0.854, Δ +0.089, headroom-normalised +0.379</text>
+<text x='24.0' y='562.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>seed 2 A (LR 3e-5): 0.192 → 0.742, Δ +0.550, headroom-normalised +0.680</text>
+<text x='24.0' y='580.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>seed 2 B (LR 1e-5): 0.696 → 0.827, Δ +0.131, headroom-normalised +0.431</text>
+<text x='24.0' y='598.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Headroom-normalised gain (p300 − p0)/(1 − p0) is not pre-registered in the spec (EXTENSIONS_PREREG.md addition 2).</text>
+</svg>
