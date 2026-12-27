@@ -1,0 +1,15 @@
+{
+  "step": 10,
+  "skipped": 0,
+  "segments": 1,
+  "finished": true,
+  "resumed_from_step": null,
+  "steps_this_segment": 10,
+  "seconds": 2046.3297264340001,
+  "ckpt_seconds": [
+    1.7727904199998648,
+    1.838275916999919
+  ],
+  "backend": "hf",
+  "device": "cuda"
+}

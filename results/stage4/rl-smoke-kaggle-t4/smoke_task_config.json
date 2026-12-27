@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "few_shot": 3,
+  "few_shot_seed": 0,
+  "smoke": true,
+  "calibrated": false,
+  "note": "fixed uncalibrated mix for the T4 smoke; not the frozen Stage 4 task config",
+  "tasks": [
+    {
+      "kind": "add",
+      "size": 2
+    },
+    {
+      "kind": "sub",
+      "size": 2
+    },
+    {
+      "kind": "max",
+      "size": 4
+    },
+    {
+      "kind": "min",
+      "size": 4
+    },
+    {
+      "kind": "sort",
+      "size": 3
+    },
+    {
+      "kind": "count",
+      "size": 5
+    }
+  ]
+}

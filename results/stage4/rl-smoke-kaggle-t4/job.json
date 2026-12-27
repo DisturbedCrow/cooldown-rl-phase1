@@ -1,0 +1,16 @@
+{
+  "kernel_id": "vivekgupta008/cooldown-phase1-rl-smoke",
+  "code_sha": "9746f3dda35c1a3be163cbdd1da5f96a27342032",
+  "module": "rl.smoke",
+  "args": [
+    "--out",
+    "/kaggle/working"
+  ],
+  "pip": [
+    "transformers==4.57.6"
+  ],
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "inputs": [],
+  "returncode": 0,
+  "elapsed_seconds": 3062.935335352
+}

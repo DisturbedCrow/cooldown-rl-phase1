@@ -1,0 +1,96 @@
+{
+  "init": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "task_config": {
+    "version": 1,
+    "few_shot": 3,
+    "few_shot_seed": 0,
+    "smoke": true,
+    "calibrated": false,
+    "note": "fixed uncalibrated mix for the T4 smoke; not the frozen Stage 4 task config",
+    "tasks": [
+      {
+        "kind": "add",
+        "size": 2
+      },
+      {
+        "kind": "sub",
+        "size": 2
+      },
+      {
+        "kind": "max",
+        "size": 4
+      },
+      {
+        "kind": "min",
+        "size": 4
+      },
+      {
+        "kind": "sort",
+        "size": 3
+      },
+      {
+        "kind": "count",
+        "size": 5
+      }
+    ]
+  },
+  "seed": 0,
+  "group_size": 8,
+  "prompts_per_step": 64,
+  "max_new_tokens": 256,
+  "temperature": 1.0,
+  "clip": 0.2,
+  "kl_coef": 0.0,
+  "steps": 10,
+  "updates_per_batch": 1,
+  "lr": 1e-05,
+  "lr_schedule": "constant",
+  "warmup_steps": 0,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "eval_every": 10,
+  "eval_problems": 64,
+  "eval_samples": 8,
+  "eval_temperature": 1.0,
+  "eval_seed": 0,
+  "few_shot": 3,
+  "few_shot_seed": 0,
+  "few_shot_sep": "\n\n",
+  "backend": "hf",
+  "micro_batch": 8,
+  "gen_batch": 128,
+  "grad_ckpt": false,
+  "max_model_len": 1024,
+  "vllm_gpu_memory_utilization": 0.3,
+  "vllm_enforce_eager": true,
+  "ckpt_every": 10,
+  "ckpt_minutes": 15.0,
+  "keep_checkpoints": 1,
+  "sync_check_every": 1,
+  "log_rollouts": 4,
+  "label": "smoke",
+  "run": {
+    "reward_fn": "tasks.verify.reward",
+    "kl_method": "frozen fp32 copy of theta_0 on the training device; per-token k3 = exp(d) - d - 1, d = log pi_0 - log pi_t, on the step's own rollouts (T=1, full distribution); kl = token mean of k3, kl_k1 = token mean of -d",
+    "loss": "dr_grpo: sum of token losses / (prompts_per_step * group_size * max_new_tokens)",
+    "loss_normaliser": 131072,
+    "exploratory": true,
+    "init_sha256": "a0d487cdbeb5c740",
+    "eval_questions_hash": 770671670212943397,
+    "device": "cuda",
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "code_sha": "9746f3dda35c1a3be163cbdd1da5f96a27342032"
+    },
+    "resumed_from_step": null,
+    "first_sync_s": 1.806700001338868e-05
+  }
+}

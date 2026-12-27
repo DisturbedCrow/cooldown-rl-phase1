@@ -1,0 +1,169 @@
+{
+  "label": "Smoke: HuggingFaceTB/SmolLM2-135M 3-shot on a fixed uncalibrated task mix, 10 steps at lr 1e-05; timing and memory only, not an RL result.",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "gpu": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "code_sha": "9746f3dda35c1a3be163cbdd1da5f96a27342032",
+  "phases": {
+    "hf": {
+      "returncode": 0,
+      "seconds": 2055.911674647,
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "rl.grpo",
+        "--init",
+        "HuggingFaceTB/SmolLM2-135M",
+        "--revision",
+        "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "--task-config",
+        "/kaggle/working/smoke_task_config.json",
+        "--lr",
+        "1e-05",
+        "--backend",
+        "hf",
+        "--out",
+        "/kaggle/working/hf",
+        "--set",
+        "steps=10",
+        "eval_every=10",
+        "eval_problems=64",
+        "few_shot=3",
+        "few_shot_seed=0",
+        "micro_batch=8",
+        "gen_batch=128",
+        "sync_check_every=1",
+        "ckpt_every=10",
+        "keep_checkpoints=1",
+        "label=smoke"
+      ]
+    },
+    "pip-vllm": {
+      "returncode": 0,
+      "seconds": 261.7721561640001,
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "--quiet",
+        "vllm==0.35.0"
+      ]
+    },
+    "vllm": {
+      "returncode": 0,
+      "seconds": 727.8892222310001,
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "rl.grpo",
+        "--init",
+        "HuggingFaceTB/SmolLM2-135M",
+        "--revision",
+        "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+        "--task-config",
+        "/kaggle/working/smoke_task_config.json",
+        "--lr",
+        "1e-05",
+        "--backend",
+        "vllm",
+        "--out",
+        "/kaggle/working/vllm",
+        "--set",
+        "steps=10",
+        "eval_every=10",
+        "eval_problems=64",
+        "few_shot=3",
+        "few_shot_seed=0",
+        "micro_batch=8",
+        "gen_batch=128",
+        "sync_check_every=1",
+        "ckpt_every=10",
+        "keep_checkpoints=1",
+        "label=smoke"
+      ]
+    }
+  },
+  "backends": {
+    "hf": {
+      "ok": true,
+      "returncode": 0,
+      "steps": 10,
+      "backend": "hf",
+      "versions": {
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "code_sha": "9746f3dda35c1a3be163cbdd1da5f96a27342032"
+      },
+      "gen_s_mean": 125.51574308499998,
+      "gen_s_steady": 125.49746160577776,
+      "train_s_mean": 46.42479631509998,
+      "train_s_steady": 46.437960507333315,
+      "sync_s_mean": 1.470740005515836e-05,
+      "sync_s_steady": 1.4676111163680616e-05,
+      "step_s_mean": 171.94055410750002,
+      "step_s_steady": 171.93543678922222,
+      "gen_tokens_per_s_steady": 986.764557701657,
+      "response_len_mean": 241.619921875,
+      "max_len_frac_mean": 0.878125,
+      "peak_mem_alloc_gb": 10.17894656,
+      "peak_mem_used_gb": 10.973216768,
+      "eval_s": [
+        143.36646515500001,
+        142.7105016999999
+      ],
+      "first_sync_s": 1.806700001338868e-05,
+      "ckpt_seconds": [
+        1.7727904199998648,
+        1.838275916999919
+      ],
+      "projection": {
+        "note": "projection, not a measurement: steady step time x steps + evals scaled linearly by problems",
+        "eval_s_full": 1144.3078674199996,
+        "run_hours": 18.46017592034074
+      }
+    },
+    "vllm": {
+      "ok": true,
+      "returncode": 0,
+      "steps": 10,
+      "backend": "vllm",
+      "versions": {
+        "python": "3.13.16",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.25.1",
+        "code_sha": "9746f3dda35c1a3be163cbdd1da5f96a27342032",
+        "vllm": "0.35.0"
+      },
+      "gen_s_mean": 30.18680637479997,
+      "gen_s_steady": 30.251600056444406,
+      "train_s_mean": 25.37476085190001,
+      "train_s_steady": 25.21727403677778,
+      "sync_s_mean": 0.04479970880001929,
+      "sync_s_steady": 0.044901606444454956,
+      "step_s_mean": 55.6063669355,
+      "step_s_steady": 55.51377569966664,
+      "gen_tokens_per_s_steady": 4123.327079699244,
+      "response_len_mean": 243.3359375,
+      "max_len_frac_mean": 0.8904296875,
+      "peak_mem_alloc_gb": 7.969993216,
+      "peak_mem_used_gb": 14.450294784,
+      "sync_err_max": 0.004393131625093736,
+      "sync_err_ref_last": 0.0462562865784872,
+      "eval_s": [
+        40.65886480900008,
+        42.473827794000044
+      ],
+      "first_sync_s": 0.046180930999980774,
+      "ckpt_seconds": [
+        1.8222452429999976
+      ],
+      "projection": {
+        "note": "projection, not a measurement: steady step time x steps + evals scaled linearly by problems",
+        "eval_s_full": 332.5307704120005,
+        "run_hours": 5.826953534793332
+      }
+    }
+  }
+}
