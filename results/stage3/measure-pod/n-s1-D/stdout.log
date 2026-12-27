@@ -1,0 +1,7 @@
+[measure 11:37:49] D: loaded /workspace/prerl/weights/n-s1-D.pt (81032320 params) losses {'val_mix': 3.199881381186805}
+[measure 11:42:00] D val_mix: trace 884.825 +- 5.1 (251s)
+[measure 11:46:07] D val_mix: lambda_max 7.45343 rel change 0.000225 (247s)
+[measure 11:48:49] D val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.84375 (162s)
+[measure 11:48:51] D: entropy 0.0053 ECE 0.0008 (2s)
+[measure 11:48:53] D: spectra of 71 matrices
+[measure 11:48:53] wrote /workspace/runs/measure-pod/n-s1-D/measure.json in 669s

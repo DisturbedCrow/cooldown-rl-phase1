@@ -19,3 +19,7 @@ NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
 [2026-12-27T11:26:09Z] step end {"step": "recheck", "name": "n-s1-C-recheck", "returncode": 0, "seconds": 673.5}
 [2026-12-27T11:26:18Z] step start {"step": "list", "name": "n-s0-D", "models": {"D": "s0:D"}}
 [2026-12-27T11:37:34Z] step end {"step": "list", "name": "n-s0-D", "returncode": 0, "seconds": 675.8}
+[2026-12-27T11:37:43Z] step start {"step": "list", "name": "n-s1-D", "models": {"D": "s1:D"}}
+[2026-12-27T11:48:54Z] step end {"step": "list", "name": "n-s1-D", "returncode": 0, "seconds": 670.6}
+[2026-12-27T11:49:05Z] step start {"step": "list", "name": "n-s2-D", "models": {"D": "s2:D"}}
+[2026-12-27T12:00:16Z] step end {"step": "list", "name": "n-s2-D", "returncode": 0, "seconds": 671.2}
