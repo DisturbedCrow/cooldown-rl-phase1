@@ -19,3 +19,19 @@ Not changed: `configs/stage3/track_s.json` (micro-batch 16 × accum 16, peak LR 
 Training 1,052,428,800 tokens at the benchmarked 85,184 tok/s (smollm2_135m, mb 16, compile; `analysis/STAGE0B_RUNPOD.md`) ≈ 3.4 h, + setup 15 min + export 10 min + measurement ≤ 4 × 20 min + calibration ≤ 20 min ≈ **5.2 h × $0.89 ≈ $4.60** (above the round-2 plan's $3.50; recorded).
 
 Balance check: see STATUS.md → Spend (read from the console right before deploying).
+
+## Attempt 1 failed; amendment for attempt 2 (2026-12-27 19:45 IST): **CODE_SHA = `134fe188db1f1a3cbd84997dc51943e93754abfc`** (full suite: 142 tests OK)
+
+**Attempt 1:**
+- **Pod:** `n3g83y3fz5dpnq`, code `12ea542`.
+- **Pod checks:** 7/7 PASS (warm-up 82,978 tok/s).
+- **Failure:** `s-stable` exited with code 1 after 20 s: `Parent checkpoint was trained with a different config: ['data_id']`.
+- **Cause:** the converted checkpoint's config holds the first Track S build's `data_id`. The rebuild changed the task shards, so `data_id` (a hash over every train shard) changed too.
+- **Cost:** ≈ $0.35 (the pod self-terminated after the 10-minute grace).
+
+**New and changed rows:**
+
+| # | Check | Command | Proof | Result |
+| --- | --- | --- | --- | --- |
+| S2' | Rehearsal now starts from a converted checkpoint carrying an **old-build data_id**, as the real one does; the chain re-stamps it at step 0 and completes | `tests.test_tracks_plan` | `re-stamped the step-0 converted checkpoint's data_id`, then s-stable, s-B, s-C, s-D all return 0 | PASS |
+| S7 | A checkpoint past step 0 is never re-stamped | `tests.test_tracks_plan.RestampTest` | OK | PASS |
