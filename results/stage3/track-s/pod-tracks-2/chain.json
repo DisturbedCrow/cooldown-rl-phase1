@@ -1,0 +1,39 @@
+{
+  "plan": "tracks",
+  "phase": null,
+  "seed": 0,
+  "order": [
+    {
+      "job": "s-stable",
+      "skipped": false
+    },
+    {
+      "job": "s-B",
+      "skipped": false
+    },
+    {
+      "job": "s-C",
+      "skipped": false
+    },
+    {
+      "job": "s-D",
+      "skipped": false
+    },
+    {
+      "job": "kaggle-s",
+      "skipped": false,
+      "returncode": 0
+    },
+    {
+      "job": "measure-s",
+      "skipped": false,
+      "timed_out": false
+    },
+    {
+      "job": "calib-s",
+      "skipped": false
+    }
+  ],
+  "status": "ok",
+  "pushes": 19
+}

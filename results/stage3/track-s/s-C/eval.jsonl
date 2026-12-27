@@ -1,0 +1,22 @@
+{"step": 200, "tokens": 52428800, "val_mix": 2.3673165440559387}
+{"step": 287, "tokens": 75235328, "lr": 0.003, "val_mix": 2.375991189479828}
+{"step": 382, "tokens": 100139008, "lr": 0.003, "val_mix": 2.3776682555675506}
+{"step": 477, "tokens": 125042688, "lr": 0.003, "val_mix": 2.379571479558945}
+{"step": 573, "tokens": 150208512, "lr": 0.003, "val_mix": 2.379082551598549}
+{"step": 668, "tokens": 175112192, "lr": 0.003, "val_mix": 2.3818777799606323}
+{"step": 763, "tokens": 200015872, "lr": 0.003, "val_mix": 2.3792501628398894}
+{"step": 859, "tokens": 225181696, "lr": 0.003, "val_mix": 2.381491979956627}
+{"step": 954, "tokens": 250085376, "lr": 0.003, "val_mix": 2.377446210384369}
+{"step": 1050, "tokens": 275251200, "lr": 0.003, "val_mix": 2.3785317867994307}
+{"step": 1145, "tokens": 300154880, "lr": 0.003, "val_mix": NaN}
+{"step": 1240, "tokens": 325058560, "lr": 0.003, "val_mix": NaN}
+{"step": 1336, "tokens": 350224384, "lr": 0.003, "val_mix": NaN}
+{"step": 1431, "tokens": 375128064, "lr": 0.003, "val_mix": NaN}
+{"step": 1526, "tokens": 400031744, "lr": 0.003, "val_mix": NaN}
+{"step": 1622, "tokens": 425197568, "lr": 0.003, "val_mix": NaN}
+{"step": 1717, "tokens": 450101248, "lr": 0.003, "val_mix": NaN}
+{"step": 1812, "tokens": 475004928, "lr": 0.003, "val_mix": NaN}
+{"step": 1908, "tokens": 500170752, "lr": 0.003, "val_mix": NaN}
+{"step": 2003, "tokens": 525074432, "lr": 0.003, "val_mix": NaN}
+{"step": 2099, "tokens": 550240256, "lr": 0.003, "val_mix": NaN}
+{"step": 2108, "tokens": 552599552, "final": true, "full": true, "val_mix": NaN, "val_mix_tokens": 19978167, "val_mix_batches": 1221}

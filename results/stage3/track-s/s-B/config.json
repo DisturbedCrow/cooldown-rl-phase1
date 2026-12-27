@@ -1,0 +1,28 @@
+{
+  "shape": "smollm2_135m",
+  "vocab_size": 49152,
+  "seq": 1024,
+  "seed": 0,
+  "micro_batch": 16,
+  "accum": 16,
+  "peak_lr": 0.003,
+  "warmup_tokens": 52428800,
+  "total_tokens": 552428800,
+  "decay_start_tokens": 52428800,
+  "decay_shape": "linear",
+  "decay_floor": 0.0,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "data_dir": "/workspace/data/data/S/train",
+  "eval_dirs": {
+    "val_mix": "/workspace/data/data/S/val_mix"
+  },
+  "eval_every_tokens": 25000000,
+  "eval_batches": 20,
+  "final_eval_batches": null,
+  "snapshot_tokens": null,
+  "fused_adamw": true,
+  "compile": true,
+  "data_id": "393e669ccc88a5fdd6fac3ad7009559a2a3df7499a4904599d061d9c276bbf15",
+  "branched_from": "/workspace/runs/s-stable/ckpt.pt"
+}

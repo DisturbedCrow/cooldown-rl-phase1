@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-28 00:42 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-28 01:35 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -32,7 +32,7 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | **All remaining RL: Azure, 10 Spot T4s** | `crl-t4-01..10` in southcentralus, centralindia (started 23:59) and southeastasia (started 00:18); same GPU type, code, recipe and seeds as every other lane | 60 runs: wave 2 (45), **X1** (9, on the X1 tasks) and **KL = 1e-3** (6). The 25 wave-2 runs that were still queued on Kaggle moved here at 00:35 and start on each VM after its first list | all 10 training; a wave-2 run takes ≈ 72 min here, an X1 run ≈ 130 min (longer problems) | last VMs ≈ 07:30–08:45 IST |
 | RL wave 2 on Colab | Abhinav's account | seed-1 F at 1e-5 | running | ≈ 01:15 |
 | Wave-2 runs done | Colab | seed-0 F and seed-1 F at 3e-5 | **done** (300 steps, 0 skipped); pass@1 0.656 → 0.837 and 0.755 → 0.848 | done |
-| **Pod S** (Track S) | Runpod 4090 `p6s4r6cbbkibu6` | re-warm → B_S → C_S → D_S → export → measure → calibrate | B_S done (0 non-finite); C_S training | ≈ 00:50–01:15 |
+| **Pod S** (Track S) | Runpod 4090 `p6s4r6cbbkibu6` | re-warm → B_S → C_S → D_S → export → measure → calibrate | **ended 00:06, self-terminated.** B_S fine; **C_S diverged** (NaN from step 1,109), so D_S is NaN; measure ran out of GPU memory; calibration done for A_S, B_S | ended (≈ $3.77) |
 
 Lane map with every job once: [configs/stage4/lanes.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage4/lanes.json).
 - **Nothing is left on Kaggle.** All 11 kernels moved to Azure were deleted while still queued, with no outputs, so no run happens twice and none was lost.
@@ -850,6 +850,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-28 01:35 IST** — **Track S: C_S diverged.** Pod S ended at 00:06 and terminated itself. Balance $4.50, ≈ $3.77 for this attempt. B_S trained cleanly: 2,108 steps, 0 non-finite, full val_mix 2.315. C_S (constant 3e-3) went to NaN at step 1,109 (≈ 291M tokens) and stayed NaN, so the merge D_S is NaN too. The measurement step ran out of GPU memory on A_S. Calibration finished for A_S and B_S. Files: `results/stage3/track-s/`. What to do with C_S is waiting on the human.
 - **2026-12-28 00:42 IST** — The 25 wave-2 runs still queued on Kaggle moved to Azure, queued behind the current runs on the same 10 VMs: Kaggle is empty now. Added a Spot watchdog. An X1 run takes ≈ 130 min on a T4 against ≈ 72 min for a wave-2 run. Last VMs finish ≈ 07:30–08:45.
 - **2026-12-28 ≈ 00:20 IST** (was stamped 00:45 by mistake) — Azure opened. 10 Spot T4 VMs (driver 580, the same vLLM/torch stack; 11.6 s per GRPO step) now run 35 RL runs, including all of X1 and KL. Wave 2 is spread over six Kaggle accounts, 25 of its runs still queued. The first 2 wave-2 runs are done on Colab.
 - **2026-12-27 21:50 IST** — Pod M done: 21 models + consistency recheck + interpolation + density, 5.0 h, ≈ $4.54. All 30 models are now measured. Trace rises with cooldown length on every seed; the merge D is the flattest model on every seed. Pre-registered density is 1.0 everywhere; at σ = 0.1 D is the most robust. Interpolation paths have no barrier.

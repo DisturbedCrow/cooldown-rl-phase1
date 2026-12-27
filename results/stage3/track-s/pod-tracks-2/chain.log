@@ -1,0 +1,41 @@
++ 2026-12-27T14:24:09Z trap terminate EXIT
++ 2026-12-27T14:24:09Z nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
++ 2026-12-27T14:24:09Z '[' -d /workspace/code ']'
++ 2026-12-27T14:24:09Z git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /workspace/code
++ 2026-12-27T14:24:10Z cd /workspace/code
++ 2026-12-27T14:24:10Z git fetch -q
++ 2026-12-27T14:24:11Z git checkout -q 134fe188db1f1a3cbd84997dc51943e93754abfc
++ 2026-12-27T14:24:11Z pip install -q transformers==4.57.6 huggingface_hub==0.36.2 hf-xet==1.8.2 kaggle==2.2.5 safetensors==0.8.0 pyyaml
++ 2026-12-27T14:24:19Z python -c 'import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)'
+2.8.0+cu129 12.9 4.57.6 0.36.2
++ 2026-12-27T14:24:20Z '[' tracks = measure ']'
++ 2026-12-27T14:24:20Z DATA_TRACK=N
++ 2026-12-27T14:24:20Z '[' tracks = tracks ']'
++ 2026-12-27T14:24:20Z DATA_TRACK=S
++ 2026-12-27T14:24:20Z case "${POD_PLAN}" in
++ 2026-12-27T14:24:20Z PLAN_ARGS=(--plan tracks)
++ 2026-12-27T14:24:20Z python -m train.runpod_chain --plan tracks --pod_checks --pod_tag tracks-2 --hub_repo vivek008g/cooldown-rl-phase1-ckpts --data_dir /workspace/data/data/S --runs /workspace/runs --export_seeds s --measure_seeds s --measure_minutes 20 --calibrate_seed s --calibrate_minutes 20
+[PREFLIGHT 1/7] gpu: PASS 1 GPU(s): ['NVIDIA GeForce RTX 4090']
+[PREFLIGHT 2/7] disk: PASS 42.7 GB free at /workspace/runs/pod-tracks-2 (need 25)
+[PREFLIGHT 3/7] hf_write: PASS wrote and deleted runs/_probe/probe.txt
+[PREFLIGHT 4/7] kaggle: PASS gvivek008/cooldown-phase1-s1-data-s-final/1: manifest.json matches the committed manifest
+[PREFLIGHT 5/7] data: PASS 12 shards, sha256 all match (101 s)
+[PREFLIGHT 6/7] eval: PASS tokens per split {'train': 600000000, 'val_mix': 20000000} (expected {'train': 600000000, 'val_mix': 20000000})
+[PREFLIGHT 7/7] warmup: PASS median 82,873 tok/s over steps 11-20 (need 70,000), compile=True, evals at real size run: 4
+[2026-12-27T14:27:54Z] chain start {"plan": "tracks", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-27T14:28:16Z] re-stamped the step-0 converted checkpoint's data_id {"old": "49e67d573f505cadd476a50585657296e4e7ee792d9108a72660078f4f4cbd56", "new": "393e669ccc88a5fdd6fac3ad7009559a2a3df7499a4904599d061d9c276bbf15"}
+[2026-12-27T14:28:16Z] job start {"job": "s-stable", "args": ["--resume_from", "/workspace/runs/s-stable"], "total_tokens": 52428800, "peak_lr": 0.003}
+[2026-12-27T14:41:34Z] job end {"job": "s-stable", "returncode": 0, "failure": null, "segment": {"step": 200, "tokens": 52428800, "finished": true, "nonfinite": 0, "seconds": 773.4267888579052}}
+[2026-12-27T14:41:34Z] job start {"job": "s-B", "args": ["--init_from", "/workspace/runs/s-stable"], "total_tokens": 552428800, "peak_lr": 0.003}
+[2026-12-27T16:26:46Z] job end {"job": "s-B", "returncode": 0, "failure": null, "segment": {"step": 2108, "tokens": 552599552, "finished": true, "nonfinite": 0, "seconds": 6287.6668746869545}}
+[2026-12-27T16:26:46Z] job start {"job": "s-C", "args": ["--init_from", "/workspace/runs/s-stable"], "total_tokens": 552428800, "peak_lr": 0.003}
+[2026-12-27T18:10:31Z] job end {"job": "s-C", "returncode": 0, "failure": null, "segment": {"step": 2108, "tokens": 552599552, "finished": true, "nonfinite": 1000, "seconds": 6210.3875777721405}}
+[2026-12-27T18:14:42Z] merge D done {"eval": {"full": true, "val_mix": NaN, "val_mix_tokens": 19978167, "val_mix_batches": 1221}, "seconds": 250.1205582539551}
+[2026-12-27T18:15:55Z] kaggle export end {"seed": "s", "returncode": 0, "timed_out": false}
+[2026-12-27T18:15:55Z] measure start {"seed": "s", "models": ["A", "B", "C", "D"], "cap_minutes": 80.0}
+[2026-12-27T18:16:08Z] measure end {"seed": "s", "returncode": 1, "timed_out": false}
+[2026-12-27T18:29:08Z] calibration sweep end {"seed": "s", "arm": "A", "returncode": 0, "timed_out": false}
+[2026-12-27T18:35:40Z] calibration sweep end {"seed": "s", "arm": "B", "returncode": 0, "timed_out": false}
+[2026-12-27T18:35:42Z] calibration stopped: time cap reached {"arm": "C"}

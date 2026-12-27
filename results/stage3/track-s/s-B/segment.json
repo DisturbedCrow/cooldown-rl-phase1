@@ -1,0 +1,14 @@
+{
+  "step": 2108,
+  "tokens": 552599552,
+  "nonfinite": 0,
+  "segments": 1,
+  "resumed_from_step": null,
+  "branched_from": "/workspace/runs/s-stable/ckpt.pt",
+  "steps_this_segment": 1908,
+  "last_loss": 2.2632295712828636,
+  "finished": true,
+  "seconds": 6287.6668746869545,
+  "device": "cuda",
+  "stopped_by_signal": null
+}
