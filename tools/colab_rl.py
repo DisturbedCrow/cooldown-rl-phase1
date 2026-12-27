@@ -1,0 +1,104 @@
+"""Stage 4 GRPO runs on a free Colab T4, one after another, with no credentials (an extra lane beside Kaggle).
+
+    python tools/colab_rl.py --jobs '[{"name": "rl-n-s0-C-lr1e-5", "init": "n-s0-C.pt", "lr": 1e-05}, ...]' \
+        [--task_config configs/stage4/task_config_track_n.json] [--max_minutes 700]
+
+Each run is exactly the command rl/pair_job.py gives a Kaggle lane (rl.pair_job.command: rl.grpo --init <weights>
+--task-config <config> --lr <lr> --backend vllm --out <dir> --max_minutes <left>), so a Colab run and a Kaggle run of
+the same job are the same recipe and the same seeds. Weights come anonymously from the public Kaggle datasets
+(tools/colab_prerl.py). Before starting a job it asks GitHub master whether results/stage4/<wave>/<name>/segment.json
+exists (any lane may have finished it) and skips it if so.
+
+When a run ends, one line ``@@RESULT rl-<name> <base64 of gzip(json)>`` carries config.json, segment.json, eval.jsonl,
+steps.jsonl and rollouts.jsonl (all the small files; the weights stay on Colab and are lost with the runtime, which
+the record says), the return code, seconds and the log tail. tools/colab_collect.py writes them to
+results/stage4/colab/<name>/. A run cut by a disconnect is lost (it restarts from step 0 elsewhere).
+"""
+import argparse
+import base64
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+RAW = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/results/stage4"
+FILES = ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl")
+
+
+def done_elsewhere(name, folders=("sweep", "wave2", "colab", "x1", "kl")):
+    for folder in folders:
+        try:
+            req = urllib.request.Request(f"{RAW}/{folder}/{name}/segment.json", method="HEAD")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status == 200:
+                    return folder
+        except Exception:
+            continue
+    return None
+
+
+def pack(out, name, code, secs, log):
+    run = out / name
+    payload = {"kind": "rl", "name": name, "returncode": code, "seconds": secs,
+               "log_tail": log.read_text()[-3000:] if log.exists() else ""}
+    for f in FILES:
+        p = run / f
+        if p.exists():
+            payload[f] = p.read_text()
+    return payload
+
+
+def emit(name, payload):
+    blob = base64.b64encode(gzip.compress(json.dumps(payload).encode(), 9)).decode()
+    print(f"@@RESULT rl-{name} {blob}", flush=True)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--jobs", required=True, help="JSON list of {name, init, lr[, args]} (rl/pair_job.py's format)")
+    p.add_argument("--task_config", default="configs/stage4/task_config_track_n.json")
+    p.add_argument("--max_minutes", type=float, default=700, help="session budget, from start")
+    p.add_argument("--min_start_minutes", type=float, default=20)
+    p.add_argument("--work", default=os.environ.get("PRERL_WORK", "/content/prerl"))
+    p.add_argument("--no_remote_check", action="store_true")
+    args = p.parse_args(argv)
+    from rl import pair_job
+    from tools import colab_prerl as fetch
+    fetch.WORK = Path(args.work)
+    out = Path(args.work) / "rl"
+    out.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    codes = {}
+    for job in json.loads(args.jobs):
+        name = job["name"]
+        where = None if args.no_remote_check else done_elsewhere(name)
+        if where:
+            print(f"@@SKIP {name} done: results/stage4/{where}/{name}", flush=True)
+            continue
+        left = args.max_minutes - (time.monotonic() - started) / 60
+        if left < args.min_start_minutes:
+            print(f"@@SKIP {name} only {left:.0f} min left", flush=True)
+            continue
+        seed = int(name.split("-s")[1].split("-")[0])
+        weights = fetch.weights(seed, job["init"])
+        cmd = pair_job.command({**job, "init": str(weights)}, ROOT / args.task_config, "vllm", out, round(left - 6, 1))
+        log = out / f"{name}.log"
+        t = time.time()
+        print(json.dumps({"job": name, "cmd": cmd[1:]}), flush=True)
+        with log.open("w") as fh:
+            code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                                  env={**os.environ, "PYTHONPATH": str(ROOT)}).returncode
+        codes[name] = code
+        emit(name, pack(out, name, code, time.time() - t, log))
+        print(f"@@DONE {name} rc={code} {time.time() - t:.0f}s", flush=True)
+    print("@@ALL", json.dumps(codes), flush=True)
+
+
+if __name__ == "__main__":
+    main()

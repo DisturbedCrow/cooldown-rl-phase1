@@ -22,6 +22,19 @@ def collect(text, results=ROOT / "results", account=None):
     for name, blob in LINE.findall(text):
         payload = json.loads(gzip.decompress(base64.b64decode(blob)))
         kind, rest = name.split("-", 1)
+        if kind == "rl":  # tools/colab_rl.py: the run's small files, as the Kaggle lanes write them
+            folder = results / "stage4" / "colab" / rest
+            if (folder / "run.json").exists():
+                skipped.append(name)
+                continue
+            folder.mkdir(parents=True, exist_ok=True)
+            for f in ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl"):
+                if f in payload:
+                    (folder / f).write_text(payload.pop(f))
+            payload["colab_account"] = account
+            (folder / "run.json").write_text(json.dumps(payload, indent=1) + "\n")
+            written.append(name)
+            continue
         sub = {"passk": "passk-colab", "measure": "measure-colab"}.get(kind) or f"{kind}-colab"  # e.g. passkx1-colab
         folder = results / "stage3" / sub / rest
         main_name, main_key = ("calibration.json", "calibration") if kind.startswith("passk") else ("measure.json", "measure")
