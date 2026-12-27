@@ -1,9 +1,9 @@
 # Phase 1 status
 
-Updated: 2026-12-27 17:35 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 18:40 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (17:35 IST)
+## Running right now (18:40 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
@@ -11,8 +11,9 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 | RL-LR sweep part b | Kaggle `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4) | 8 runs: s1 at 3e-5, s2 at 1e-5, 3e-6, 3e-5 | RUNNING; its live log is visible only to the owner account, so progress is unknown until it ends | ≈ 19:50 IST |
 | Pod M (measurements) | Runpod RTX 4090 `cz2iqhl9mshw3k`, started 16:40 IST | `train/measure_pod.py`: recheck s1 C → 23 missing models (list order) → interpolation → density (both conditions; wide σ) | pod checks 3/3 PASS; recheck s1 C done (**consistency ALL AGREE**), s0 D done; **11.2 min per model** | ≈ 22:30 IST (hard stop 7.5 h) |
 | Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4) | **done** 17:10: rc 0, leak check 0, 10/12 shards byte-identical, marker scan clean (`analysis/STAGE1.md`) | done |
-| Pre-RL pass@k | Colab T4 (Google account 2) | 30 models × 512 problems × 64 samples | 12 / 30 done at 16:15 | ≈ 18:40 IST |
-| Missing measurements | Colab T4 (Google account 3) | the list in **reverse**, skip-if-done (meets pod M); notebook pinned `fd4d264` | s1 C, s0 C done (76 min each); restarted 17:30 in reverse: skipped s1 C, measuring s2 C | stops when it meets pod M |
+| Pod S (Track S) | Runpod RTX 4090 `n3g83y3fz5dpnq`, started 18:30 IST | re-warm → s-B, s-C (0.5B each) → s-D → export → measure → calibrate A_S (`runpod/PREFLIGHT_S.md`, `12ea542`) | pre-flight 7/7 PASS (warm-up 82,978 tok/s); chain started 18:37 | ≈ 23:40 IST (≈ 5.2 h) |
+| Pre-RL pass@k | Colab T4 (nsut.ac.in Google account; account 2 has hit its GPU limit) | the 18 models not yet collected (same code `b8d2852`) | restarted 18:35 | ≈ 21:00 IST |
+| Missing measurements | Colab T4 (Google account 3) | the list in **reverse**, skip-if-done (meets pod M); notebook pinned `fd4d264` | s1 C, s0 C done; restarted 18:30 (after the browser closed): measuring s2 C | stops when it meets pod M |
 
 ## Done since last update
 
@@ -56,6 +57,8 @@ Nothing right now. The next question comes only from the §2.4 RL-overflow rule 
 queue, or quota short of the wave), with the probed 4090 step time and the per-run cost.
 
 ## Blocked
+
+- **Chrome closed at ≈ 17:45 IST (2026-12-27); both Colab runtimes died with it.** Lost: the pass@k results after the first 12 models (≈ 11 models, ≈ 1.5 h of free T4, never collected) and ≈ 20 min of seed-2 C's measurement. Fix: Chrome reopened 18:25; both jobs restarted with skip-if-done (measure) and only the uncollected models (pass@k). From now on Colab results are collected every ≈ 1 h. Cost: $0.
 
 - **Failed first attempt, pods 2-4 (2026-12-27, recorded as required):** `seed1` (`urf4vlglxruygg`), `seed2`
   (`a9podngh0h0ymp`) and `seed0-b` (`r7gofa61uahash`) each died about a minute into their first job with
