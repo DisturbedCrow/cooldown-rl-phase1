@@ -59,6 +59,7 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **Azure VMs (human, 00:45): do not delete them.** The 10 VMs and their resource groups stay. `tools/azure_watchdog.py` only deallocates a VM once all its runs are finished and on the Hub (compute billing stops, disk and files kept, restart with `az vm start`); it never deletes anything.
 - Kaggle: all six accounts run notebooks since 23:05 (vivekgupta008, gvivek008, vivekkkkgg, vivek00889, memcode, vivekkgg). Lane map: `configs/stage4/lanes.json` (63 jobs, each once). (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
 
 - **§2.4 overflow:** settled by the human's Azure decision (23:35): no Kaggle queue wait remains, and no RunPod money is spent on RL.
