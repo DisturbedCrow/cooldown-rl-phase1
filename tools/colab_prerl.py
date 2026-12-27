@@ -1,0 +1,151 @@
+"""Pre-RL work on a free Colab T4, one model at a time, with no credentials (Stage 3/4 extras).
+
+    python tools/colab_prerl.py passk   --models s0:C s0:D ...   # pre-RL pass@k on the frozen tasks (vLLM)
+    python tools/colab_prerl.py measure --models s1:C s0:Bp ...  # the Stage 3 measurements that the pods' cap skipped
+
+Weights come from the public Kaggle datasets vivekgupta008/cooldown-phase1-n-s<k>-weights and the val_mix shards from
+the public dataset vivekgupta008/cooldown-phase1-n-valmix (byte-identical to the data notebook's version 1; sha256
+checked against its manifest), downloaded anonymously. Each model's result is printed as one line
+``@@RESULT <name> <base64 of gzip(json)>`` as soon as it is done, so a Colab disconnect loses at most the model in
+progress; the notebook output is read back and decoded by tools/colab_collect.py.
+
+passk   = ``rl.calibrate`` report mode on the frozen config configs/stage4/task_config_track_n.json: the 512 GRPO eval
+          problems, 64 samples each at T = 1.0, unbiased pass@k for k in 1..64, plus greedy (spec §6.1).
+measure = ``analysis.measure.run`` with the pods' settings (8 val_mix batches × 16, val seed 4242, 20 probes, 20 power
+          iterations, σ ∈ {1e-3, 3e-3, 1e-2} × 20 draws, 2,000 entropy examples), except: one model per call, no
+          interpolation (it needs model pairs), and spectra kept as per-matrix summaries only (--no_spectra_values).
+"""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://www.kaggle.com/api/v1/datasets/download/vivekgupta008"
+WORK = Path(__import__("os").environ.get("PRERL_WORK", "/content/prerl"))
+TASK_CONFIG = ROOT / "configs/stage4/task_config_track_n.json"
+
+
+def parse(model):
+    seed, arm = model.split(":")
+    seed = int(seed.lstrip("s"))
+    file = f"n-s{seed}-stable.pt" if arm == "A" else f"n-s{seed}-{arm}.pt"
+    return seed, arm, file
+
+
+def fetch(url, dest, tries=4):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(tries):
+        try:
+            tmp = dest.with_suffix(dest.suffix + ".part")
+            with urllib.request.urlopen(url, timeout=120) as r, tmp.open("wb") as f:
+                while True:
+                    chunk = r.read(1 << 22)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+            tmp.rename(dest)
+            return dest
+        except Exception as exc:  # network hiccup: retry
+            print(f"download retry {attempt + 1}: {exc}", flush=True)
+            time.sleep(10 * (attempt + 1))
+    raise SystemExit(f"could not download {url}")
+
+
+def weights(seed, file):
+    dest = WORK / "weights" / file
+    if not dest.exists():
+        fetch(f"{API}/cooldown-phase1-n-s{seed}-weights/{file}", dest)
+    return dest
+
+
+def valmix():
+    root = WORK / "data/N"
+    manifest = root / "manifest.json"
+    if not manifest.exists():
+        fetch(f"{API}/cooldown-phase1-n-valmix/manifest.json", manifest)
+    for f in json.loads(manifest.read_text())["files"]:
+        if "/val_mix/" not in f["file"]:
+            continue
+        rel = f["file"][2:]  # strip "N/"
+        dest = root / rel
+        if not dest.exists():
+            fetch(f"{API}/cooldown-phase1-n-valmix/{rel.replace('/', '%2F')}", dest)
+        if hashlib.sha256(dest.read_bytes()).hexdigest() != f["sha256"]:
+            raise SystemExit(f"{rel}: sha256 does not match the manifest")
+    return root / "val_mix"
+
+
+def emit(name, payload):
+    blob = base64.b64encode(gzip.compress(json.dumps(payload).encode(), 9)).decode()
+    print(f"@@RESULT {name} {blob}", flush=True)
+
+
+def run(cmd, log):
+    t = time.time()
+    with log.open("w") as fh:
+        code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                              env={**__import__("os").environ, "PYTHONPATH": str(ROOT)}).returncode
+    return code, time.time() - t
+
+
+def passk(model, extra):
+    seed, arm, file = parse(model)
+    out = WORK / "passk" / f"n-s{seed}-{arm}"
+    cmd = [sys.executable, "-m", "rl.calibrate", "--model", str(weights(seed, file)), "--backend", "vllm",
+           "--task-config", str(TASK_CONFIG), "--out", str(out), *extra]
+    code, secs = run(cmd, WORK / f"passk-n-s{seed}-{arm}.log")
+    payload = {"kind": "passk", "seed": seed, "arm": arm, "returncode": code, "seconds": secs, "cmd": cmd[1:],
+               "log_tail": (WORK / f"passk-n-s{seed}-{arm}.log").read_text()[-3000:]}
+    if code == 0:
+        payload["calibration"] = json.loads((out / "calibration.json").read_text())
+    emit(f"passk-n-s{seed}-{arm}", payload)
+    return code
+
+
+def measure(model, extra):
+    seed, arm, file = parse(model)
+    out = WORK / "measure" / f"n-s{seed}-{arm}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [sys.executable, "-m", "analysis.measure.run", "--models", f"{arm}={weights(seed, file)}",
+           "--eval_dir", str(valmix()), "--out", str(out), "--loss_sets", "val_mix",
+           "--measures", "trace", "eig", "density", "entropy", "spectra", "--interp", "--no_spectra_values", *extra]
+    code, secs = run(cmd, WORK / f"measure-n-s{seed}-{arm}.log")
+    payload = {"kind": "measure", "seed": seed, "arm": arm, "returncode": code, "seconds": secs, "cmd": cmd[1:],
+               "log_tail": (WORK / f"measure-n-s{seed}-{arm}.log").read_text()[-3000:]}
+    if out.exists():
+        payload["measure"] = json.loads(out.read_text())
+    emit(f"measure-n-s{seed}-{arm}", payload)
+    return code
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("what", choices=("passk", "measure"))
+    p.add_argument("--models", nargs="+", required=True, help="seed:arm, e.g. s0:C (A = the stable checkpoint)")
+    p.add_argument("--keep_weights", action="store_true")
+    p.add_argument("extra", nargs=argparse.REMAINDER, help="after --, passed to the underlying tool")
+    args = p.parse_args(argv)
+    extra = args.extra[1:] if args.extra[:1] == ["--"] else args.extra
+    import subprocess as sp
+    print(sp.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True,
+                 text=True).stdout.strip(), flush=True)
+    codes = {}
+    for model in args.models:
+        t = time.time()
+        codes[model] = (passk if args.what == "passk" else measure)(model, extra)
+        print(f"@@DONE {model} rc={codes[model]} {time.time() - t:.0f}s", flush=True)
+        if not args.keep_weights:
+            for f in (WORK / "weights").glob("*.pt"):
+                f.unlink()
+    print("@@ALL", json.dumps(codes), flush=True)
+
+
+if __name__ == "__main__":
+    main()
