@@ -1,12 +1,12 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 04:35 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 06:45 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
 Recent papers show that the learning-rate cooldown at the end of pretraining lowers loss but leaves a sharper model that does **worse after supervised fine-tuning**. Nobody has tested whether the same holds for **reinforcement learning** (GRPO with verifiable rewards). Phase 1 is a small, free-GPU pilot (a 50M-parameter model trained from scratch, plus SmolLM2-135M) that asks one question in both directions: is a model that skipped its cooldown easier or harder to improve with RL? The arms differ only in their LR schedule; the hypotheses and decision rules were fixed before any RL result.
 
-**Where we are:** Stages 0 and 1 are finished and Stage 2 is running on rented RTX 4090s. **The learning-rate sweep is done:** the pre-registered rule picked a peak LR of **2e-3** (1e-3 ends 1.1% worse, 4e-3 21% worse; seed-to-seed noise 0.9%), and the seed-0 stable run is now training on top of the winning sweep run. With $10 more from the human the plan is now the **whole Track N matrix**: three seeds × every arm (stable A, cooldown B, 1-sqrt cooldown B′, constant C, merge D, four cooldown lengths E, and a 0.1× floor F), pre-RL flatness measurements of every arm, and the weights exported to Kaggle for the RL stage, plus Track S (SmolLM2-135M) whose pre-decay checkpoint converted cleanly. The new pod code was checked on a free Colab T4 before any pod runs it. RL (GRPO) runs on free Kaggle/Colab GPUs; the GRPO step-time smoke is running. **No result on the research question exists yet.**
+**Where we are:** Stages 0 and 1 are finished; Stage 2/3 pretraining is running on rented RTX 4090s. The learning-rate sweep picked **2e-3**, and **seed 0 is complete**: on the full 20M-token validation set the cooldown arm B reaches **3.084** against **3.237** for the constant-LR arm C (a 0.154-nat, 4.8% cooldown gap), the stable checkpoint A is 3.268, and the weight-merge arm D (uniform average of C's 20 snapshots, no extra training) reaches **3.103**, recovering 88% of the gap. Seeds 1 and 2 (every arm) and seed 0's remaining arms (B′, F, four cooldown lengths E) are training now; they decide the G1 gate (is the gap larger than seed noise?) by about 11:20 IST. The GRPO step time is measured (55–61 s per step on a T4 with vLLM, ≈ 6 h per 300-step run), and the Track S (SmolLM2-135M) pre-decay checkpoint converted cleanly. **No RL result exists yet.**
 
 ---
 
@@ -17,8 +17,8 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | 0. Harness and verification | Kaggle job pushing, polling, resume chains, throughput, vLLM | **Done** (2 small items measured during Stage 2) |
 | 1. Data | Tokenized web/edu corpus + synthetic verifiable tasks, train/val/test splits | **Done** (1.225B + 0.62B tokens, 0 leaks) |
 | 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | **LR sweep done (pick 2e-3)**; seed-0 stable running; seeds 1-2 next; Track S checkpoint converted (clean) |
-| 3. Arms + G1 gate | Cooldown / constant / merge / cooldown-length arms, sharpness and solution-density measurements | Seed-0 B, C, D run on pod 1 after the stable run; measurement code written and CPU-tested |
-| 4. RL (GRPO) | Same recipe on every arm, pre-registered RL-LR sweep | GRPO code written and CPU-tested; T4 smoke queued on Kaggle |
+| 3. Arms + G1 gate | Cooldown / constant / merge / cooldown-length arms, sharpness and solution-density measurements | **Seed 0 A/B/C/D done** (B−C = −0.154 nats); seeds 1–2 and seed-0 B′/F/E running; G1 needs the seed std |
+| 4. RL (GRPO) | Same recipe on every arm, pre-registered RL-LR sweep | GRPO smoke done on Colab and Kaggle T4s (vLLM 55–61 s/step); calibration next |
 | 5. SFT arms, SFT→RL | Replicate the published SFT finding at our scale | Not started |
 | 6. Write-up | RESULTS.md, paper skeleton, GO / CONDITIONAL / NO-GO | Not started |
 
@@ -175,6 +175,71 @@ Full plan: [runpod/PLAN.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/
 | Track S (later) | one pod | SmolLM2 branches B, C | 1.0B | 3.6 | $3.20 |
 
 Planned Phase 1 total **$15.41** ($19.17 with 25% contingency) of the $50 cap, including the $0.41 already spent. The balance is checked before every pod is created, and each pod is terminated when its chain ends.
+
+### Seed-0 stable run and arms (finished 2026-12-27 06:39 IST)
+
+Full write-ups: [analysis/STAGE2.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/STAGE2.md) (stable) and
+[analysis/STAGE3.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/STAGE3.md) (arms).
+
+![Seed-0 stable](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage2_stable_seed0.png)
+
+The stable run resumed the 2e-3 sweep run (amendment 4) and trained to 0.8B tokens: 6,104 steps, **0 non-finite
+steps**, stability clauses 1, 2 and 4 pass on the whole log, final full val_mix **3.268**.
+
+![Seed-0 arms](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_arms_seed0.png)
+
+| Arm | Schedule from 0.8B | val_mix (full, 20.0M tokens) | val_fwe (full, 5.0M tokens) |
+| --- | --- | ---: | ---: |
+| A | stable checkpoint (0.8B) | 3.268 | 3.501 |
+| **B** | linear decay to 0 over 0.2B | **3.084** | **3.303** |
+| C | constant 2e-3 to 1.0B | 3.237 | 3.468 |
+| D | uniform merge of C's 20 snapshots | 3.103 | 3.324 |
+
+**Cooldown gap B − C = −0.154 nats (−4.8%).** The merge D, with no extra training, lands 0.019 from B: 88% of the
+gap, inside H5's "within 20% of the gap" (seed 0 only). **G1 is not decided on one seed**; seeds 1–2 give the seed std.
+
+![Seed-0 merge](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_merge_seed0.png)
+
+### GRPO step time (Stage 4 smoke, Colab and Kaggle T4s)
+
+| Where | Backend | Generate s | Train s | Sync s | Step s | 300-step run (estimate) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Colab T4 | hf | 126.3 | 30.6 | 0.00 | 156.9 | 17.2 h |
+| Colab T4 | **vllm** | 35.1 | 25.4 | 0.05 | **60.6** | **6.4 h** |
+| Kaggle T4 | hf | 125.5 | 46.4 | 0.00 | 171.9 | 18.5 h |
+| Kaggle T4 | **vllm** | 30.3 | 25.2 | 0.04 | **55.5** | **5.8 h** |
+
+SmolLM2-135M, 64 prompts × 8 rollouts, ≤ 256 new tokens, fp16 ([results/stage4](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/results/stage4)).
+vLLM's weight sync after every optimizer step works. **Stage 4 uses vLLM for every arm.**
+
+### What went wrong (recorded as required)
+
+- **Pods 2–4, first attempt:** all three 24 GB 4090s died at their first periodic eval with a CUDA out-of-memory error
+  (the eval ran the full 32 × 1024-token batch, 6 GB of fp32 logits on top of ~19 GB of training memory; pod 1 had a
+  48 GB card and was unaffected). Cost ≈ $1.00. Fixed by evaluating 8 rows at a time (identical values; tested), and
+  the pod warm-up check now runs real-size evals, so this class of failure stops a pod in two minutes. The re-run
+  pods passed their first evals.
+- **Pod environment:** Runpod's raw environment editor silently drops variables unless "Update Variables" is pressed;
+  the first pod needed one restart (nothing had run).
+- **Colab GPU check found two real issues before any pod ran the affected code:** a test that relied on file
+  permissions (Colab runs as root) and an optimizer flag that made a CPU-saved checkpoint fail to resume on CUDA (now
+  set per device). Both fixed with tests.
+
+### Track S starting checkpoint (verified)
+
+The full conversion of SmolLM2's nanotron `135M/pre-decay` (step 1.6M, LR still at its 0.003 peak) passes every
+check on 523,776 val_mix tokens: **pre-decay 2.474 vs released final 2.355** (difference 0.120 nats, z = 65: this is
+the cooldown SmolLM2 itself went through), neighbouring stable point step-1440000 2.470, logits identical to the
+reference, AdamW state carried over (182 groups, step 1.6M). Track S branches (re-warm → B, C → D) are coded and
+checked on a Colab T4; they run if the balance allows after the Track N pods.
+
+### Exploratory SmolLM2 RL: calibration finding
+
+Off-the-shelf SmolLM2-135M (pre-decay, 3 solved examples in the prompt) almost never solves our synthetic tasks:
+best cells pass@1 ≤ 4.7% (pass@32 up to 88% on 1-digit subtraction), anything with ≥ 3 digits 0%, and 52–93% of
+samples run to the 256-token limit without an answer. No cell reaches the pre-registered band (pass@1 10–40% and
+pass@32 60–90%), so this exploratory run needs a human decision. The Track N arms, which saw the task format in 7.5%
+of their training data, are calibrated next on pod 4.
 
 ### LR sweep result (2026-12-27 04:26 IST)
 
@@ -369,6 +434,7 @@ Running notebooks stay private until they finish, so the visibility change canno
 
 ## Log of updates
 
+- **2026-12-27 06:45 IST** — Seed 0 complete: A 3.268, B 3.084, C 3.237, D 3.103 (full val_mix); cooldown gap 0.154 nats, merge recovers 88%. Pods 2–4 died on an eval OOM (24 GB cards), fixed, re-run, passing. GRPO step time measured on Colab and Kaggle T4s (vLLM ≈ 58 s/step). Track S checkpoint verified. SmolLM2 few-shot calibration: no cell in band.
 - **2026-12-27 04:35 IST** — LR sweep done on pod 1: pick 2e-3 (all four runs 0 non-finite steps, 168k tok/s). Human added $10 and asked for the complete Phase 1: pods 2–4 for every arm of all three seeds, code checked on a Colab T4 first; Track S checkpoint converts cleanly; GRPO smoke running on Colab.
 - **2026-12-27 03:35 IST (launch 1)** — Human approved launch 1 and closed all open questions; clause-3 amendment and stable-run fallback pre-registered; pre-flight all PASS (104 tests, rehearsal, audit; three bugs found and fixed); pod 1 started, 171.6k tok/s on real data; RL smoke pushed to Kaggle.
 - **2026-12-27 (reviewer pass)** — Read the 7 reviewer comments on the Notion page; Q1, Q3 and code (a)/(b) were already implemented, Q2 accepted, Q4/Q6/code (c) scheduled, Q5 decision waiting on the Hub scan.
