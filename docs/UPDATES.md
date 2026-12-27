@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 13:40 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 13:20 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -569,8 +569,8 @@ Each notebook page shows its code, the exact commit it cloned, its log, and its 
 | 2 | [s2-convert-s](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s2-convert-s) | vivekgupta008 | Track S: SmolLM2-135M pre-decay checkpoint conversion | Clean, optimizer state included |
 | 4 | [rl-smoke](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-rl-smoke) | vivekgupta008 | GRPO step time on a T4, HF vs vLLM backends | vLLM ≈ 58 s/step |
 | 4 | [s4-pilot-n-s0](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-pilot-n-s0) | vivekgupta008 | GRPO pilot, seed-0 A and B, LR 1e-5, 15 min (v1 failed at install; v2 ran) | 14.8 s/step, 0 skipped |
-| 4 | [s4-sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | gvivek008 | RL-LR sweep: seed 0 (3 LRs) + seed 1 (2 LRs), A and B | Queued since 07:20 UTC (13:40 IST: still queued) |
-| 4 | [s4-sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | vivekgupta008 | RL-LR sweep: seed 1 (3e-5) + seed 2 (3 LRs), A and B | Queued since 07:20 UTC (13:40 IST: still queued) |
+| 4 | [s4-sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | gvivek008 | RL-LR sweep: seed 0 (3 LRs) + seed 1 (2 LRs), A and B | Queued since 07:20 UTC (13:20 IST: still queued) |
+| 4 | [s4-sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | vivekgupta008 | RL-LR sweep: seed 1 (3e-5) + seed 2 (3 LRs), A and B | Queued since 07:20 UTC (13:20 IST: still queued) |
 
 **Model weights (public Kaggle datasets, every arm, ≈ 225 MB each):** [seed 0](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s0-weights) · [seed 1](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s1-weights) · [seed 2](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s2-weights): `n-s<k>-stable.pt` (A), `-B`, `-Bp`, `-C`, `-D`, `-E05`, `-E10`, `-E25`, `-E50`, `-F`.
 
@@ -578,7 +578,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
-- **2026-12-27 13:40 IST** — Page expanded: decisions and doubts with their numbers (D1–D4, Q1–Q3); seed 1 and 2 figures; pre-RL measurement and pilot figures; Appendix with every number (generated from the committed logs by `analysis/all_numbers.py`).
+- **2026-12-27 13:20 IST** — Page expanded: decisions and doubts with their numbers (D1–D4, Q1–Q3); seed 1 and 2 figures; pre-RL measurement and pilot figures; Appendix with every number (generated from the committed logs by `analysis/all_numbers.py`).
 - **2026-12-27 12:55 IST** — GRPO pilot passed (14.8 s/step on a T4; ≈ 85 min per 300-step run). RL-LR pick rule pre-registered. **All 18 RL-LR sweep runs launched** on both Kaggle accounts (lanes of 4–5 runs per T4).
 - **2026-12-27 12:15 IST** — **Every Track N arm done on all three seeds**; all four pods finished and are gone (balance $3.08). Dose-response identical across seeds (5 / 10 / 25 / 50% of decay → 42 / 57 / 76 / 89% of B's gain). B sharper than A on every seed (trace +33–35%, λ_max +12–32%); C as flat as A. Weights of all 30 models public on Kaggle. Marker scan: `####` in 16% of FineMath docs, 0 in FineWeb-Edu. GRPO pilot still running.
 - **2026-12-27 10:05 IST** — **G1 passed on three seeds** (C − B = 0.154 nats, 42× C's seed std). All arms done except E on seeds 1–2. Stage 4 task config frozen (mul 3 + sort 8); B starts RL far ahead (pass@1 0.60 vs 0.23). B is sharper (trace +33%). Solution density saturated; measurement step under-budgeted. GRPO pilot on Kaggle.
