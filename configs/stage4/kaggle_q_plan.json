@@ -1,0 +1,230 @@
+{
+ "written": "2026-12-28 02:20 IST",
+ "why": "human: if Azure is busy use the Kaggle and Colab accounts too; the last 24 queue jobs, held from tools/azure_dispatch.py while these kernels run (a kernel still QUEUED after ~40 min is deleted, no outputs, and its jobs released)",
+ "kernels": [
+  {
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-phase1-s4-qa",
+   "jobs": [
+    {
+     "name": "rl-n-s2-D-lr1e-5",
+     "init": "n-s2-D.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E50-lr3e-5",
+     "init": "n-s0-E50.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "account": "second",
+   "user": "gvivek008",
+   "slug": "cooldown-phase1-s4-qa",
+   "jobs": [
+    {
+     "name": "rl-n-s1-E50-lr3e-5",
+     "init": "n-s1-E50.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E50-lr1e-5",
+     "init": "n-s0-E50.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "account": "third",
+   "user": "vivekkkkgg",
+   "slug": "cooldown-phase1-s4-qa",
+   "jobs": [
+    {
+     "name": "rl-n-s1-E50-lr1e-5",
+     "init": "n-s1-E50.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E05-lr3e-5",
+     "init": "n-s1-E05.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "account": "fourth",
+   "user": "vivek00889",
+   "slug": "cooldown-phase1-s4-qa",
+   "jobs": [
+    {
+     "name": "rl-n-s2-E05-lr1e-5",
+     "init": "n-s2-E05.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-Bp-lr3e-5",
+     "init": "n-s1-Bp.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "account": "fifth",
+   "user": "memcode",
+   "slug": "cooldown-phase1-s4-qa",
+   "jobs": [
+    {
+     "name": "rl-n-s0-Bp-lr1e-5",
+     "init": "n-s0-Bp.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-Bp-lr1e-5",
+     "init": "n-s2-Bp.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "account": "sixth",
+   "user": "vivekkgg",
+   "slug": "cooldown-phase1-s4-qa",
+   "jobs": [
+    {
+     "name": "rl-n-s1-E25-lr3e-5",
+     "init": "n-s1-E25.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E25-lr1e-5",
+     "init": "n-s0-E25.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-phase1-s4-qb",
+   "jobs": [
+    {
+     "name": "rl-n-s2-E25-lr1e-5",
+     "init": "n-s2-E25.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E10-lr3e-5",
+     "init": "n-s0-E10.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "account": "second",
+   "user": "gvivek008",
+   "slug": "cooldown-phase1-s4-qb",
+   "jobs": [
+    {
+     "name": "rl-n-s1-E10-lr3e-5",
+     "init": "n-s1-E10.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-E10-lr3e-5",
+     "init": "n-s2-E10.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "account": "third",
+   "user": "vivekkkkgg",
+   "slug": "cooldown-phase1-s4-qb",
+   "jobs": [
+    {
+     "name": "rl-n-s0-E10-lr1e-5",
+     "init": "n-s0-E10.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E10-lr1e-5",
+     "init": "n-s1-E10.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "account": "fourth",
+   "user": "vivek00889",
+   "slug": "cooldown-phase1-s4-qb",
+   "jobs": [
+    {
+     "name": "rl-n-s2-E10-lr1e-5",
+     "init": "n-s2-E10.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-kl-n-s0-B-lr1e-5",
+     "init": "n-s0-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  },
+  {
+   "account": "fifth",
+   "user": "memcode",
+   "slug": "cooldown-phase1-s4-qb",
+   "jobs": [
+    {
+     "name": "rl-kl-n-s1-A-lr3e-5",
+     "init": "n-s1-stable.pt",
+     "lr": 3e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    },
+    {
+     "name": "rl-kl-n-s1-B-lr1e-5",
+     "init": "n-s1-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  },
+  {
+   "account": "sixth",
+   "user": "vivekkgg",
+   "slug": "cooldown-phase1-s4-qb",
+   "jobs": [
+    {
+     "name": "rl-kl-n-s2-A-lr3e-5",
+     "init": "n-s2-stable.pt",
+     "lr": 3e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    },
+    {
+     "name": "rl-kl-n-s2-B-lr1e-5",
+     "init": "n-s2-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "kl_coef=0.001"
+     ]
+    }
+   ]
+  }
+ ]
+}
