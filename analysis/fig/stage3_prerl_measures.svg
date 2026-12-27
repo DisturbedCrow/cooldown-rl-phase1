@@ -1,0 +1,76 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='560' viewBox='0 0 1000 560'>
+<rect width='1000' height='560' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Pre-RL: the cooldown model is sharper and more confident, on every seed</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'>B's Hessian trace vs A: +33% / +35% / +33% (seeds 0 / 1 / 2)</text>
+<rect x='24' y='74' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='42.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>A no cooldown</text>
+<rect x='143.8' y='74' width='12' height='12' rx='2' fill='#00b894'/>
+<text x='161.8' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>C constant LR</text>
+<rect x='263.6' y='74' width='12' height='12' rx='2' fill='#f47230'/>
+<text x='281.6' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>B cooldown</text>
+<clipPath id='clip-mtrace'><rect x='80' y='127' width='230' height='306'/></clipPath>
+<line x1='80' x2='310' y1='379.5' y2='379.5' stroke='#e6e6e6'/>
+<text x='72.0' y='383.5' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1000</text>
+<line x1='80' x2='310' y1='319.1' y2='319.1' stroke='#e6e6e6'/>
+<text x='72.0' y='323.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1100</text>
+<line x1='80' x2='310' y1='258.7' y2='258.7' stroke='#e6e6e6'/>
+<text x='72.0' y='262.7' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1200</text>
+<line x1='80' x2='310' y1='198.4' y2='198.4' stroke='#e6e6e6'/>
+<text x='72.0' y='202.4' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1300</text>
+<line x1='80' x2='310' y1='138.0' y2='138.0' stroke='#e6e6e6'/>
+<text x='72.0' y='142.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>1400</text>
+<text x='80.0' y='120.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>Hessian trace tr(H)</text>
+<text x='123.1' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>A</text>
+<circle cx='110.2' cy='368.7' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='123.1' cy='381.1' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='136.1' cy='391.8' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='195.0' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>C</text>
+<circle cx='182.1' cy='372.6' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='207.9' cy='395.4' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='266.9' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>B</text>
+<circle cx='253.9' cy='164.6' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='266.9' cy='171.1' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='279.8' cy='198.3' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<clipPath id='clip-meig'><rect x='395' y='127' width='230' height='306'/></clipPath>
+<line x1='395' x2='625' y1='383.1' y2='383.1' stroke='#e6e6e6'/>
+<text x='387.0' y='387.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>7.0</text>
+<line x1='395' x2='625' y1='302.8' y2='302.8' stroke='#e6e6e6'/>
+<text x='387.0' y='306.8' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>8.0</text>
+<line x1='395' x2='625' y1='222.5' y2='222.5' stroke='#e6e6e6'/>
+<text x='387.0' y='226.5' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>9.0</text>
+<line x1='395' x2='625' y1='142.2' y2='142.2' stroke='#e6e6e6'/>
+<text x='387.0' y='146.2' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>10.0</text>
+<text x='395.0' y='120.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>top eigenvalue λ_max</text>
+<text x='438.1' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>A</text>
+<circle cx='425.2' cy='286.8' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='438.1' cy='355.9' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='451.1' cy='395.4' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='510.0' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>C</text>
+<text x='510.0' y='422.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>not measured</text>
+<text x='581.9' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>B</text>
+<circle cx='568.9' cy='207.2' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='581.9' cy='164.6' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='594.8' cy='308.3' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<clipPath id='clip-mentropy'><rect x='710' y='127' width='230' height='306'/></clipPath>
+<line x1='710' x2='940' y1='430.0' y2='430.0' stroke='#e6e6e6'/>
+<text x='702.0' y='434.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.000</text>
+<line x1='710' x2='940' y1='323.4' y2='323.4' stroke='#e6e6e6'/>
+<text x='702.0' y='327.4' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.010</text>
+<line x1='710' x2='940' y1='216.8' y2='216.8' stroke='#e6e6e6'/>
+<text x='702.0' y='220.8' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.020</text>
+<text x='710.0' y='120.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>task-token entropy (nats)</text>
+<text x='753.1' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>A</text>
+<circle cx='740.2' cy='215.6' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='753.1' cy='191.8' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='766.1' cy='162.2' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='825.0' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>C</text>
+<text x='825.0' y='422.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>not measured</text>
+<text x='896.9' y='448.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>B</text>
+<circle cx='883.9' cy='374.4' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='896.9' cy='376.6' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='909.8' cy='348.6' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='24.0' y='490.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Dots: seeds 0, 1, 2 left to right. Trace: 20 Hutchinson probes (standard error 3–7); λ_max: 20 power iterations; both on the same 131k val_mix tokens.</text>
+<text x='24.0' y='508.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Entropy: 2,000 held-out task solutions, teacher-forced.</text>
+<text x='24.0' y='526.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>C was measured only for its trace on seeds 0 and 2 (the measurement step was capped at 3 minutes per model). B′, F, D and E05–E50 are not measured</text>
+<text x='24.0' y='544.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>yet.</text>
+</svg>
