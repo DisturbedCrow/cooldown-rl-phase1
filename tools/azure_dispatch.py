@@ -253,6 +253,8 @@ def main(argv=None):
         stolen_file = DIR / "stolen.json"  # held jobs taken by an idle Azure slot; tools/kaggle_q.py deletes their kernel
         stolen = set(json.loads(stolen_file.read_text())) if stolen_file.exists() else set()
         held -= stolen
+        kr = DIR / "kaggle_running.json"  # jobs inside a RUNNING Kaggle kernel: never taken back
+        kaggle_running = set(json.loads(kr.read_text())) if kr.exists() else set()
         # slot results
         for vm, pr in probes.items():
             for k, s in pr["slots"].items():
@@ -279,7 +281,7 @@ def main(argv=None):
         busy = {(v, k) for n, (v, k) in state["running"].items()}
         todo = [n for n in jobs if n not in done and n not in reserved and n not in state["running"]
                 and n not in state["failed_for_good"] and n not in held]
-        spare = [n for n in jobs if n in held and n not in done and n not in state["running"]]
+        spare = [n for n in jobs if n in held and n not in done and n not in state["running"] and n not in kaggle_running]
         hand = json.loads((DIR / "prefer.json").read_text()) if (DIR / "prefer.json").exists() else {}
         prefer = {n: v for n, (v, t0) in state["prefer"].items() if time.time() - t0 < PREFER_MINUTES * 60}
         prefer.update(hand)
@@ -348,7 +350,7 @@ def main(argv=None):
             return summary
         if rounds % 5 == 1 or started:
             log("round", **summary)
-        if not todo and not spare and not state["running"] and not reserved:
+        if not todo and not spare and not state["running"] and not reserved and not (kaggle_running - done):
             log("ALL JOBS DONE", **summary)
             return summary
         time.sleep(args.every)

@@ -103,6 +103,8 @@ def main(argv=None):
                 state[ref] = {"closed": f"{s} at {ist_now()}; finished and copied: {copied}; others released",
                               "copied": copied}
         state_path.write_text(json.dumps(state, indent=1))
+        running = [j["name"] for k in plan if report.get(f"{k['user']}/{k['slug']}") == "RUNNING" for j in k["jobs"]]
+        (ROOT / "runs/dispatch/kaggle_running.json").write_text(json.dumps(running))  # never taken back by Azure
         print(json.dumps(report), flush=True)
         if all(state.get(f"{k['user']}/{k['slug']}", {}).get("closed") for k in plan):
             return
