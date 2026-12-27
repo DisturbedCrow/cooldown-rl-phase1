@@ -24,6 +24,66 @@
    "name": "n-s2-D",
    "returncode": 0,
    "seconds": 671.2
+  },
+  {
+   "step": "list",
+   "name": "n-s0-E50",
+   "returncode": 0,
+   "seconds": 670.9
+  },
+  {
+   "step": "list",
+   "name": "n-s1-E50",
+   "returncode": 0,
+   "seconds": 671.1
+  },
+  {
+   "step": "list",
+   "name": "n-s2-E50",
+   "returncode": 0,
+   "seconds": 670.7
+  },
+  {
+   "step": "list",
+   "name": "n-s0-E05",
+   "returncode": 0,
+   "seconds": 676.9
+  },
+  {
+   "step": "list",
+   "name": "n-s1-E05",
+   "returncode": 0,
+   "seconds": 671.0
+  },
+  {
+   "step": "list",
+   "name": "n-s2-E05",
+   "returncode": 0,
+   "seconds": 671.0
+  },
+  {
+   "step": "list",
+   "name": "n-s0-Bp",
+   "returncode": 0,
+   "seconds": 670.8
+  },
+  {
+   "step": "list",
+   "name": "n-s1-Bp",
+   "returncode": 0,
+   "seconds": 671.3
+  },
+  {
+   "step": "list",
+   "name": "n-s2-Bp",
+   "returncode": 0,
+   "seconds": 670.8
+  },
+  {
+   "step": "list",
+   "name": "n-s0-E25",
+   "returncode": 0,
+   "seconds": 671.2
   }
  ]
 }

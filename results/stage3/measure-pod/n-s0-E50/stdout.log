@@ -1,0 +1,7 @@
+[measure 12:00:31] E50: loaded /workspace/prerl/weights/n-s0-E50.pt (81032320 params) losses {'val_mix': 3.1979860620880873}
+[measure 12:04:43] E50 val_mix: trace 1204.74 +- 5.53 (251s)
+[measure 12:08:49] E50 val_mix: lambda_max 8.52548 rel change 6.14e-05 (247s)
+[measure 12:11:32] E50 val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.859375 (162s)
+[measure 12:11:33] E50: entropy 0.0056 ECE 0.0007 (2s)
+[measure 12:11:36] E50: spectra of 71 matrices
+[measure 12:11:36] wrote /workspace/runs/measure-pod/n-s0-E50/measure.json in 669s

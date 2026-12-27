@@ -1,0 +1,7 @@
+[measure 12:57:27] E05: loaded /workspace/prerl/weights/n-s2-E05.pt (81032320 params) losses {'val_mix': 3.2768237280822334}
+[measure 13:01:38] E05 val_mix: trace 993.499 +- 3.06 (251s)
+[measure 13:05:45] E05 val_mix: lambda_max 6.64003 rel change 0.000397 (247s)
+[measure 13:08:27] E05 val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.796875 (162s)
+[measure 13:08:29] E05: entropy 0.0103 ECE 0.0012 (2s)
+[measure 13:08:31] E05: spectra of 71 matrices
+[measure 13:08:31] wrote /workspace/runs/measure-pod/n-s2-E05/measure.json in 669s
