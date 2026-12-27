@@ -118,3 +118,63 @@ Sources: `results/stage2/n-s0-stable/eval.jsonl`, `results/stage3/n-s0-{B,C}/eva
 The merge figure uses the cheap periodic eval (20 fixed batches) for every C snapshot and for the running merge; that
 estimator reads ~0.05 nats higher than the full validation (C's last snapshot: 3.289 on 20 batches vs 3.237 full), so
 only the full-validation numbers above are compared across arms.
+
+## Pre-RL measurements of all 30 models (pod M + Colab, 2026-12-27 21:45 IST)
+
+**Sources** ([`results/stage3/measures_all.json`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/measures_all.json), `analysis/measures_table.py`):
+- **Launch pods:** A, B, and C's trace.
+- **Colab:** C's λ_max and entropy (micro-batch 2).
+- **Pod M:** the other 21 models, at micro-batch 4.
+
+**Consistency check: all five quantities agree** between Colab and pod M on seed-1 C (`measure_consistency.json`).
+
+Values are listed as seed 0 / seed 1 / seed 2.
+
+| arm | Hessian trace | λ_max | task-token entropy |
+| --- | --- | --- | --- |
+| A | 1018 / 997 / 980 | 8.20 / 7.34 / 6.85 | 0.0201 / 0.0223 / 0.0251 |
+| C | 1011 / 998 / 974 | 8.03 / 8.07 / 6.94 | 0.0126 / 0.0158 / 0.0169 |
+| E05 | 1035 / 1030 / 993 | 7.90 / 8.21 / 6.64 | 0.0090 / 0.0086 / 0.0103 |
+| E10 | 1056 / 1053 / 1016 | 7.97 / 8.43 / 6.71 | 0.0070 / 0.0067 / 0.0096 |
+| E25 | 1118 / 1113 / 1070 | 8.12 / 8.69 / 6.90 | 0.0061 / 0.0056 / 0.0076 |
+| E50 | 1205 / 1199 / 1151 | 8.53 / 9.10 / 7.21 | 0.0056 / 0.0052 / 0.0079 |
+| D | 893 / 885 / 865 | 7.70 / 7.45 / 6.59 | 0.0059 / 0.0053 / 0.0078 |
+| F | 1362 / 1361 / 1314 | 9.22 / 9.73 / 8.23 | 0.0057 / 0.0053 / 0.0078 |
+| B′ | 1395 / 1382 / 1336 | 9.48 / 9.87 / 8.33 | 0.0053 / 0.0049 / 0.0076 |
+| B | 1356 / 1345 / 1300 | 9.19 / 9.72 / 7.93 | 0.0052 / 0.0050 / 0.0076 |
+
+![All 30 models](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_measures_all.png)
+
+- **Trace rises with cooldown length on every seed:** E05 < E10 < E25 < E50 < B. F and B′ are as sharp as B.
+- **The merge D has the lowest trace of all 10 arms on every seed:** 893 / 885 / 865, against A's 1018 / 997 / 980. C is as flat as A.
+- **Entropy:** every decayed arm, and D, sits at ≈ 0.005–0.010, against A's 0.020–0.025 and C's 0.013–0.017.
+
+### Solution density (D1 amendment)
+
+At the pre-registered σ ∈ {1e-3, 3e-3, 1e-2}, density is **1.0 for every model, every σ and both conditions**. Task pass@1 never dropped below 90% of the clean value, so the pre-registered density carries no ranking information. As the amendment states in advance, H3 then uses trace, λ_max and entropy only.
+
+At the wider σ (10 draws; **exploratory**; all three wider σ reported), shown as loss / task / both, each per seed:
+
+| arm | σ 0.03 loss | task | both | σ 0.1 loss | task | both |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 1.0 / 1.0 / 1.0 | 0.9 / 0.9 / 0.6 | 0.9 / 0.9 / 0.6 | 0.6 / 0.7 / 0.8 | 0.0 / 0.1 / 0.1 | 0.0 / 0.0 / 0.1 |
+| C | 1.0 / 1.0 / 1.0 | 1.0 / 0.9 / 0.9 | 1.0 / 0.9 / 0.9 | 0.6 / 0.7 / 0.8 | 0.3 / 0.2 / 0.0 | 0.2 / 0.2 / 0.0 |
+| D | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 0.9 / 0.8 / 0.9 | 0.9 / 0.9 / 0.9 | 0.8 / 0.7 / 0.8 |
+| B | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 0.4 / 0.4 / 0.4 | 0.1 / 0.4 / 0.2 | 0.1 / 0.2 / 0.0 |
+
+At σ = 0.3, every model reads 0.0.
+
+**At σ = 0.1:**
+- **Loss condition alone:** A and C are more robust (0.6–0.8 of draws keep the loss) than B (0.4), consistent with B being sharper.
+- **Task condition:** A is the most fragile (0.0–0.1). Its task accuracy is lower to begin with, and a 10% relative drop is easier to hit.
+- **The merge D is the most robust on both** (0.7–0.9).
+
+### Interpolation (Q3, pod M)
+
+Per seed, 11 points between the models, on the 8 × 16 × 1024 val_mix tokens:
+- **No barrier on any path.** Every A→B and C→B path lies on or below its straight chord (barrier 0.0000 on all 6).
+- **Minimum near α = 0.9.** The lowest loss sits about 0.002 nats below B itself (seed 0: 3.1794 for A→B and 3.1790 for C→B, against B's 3.1812).
+- **Distances:** B is 31.0% of ‖θ_A‖ away from A, and 30.7% of ‖θ_C‖ away from C.
+
+![Interpolation](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_interp.png)
+
