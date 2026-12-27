@@ -221,3 +221,20 @@ class PreflightPretrainTest(unittest.TestCase):
             self.assertEqual(segment["stopped_by_signal"], 15)
             self.assertTrue((out / "ckpt.pt").exists())
             self.assertEqual(json.loads((out / "ckpt.json").read_text())["step"], segment["step"])
+
+
+class FusedFlagTest(unittest.TestCase):
+    def test_resume_sets_the_fused_flag_for_this_device(self):
+        # Found on a Colab T4: a CPU-saved state resumed on CUDA with fused AdamW failed inside GradScaler.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = tiny(fused_adamw=True)
+            pretrain.train(cfg, root / "run", max_steps_this_segment=1, device="cpu", log_every=0)
+            ckpt = torch.load(root / "run/ckpt.pt", weights_only=False)
+            for group in ckpt["opt"]["param_groups"]:
+                group["fused"] = True  # as if saved for a CUDA target
+            torch.save(ckpt, root / "run/ckpt.pt")
+            seg = pretrain.train(cfg, root / "run", resume_from=[root / "run"], device="cpu", log_every=0)
+            self.assertTrue(seg["finished"])
+            groups = torch.load(root / "run/ckpt.pt", weights_only=False)["opt"]["param_groups"]
+            self.assertEqual({g["fused"] for g in groups}, {False}, "the flag follows this device (CPU: no AMP)")

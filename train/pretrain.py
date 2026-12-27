@@ -267,6 +267,10 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
             raise SystemExit(f"Parent checkpoint was trained with a different config: {diff}")
         model.load_state_dict(ckpt["model"])
         opt.load_state_dict(ckpt["opt"])
+        # load_state_dict restores each group's "fused" flag from the checkpoint; set it for *this* device, so a state
+        # saved on a CPU (e.g. the Track S conversion kernel) resumes with fused AdamW + GradScaler on CUDA and back.
+        for group in opt.param_groups:
+            group["fused"] = bool(cfg.get("fused_adamw")) and use_amp
         if scaler and ckpt["scaler"]:
             scaler.load_state_dict(ckpt["scaler"])
         state = {k: ckpt[k] for k in state}
