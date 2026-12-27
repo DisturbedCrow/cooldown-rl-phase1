@@ -1,0 +1,49 @@
+"""Decode the ``@@RESULT <name> <base64 gzip json>`` lines printed by tools/colab_prerl.py into results/.
+
+    python tools/colab_collect.py <saved notebook text> [--account NAME]
+
+passk   -> results/stage3/passk-colab/n-s<k>-<arm>/calibration.json (+ run.json: command, seconds, log tail)
+measure -> results/stage3/measure-colab/n-s<k>-<arm>/measure.json   (+ run.json)
+Existing files are never overwritten (results/ only grows); a repeated result is reported and skipped.
+"""
+import argparse
+import base64
+import gzip
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+LINE = re.compile(r"@@RESULT (\S+) ([A-Za-z0-9+/=]+)")
+
+
+def collect(text, results=ROOT / "results", account=None):
+    written, skipped = [], []
+    for name, blob in LINE.findall(text):
+        payload = json.loads(gzip.decompress(base64.b64decode(blob)))
+        kind, rest = name.split("-", 1)
+        folder = results / "stage3" / ("passk-colab" if kind == "passk" else "measure-colab") / rest
+        main_name, main_key = ("calibration.json", "calibration") if kind == "passk" else ("measure.json", "measure")
+        if (folder / "run.json").exists():
+            skipped.append(name)
+            continue
+        folder.mkdir(parents=True, exist_ok=True)
+        if main_key in payload:
+            (folder / main_name).write_text(json.dumps(payload.pop(main_key), indent=1) + "\n")
+        payload["colab_account"] = account
+        (folder / "run.json").write_text(json.dumps(payload, indent=1) + "\n")
+        written.append(name)
+    return written, skipped
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("text")
+    p.add_argument("--account")
+    args = p.parse_args()
+    written, skipped = collect(Path(args.text).read_text(), account=args.account)
+    print(json.dumps({"written": written, "skipped": skipped}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

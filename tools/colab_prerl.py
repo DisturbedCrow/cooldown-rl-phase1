@@ -130,9 +130,9 @@ def main(argv=None):
     p.add_argument("what", choices=("passk", "measure"))
     p.add_argument("--models", nargs="+", required=True, help="seed:arm, e.g. s0:C (A = the stable checkpoint)")
     p.add_argument("--keep_weights", action="store_true")
-    p.add_argument("extra", nargs=argparse.REMAINDER, help="after --, passed to the underlying tool")
-    args = p.parse_args(argv)
-    extra = args.extra[1:] if args.extra[:1] == ["--"] else args.extra
+    argv = list(sys.argv[1:] if argv is None else argv)
+    extra = argv[argv.index("--") + 1:] if "--" in argv else []  # after --: passed to the underlying tool
+    args = p.parse_args(argv[:argv.index("--")] if "--" in argv else argv)
     import subprocess as sp
     print(sp.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True,
                  text=True).stdout.strip(), flush=True)
