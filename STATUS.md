@@ -1,9 +1,9 @@
 # Phase 1 status
 
-Updated: 2026-12-28 02:22 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 03:35 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (02:22 IST)
+## Running right now (03:35 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
@@ -64,6 +64,14 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **03:35 (human asleep: "use your best decision to move forward"). Decisions taken:**
+  - **6 southeastasia T4s deleted (02:55–03:02).** The human said yes after every result was verified. All 9 finished runs: VM files = Hub (sizes), the 5 result files in `results/stage4/azure/` = VM. File manifests are kept in `runs/azure-vm-archive/`; nothing else was kept, as the human asked.
+  - **Spot A100 (southeastasia): no capacity.** Every attempt 03:01–03:33 failed with `Overconstrained(Zonal)AllocationRequest`. The size is offered in zones 2 and 3 only.
+    - The launcher (`sea_launch.sh`) keeps trying until 03:55. After that it puts **6 new T4 RL workers** on that quota instead (HPC image, driver 580 preinstalled), so Track N RL can still finish by ≈ 09:00.
+    - The A100 is tried again when Track N is done. **Track S (C_S re-run, D_S, measure, Track S RL) may therefore finish after 11:00.**
+    - No RunPod money was spent ($4.50 balance). A 4090 fallback for C_S (≈ $2) waits for the human's yes.
+  - **Kaggle round 2:** 12 kernels (`-qc`, `-qd`) hold the queue's last 24 jobs. An idle Azure T4 takes a held job back, and `tools/kaggle_q.py` then deletes that still-queued kernel. Round 1 (`-qa`, `-qb`) never left the queue and was deleted at 02:52 with no outputs.
+  - **Colab:** no GPU on any account (usage limits).
 - **Track S C_S diverged (needs your call).** Options: (1) re-run C_S from the re-warm checkpoint on a 4090, same recipe (≈ 1.7 h, ≈ $1.55; may diverge again at the same LR), then D_S + measure + calibrate (≈ +0.5 h, ≈ $0.45); (2) record C_S as diverged (a result: constant 3e-3 is unstable for 135M here) and, with a dated amendment, build D_S from the 9 finite snapshots (77M–277M tokens); (3) skip C_S/D_S and run Track S RL on A_S and B_S only. Measure A_S, B_S again with `--micro_batch 1` in any case (free GPU).
 - **Azure VMs (human, 00:45): do not delete them.** The 10 VMs and their resource groups stay. `tools/azure_watchdog.py` only deallocates a VM once all its runs are finished and on the Hub (compute billing stops, disk and files kept, restart with `az vm start`); it never deletes anything.
 - Kaggle: all six accounts run notebooks since 23:05 (vivekgupta008, gvivek008, vivekkkkgg, vivek00889, memcode, vivekkgg). Lane map: `configs/stage4/lanes.json` (63 jobs, each once). (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
