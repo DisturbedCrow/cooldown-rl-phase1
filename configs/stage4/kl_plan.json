@@ -1,0 +1,64 @@
+{
+ "written": "2026-12-27 23:00 IST",
+ "rule": "configs/stage4/RL_LR_PREREG.md 'Then': KL = 1e-3 robustness runs on A and B (each at its wave-1 pick), seeds 0-2; everything else the Stage 4 recipe (kl_coef=0.001 via --set)",
+ "picks": {
+  "A": 3e-05,
+  "B": 1e-05
+ },
+ "jobs": [
+  {
+   "name": "rl-kl-n-s0-A-lr3e-5",
+   "init": "n-s0-stable.pt",
+   "lr": 3e-05,
+   "args": [
+    "--set",
+    "kl_coef=0.001"
+   ]
+  },
+  {
+   "name": "rl-kl-n-s0-B-lr1e-5",
+   "init": "n-s0-B.pt",
+   "lr": 1e-05,
+   "args": [
+    "--set",
+    "kl_coef=0.001"
+   ]
+  },
+  {
+   "name": "rl-kl-n-s1-A-lr3e-5",
+   "init": "n-s1-stable.pt",
+   "lr": 3e-05,
+   "args": [
+    "--set",
+    "kl_coef=0.001"
+   ]
+  },
+  {
+   "name": "rl-kl-n-s1-B-lr1e-5",
+   "init": "n-s1-B.pt",
+   "lr": 1e-05,
+   "args": [
+    "--set",
+    "kl_coef=0.001"
+   ]
+  },
+  {
+   "name": "rl-kl-n-s2-A-lr3e-5",
+   "init": "n-s2-stable.pt",
+   "lr": 3e-05,
+   "args": [
+    "--set",
+    "kl_coef=0.001"
+   ]
+  },
+  {
+   "name": "rl-kl-n-s2-B-lr1e-5",
+   "init": "n-s2-B.pt",
+   "lr": 1e-05,
+   "args": [
+    "--set",
+    "kl_coef=0.001"
+   ]
+  }
+ ]
+}
