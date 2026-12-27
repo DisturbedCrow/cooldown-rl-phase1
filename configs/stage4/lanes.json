@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-27 23:00 IST",
+ "updated": "2026-12-27 23:12 IST",
  "lanes": [
-  {
-   "lane": "cooldown-phase1-s4-wave2-a",
-   "where": "Kaggle gvivek008/cooldown-phase1-s4-wave2-a (pushed 21:50; on gvivek008 because vivekgupta008's slots were held)",
-   "jobs": [
-    "rl-n-s0-C-lr3e-5",
-    "rl-n-s2-C-lr3e-5",
-    "rl-n-s1-C-lr1e-5",
-    "rl-n-s0-D-lr3e-5",
-    "rl-n-s2-D-lr3e-5",
-    "rl-n-s1-D-lr1e-5",
-    "rl-n-s0-E50-lr3e-5",
-    "rl-n-s2-E50-lr3e-5",
-    "rl-n-s1-E50-lr1e-5",
-    "rl-n-s0-E05-lr3e-5",
-    "rl-n-s2-E05-lr3e-5",
-    "rl-n-s1-E05-lr1e-5"
-   ]
-  },
   {
    "lane": "cooldown-phase1-s4-wave2-c",
    "where": "Kaggle vivek00889/cooldown-phase1-s4-wave2-c (pushed 22:35)",
@@ -32,24 +14,6 @@
     "rl-n-s0-E10-lr3e-5",
     "rl-n-s2-E10-lr3e-5",
     "rl-n-s1-E10-lr1e-5"
-   ]
-  },
-  {
-   "lane": "cooldown-phase1-s4-wave2-b",
-   "where": "Kaggle gvivek008/cooldown-phase1-s4-wave2-b (pushed 21:38)",
-   "jobs": [
-    "rl-n-s1-C-lr3e-5",
-    "rl-n-s0-C-lr1e-5",
-    "rl-n-s2-C-lr1e-5",
-    "rl-n-s1-D-lr3e-5",
-    "rl-n-s0-D-lr1e-5",
-    "rl-n-s2-D-lr1e-5",
-    "rl-n-s1-E50-lr3e-5",
-    "rl-n-s0-E50-lr1e-5",
-    "rl-n-s2-E50-lr1e-5",
-    "rl-n-s1-E05-lr3e-5",
-    "rl-n-s0-E05-lr1e-5",
-    "rl-n-s2-E05-lr1e-5"
    ]
   },
   {
@@ -117,6 +81,69 @@
     "rl-kl-n-s2-A-lr3e-5",
     "rl-kl-n-s2-B-lr1e-5"
    ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-p1",
+   "where": "Kaggle gvivek008/cooldown-phase1-s4-wave2-p1 (pushed 23:12)",
+   "jobs": [
+    "rl-n-s0-C-lr1e-5",
+    "rl-n-s0-C-lr3e-5",
+    "rl-n-s1-C-lr1e-5",
+    "rl-n-s1-C-lr3e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-p2",
+   "where": "Kaggle gvivek008/cooldown-phase1-s4-wave2-p2 (pushed 23:12)",
+   "jobs": [
+    "rl-n-s2-C-lr1e-5",
+    "rl-n-s2-C-lr3e-5",
+    "rl-n-s0-D-lr1e-5",
+    "rl-n-s0-D-lr3e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-p3",
+   "where": "Kaggle memcode/cooldown-phase1-s4-wave2-p3 (pushed 23:12)",
+   "jobs": [
+    "rl-n-s1-D-lr1e-5",
+    "rl-n-s1-D-lr3e-5",
+    "rl-n-s2-D-lr1e-5",
+    "rl-n-s2-D-lr3e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-p4",
+   "where": "Kaggle memcode/cooldown-phase1-s4-wave2-p4 (pushed 23:12)",
+   "jobs": [
+    "rl-n-s0-E50-lr1e-5",
+    "rl-n-s0-E50-lr3e-5",
+    "rl-n-s1-E50-lr1e-5",
+    "rl-n-s1-E50-lr3e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-p5",
+   "where": "Kaggle vivekkgg/cooldown-phase1-s4-wave2-p5 (pushed 23:12)",
+   "jobs": [
+    "rl-n-s2-E50-lr1e-5",
+    "rl-n-s2-E50-lr3e-5",
+    "rl-n-s0-E05-lr1e-5",
+    "rl-n-s0-E05-lr3e-5"
+   ]
+  },
+  {
+   "lane": "cooldown-phase1-s4-wave2-p6",
+   "where": "Kaggle vivekkgg/cooldown-phase1-s4-wave2-p6 (pushed 23:12)",
+   "jobs": [
+    "rl-n-s1-E05-lr1e-5",
+    "rl-n-s1-E05-lr3e-5",
+    "rl-n-s2-E05-lr1e-5",
+    "rl-n-s2-E05-lr3e-5"
+   ]
   }
+ ],
+ "deleted": [
+  "gvivek008/cooldown-phase1-s4-wave2-a and -wave2-b: deleted 23:08 while QUEUED with no output files (human approved), their 24 runs moved to wave2-p1..p6"
  ]
 }
