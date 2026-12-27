@@ -23,18 +23,15 @@ Updated: 2026-12-27 05:10 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Running now (kernel ids, account, ETA)
 
-- **Pod 1 `seed0-a`** (`hrgivl5txuoid9`): LR sweep done (pick 2e-3, `analysis/STAGE2.md`); seed-0 stable running
-  (0.40B tokens at 23:27 UTC, 0 non-finite, no spike, no drift, 168k tok/s), then B, C → D. ETA ≈ 00:55 UTC.
-- **Pod 2 `seed1`** (`urf4vlglxruygg`) and **pod 3 `seed2`** (`a9podngh0h0ymp`): created 23:28–23:30 UTC after
-  the start condition was met (seed-0 stable at 0.404B, healthy). Code `b0bfef4` (checked on a Colab T4 first).
-  All 7 pod checks PASS on both (warm-up 175.5k / 175.9k tok/s). Stable runs started 23:37 UTC; then B, C → D →
-  B′, F, E05, E10, E25, E50 → measurements (cap 4 min/model) → fp16 export to Kaggle. ETA ≈ 04:30 UTC.
-- **Pod 4 `seed0-b`** (not yet created): seed-0 B′, F, E05–E50 + seed-0 measurements + pass@k calibration +
-  export, created when seed-0 stable finishes (~00:05 UTC).
-- Kaggle (free): `vivekgupta008/cooldown-phase1-s2-convert-s` (CPU, Track S conversion, full check on 524k tokens);
-  `vivekgupta008/cooldown-phase1-rl-smoke` (T4, queued since 22:05 UTC); `vivekgupta008/cooldown-phase1-s1-marker-scan` (CPU).
-- Colab T4: the same GRPO step-time smoke (`rl.smoke`, code `b0bfef4`), running since 23:06 UTC because the Kaggle
-  copy was still queued.
+- **Pod 1 `seed0-a`** (`hrgivl5txuoid9`, 48 GB 4090): sweep and seed-0 stable done; arms B done, C running → D.
+  ETA ≈ 01:10 UTC, then it terminates itself.
+- **Re-run pods on `91da04e`** (eval fix), created 00:47–00:50 UTC, all 7 pod checks PASS incl. real-size evals:
+  - `seed1` (`95qq2bevthrbfm`): stable → B, C → D → B′, F, E05–E50 → measure (3 min/model cap) → export. ETA ≈ 05:50 UTC.
+  - `seed2` (`21yn6rc90awvwm`): same for seed 2. ETA ≈ 05:50 UTC.
+  - `seed0-b` (`21a3q62b4c7dpb`, 48 GB): seed-0 B′, F, E05–E50 → measure seed 0 → pass@k calibration → export. ETA ≈ 03:40 UTC.
+  - First periodic evals passed on all three (the step that OOM'd in the first attempt).
+- Kaggle (free): `vivekgupta008/cooldown-phase1-s2-convert-s` (CPU, Track S conversion); `vivekgupta008/cooldown-phase1-s1-marker-scan` (CPU, 4 h so far).
+- Colab T4: calibration of SmolLM2-135M step-1440000 (3-shot) for the exploratory run.
 
 ## Blocked
 
