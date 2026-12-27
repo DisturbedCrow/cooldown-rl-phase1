@@ -36,8 +36,14 @@ def jobs(pick_a, pick_b):
     return out
 
 
-def plan(pick_a, pick_b, per_kernel=12):
+def plan(pick_a, pick_b, per_kernel=12, colab_lanes=(), per_colab=2):
+    """Kaggle kernels for the jobs not given to Colab lanes. Colab lanes take ``per_colab`` jobs each from the END of
+    the push order (the arms the prompt ranks last), so the dose-spanning arms run on Kaggle; lanes are disjoint."""
     all_jobs = jobs(pick_a, pick_b)
+    n_colab = min(len(all_jobs), per_colab * len(colab_lanes))
+    tail = all_jobs[len(all_jobs) - n_colab:] if n_colab else []
+    all_jobs = all_jobs[:len(all_jobs) - n_colab]
+    colab = {lane: tail[i::len(colab_lanes)] for i, lane in enumerate(colab_lanes)} if colab_lanes else {}
     by_account = {u: all_jobs[i::2] for i, (_, u) in enumerate(ACCOUNTS)}
     kernels = []
     for (acct, user), part_letters in zip(ACCOUNTS, (("a", "c"), ("b", "d"))):
@@ -45,6 +51,8 @@ def plan(pick_a, pick_b, per_kernel=12):
         for k, start in enumerate(range(0, len(mine), per_kernel)):
             kernels.append({"account": acct, "user": user, "slug": f"cooldown-phase1-s4-wave2-{part_letters[k]}",
                             "jobs": mine[start:start + per_kernel], "part": k})
+    for lane, js in colab.items():
+        kernels.append({"account": "colab", "user": "colab", "slug": f"colab-{lane}", "jobs": js, "part": "colab"})
     return kernels
 
 
@@ -54,16 +62,18 @@ def main(argv=None):
     p.add_argument("--pick_B", type=float, required=True)
     p.add_argument("--per_kernel", type=int, default=12)
     p.add_argument("--part", type=int, default=0, help="which kernel per account to push (0 first, 1 second)")
+    p.add_argument("--colab_lanes", nargs="*", default=[], help="Colab lane names; each takes --per_colab jobs")
+    p.add_argument("--per_colab", type=int, default=2)
     p.add_argument("--push", action="store_true")
     args = p.parse_args(argv)
-    kernels = plan(args.pick_A, args.pick_B, args.per_kernel)
+    kernels = plan(args.pick_A, args.pick_B, args.per_kernel, args.colab_lanes, args.per_colab)
     for k in kernels:
         print(json.dumps({"slug": f"{k['user']}/{k['slug']}", "part": k["part"], "n": len(k["jobs"]),
                           "jobs": [j["name"] for j in k["jobs"]]}))
     if not args.push:
         return kernels
     for k in kernels:
-        if k["part"] != args.part:
+        if k["part"] != args.part:  # Colab lanes ("colab") are started from their notebooks, never pushed here
             continue
         job_args = ["--jobs", json.dumps(k["jobs"]), "--task_config", "configs/stage4/task_config_track_n.json",
                     "--backend", "vllm", "--out", "/kaggle/working", "--max_minutes", "650"]
