@@ -1,29 +1,32 @@
 # Phase 1 status
 
-Updated: 2026-12-27 10:05 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 12:15 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 
 ## Done since last update
 
+- **Every Track N arm is trained on all three seeds** (A, B, B′, F, C, D, E05, E10, E25, E50 × seeds 0-2; every run
+  0 non-finite steps). Means of full val_mix: A 3.268, B 3.083, B′ 3.079, F 3.089, C 3.238, D 3.103.
 - **G1 PASSED** on three seeds (`analysis/STAGE3.md`, `analysis/fig/stage3_g1.png`): C − B = 0.1538 / 0.1557 / 0.1541
-  nats on full val_mix, std of C over seeds 0.0037 (rule: ≥ 3× std, i.e. 0.011); B < A on every seed. RL may start.
-- **All Track N arms trained for seeds 0-2 except E05-E50 on seeds 1-2** (running): A 3.268, B 3.083, B′ 3.079,
-  F 3.089, C 3.238, D 3.103 (means over seeds; every run 0 non-finite steps). Seed-0 dose-response: 5% of decay buys
-  42% of B's gain, 10% buys 57%, 50% buys 89%.
-- **Calibration (seed 0, pre-registered band on A) froze the Stage 4 task config**: 3-digit multiplication + 8-item
-  sorting, `configs/stage4/task_config_track_n.json`. Pre-RL pass@1 on those cells: A 0.23 / 0.26, B 0.60 / 0.78,
-  C 0.35 / 0.43.
-- **Pre-RL measurements, seed 0 (partial):** B's Hessian trace 1356 vs A 1018 / C 1011; λ_max B 9.19 vs A 8.20.
-- Pods `seed0-a` (ended 01:09 UTC, status ok) and `seed0-b` (ended 04:15 UTC, status ok) terminated themselves.
-- Seed-0 weights of all 10 arms exported to the private Kaggle dataset `vivekgupta008/cooldown-phase1-n-s0-weights`.
-- Stage 4 pilot pushed: `vivekgupta008/cooldown-phase1-s4-pilot-n-s0` (GRPO, vLLM, A and B at RL LR 1e-5, 15 min
-  each, resumable so the full runs continue from it).
+  nats, std of C over seeds 0.0037 (rule: ≥ 3× std, i.e. 0.011); B < A on every seed. RL may start.
+- **Dose-response on three seeds** (`analysis/fig/stage3_dose.png`): share of B's gain over C reached by decaying over
+  5 / 10 / 25 / 50% of the branch = 42-43 / 57-58 / 76 / 89%, the same on every seed to within one point.
+- **Pre-RL sharpness, three seeds:** B's Hessian trace is 33-35% above A on every seed (1356 / 1345 / 1300 vs
+  1018 / 997 / 980), λ_max 12-32% above; C is as flat as A (seeds 0, 2). B's task-token entropy is 3.3-4.5× lower.
+- **Calibration (seed 0) froze the Stage 4 task config**: 3-digit multiplication + 8-item sorting,
+  `configs/stage4/task_config_track_n.json`. Pre-RL pass@1: A 0.23 / 0.26, B 0.60 / 0.78, C 0.35 / 0.43.
+- **Marker scan (20,000 Hub docs per source):** `####` starts a line in 0 FineWeb-Edu documents (Track N unaffected)
+  and in 16% of FineMath-4+ documents (Track S affected). `results/stage1/marker_scan_hub20k.json`, `analysis/STAGE1.md`.
+- **All four pods finished and are gone**: `seed0-a` (01:09 UTC), `seed0-b` (04:15), `seed2` (06:07), `seed1` (06:12),
+  each status ok and self-terminated; the Runpod console lists no pods (checked 06:36 UTC).
+- **Weights of all 10 arms × 3 seeds are public on Kaggle**: `vivekgupta008/cooldown-phase1-n-s{0,1,2}-weights`
+  (checked from the second account). Every finished project kernel on both accounts is public; new kernels and
+  datasets are public by default (`3c94d9f`).
 
 ## Running now (kernel ids, account, ETA)
 
-- **Pod `seed1`** (`95qq2bevthrbfm`) and **pod `seed2`** (`21yn6rc90awvwm`): E05-E50 for their seed → export → measure
-  (3 min/model cap). ETA ≈ 06:15 UTC, then they terminate themselves.
-- Kaggle `vivekgupta008/cooldown-phase1-s4-pilot-n-s0` (2 × T4): Stage 4 pilot.
-- Kaggle `vivekgupta008/cooldown-phase1-s1-marker-scan` (CPU): still running.
+- Kaggle `vivekgupta008/cooldown-phase1-s4-pilot-n-s0` (2 × T4, v2): Stage 4 pilot, A and B at RL LR 1e-5, 15 min
+  of RL each. Running since ≈ 05:20 UTC, longer than planned (install + vLLM start + step-0 eval); its output decides
+  the full sweep launch.
 
 ## Blocked
 
@@ -34,7 +37,7 @@ Updated: 2026-12-27 10:05 (Asia/Kolkata). Narrative version with figures: [docs/
   **Fix (`91da04e`):** evals run 8 rows per forward (identical values; test), the pod warm-up check runs real-size
   evals. The re-run pods passed.
 - **Measurement step under-budgeted (my error):** `--measure_minutes 3` per model, but one model takes ≈ 12 min on a
-  4090. Seed 0 has A and B complete and C's trace only; seeds 1-2 will have the same. Finishing every arm needs
+  4090. Every seed has A and B complete; C has its trace on seeds 0 and 2 only; the other seven arms are missing. Finishing every arm needs
   ≈ 12 GPU-min × 27 models ≈ 5.4 h (≈ $4.90 on a 4090), or the free T4s at ≈ 3× the time.
 - **Stage 4 pilot v1 failed at install (2026-12-27 ~10:30 IST, < 1 GPU-min):** `pip install transformers==4.57.6
   vllm==0.35.0` → `ResolutionImpossible` (vLLM 0.35.0 needs transformers 5.x; the T4 smoke had installed vLLM in a
@@ -49,23 +52,27 @@ Updated: 2026-12-27 10:05 (Asia/Kolkata). Narrative version with figures: [docs/
    (a) add σ ∈ {0.03, 0.1, 0.3} as a dated amendment, keeping the pre-registered σ in the report; (b) keep the
    pre-registered σ and report "saturated at 50M". Also, the implementation checks only the val-loss condition, not
    the spec's "≥ 90% of task pass@1". Nothing has been changed.
-2. **Money.** Balance $6.56 at 09:48 IST; pods `seed1` + `seed2` need ≈ $3.40 more, which leaves ≈ $3.10. That does
-   not cover both Track S (≈ $3.50) and the missing measurements (≈ $4.90). A top-up of ≈ $5 runs Track S; ≈ $10
-   runs both.
+2. **Money.** Runpod balance **$3.08** at 12:06 IST, with nothing running. That covers neither Track S (≈ $3.50) nor
+   the missing measurements on a 4090 (≈ $4.90). The measurements can instead run on free Kaggle T4s (≈ 3× slower,
+   ≈ 15 GPU-h, competing with RL for quota). A top-up of ≈ $5 runs Track S; ≈ $10 runs both on Runpod.
 3. **Exploratory SmolLM2 RL.** Off-the-shelf SmolLM2-135M (3-shot) has no cell in the calibration band (best pass@1
    0.047). Drop it (Track S is the controlled version) or run it on the easiest cells, labelled out of band.
+4. **Answer marker for Track S.** At launch 1 you chose to keep `####`, before the Hub scan existed. The scan shows
+   `####` is a heading in 16% of FineMath-4+ documents (6 lines each on average), so by the reviewers' Q5 rule Track S
+   should switch to the rarest candidate: `Final answer:` (0.5 per 10k documents) or `>>>>` (1.0 per 10k). Track N
+   keeps `####` either way (0 hits in FineWeb-Edu). Switching costs ≈ 1 h of free CPU, as Track S is not tokenized yet.
 
 ## Spend
 
-Runpod balance **$6.56** at 2026-12-27 09:48 IST ($18.91 at 04:20 IST − $12.35 billed since). Phase 1 cap $50.
+Runpod balance **$3.08** at 2026-12-27 12:06 IST, no pods running ($6.56 at 09:48 IST − $3.48 billed since). Phase 1 cap $50.
 
 | Item | Estimate | Billed |
 | --- | ---: | ---: |
 | Stage 0b benchmark pod | — | $0.44 |
 | Failed first attempt, pods 2-4 | — | ≈ $1.00 |
 | Pod 1 seed0-a: sweep → stable s0 → B, C → D | $2.70 | ≈ $3.0 (to 01:09 UTC) |
-| Pod 2 seed1: stable → B, C, D, B′, F, E05-E50 → export → measure | $4.40 | running |
-| Pod 3 seed2: same | $4.40 | running |
+| Pod 2 seed1: stable → B, C, D, B′, F, E05-E50 → export → measure | $4.40 | ≈ $4.8 (00:53-06:12 UTC) |
+| Pod 3 seed2: same | $4.40 | ≈ $4.7 (00:54-06:07 UTC) |
 | Pod 4 seed0-b: B′, F, E05-E50 → export s0 → measure s0 → calibrate s0 | $3.20 | ≈ $3.1 (to 04:15 UTC) |
 | Track S (if the balance allows) | $3.50 | — |
 
@@ -79,5 +86,4 @@ Kaggle: `vivekgupta008` ≈ 0.9 / 30 GPU h (RL smoke, 51 min) + the pilot; `gviv
 
 - Pilot result → full Stage 4 RL-LR sweep on seed-0 A and B ({3e-6, 1e-5, 3e-5}, 300 steps, 2 runs per Kaggle
   session, ≈ 6 h each), then the other arms at the best A and best B LR, in the pre-registered order.
-- Pods `seed1`/`seed2` end → collect, figures (E arms on three seeds), STAGE3 update, Notion.
 - Track S and the remaining measurements once the human decides on money and on density.

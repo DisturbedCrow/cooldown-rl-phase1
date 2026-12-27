@@ -1,0 +1,13 @@
+[measure 05:42:09] A: loaded /workspace/runs/n-s1-stable/ckpt.pt (81032320 params) losses {'val_mix': 3.36800084715365}
+[measure 05:47:55] A val_mix: trace 997.378 +- 4.99 (346s)
+[measure 05:53:07] A val_mix: lambda_max 7.33864 rel change 3.8e-05 (312s)
+[measure 05:55:14] A val_mix: density [1.0, 1.0, 1.0] (127s)
+[measure 05:55:17] A: entropy 0.0223 ECE 0.0011 (3s)
+[measure 05:55:32] A: spectra of 71 matrices
+[measure 05:55:38] B: loaded /workspace/runs/n-s1-B/ckpt.pt (81032320 params) losses {'val_mix': 3.177481008997644}
+[measure 06:01:20] B val_mix: trace 1345.17 +- 7.06 (342s)
+[measure 06:06:30] B val_mix: lambda_max 9.72103 rel change 0.00106 (311s)
+[measure 06:08:37] B val_mix: density [1.0, 1.0, 1.0] (127s)
+[measure 06:08:40] B: entropy 0.0050 ECE 0.0007 (3s)
+[measure 06:08:57] B: spectra of 71 matrices
+[measure 06:09:03] C: loaded /workspace/runs/n-s1-C/ckpt.pt (81032320 params) losses {'val_mix': 3.338200141257904}

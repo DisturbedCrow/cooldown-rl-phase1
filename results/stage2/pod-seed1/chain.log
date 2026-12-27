@@ -34,3 +34,17 @@ NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
 [2026-12-27T03:19:21Z] job start {"job": "n-s1-Bp", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
 [2026-12-27T03:42:51Z] job end {"job": "n-s1-Bp", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1388.1289418310043}}
 [2026-12-27T03:42:52Z] job start {"job": "n-s1-F", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T04:06:27Z] job end {"job": "n-s1-F", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1386.3030644060345}}
+[2026-12-27T04:06:27Z] job start {"job": "n-s1-E05", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T04:29:56Z] job end {"job": "n-s1-E05", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1386.6566487810342}}
+[2026-12-27T04:29:56Z] job start {"job": "n-s1-E10", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T04:53:26Z] job end {"job": "n-s1-E10", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1386.5802083810559}}
+[2026-12-27T04:53:27Z] job start {"job": "n-s1-E25", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T05:16:53Z] job end {"job": "n-s1-E25", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1385.2404192209942}}
+[2026-12-27T05:16:53Z] job start {"job": "n-s1-E50", "args": ["--init_from", "/workspace/runs/n-s1-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-27T05:40:23Z] job end {"job": "n-s1-E50", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1386.8200229299837}}
+[2026-12-27T05:41:56Z] kaggle export end {"seed": "1", "returncode": 0, "timed_out": false}
+[2026-12-27T05:41:56Z] measure start {"seed": "1", "models": ["A", "B", "Bp", "C", "D", "E05", "E10", "E25", "E50", "F"], "cap_minutes": 30.0}
+No files have been modified since last commit. Skipping to prevent empty commit.
+No files have been modified since last commit. Skipping to prevent empty commit.
+[2026-12-27T06:11:57Z] measure end {"seed": "1", "returncode": null, "timed_out": true}

@@ -1,0 +1,199 @@
+{
+  "note": "samples are the committed 20-per-source excerpts (240 characters for web text)",
+  "samples": {
+    "N/fineweb_edu": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "N/tasks": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 20,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 20,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 10000.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S/smollm_fwe_dedup": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S/cosmopedia_v2": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S/finemath_4plus": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 3,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 3,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 1500.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S/tasks": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 20,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 20,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 10000.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    }
+  },
+  "hub": {
+    "fineweb_edu": {
+      "documents": 20000,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 25,
+        ">>>>": 0,
+        "=>": 2,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 50,
+        ">>>>": 0,
+        "=>": 3,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 12.5,
+        ">>>>": 0.0,
+        "=>": 1.0,
+        "Final answer:": 0.0
+      }
+    },
+    "finemath_4plus": {
+      "documents": 20000,
+      "docs_with_marker": {
+        "####": 3244,
+        "Answer:": 214,
+        ">>>>": 2,
+        "=>": 209,
+        "Final answer:": 1
+      },
+      "line_starts": {
+        "####": 19564,
+        "Answer:": 804,
+        ">>>>": 7,
+        "=>": 854,
+        "Final answer:": 1
+      },
+      "docs_per_10k": {
+        "####": 1622.0,
+        "Answer:": 107.0,
+        ">>>>": 1.0,
+        "=>": 104.5,
+        "Final answer:": 0.5
+      }
+    }
+  }
+}

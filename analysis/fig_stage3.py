@@ -40,6 +40,25 @@ def arm_loss(results, seed, arm, key="val_mix"):
     return final_full(p, key) if p.exists() else None
 
 
+def mean_loss(results, arm, key="val_mix"):
+    """Mean over SEEDS, or None unless every seed has the arm."""
+    vals = [arm_loss(results, s, arm, key) for s in SEEDS]
+    return None if any(v is None for v in vals) else statistics.fmean(vals)
+
+
+def gain_shares(results, arms=("E05", "E10", "E25", "E50")):
+    """Per seed, the share of B's gain over C that each arm reaches: (C - arm) / (C - B)."""
+    out = {}
+    for a in arms:
+        vals = []
+        for s in SEEDS:
+            c, b, x = (arm_loss(results, s, k) for k in ("C", "B", a))
+            if None not in (c, b, x):
+                vals.append((c - x) / (c - b))
+        out[a] = vals
+    return out
+
+
 def table(results, arms=("A", "B", "Bp", "F", "C", "D"), key="val_mix"):
     return {arm: {s: arm_loss(results, s, arm, key) for s in SEEDS} for arm in arms}
 
@@ -103,11 +122,15 @@ def g1_figure(results):
 
 
 def dose_figure(results, seed=0):
-    pts = [(E_FRACTION[a], arm_loss(results, seed, a)) for a in ("C", "E05", "E10", "E25", "E50", "B")]
+    """seed=None: the mean over all seeds (every arm needs every seed)."""
+    loss = (lambda a: mean_loss(results, a)) if seed is None else (lambda a: arm_loss(results, seed, a))
+    pts = [(E_FRACTION[a], loss(a)) for a in ("C", "E05", "E10", "E25", "E50", "B")]
+    if seed is None and any(y is None for _, y in pts):
+        raise Missing("not every seed has every cooldown length")
     pts = [(x, y) for x, y in pts if y is not None]
     if len(pts) < 4:
         raise Missing(f"seed {seed}: fewer than four cooldown lengths")
-    extra = [(a, arm_loss(results, seed, a)) for a in ("Bp", "F", "D")]
+    extra = [(a, loss(a)) for a in ("Bp", "F", "D")]
     ys = [y for _, y in pts] + [y for _, y in extra if y is not None]
     W, H = 900, 600
     ax = Axes("dose", (90, 150, 640, 470), (-0.03, 1.03), (min(ys) - 0.015, max(ys) + 0.015))
@@ -134,12 +157,20 @@ def dose_figure(results, seed=0):
     body = leg + ax.body
     gain = pts[0][1] - pts[-1][1]
     half = next((x for x, y in pts if pts[0][1] - y >= 0.5 * gain), None)
-    cap, _ = notes([f"Seed {seed} only (the E arms run on seed 0, per the spec). Half of the full cooldown's gain is reached "
-                    f"by decaying over {half * 100:.0f}% of the branch." if half is not None else "",
+    if seed is None:
+        shares = gain_shares(results)
+        first = (f"Mean over seeds {', '.join(map(str, SEEDS))}. Share of B's gain per seed: "
+                 + "; ".join(f"{a} {'/'.join(f'{v * 100:.0f}' for v in vs)}%" for a, vs in shares.items())
+                 + ". Seed std of every loss here is ≤ 0.005 nats.")
+    else:
+        first = (f"Seed {seed} only. Half of the full cooldown's gain is reached by decaying over "
+                 f"{half * 100:.0f}% of the branch." if half is not None else f"Seed {seed} only.")
+    cap, _ = notes([first,
                     "Crosses at 100%: other decay shapes over the whole branch. Dashed line: the merge D, which never lowers the LR."],
                    24, 530)
     body += cap
-    return base.svg(W, H, body, f"Stage 3 cooldown length, seed {seed}: longer decay, lower loss",
+    which = f"{len(SEEDS)} seeds" if seed is None else f"seed {seed}"
+    return base.svg(W, H, body, f"Stage 3 cooldown length, {which}: longer decay, lower loss",
                     f"C (0%) {pts[0][1]:.3f} → B (100%) {pts[-1][1]:.3f}: a {gain:.3f}-nat gain")
 
 
@@ -195,6 +226,7 @@ def passk_figure(results, seed=0):
 
 def figures_to_make(results):
     return [("stage3_g1", lambda: g1_figure(results)), ("stage3_dose_seed0", lambda: dose_figure(results, 0)),
+            ("stage3_dose", lambda: dose_figure(results, None)),
             ("stage3_prerl_passk_seed0", lambda: passk_figure(results, 0))]
 
 

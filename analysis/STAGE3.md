@@ -29,21 +29,27 @@ loss, and below A's. Seeds 0, 1 and 2 (seed = data order), full val_mix:
   0.1× (F) costs 0.006. **The merge D gets 87% of the way from C to B** (mean D − B = 0.0199; H5's "within
   20% of the gap" holds on all three seeds) without lowering the LR.
 
-## Cooldown length (E arms, seed 0)
+## Cooldown length (E arms, three seeds, 2026-12-27 12:15 IST)
 
-![Dose-response](fig/stage3_dose_seed0.png)
+![Dose-response, three seeds](fig/stage3_dose.png)
 
-| Arm | share of T decaying | val_mix | gain over C | share of B's gain | val_fwe |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| C | 0% | 3.2375 | 0.0000 | 0% | 3.4677 |
-| E05 | 5% | 3.1725 | 0.0650 | 42% | 3.3985 |
-| E10 | 10% | 3.1498 | 0.0877 | 57% | 3.3742 |
-| E25 | 25% | 3.1207 | 0.1168 | 76% | 3.3429 |
-| E50 | 50% | 3.1003 | 0.1371 | 89% | 3.3211 |
-| B | 100% | 3.0836 | 0.1538 | 100% | 3.3032 |
+| Arm | share of T decaying | seed 0 | seed 1 | seed 2 | val_mix mean ± seed std | share of B's gain (s0/s1/s2) | val_fwe mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C | 0% | 3.2375 | 3.2340 | 3.2413 | 3.2376 ± 0.0037 | 0% | 3.4682 |
+| E05 | 5% | 3.1725 | 3.1669 | 3.1751 | 3.1715 ± 0.0042 | 42/43/43% | 3.3978 |
+| E10 | 10% | 3.1498 | 3.1444 | 3.1531 | 3.1491 ± 0.0044 | 57/58/57% | 3.3738 |
+| E25 | 25% | 3.1207 | 3.1154 | 3.1243 | 3.1201 ± 0.0044 | 76/76/76% | 3.3425 |
+| E50 | 50% | 3.1003 | 3.0951 | 3.1039 | 3.0998 ± 0.0045 | 89/89/89% | 3.3207 |
+| B | 100% | 3.0836 | 3.0782 | 3.0872 | 3.0830 ± 0.0045 | 100% | 3.3027 |
 
-The first 5% of decay buys 42% of the full gain and 10% buys 57%: most of a cooldown's loss drop comes in its last
-few thousand steps, as in the WSD literature. The E arms on seeds 1 and 2 are still training (pods `seed1`, `seed2`).
+- The first 5% of decay buys 42–43% of the full gain, 10% buys 57–58%, 25% buys 76%, 50% buys 89%. The curve is
+  concave: most of a cooldown's loss drop comes early in the decay, as in the WSD literature.
+- **The shares agree across seeds to within one percentage point.** The seeds shift every arm's loss together
+  (seed 1 is about 0.005 lower and seed 2 about 0.004 higher than seed 0 on every arm), so the dose-response shape is
+  much more precise than any single loss.
+- This gives Stage 4 a graded "cooldown dose" axis: if H1 holds, RL gain should fall monotonically from C through
+  E05…E50 to B.
+- Seed-0-only figure (kept for the record): `fig/stage3_dose_seed0.png`.
 
 ## Pre-RL task skill (calibration, seed 0)
 
@@ -57,25 +63,34 @@ the final pass@1, as pre-registered, not on the starting point. Per-cell numbers
 (16 problems × 32 samples per cell, about ±0.05 of sampling noise). D's sweep hit its 20-minute cap; its pass@k comes
 from the step-0 eval of its RL run.
 
-## Pre-RL measurements (seed 0, partial)
+## Pre-RL measurements (three seeds, partial)
 
-From `results/stage3/measure-n-s0/measure.json`, on 8 fixed val_mix batches × 16 sequences (131k tokens):
+From `results/stage3/measure-n-s<k>/measure.json`, on 8 fixed val_mix batches × 16 sequences (131k tokens). The
+Hessian trace uses 20 Hutchinson probes (± is the standard error); λ_max uses 20 power iterations. Entropy and ECE are
+over 2,000 held-out task solutions (137k tokens), teacher-forced:
 
-| Arm | Hutchinson tr(H) (20 probes) | λ_max (20 power iters) | task-token entropy (nats) | ECE |
-| --- | ---: | ---: | ---: | ---: |
-| A | 1018 ± 5 | 8.20 | 0.0201 | 0.0018 |
-| B | **1356 ± 6** | **9.19** | 0.0052 | 0.0007 |
-| C | 1011 ± 5 | — | — | — |
+| Arm | tr(H) s0 / s1 / s2 | λ_max s0 / s1 / s2 | task-token entropy s0 / s1 / s2 | ECE s0 / s1 / s2 |
+| --- | --- | --- | --- | --- |
+| A | 1018 ± 5 / 997 ± 5 / 980 ± 3 | 8.20 / 7.34 / 6.85 | 0.020 / 0.022 / 0.025 | 0.0018 / 0.0011 / 0.0022 |
+| B | **1356 ± 6 / 1345 ± 7 / 1300 ± 4** | **9.19 / 9.72 / 7.93** | 0.005 / 0.005 / 0.008 | 0.0007 / 0.0007 / 0.0011 |
+| C | 1011 ± 5 / — / 974 ± 3 | — | — | — |
 
-- **The cooldown makes the model sharper**: B's Hessian trace is 33% above A and C, λ_max 12% above A. This is the
-  direction of arXiv:2604.13627 (LR decay increases sharpness). Seed 0 only.
+- **The cooldown makes the model sharper, on every seed**: B's Hessian trace is 33% / 35% / 33% above A, and λ_max is
+  12% / 32% / 16% above A. C, trained just as long at the peak LR, is as flat as A (−0.6% on both seeds measured), so
+  the sharpening comes from lowering the LR, not from the extra 0.2B tokens. This is the direction of arXiv:2604.13627
+  (LR decay increases sharpness), and the opposite of a naive "cooldown finds a flatter basin" story.
+- **B is far more confident on the task tokens:** 3.3–4.5× lower next-token entropy than A on every seed, with lower ECE
+  (both arms are well calibrated). Low entropy before RL means less exploration in GRPO's samples. This is one
+  mechanism H1 predicts, to be checked against Stage 4's sample diversity.
 - **Solution density is saturated and cannot separate the arms.** At the pre-registered σ ∈ {1e-3, 3e-3, 1e-2}, the
-  largest loss increase over 20 draws is 0.0017 nats (A) / 0.0018 (B) against the 0.105-nat threshold, so every arm
-  reads 1.0. Also, the implementation checks only val loss; the spec's second condition (≥ 90% of task pass@1) is not
-  implemented. **Not changed**: widening σ changes a pre-registered rule, so it waits for the human (STATUS.md → Decisions needed).
-- **Incomplete:** the measurement step was capped at 3 minutes per model, but one model takes about 12 minutes on a
-  4090 (trace 282 s, λ_max 250 s, density 140 s). So A and B are complete, C has its trace only, and the other seven
-  arms are missing. Seeds 1 and 2 have the same cap and will measure A, B and part of C. The rest needs about 12 GPU-minutes per model.
+  largest loss increase over 20 draws is 0.0017 nats (A) / 0.0018 (B) on seed 0 against the 0.105-nat threshold, so
+  every arm reads 1.0 on every seed. Also, the implementation checks only val loss; the spec's second condition
+  (≥ 90% of task pass@1) is not implemented. **Not changed**: widening σ changes a pre-registered rule, so it waits
+  for the human (STATUS.md → Decisions needed).
+- **Incomplete (my error):** the measurement step was capped at 3 minutes per model, but one model takes about
+  12 minutes on a 4090 (trace 282 s, λ_max 250 s, density 140 s). On every seed A and B are complete. C has its trace
+  on seeds 0 and 2 only, and the other seven arms (Bp, F, D, E05–E50) are missing. Finishing needs about 12 GPU-minutes
+  per model (about 5 GPU-hours for all three seeds; the weights are in the public Kaggle datasets, so a T4 can do it).
 
 ## Seed 0 (pod `seed0-a`, finished 2026-12-27 01:09 UTC)
 

@@ -40,6 +40,15 @@ Samples are 20 random documents from the first 1,000 kept documents of each sour
 
 **Risk found:** `####` is also our answer marker. FineMath uses it as a heading, so a Track S model may learn to emit `####` before non-answers. The verifier reads only the text after the first `####`, so this would show up as format reward without correctness. RL calibration will report the rate of `####` lines that are not followed by a number or list, per arm, before any RL. No change to the data is made now; if the rate exceeds 5% for arm A, the marker question goes to the reviewers before RL starts.
 
+**Hub scan (2026-12-27, Kaggle CPU kernel [`vivekgupta008/cooldown-phase1-s1-marker-scan`](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-marker-scan), `tasks/marker_scan.py --hub --docs 20000`, result `results/stage1/marker_scan_hub20k.json`).** The first 20,000 documents of each Hub source at the pinned revisions; a hit is the marker at the start of a line:
+
+| Source (used by) | `####` | `Answer:` | `=>` | `>>>>` | `Final answer:` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FineWeb-Edu (Tracks N and S) | **0** | 12.5 | 1.0 | 0 | 0 |
+| FineMath-4+ (Track S only) | **1,622** (16% of docs; 19,564 lines) | 107 | 104.5 | 1.0 | 0.5 |
+
+Documents with the marker per 10,000 documents. **Track N is unaffected**: its web text (FineWeb-Edu) never starts a line with `####` in 20,000 documents, so its only `####` lines are the synthetic answers. **Track S is affected**: one FineMath document in six uses `####` as a heading, about six times each. By the reviewers' Q5 rule ("switch to the rarest if `####` is common") the candidates are `Final answer:` (0.5 per 10k) and `>>>>` (1.0 per 10k). The human chose at launch 1 to keep `####`, before this scan existed, so the switch for Track S is put back to the human (STATUS.md → Decisions needed). Track S data has not been tokenized for training yet, so switching now costs about 1 h of free CPU.
+
 ## Tokenizer statistics
 
 ![Tokenizer statistics](fig/stage1_tokenizer.png)

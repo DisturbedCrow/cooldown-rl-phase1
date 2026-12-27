@@ -6,8 +6,54 @@
     {
       "job": "n-s2-stable",
       "skipped": false
+    },
+    {
+      "job": "n-s2-B",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-C",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-D",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-Bp",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-F",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-E05",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-E10",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-E25",
+      "skipped": false
+    },
+    {
+      "job": "n-s2-E50",
+      "skipped": false
+    },
+    {
+      "job": "kaggle-n-s2",
+      "skipped": false,
+      "returncode": 0
+    },
+    {
+      "job": "measure-n-s2",
+      "skipped": false,
+      "timed_out": true
     }
   ],
-  "status": "job_failed",
-  "pushes": 1
+  "status": "ok",
+  "pushes": 26
 }

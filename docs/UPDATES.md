@@ -1,12 +1,12 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 10:05 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 12:15 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
 Recent papers show that the learning-rate cooldown at the end of pretraining lowers loss but leaves a sharper model that does **worse after supervised fine-tuning**. Nobody has tested whether the same holds for **reinforcement learning** (GRPO with verifiable rewards). Phase 1 is a small, free-GPU pilot (a 50M-parameter model trained from scratch, plus SmolLM2-135M) that asks one question in both directions: is a model that skipped its cooldown easier or harder to improve with RL? The arms differ only in their LR schedule; the hypotheses and decision rules were fixed before any RL result.
 
-**Where we are:** Stages 0–2 are finished and Stage 3 is nearly finished. **The G1 gate passed on three seeds**: on the full 20M-token validation set the cooldown arm B (3.083) beats the constant-LR arm C (3.238) by 0.154 nats on every seed, 42× the seed-to-seed spread of C (0.0037). So the mini-cooldown is a real cooldown, and RL may start. The weight merge D (3.103, no extra training) gets 87% of the way from C to B. Before any RL, B is also much better at the RL tasks (pass@1 0.60 vs 0.23 for A on 3-digit multiplication) and **sharper** (Hessian trace +33%). The Stage 4 task config is frozen, and the first GRPO pilot is running on Kaggle. **No RL result exists yet.** Three decisions are open for the human (end of this page's status table): solution density is saturated at the pre-registered noise scale, money for Track S and the missing measurements, and the exploratory SmolLM2 run.
+**Where we are:** Stages 0–3 are finished for Track N: every arm is trained on all three seeds. **The G1 gate passed on three seeds**: on the full 20M-token validation set the cooldown arm B (3.083) beats the constant-LR arm C (3.238) by 0.154 nats on every seed, 42× the seed-to-seed spread of C (0.0037). So the mini-cooldown is a real cooldown, and RL may start. The weight merge D (3.103, no extra training) gets 87% of the way from C to B. **The cooldown-length dose-response is identical on all three seeds**: decaying over the last 5 / 10 / 25 / 50% of the branch buys 42 / 57 / 76 / 89% of B's gain. Before any RL, B is also much better at the RL tasks (pass@1 0.60 vs 0.23 for A on 3-digit multiplication), **sharper on every seed** (Hessian trace +33–35%, while C is as flat as A), and 3–4× more confident on task tokens. The Stage 4 task config is frozen, and the first GRPO pilot is running on Kaggle. **No RL result exists yet.** Four decisions are open for the human (STATUS.md): solution density is saturated at the pre-registered noise scale; money for Track S and the missing measurements (balance $3.08); the exploratory SmolLM2 run; and the Track S answer marker (`####` is a heading in 16% of FineMath documents).
 
 ---
 
@@ -16,8 +16,8 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | --- | --- | --- |
 | 0. Harness and verification | Kaggle job pushing, polling, resume chains, throughput, vLLM | **Done** (2 small items measured during Stage 2) |
 | 1. Data | Tokenized web/edu corpus + synthetic verifiable tasks, train/val/test splits | **Done** (1.225B + 0.62B tokens, 0 leaks) |
-| 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | **LR sweep done (pick 2e-3)**; seed-0 stable running; seeds 1-2 next; Track S checkpoint converted (clean) |
-| 3. Arms + G1 gate | Cooldown / constant / merge / cooldown-length arms, sharpness and solution-density measurements | **G1 PASSED** (3 seeds). All arms done except E on seeds 1–2 (running). Measurements partial |
+| 2. Stable phase | Track N: 3 seeds × 0.8B tokens at constant LR; Track S: SmolLM2-135M pre-decay checkpoint | **Track N done** (LR 2e-3; 3 seeds × 0.8B); Track S checkpoint converted (clean), not trained (budget) |
+| 3. Arms + G1 gate | Cooldown / constant / merge / cooldown-length arms, sharpness and solution-density measurements | **G1 PASSED** (3 seeds). **All 10 arms × 3 seeds done**; weights public on Kaggle. Measurements partial (A, B on every seed) |
 | 4. RL (GRPO) | Same recipe on every arm, pre-registered RL-LR sweep | Task config frozen (mul 3 + sort 8); pilot on Kaggle running; LR sweep on seed-0 A and B next |
 | 5. SFT arms, SFT→RL | Replicate the published SFT finding at our scale | Not started |
 | 6. Write-up | RESULTS.md, paper skeleton, GO / CONDITIONAL / NO-GO | Not started |
@@ -106,6 +106,8 @@ A: take 1 -> 1; take 50 -> 1 50; take 59 -> 1 50 59; take 77 -> 1 50 59 77; take
 FineWeb-Edu: 20/20 English informational prose, some boilerplate. Cosmopedia-v2: 20/20 synthetic textbook and story text. FineMath-4+: 20/20 math (forum Q&A, LaTeX, worked problems), 1 in Spanish. Synthetic tasks: 40/40 well formed.
 
 **Risk found:** FineMath uses `####` as a markdown heading (3 of 20 samples), and `####` is also our answer marker. Track S could learn to write `####` before things that are not answers. This will be measured on the base model before any RL (open question 5).
+
+**Hub scan (2026-12-27, first 20,000 documents per source, [kernel](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-marker-scan)):** `####` starts a line in **0** FineWeb-Edu documents but in **16%** of FineMath-4+ documents (about 6 headings each). **Track N is unaffected** (it has no FineMath). **Track S is affected**: by the reviewers' rule it should switch to the rarest candidate, `Final answer:` (0.5 per 10,000 FineMath documents) or `>>>>` (1.0). The human chose to keep `####` before this scan existed, so it goes back to the human. Full counts: `analysis/STAGE1.md`.
 
 ---
 
@@ -196,11 +198,21 @@ Full write-up: [analysis/STAGE3.md](https://github.com/DisturbedCrow/cooldown-rl
 - Decay *shape* barely matters here: 1-sqrt beats linear by 0.004 on every seed, and stopping at 0.1× costs 0.006.
 - The merge D lands 0.020 above B on every seed. That is inside H5's "within 20% of the B–C gap".
 
-### How long does the cooldown need to be? (seed 0)
+### How long does the cooldown need to be? (three seeds)
 
-![Dose-response](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_dose_seed0.png)
+![Dose-response](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage3_dose.png)
 
-Decaying over only the last 5% of the branch buys 42% of the full cooldown's gain; 10% buys 57%; 50% buys 89%.
+| Decay over the last… | 0% (C) | 5% (E05) | 10% (E10) | 25% (E25) | 50% (E50) | 100% (B) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| val_mix, mean ± seed std | 3.2376 ± 0.0037 | 3.1715 ± 0.0042 | 3.1491 ± 0.0044 | 3.1201 ± 0.0044 | 3.0998 ± 0.0045 | 3.0830 ± 0.0045 |
+| share of B's gain (seed 0 / 1 / 2) | 0% | 42 / 43 / 43% | 57 / 58 / 57% | 76 / 76 / 76% | 89 / 89 / 89% | 100% |
+
+- Decaying over only the last 5% of the branch (10M tokens, about 76 optimizer steps) buys 42% of the full
+  cooldown's gain; half the branch buys 89%. Most of the drop comes early in the decay.
+- **The three seeds agree to within one percentage point.** Each seed shifts every arm's loss by the same amount, so
+  the shape of the curve is much more precise than any one loss.
+- For Stage 4 this is a graded "cooldown dose": if skipping the cooldown helps RL (H1), RL gain should fall step by
+  step from C through E05…E50 to B.
 
 ### Before RL: the cooldown arm is already better at the RL tasks
 
@@ -211,22 +223,32 @@ The pre-registered calibration on arm A picked **3-digit multiplication** and **
 0.78 and C at 0.35 / 0.43. So the RL question is about the *gain* each arm gets and where it ends, which is
 how H2 was pre-registered.
 
-### Before RL: sharpness (seed 0, partial)
+### Before RL: sharpness and confidence (three seeds, partial)
 
-| Arm | Hessian trace | top eigenvalue λ_max | answer-token entropy | calibration error (ECE) |
-| --- | ---: | ---: | ---: | ---: |
-| A | 1018 ± 5 | 8.20 | 0.0201 | 0.0018 |
-| B | **1356 ± 6** | **9.19** | 0.0052 | 0.0007 |
-| C | 1011 ± 5 | — | — | — |
+| Arm | Hessian trace, seed 0 / 1 / 2 | top eigenvalue λ_max | answer-token entropy (nats) | calibration error (ECE) |
+| --- | --- | --- | --- | --- |
+| A | 1018 / 997 / 980 | 8.20 / 7.34 / 6.85 | 0.020 / 0.022 / 0.025 | 0.0018 / 0.0011 / 0.0022 |
+| B | **1356 / 1345 / 1300** | **9.19 / 9.72 / 7.93** | 0.005 / 0.005 / 0.008 | 0.0007 / 0.0007 / 0.0011 |
+| C | 1011 / — / 974 | — | — | — |
 
-The cooldown makes the model **sharper** (trace +33%), as the literature predicts (arXiv:2604.13627). Two problems,
-both recorded:
+Trace: 20 Hutchinson probes, standard error 3–7. λ_max: 20 power iterations. Both on the same 131k val_mix tokens
+for every arm. Entropy and ECE: 2,000 held-out task solutions.
+
+- **The cooldown makes the model sharper, on every seed**: trace +33 / +35 / +33% over A, λ_max +12 / +32 / +16%.
+  C, trained just as long at the peak LR, is as flat as A (−0.6%). So the sharpening comes from lowering the LR, not
+  from the extra tokens, as the literature predicts (arXiv:2604.13627).
+- **The cooldown model is far more confident on the RL tasks' answer tokens**: entropy 3.3–4.5× lower than A. Less
+  entropy means less diverse GRPO samples, which is one way a cooldown could make RL harder. Stage 4 will check this
+  against measured sample diversity.
+
+Two problems, both recorded:
 
 - **Solution density is saturated.** At the pre-registered noise scales no perturbation raises the loss by more than
   0.002 nats, against a 0.105 threshold, so every arm reads 100% and the metric cannot separate them. Changing the
   noise scale changes a pre-registered rule, so it is left for the human to decide.
-- **The measurement step was under-budgeted.** I capped it at 3 minutes per model, but one model takes about 12.
-  Only A and B (and C's trace) were measured; the rest need ≈ 5 GPU-hours.
+- **The measurement step was under-budgeted (my error).** I capped it at 3 minutes per model, but one model takes
+  about 12. A and B are measured on every seed, C's trace on two; the other seven arms need ≈ 5 GPU-hours. All the
+  weights are now on public Kaggle datasets, so the free T4s can do it.
 
 ### Seed-0 stable run and arms (finished 2026-12-27 06:39 IST)
 
@@ -481,11 +503,17 @@ Each notebook page shows its code, the exact commit it cloned, its log, and its 
 | 1 | [s1-data-s](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s) | gvivek008 | Full Track S data build | 620M tokens, 0 leaks |
 | 2 | [s2-sweep-smoke](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s2-sweep-smoke) | gvivek008 | 10-step smoke of the LR sweep, both T4s, real data | Passed (10/10 steps, 0 non-finite) but data reads slow, fixed |
 | 0 | [s0-profile-opts](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s0-profile-opts) | vivekgupta008 | Fused AdamW / torch.compile / two-arm contention | compile +28% (nano) / +37% (135M), same loss |
+| 1 | [s1-marker-scan](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s1-marker-scan) | vivekgupta008 | Answer-marker counts in 20,000 Hub documents per source (CPU) | `####`: 0 in FineWeb-Edu, 16% of FineMath docs |
+| 2 | [s2-convert-s](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s2-convert-s) | vivekgupta008 | Track S: SmolLM2-135M pre-decay checkpoint conversion | Clean, optimizer state included |
+| 4 | [rl-smoke](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-rl-smoke) | vivekgupta008 | GRPO step time on a T4, HF vs vLLM backends | vLLM ≈ 58 s/step |
 
-Running notebooks stay private until they finish, so the visibility change cannot disturb a live run or the inputs that later stages attach. A later job still reads a public notebook's outputs as its input (tested).
+**Model weights (public Kaggle datasets, every arm, ≈ 225 MB each):** [seed 0](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s0-weights) · [seed 1](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s1-weights) · [seed 2](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s2-weights): `n-s<k>-stable.pt` (A), `-B`, `-Bp`, `-C`, `-D`, `-E05`, `-E10`, `-E25`, `-E50`, `-F`.
+
+Notebooks pushed from now on are public from the start. Earlier ones were made public after they finished (a quick save with no re-run), so the change could not disturb a live run. A later job still reads a public notebook's outputs as its input (tested).
 
 ## Log of updates
 
+- **2026-12-27 12:15 IST** — **Every Track N arm done on all three seeds**; all four pods finished and are gone (balance $3.08). Dose-response identical across seeds (5 / 10 / 25 / 50% of decay → 42 / 57 / 76 / 89% of B's gain). B sharper than A on every seed (trace +33–35%, λ_max +12–32%); C as flat as A. Weights of all 30 models public on Kaggle. Marker scan: `####` in 16% of FineMath docs, 0 in FineWeb-Edu. GRPO pilot still running.
 - **2026-12-27 10:05 IST** — **G1 passed on three seeds** (C − B = 0.154 nats, 42× C's seed std). All arms done except E on seeds 1–2. Stage 4 task config frozen (mul 3 + sort 8); B starts RL far ahead (pass@1 0.60 vs 0.23). B is sharper (trace +33%). Solution density saturated; measurement step under-budgeted. GRPO pilot on Kaggle.
 - **2026-12-27 06:45 IST** — Seed 0 complete: A 3.268, B 3.084, C 3.237, D 3.103 (full val_mix); cooldown gap 0.154 nats, merge recovers 88%. Pods 2–4 died on an eval OOM (24 GB cards), fixed, re-run, passing. GRPO step time measured on Colab and Kaggle T4s (vLLM ≈ 58 s/step). Track S checkpoint verified. SmolLM2 few-shot calibration: no cell in band.
 - **2026-12-27 04:35 IST** — LR sweep done on pod 1: pick 2e-3 (all four runs 0 non-finite steps, 168k tok/s). Human added $10 and asked for the complete Phase 1: pods 2–4 for every arm of all three seeds, code checked on a Colab T4 first; Track S checkpoint converts cleanly; GRPO smoke running on Colab.
