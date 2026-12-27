@@ -91,8 +91,11 @@ def main(argv=None):
         if left < args.min_start_minutes:
             print(f"@@SKIP {name} only {left:.0f} min left", flush=True)
             continue
-        seed = int(name.split("-s")[1].split("-")[0])
-        weights = fetch.weights(seed, job["init"])
+        if Path(job["init"]).exists():  # a local checkpoint (Track S RL on the A100: /workspace/runs/<run>/...)
+            weights = Path(job["init"])
+        else:
+            seed = int(name.split("-s")[1].split("-")[0])
+            weights = fetch.weights(seed, job["init"])
         cmd = pair_job.command({**job, "init": str(weights)}, ROOT / args.task_config, "vllm", out, round(left - 6, 1))
         log = out / f"{name}.log"
         t = time.time()
