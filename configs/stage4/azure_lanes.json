@@ -1,5 +1,5 @@
 {
- "written": "2026-12-28 00:00 IST",
+ "written": "2026-12-27 23:59 IST (lanes crl-t4-01..04 started); crl-t4-05..10 started 00:18 IST",
  "why": "human: run the queued runs on Azure; Azure Spot T4 quota = 4 GPUs (southeastasia's 24 vCPUs are held by another session's probe-a100 VM)",
  "probe": "10-step GRPO on crl-t4-01: 11.64 s/step (gen 6.05, train 5.58), driver 580.196.07, torch 2.14.0+cu130, vllm 0.35.0",
  "lanes": [
@@ -41,6 +41,18 @@
       "kl_coef=0.001"
      ]
     }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s0-C-lr1e-5",
+     "init": "n-s0-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-D-lr1e-5",
+     "init": "n-s2-D.pt",
+     "lr": 1e-05
+    }
    ]
   },
   {
@@ -72,6 +84,23 @@
       "kl_coef=0.001"
      ]
     }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s1-E25-lr3e-5",
+     "init": "n-s1-E25.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-C-lr3e-5",
+     "init": "n-s0-C.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-D-lr3e-5",
+     "init": "n-s2-D.pt",
+     "lr": 3e-05
+    }
    ]
   },
   {
@@ -102,6 +131,23 @@
       "--set",
       "kl_coef=0.001"
      ]
+    }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s0-E25-lr1e-5",
+     "init": "n-s0-E25.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-C-lr1e-5",
+     "init": "n-s1-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E50-lr1e-5",
+     "init": "n-s0-E50.pt",
+     "lr": 1e-05
     }
    ]
   },
@@ -138,6 +184,23 @@
       "kl_coef=0.001"
      ]
     }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s2-E25-lr1e-5",
+     "init": "n-s2-E25.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-C-lr3e-5",
+     "init": "n-s1-C.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E50-lr3e-5",
+     "init": "n-s0-E50.pt",
+     "lr": 3e-05
+    }
    ]
   },
   {
@@ -159,6 +222,13 @@
     {
      "name": "rl-x1-n-s2-A-lr3e-5",
      "init": "n-s2-stable.pt",
+     "lr": 3e-05
+    }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s0-D-lr3e-5",
+     "init": "n-s0-D.pt",
      "lr": 3e-05
     }
    ]
@@ -184,6 +254,13 @@
      "init": "n-s2-B.pt",
      "lr": 1e-05
     }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s1-D-lr1e-5",
+     "init": "n-s1-D.pt",
+     "lr": 1e-05
+    }
    ]
   },
   {
@@ -206,6 +283,13 @@
      "name": "rl-x1-n-s2-C-lr1e-5",
      "init": "n-s2-C.pt",
      "lr": 1e-05
+    }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s1-D-lr3e-5",
+     "init": "n-s1-D.pt",
+     "lr": 3e-05
     }
    ]
   },
@@ -230,6 +314,28 @@
      "init": "n-s0-E10.pt",
      "lr": 3e-05
     }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s1-Bp-lr3e-5",
+     "init": "n-s1-Bp.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s1-E10-lr3e-5",
+     "init": "n-s1-E10.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-C-lr1e-5",
+     "init": "n-s2-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E50-lr1e-5",
+     "init": "n-s1-E50.pt",
+     "lr": 1e-05
+    }
    ]
   },
   {
@@ -251,6 +357,28 @@
     {
      "name": "rl-n-s2-E10-lr3e-5",
      "init": "n-s2-E10.pt",
+     "lr": 3e-05
+    }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s0-Bp-lr1e-5",
+     "init": "n-s0-Bp.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-E10-lr1e-5",
+     "init": "n-s0-E10.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-C-lr3e-5",
+     "init": "n-s2-C.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s1-E50-lr3e-5",
+     "init": "n-s1-E50.pt",
      "lr": 3e-05
     }
    ]
@@ -276,12 +404,32 @@
      "init": "n-s1-E10.pt",
      "lr": 1e-05
     }
+   ],
+   "batch2": [
+    {
+     "name": "rl-n-s2-Bp-lr1e-5",
+     "init": "n-s2-Bp.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-E10-lr1e-5",
+     "init": "n-s2-E10.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s0-D-lr1e-5",
+     "init": "n-s0-D.pt",
+     "lr": 1e-05
+    }
    ]
   }
  ],
  "updated": "2026-12-28 00:40 IST",
  "deleted_kaggle": [
-  "vivekkkkgg/kl, vivekgupta008/wave2-e, vivekkgg/wave2-p5, -p6 (00:00)",
-  "vivek00889/x1, -wave2-c (00:38)"
- ]
+  "\u224823:58 IST: vivekkkkgg/kl, vivekgupta008/wave2-e, vivekkgg/wave2-p5, -p6",
+  "\u224800:16 IST: vivek00889/x1, -wave2-c",
+  "00:35 IST: vivekgupta008/wave2-d, gvivek008/wave2-p1, -p2, memcode/wave2-p3, -p4 (human: move the queued Kaggle runs to Azure)",
+  "every one was QUEUED with no outputs when deleted"
+ ],
+ "batch2_note": "batch 2 starts on each VM when its first job list ends (lane2.sh waits for train.rl_pod to exit); assigned greedily to the lane that frees first, 72 min per wave-2 run, 130 min per X1 run (measured 00:33)"
 }
