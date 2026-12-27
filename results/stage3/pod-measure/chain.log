@@ -89,3 +89,21 @@ NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
 [2026-12-27T15:58:32Z] step end {"step": "density", "name": "density-n-s0-B-wide", "returncode": 0, "seconds": 95.3}
 [2026-12-27T15:58:34Z] step start {"step": "density", "name": "density-n-s0-C-wide", "models": {"C": "s0:C"}}
 [2026-12-27T16:00:12Z] step end {"step": "density", "name": "density-n-s0-C-wide", "returncode": 0, "seconds": 97.7}
+[2026-12-27T16:00:14Z] step start {"step": "density", "name": "density-n-s0-D-wide", "models": {"D": "s0:D"}}
+[2026-12-27T16:01:50Z] step end {"step": "density", "name": "density-n-s0-D-wide", "returncode": 0, "seconds": 96.1}
+[2026-12-27T16:01:52Z] step start {"step": "density", "name": "density-n-s1-A-wide", "models": {"A": "s1:A"}}
+[2026-12-27T16:03:26Z] step end {"step": "density", "name": "density-n-s1-A-wide", "returncode": 0, "seconds": 94.0}
+[2026-12-27T16:03:27Z] step start {"step": "density", "name": "density-n-s1-B-wide", "models": {"B": "s1:B"}}
+[2026-12-27T16:05:01Z] step end {"step": "density", "name": "density-n-s1-B-wide", "returncode": 0, "seconds": 94.1}
+[2026-12-27T16:05:03Z] step start {"step": "density", "name": "density-n-s1-C-wide", "models": {"C": "s1:C"}}
+[2026-12-27T16:06:41Z] step end {"step": "density", "name": "density-n-s1-C-wide", "returncode": 0, "seconds": 98.1}
+[2026-12-27T16:06:43Z] step start {"step": "density", "name": "density-n-s1-D-wide", "models": {"D": "s1:D"}}
+[2026-12-27T16:08:16Z] step end {"step": "density", "name": "density-n-s1-D-wide", "returncode": 0, "seconds": 93.4}
+[2026-12-27T16:08:18Z] step start {"step": "density", "name": "density-n-s2-A-wide", "models": {"A": "s2:A"}}
+[2026-12-27T16:09:52Z] step end {"step": "density", "name": "density-n-s2-A-wide", "returncode": 0, "seconds": 94.2}
+[2026-12-27T16:09:54Z] step start {"step": "density", "name": "density-n-s2-B-wide", "models": {"B": "s2:B"}}
+[2026-12-27T16:11:28Z] step end {"step": "density", "name": "density-n-s2-B-wide", "returncode": 0, "seconds": 93.5}
+[2026-12-27T16:11:29Z] step start {"step": "density", "name": "density-n-s2-C-wide", "models": {"C": "s2:C"}}
+[2026-12-27T16:13:13Z] step end {"step": "density", "name": "density-n-s2-C-wide", "returncode": 0, "seconds": 103.2}
+[2026-12-27T16:13:15Z] step start {"step": "density", "name": "density-n-s2-D-wide", "models": {"D": "s2:D"}}
+[2026-12-27T16:14:48Z] step end {"step": "density", "name": "density-n-s2-D-wide", "returncode": 0, "seconds": 93.6}

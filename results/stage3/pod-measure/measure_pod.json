@@ -237,6 +237,62 @@
    "name": "density-n-s0-C-wide",
    "returncode": 0,
    "seconds": 97.7
+  },
+  {
+   "step": "density",
+   "name": "density-n-s0-D-wide",
+   "returncode": 0,
+   "seconds": 96.1
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-A-wide",
+   "returncode": 0,
+   "seconds": 94.0
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-B-wide",
+   "returncode": 0,
+   "seconds": 94.1
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-C-wide",
+   "returncode": 0,
+   "seconds": 98.1
+  },
+  {
+   "step": "density",
+   "name": "density-n-s1-D-wide",
+   "returncode": 0,
+   "seconds": 93.4
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-A-wide",
+   "returncode": 0,
+   "seconds": 94.2
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-B-wide",
+   "returncode": 0,
+   "seconds": 93.5
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-C-wide",
+   "returncode": 0,
+   "seconds": 103.2
+  },
+  {
+   "step": "density",
+   "name": "density-n-s2-D-wide",
+   "returncode": 0,
+   "seconds": 93.6
   }
- ]
+ ],
+ "status": "ok",
+ "hours": 5.002
 }
