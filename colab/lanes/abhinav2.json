@@ -1,0 +1,1 @@
+[{"name": "rl-kl-n-s1-B-lr1e-5", "init": "n-s1-B.pt", "lr": 1e-05, "args": ["--set", "kl_coef=0.001"]}, {"name": "rl-kl-n-s2-B-lr1e-5", "init": "n-s2-B.pt", "lr": 1e-05, "args": ["--set", "kl_coef=0.001"]}]
