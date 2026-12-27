@@ -142,3 +142,21 @@ Original drafts, kept for reference:
 Cleanup verified 18:2x UTC: `az group list` shows no `rg-cooldown-probe-*`; `az vm list -d` shows no probe VMs. SSH key `~/.ssh/cooldown_probe` (probe-only) left on the local machine.
 
 Not created by this probe and left untouched: spot T4 VMs `crl-t4-01..04` (rg-cooldown-rl-scus, rg-cooldown-rl-ci), created 18:02–18:05 UTC by another session, running. They use the new spot quota (8 vCPU per region = 2 × NC4as_T4_v3 each in scus and cin).
+
+## 9. Phase 2 estimate and risks
+
+**Phase 2, one spot A100 80 GB (southeastasia), rough.** Throughput extrapolated as ∝ 1/params from the measured 135M rate (83.6k tok/s), and tokens at 20 × params. Planning numbers only.
+
+| Model | tok/s (est.) | Tokens | A100-h | Spot $0.97/h | On-demand $4.78/h |
+|---|---|---|---|---|---|
+| 360M | ≈ 31k | 7.2B | ≈ 65 | ≈ $63 | ≈ $310 |
+| 1.7B | ≈ 6.6k | 34B | ≈ 1,430 | ≈ $1,390 | ≈ $6,800 |
+
+The $10k of credits cover all of Phase 2 at spot rates. The 1.7B run needs either more spot quota (several A100s at once) or about two months of wall-clock on one GPU. Credit expiry **could not be read** because the Consumption API returns Not Found on this offer. Check the Sponsorship / Founders Hub portal.
+
+**Risks.**
+- No evictions were seen, but the runs were only 16–18 min each, which says nothing about multi-hour eviction rates.
+- No `AllocationFailed` was seen in either region.
+- The sponsored offer blocks H100 and A10 at the SKU level, and blocks A100 in South Central US, Central India, West US 2, UK South and Australia East. Capacity support has said it won't approve standard GPU family quota for this offer (SR 2611180030004963). Only the spot desk has approved anything.
+- If Azure pulls capacity or evicts mid-run: the training chain checkpoints and is portable, so it can resume on Runpod or another spot region.
+- Use one hardware class per track: all-A100 for Track N, so throughput and numerics stay comparable within the track.
