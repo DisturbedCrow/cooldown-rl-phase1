@@ -1,0 +1,27 @@
+{
+  "kernel_id": "vivekgupta008/cooldown-phase1-s4-pilot-n-s0",
+  "code_sha": "1213e0002085ac36c1f5aa37f26c0311d5a4c378",
+  "module": "rl.pair_job",
+  "args": [
+    "--jobs",
+    "[{\"name\": \"rl-n-s0-A-lr1e-5\", \"init\": \"n-s0-stable.pt\", \"lr\": 1e-5}, {\"name\": \"rl-n-s0-B-lr1e-5\", \"init\": \"n-s0-B.pt\", \"lr\": 1e-5}]",
+    "--task_config",
+    "configs/stage4/task_config_track_n.json",
+    "--backend",
+    "vllm",
+    "--out",
+    "/kaggle/working",
+    "--max_minutes",
+    "15"
+  ],
+  "pip": [
+    "vllm==0.35.0",
+    "transformers==5.25.1"
+  ],
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "inputs": [
+    "/kaggle/input/datasets/vivekgupta008"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 1197.238001437
+}
