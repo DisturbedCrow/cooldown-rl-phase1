@@ -51,6 +51,10 @@ def fp16_blob(run_dir):
     return None
 
 
+def pre(seed):
+    return "s" if str(seed) == "s" else f"n-s{int(seed)}"
+
+
 def build(seed, runs, out, store=None):
     """Write <out>/n-s<k>-<arm>.pt for every finished arm (pulled from the store when missing locally)."""
     import torch
@@ -59,7 +63,7 @@ def build(seed, runs, out, store=None):
     out.mkdir(parents=True, exist_ok=True)
     files = []
     for arm in ARMS:
-        name = f"n-s{seed}-{arm}"
+        name = f"{pre(seed)}-{arm}"
         folder = Path(runs) / name
         if store is not None and not ((folder / "ckpt.pt").exists() or (folder / "model.safetensors").exists()):
             pull(store, name, folder)
@@ -78,7 +82,7 @@ def build(seed, runs, out, store=None):
 def upload(out, owner, seed, kaggle_cmd=None):
     """Create the private dataset, or add a version if it exists. Returns (action, returncode)."""
     kaggle_cmd = kaggle_cmd or [sys.executable, "-m", "kaggle"]
-    slug = f"cooldown-phase1-n-s{seed}-weights"
+    slug = f"cooldown-phase1-{pre(seed)}-weights"
     (Path(out) / "dataset-metadata.json").write_text(json.dumps(
         {"title": slug, "id": f"{owner}/{slug}", "licenses": [{"name": "CC0-1.0"}]}, indent=2) + "\n")
     exists = subprocess.run([*kaggle_cmd, "datasets", "files", f"{owner}/{slug}"], capture_output=True, text=True)
@@ -94,7 +98,7 @@ def upload(out, owner, seed, kaggle_cmd=None):
 
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--seed", required=True, help="Track N seed 0-2, or s for Track S")
     p.add_argument("--runs", default="/workspace/runs")
     p.add_argument("--hub_repo")
     p.add_argument("--owner", default="vivekgupta008")
@@ -102,7 +106,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     from train.hub_store import open_store
     store = open_store(args.hub_repo) if args.hub_repo else None
-    out = Path(args.out or Path(args.runs) / f"kaggle-n-s{args.seed}")
+    out = Path(args.out or Path(args.runs) / f"kaggle-{pre(args.seed)}")
     if out.exists():
         shutil.rmtree(out)
     files = build(args.seed, args.runs, out, store)

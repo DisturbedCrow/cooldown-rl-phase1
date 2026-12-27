@@ -3,7 +3,7 @@
 #   nohup bash -c 'curl -sL https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/$CODE_SHA/runpod/track_n.sh | bash' \
 #     > /workspace/track_n.out 2>&1 &
 # Pod environment (set at pod creation; tokens as Runpod secrets, never typed):
-#   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed|arms  POD_TAG=seed0-a|seed1
+#   CODE_SHA=<commit pinned in runpod/PREFLIGHT.md>  POD_PLAN=launch1|seed|arms|tracks  POD_TAG=seed0-a|seed1
 #   SEED=<1|2, plan seed only>  PEAK_LR=<the pick, plan seed only>  HUB_REPO=vivek008g/cooldown-rl-phase1-ckpts
 #   ARMS="B C Bp F E05 E10 E25 E50" (plan seed; required for plan arms)
 #   POST_ARGS="--export_seeds 1 --measure_seeds 1 --calibrate_seed 0"   (optional: post stage after the plan)
@@ -39,11 +39,13 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 cd /workspace/code && git fetch -q && git checkout -q "${CODE_SHA}"
 pip install -q "transformers==4.57.6" "huggingface_hub==0.36.2" "hf-xet==1.8.2" "kaggle==2.2.5" "safetensors==0.8.0" pyyaml
 python -c "import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)"
+DATA_TRACK=N; if [ "${POD_PLAN}" = tracks ]; then DATA_TRACK=S; fi   # Track S data: data/S (manifest, train, val_mix)
 case "${POD_PLAN}" in
   launch1) PLAN_ARGS=(--plan launch1) ;;
   seed)    PLAN_ARGS=(--plan seed --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:-B C}) ;;
   arms)    PLAN_ARGS=(--plan arms --seed "${SEED:?}" --peak_lr "${PEAK_LR:?}" --arms ${ARMS:?}) ;;
+  tracks)  PLAN_ARGS=(--plan tracks) ;;
   *) echo "unknown POD_PLAN ${POD_PLAN}"; exit 2 ;;
 esac
 python -m train.runpod_chain "${PLAN_ARGS[@]}" --pod_checks --pod_tag "${POD_TAG}" --hub_repo "${HUB_REPO}" \
-  --data_dir /workspace/data/data/N --runs /workspace/runs ${POST_ARGS:-}
+  --data_dir "/workspace/data/data/${DATA_TRACK}" --runs /workspace/runs ${POST_ARGS:-}

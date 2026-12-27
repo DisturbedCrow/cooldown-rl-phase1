@@ -44,7 +44,12 @@ PHASES = {
     "sweep": ["configs/stage2/lr_sweep_a.json", "configs/stage2/lr_sweep_b.json"],
     "stable": ["configs/stage2/stable_seed{seed}.json"],
     "arms": ["configs/stage3/arms_seed{seed}.json"],
+    "tracks": ["configs/stage3/track_s.json"],
 }
+CONVERT_KERNEL = "vivekgupta008/cooldown-phase1-s2-convert-s/1"  # Track S starting checkpoint (tracks_s/convert_job.py)
+TRACK_S_CHECKS = dict(kernel="gvivek008/cooldown-phase1-s1-data-s/1", manifest_path=ROOT / "results/stage1/S-manifest.json",
+                      expected_tokens={"train": 600_000_000, "val_mix": 20_000_000},
+                      min_tok_s=70_000)  # 0.82 x the 85k benchmark, the same ratio as Track N's 150k / 176k guard
 LAUNCH_ARMS = ("B", "C")  # this round (launch-1 prompt §3); B', F, E come with launch 3
 BENCH_TOK_S = 176_015      # results/stage0/runpod-bench-rtx-4090.json, nano mb32 x accum4, compile
 RATE_PER_H = 0.89          # RTX 4090 on-demand, Runpod console 2026-12-26
@@ -97,8 +102,13 @@ def load_jobs(phase, seed, peak_lr, rehearsal=False, only=None):
     return jobs
 
 
+def pre(seed):
+    """Run-name prefix: Track N seed k -> "n-s<k>"; Track S -> "s"."""
+    return "s" if str(seed) == "s" else f"n-s{int(seed)}"
+
+
 def arm_names(seed, arms=LAUNCH_ARMS):
-    return [f"n-s{seed}-{a}" for a in arms]
+    return [f"{pre(seed)}-{a}" for a in arms]
 
 
 class Pusher(threading.Thread):
@@ -214,6 +224,13 @@ def prepare(job, runs, data_dir, store):
     own = Path(runs) / job["name"]
     args = []
     if ensure_local(job["name"], runs, store):
+        args += ["--resume_from", str(own)]
+    elif job.get("resume_from_converted"):
+        # Track S: start the re-warm from the converted SmolLM2 pre-decay checkpoint (fetched by plan_tracks).
+        src = Path(runs) / "_converted" / "track_s" / "ckpt"
+        if not (src / "ckpt.pt").exists():
+            raise SystemExit(f"{job['name']}: converted checkpoint missing at {src}")
+        shutil.copytree(src, own)
         args += ["--resume_from", str(own)]
     elif job.get("resume_from_sweep"):
         # Seed 0: continue the sweep run at the chosen LR (a copy, so the sweep folder stays intact).
@@ -371,7 +388,7 @@ def free_sweep_disk(ctx, keep):
 def do_merge(ctx, seed):
     from train.hub_store import push
     from train.merge import merge
-    c_run, d_run = Path(ctx.runs) / f"n-s{seed}-C", Path(ctx.runs) / f"n-s{seed}-D"
+    c_run, d_run = Path(ctx.runs) / f"{pre(seed)}-C", Path(ctx.runs) / f"{pre(seed)}-D"
     if (d_run / "merge.json").exists():
         log("merge already done, skipped", run=d_run.name)
         return "ok"
@@ -409,7 +426,7 @@ def seed_chain(ctx, seed, peak_lr, arms=LAUNCH_ARMS):
     status = run_jobs(load_jobs("stable", seed, peak_lr, ctx.rehearsal), ctx, watch_stability=True)
     if status != "ok":
         return status
-    clauses = stable_clauses(Path(ctx.runs) / f"n-s{seed}-stable")
+    clauses = stable_clauses(Path(ctx.runs) / f"{pre(seed)}-stable")
     log("stable run clauses", seed=seed, **{k: clauses[k] for k in ("rule1_nonfinite_ok", "rule2_no_spike",
                                                                    "rule4_no_upward_drift", "passed")})
     if not clauses["passed"]:
@@ -442,16 +459,16 @@ def arm_paths(ctx, seed, optional=()):
 
     Arms in `optional` (B', F, E...) are added when the store holds a finished run of them."""
     paths = {}
-    for arm, run in (("A", f"n-s{seed}-stable"), ("B", f"n-s{seed}-B"), ("C", f"n-s{seed}-C")):
+    for arm, run in (("A", f"{pre(seed)}-stable"), ("B", f"{pre(seed)}-B"), ("C", f"{pre(seed)}-C")):
         folder = ensure_local(run, ctx.runs, ctx.store)
         if folder is None:
             return None
         paths[arm] = folder / "ckpt.pt"
     for arm in optional:
-        folder = ensure_local(f"n-s{seed}-{arm}", ctx.runs, ctx.store)
+        folder = ensure_local(f"{pre(seed)}-{arm}", ctx.runs, ctx.store)
         if folder is not None and already_done(folder, json.loads((folder / "ckpt.json").read_text())["config"]):
             paths[arm] = folder / "ckpt.pt"
-    d = Path(ctx.runs) / f"n-s{seed}-D"
+    d = Path(ctx.runs) / f"{pre(seed)}-D"
     if not (d / "merge.json").exists() and ctx.store is not None:
         from train.hub_store import pull
         pull(ctx.store, d.name, d)
@@ -465,7 +482,7 @@ def post_measure(ctx, seeds, minutes, extra=()):
     """analysis.measure.run on each seed's A, B, C, D (time-capped; partial JSON is kept), pushed to runs/measure-*."""
     for seed in seeds:
         paths = arm_paths(ctx, seed, optional=[a for a in ALL_ARMS if a not in ("B", "C")])
-        out = Path(ctx.runs) / f"measure-n-s{seed}"
+        out = Path(ctx.runs) / f"measure-{pre(seed)}"
         out.mkdir(parents=True, exist_ok=True)
         if paths is None:
             log("measure skipped: arms missing", seed=seed)
@@ -493,7 +510,7 @@ def post_calibrate(ctx, seed, minutes, extra=CALIB_ARGS):
     identical problems, preliminary (val split, n=32) until the formal report on the frozen config.
     """
     paths = arm_paths(ctx, seed)
-    base = Path(ctx.runs) / f"calib-n-s{seed}"
+    base = Path(ctx.runs) / f"calib-{pre(seed)}"
     base.mkdir(parents=True, exist_ok=True)
     if paths is None:
         log("calibration skipped: arms missing", seed=seed)
@@ -519,11 +536,11 @@ MEASURE_ARGS = ("--loss_sets", "val_mix")  # on the pod: the val_mix loss set at
 def post_export(ctx, seeds):
     """fp16 weights of each seed's finished models to a private Kaggle dataset (train/export_kaggle.py)."""
     for seed in seeds:
-        out = Path(ctx.runs) / f"kaggle-n-s{seed}"
-        cmd = [sys.executable, "-m", "train.export_kaggle", "--seed", str(seed), "--runs", str(ctx.runs)]
+        out = Path(ctx.runs) / f"kaggle-{pre(seed)}"
+        cmd = [sys.executable, "-m", "train.export_kaggle", "--seed", str(seed), "--runs", str(ctx.runs)]  # seed: 0-2 or s
         if ctx.hub_repo:
             cmd += ["--hub_repo", ctx.hub_repo]
-        code, timed_out = run_capped(cmd, 20, Path(ctx.runs) / f"export-n-s{seed}.log")
+        code, timed_out = run_capped(cmd, 20, Path(ctx.runs) / f"export-{pre(seed)}.log")
         log("kaggle export end", seed=seed, returncode=code, timed_out=timed_out)
         ctx.order.append({"job": out.name, "skipped": False, "returncode": code})
 
@@ -536,6 +553,33 @@ def post_stage(ctx, args):
         post_measure(ctx, args.measure_seeds, args.measure_minutes, MEASURE_ARGS)
     if args.calibrate_seed is not None:
         post_calibrate(ctx, args.calibrate_seed, args.calibrate_minutes)
+
+
+def fetch_converted(ctx, kaggle_cmd=None):
+    """Download the converted Track S checkpoint (kernel output, ckpt only) into <runs>/_converted unless present."""
+    dest = Path(ctx.runs) / "_converted"
+    if (dest / "track_s/ckpt/ckpt.pt").exists():
+        return True
+    kaggle_cmd = kaggle_cmd or [sys.executable, "-m", "kaggle"]
+    out = subprocess.run([*kaggle_cmd, "kernels", "output", CONVERT_KERNEL, "-p", str(dest), "--force", "-q",
+                          "--file-pattern", r"track_s/ckpt/"], capture_output=True, text=True)
+    ok = (dest / "track_s/ckpt/ckpt.pt").exists()
+    log("converted Track S checkpoint", ok=ok, returncode=out.returncode, stderr=out.stderr[-200:])
+    return ok
+
+
+def plan_tracks(ctx):
+    """Track S: re-warm (arm A = s-stable) -> B, C -> merge D."""
+    if ensure_local("s-stable", ctx.runs, ctx.store) is None and not fetch_converted(ctx):
+        return "job_failed"
+    jobs = load_jobs("tracks", 0, None, ctx.rehearsal)
+    status = run_jobs([j for j in jobs if j["name"] == "s-stable"], ctx)
+    if status != "ok":
+        return status
+    status = run_jobs([j for j in jobs if j["name"] in ("s-B", "s-C")], ctx)
+    if status != "ok":
+        return status
+    return do_merge(ctx, "s")
 
 
 def plan_launch1(ctx):
@@ -559,6 +603,8 @@ def describe(args):
                   ("arms", args.seed, args.peak_lr or "<pick>", arm_names(args.seed, args.arms))]
     elif args.plan == "arms":
         stages = [("arms", args.seed, args.peak_lr, arm_names(args.seed, args.arms))]
+    elif args.plan == "tracks":
+        stages = [("tracks", 0, None, None)]
     else:
         stages = [(args.phase, args.seed, args.peak_lr, args.only)]
     rows, total_tokens = [], 0
@@ -568,7 +614,7 @@ def describe(args):
             cfg = job["config"]
             start = 100_000_000 // (REHEARSAL_DIV if args.rehearsal else 1) if job.get("resume_from_sweep") else 0
             if job.get("init_from"):
-                start = 800_000_000 // (REHEARSAL_DIV if args.rehearsal else 1)
+                start = (800_000_000 if job["track"] == "N" else 52_428_800) // (REHEARSAL_DIV if args.rehearsal else 1)
             new = cfg["total_tokens"] - start
             total_tokens += new
             rows.append({"job": job["name"], "phase": phase, "peak_lr": lr if isinstance(lr, str) else cfg["peak_lr"],
@@ -581,7 +627,7 @@ def describe(args):
                                                             "micro_batch", "accum", "compile", "eval_every_tokens")}})
     if args.plan == "launch1" or (args.plan in ("seed", "arms") and "C" in args.arms):
         seed = 0 if args.plan == "launch1" else args.seed
-        rows.append({"job": f"n-s{seed}-D", "phase": "merge", "from": f"uniform average of n-s{seed}-C's 20 snapshots",
+        rows.append({"job": f"{pre(seed)}-D", "phase": "merge", "from": f"uniform average of n-s{seed}-C's 20 snapshots",
                      "tokens_to_train": 0, "repo_path": f"runs/n-s{seed}-D/"})
     hours = total_tokens / BENCH_TOK_S / 3600
     return {"plan": args.plan or args.phase, "hub_repo": args.hub_repo, "rehearsal": args.rehearsal, "jobs": rows,
@@ -598,7 +644,7 @@ def describe(args):
 
 def parse(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--plan", choices=["launch1", "seed", "arms"])
+    p.add_argument("--plan", choices=["launch1", "seed", "arms", "tracks"])
     p.add_argument("--phase", choices=sorted(PHASES))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--peak_lr", type=float)
@@ -616,14 +662,14 @@ def parse(argv=None):
     p.add_argument("--rehearsal", action="store_true", help="Tiny shape and token counts / 10,000 (CPU rehearsal)")
     p.add_argument("--dry_run", action="store_true")
     p.add_argument("--pod_checks", action="store_true", help="Run train/pod_checks.py first (fail fast)")
-    p.add_argument("--measure_seeds", nargs="*", type=int, default=[],
+    p.add_argument("--measure_seeds", nargs="*", default=[],
                    help="After a successful plan: analysis.measure.run on these seeds' A, B, C, D")
     p.add_argument("--measure_minutes", type=float, default=6, help="Time cap per model in a measurement run")
-    p.add_argument("--export_seeds", nargs="*", type=int, default=[],
+    p.add_argument("--export_seeds", nargs="*", default=[],
                    help="After a successful plan: fp16 weights of these seeds to private Kaggle datasets")
     p.add_argument("--arms", nargs="*", default=list(LAUNCH_ARMS),
                    help="Arms for --plan seed / --plan arms (B C first, then D, then the rest)")
-    p.add_argument("--calibrate_seed", type=int, help="After a successful plan: rl.calibrate on this seed's arms")
+    p.add_argument("--calibrate_seed", help="After a successful plan: rl.calibrate on this seed's arms (0-2 or s)")
     p.add_argument("--calibrate_minutes", type=float, default=25, help="Time cap for calibration + pass@k reports")
     args = p.parse_args(argv)
     if bool(args.plan) == bool(args.phase):
@@ -646,7 +692,11 @@ def main(argv=None):
     pod = PodLog(args.runs, args.pod_tag, args.plan or args.phase, args.seed, args.runs)
     if args.pod_checks:
         from train import pod_checks
-        if not pod_checks.run_all(store=store, data_root=Path(args.data_dir).parent.parent, runs=pod.folder):
+        extra = {}
+        if args.plan == "tracks":
+            extra = dict(TRACK_S_CHECKS, warmup_config=__import__("train.pretrain", fromlist=["x"]).default_config(
+                **{k: v for k, v in load_jobs("tracks", 0, None)[0]["config"].items()}))
+        if not pod_checks.run_all(store=store, data_root=Path(args.data_dir).parent.parent, runs=pod.folder, **extra):
             pod.close()
             if store is not None:
                 try:  # record the failure remotely when the repo is writable at all
@@ -672,6 +722,10 @@ def main(argv=None):
                 post_stage(ctx, args)
         elif args.plan == "arms":
             status = run_arms(ctx, args.seed, args.peak_lr, args.arms)
+            if status == "ok":
+                post_stage(ctx, args)
+        elif args.plan == "tracks":
+            status = plan_tracks(ctx)
             if status == "ok":
                 post_stage(ctx, args)
         else:
