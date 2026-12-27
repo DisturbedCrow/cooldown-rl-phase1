@@ -1,18 +1,18 @@
 # Phase 1 status
 
-Updated: 2026-12-27 17:00 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 17:35 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
-## Running right now (17:00 IST)
+## Running right now (17:35 IST)
 
 | Job | Where | What | Progress | ETA (estimate) |
 | --- | --- | --- | --- | --- |
 | RL-LR sweep part a | Kaggle `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4) | 10 GRPO runs, lanes GPU0 = A, GPU1 = B: s0 at 1e-5 → 3e-6 → 3e-5, then s1 at 1e-5 → 3e-6 | 2 of 10 finished (s0 A, B at 1e-5: return code 0, 77 min each); s0 at 3e-6 running since ≈ 15:18 | ≈ 21:15 IST |
 | RL-LR sweep part b | Kaggle `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4) | 8 runs: s1 at 3e-5, s2 at 1e-5, 3e-6, 3e-5 | RUNNING; its live log is visible only to the owner account, so progress is unknown until it ends | ≈ 19:50 IST |
-| Pod M (measurements) | Runpod RTX 4090 `cz2iqhl9mshw3k`, started 16:40 IST | `train/measure_pod.py`: recheck s1 C → 23 missing models (list order) → interpolation → density (both conditions; wide σ) | pod checks 3/3 PASS; recheck s1 C running | ≈ 23:00 IST (6.5 h; hard stop 7.5 h) |
-| Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4), leak check | pushed 16:46 IST | a few hours |
+| Pod M (measurements) | Runpod RTX 4090 `cz2iqhl9mshw3k`, started 16:40 IST | `train/measure_pod.py`: recheck s1 C → 23 missing models (list order) → interpolation → density (both conditions; wide σ) | pod checks 3/3 PASS; recheck s1 C done (**consistency ALL AGREE**), s0 D done; **11.2 min per model** | ≈ 22:30 IST (hard stop 7.5 h) |
+| Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4) | **done** 17:10: rc 0, leak check 0, 10/12 shards byte-identical, marker scan clean (`analysis/STAGE1.md`) | done |
 | Pre-RL pass@k | Colab T4 (Google account 2) | 30 models × 512 problems × 64 samples | 12 / 30 done at 16:15 | ≈ 18:40 IST |
-| Missing measurements | Colab T4 (Google account 3) | s0 C (old order) → then the list in **reverse**, skip-if-done (meets pod M) | s1 C done (76 min); s0 C finishing ≈ 17:25 | stops when it meets pod M |
+| Missing measurements | Colab T4 (Google account 3) | the list in **reverse**, skip-if-done (meets pod M); notebook pinned `fd4d264` | s1 C, s0 C done (76 min each); restarted 17:30 in reverse: skipped s1 C, measuring s2 C | stops when it meets pod M |
 
 ## Done since last update
 

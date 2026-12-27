@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 17:00 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 17:35 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -24,18 +24,57 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-27 17:00 IST)
+## Running right now (2026-12-27 17:35 IST)
 
-| Job | Where | What it runs | Progress at 17:00 IST | Expected finish (estimate) |
+| Job | Where | What it runs | Progress at 17:35 IST | Expected finish (estimate) |
 | --- | --- | --- | --- | --- |
 | RL-LR sweep, part a | [Kaggle gvivek008, 2× T4](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | 10 GRPO runs in two lanes (GPU0 = A, GPU1 = B): seed 0 at LR 1e-5 → 3e-6 → 3e-5, then seed 1 at 1e-5 → 3e-6 | 2 runs finished (seed-0 A and B at 1e-5, 300 steps, return code 0, 77 min each); seed-0 A and B at 3e-6 running since ≈ 15:18 IST | ≈ 21:15 IST |
 | RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | Running. Its live log is visible only to the owner account, so progress shows when it ends | ≈ 19:50 IST |
-| **Pod M** (Runpod RTX 4090, $0.89/h) | `cz2iqhl9mshw3k`, started 16:40 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_M.md) | Consistency recheck of seed-1 C → the 23 missing measurements → interpolation A→B, C→B per seed → density with both conditions, plus wider σ | Pod checks 3/3 PASS. Recheck of seed-1 C running: its val_mix loss, 3.33820152, matches Colab's to 8 decimals | ≈ 23:00 IST (≈ 6.5 h, ≈ $5.80; hard stop 7.5 h) |
-| Track S data rebuild | [Kaggle CPU gvivek008](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final) | Track S data with the answer marker `Final answer:` (D4), leak check | Pushed 16:46 IST | a few hours |
+| **Pod M** (Runpod RTX 4090, $0.89/h) | `cz2iqhl9mshw3k`, started 16:40 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_M.md) | Consistency recheck of seed-1 C → the 23 missing measurements → interpolation A→B, C→B per seed → density with both conditions, plus wider σ | Pod checks 3/3 PASS. **Consistency check: all five quantities agree** with Colab (table below). Seed-0 D done. 11.2 min per model | ≈ 22:30 IST (hard stop 7.5 h) |
+| Track S data rebuild | [Kaggle CPU gvivek008](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final) | Track S data with the answer marker `Final answer:` (D4) | **Done** 17:10 IST, 20 min, return code 0 (below) | done |
 | Pre-RL pass@k (30 models) | Colab T4 (Google account 2) | 512 test problems × 64 samples at T = 1, plus greedy, per model | 12 of 30 done at 16:15 IST | ≈ 18:40 IST |
-| Missing measurements | Colab T4 (Google account 3) | After seed-0 C: the same list as pod M **in reverse**, skipping any model already done | seed-1 C done (76 min); seed-0 C finishing ≈ 17:25 IST | stops when it meets pod M |
+| Missing measurements | Colab T4 (Google account 3) | The same list as pod M **in reverse**, skipping any model already done | seed-1 C and seed-0 C done (76 min each). Restarted in reverse at 17:30: skipped seed-1 C, now measuring seed-2 C | stops when it meets pod M |
 
 Runpod balance before pod M: **$13.08**.
+
+### Consistency check: Colab (T4, micro-batch 2) vs pod M (4090, micro-batch 4), same model (seed-1 C)
+
+The agreement rule was written before λ_max, entropy and ECE were seen ([analysis/measure_consistency.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/measure_consistency.py)). The trace and loss pairs were already seen at that point, and the rule says so.
+
+| Quantity | Colab | Pod M | Difference | Allowed | Result |
+| --- | --- | --- | --- | --- | --- |
+| val_mix loss | 3.33820152 | 3.33820152 | −1.9e-9 | 1e-4 | agree |
+| Hessian trace | 998.181 ± 5.19 | 998.193 ± 5.19 | +0.012 | 14.67 (2 combined s.e.) | agree |
+| λ_max | 8.0688 | 8.0692 | +0.0004 (0.005%) | 1% | agree |
+| task-token entropy | 0.0158251 | 0.0158251 | +1.7e-9 | 1e-4 | agree |
+| ECE | 0.00114901 | 0.00114901 | +8.5e-10 | 1e-4 | agree |
+
+So the Colab measurements are used as they are. File: [measure_consistency.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/measure_consistency.json).
+
+**New measurements so far:**
+
+| Model | Hessian trace | λ_max | Task-token entropy | Density, loss only (σ 1e-3 / 3e-3 / 1e-2) | Density, both conditions | Base task pass@1 (64 problems) | Where |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| seed-0 C | 1011.4 | 8.03 | 0.0126 | 1.0 / 1.0 / 1.0 | (not measured: old code) | — | Colab |
+| seed-0 D (merge) | **893.2** | 7.70 | 0.0059 | 1.0 / 1.0 / 1.0 | 1.0 / 1.0 / 1.0 | 0.781 | pod M |
+| seed-0 A (earlier pod) | 1018.0 | 8.20 | 0.020 | 1.0 / 1.0 / 1.0 | — | — | pod 4 |
+| seed-0 B (earlier pod) | 1355.9 | 9.19 | 0.005 | 1.0 / 1.0 / 1.0 | — | — | pod 4 |
+
+On seed 0, the merge D's trace is the lowest of all four models: 12% below A and 34% below B. Its entropy, however, is as low as B's. This is one seed; the other seeds follow.
+
+### Track S data rebuilt with `Final answer:` (D4)
+
+[Kaggle CPU kernel](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final), code `2de2fd3`, return code 0, 20 min.
+
+| Check | Result |
+| --- | --- |
+| Shards byte-identical to the first Track S build | 10 of 12 (every web shard, train and val_mix) |
+| Changed | the two task shards (marker only) |
+| Task docs in the same token quotas | train 482,531 (was 493,065); val_mix 16,082 (was 16,434) |
+| Leak check | 483,000 task questions in train, **0** outside the train split |
+| Marker scan, rebuilt samples (20 per source) | `Final answer:` starts a line in 20/20 task samples and 0/60 web samples. `####` is in 0/20 task samples and in 3/20 FineMath samples (headings) |
+
+Track N keeps `####`. The verifier reads the marker from each task config. Details: `analysis/STAGE1.md`.
 
 **Correction:** I estimated 1.5–2 h per measured model on a T4; the first one took 76 min.
 
@@ -675,6 +714,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-27 17:35 IST** — Pod M's consistency check passed: Colab and pod agree on loss, trace, λ_max, entropy and ECE for the same model. Track S data rebuilt with `Final answer:` (leak check 0; only the task shards changed). Seed-0 D, the merge, measured: trace 893, the lowest of A, B, C, D on seed 0. The Colab measurement job was restarted in reverse list order.
 - **2026-12-27 17:00 IST** — Round 2 started with the human's decisions on D1–D4 and Q1–Q3, and a $10 top-up. X1 and the analysis additions were pre-registered (`996dd8a`) before any step-300 eval. Pod M (Runpod 4090) started: missing measurements, interpolation, density with both conditions. Track S rebuild with `Final answer:` pushed to Kaggle CPU. The off-the-shelf SmolLM2 RL is dropped (no cell in band; Track S is the controlled version).
 - **2026-12-27 16:20 IST** — New section: what is running right now. RL sweep: the first 2 of 18 runs finished (seed-0 A and B at LR 1e-5, 300 steps, 77 min each). Colab pass@k: 12 of 30 models done; seed-0 mul 3 pass@1 runs from A 0.261 to B 0.651, and C (no cooldown) reaches 0.330. Colab measurements: seed-1 C done in 76 min (trace 998, as flat as A; λ_max 8.07, between A and B).
 - **2026-12-27 14:55 IST** — Two free Colab T4 jobs started (human's suggestion): pre-RL pass@k for all 30 models (first: seed-0 A mul 3 0.261 / sort 8 0.207) and the 24 skipped measurements. RL sweep running on both Kaggle accounts since ≈ 13:55 IST.
