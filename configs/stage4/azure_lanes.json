@@ -139,6 +139,149 @@
      ]
     }
    ]
+  },
+  {
+   "vm": "crl-t4-05",
+   "ip": "20.205.156.189",
+   "region": "southeastasia",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "jobs": [
+    {
+     "name": "rl-x1-n-s0-A-lr3e-5",
+     "init": "n-s0-stable.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-x1-n-s1-A-lr3e-5",
+     "init": "n-s1-stable.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-x1-n-s2-A-lr3e-5",
+     "init": "n-s2-stable.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-06",
+   "ip": "20.205.185.89",
+   "region": "southeastasia",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "jobs": [
+    {
+     "name": "rl-x1-n-s0-B-lr1e-5",
+     "init": "n-s0-B.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-x1-n-s1-B-lr1e-5",
+     "init": "n-s1-B.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-x1-n-s2-B-lr1e-5",
+     "init": "n-s2-B.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-07",
+   "ip": "4.193.105.64",
+   "region": "southeastasia",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "jobs": [
+    {
+     "name": "rl-x1-n-s0-C-lr1e-5",
+     "init": "n-s0-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-x1-n-s1-C-lr1e-5",
+     "init": "n-s1-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-x1-n-s2-C-lr1e-5",
+     "init": "n-s2-C.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-08",
+   "ip": "20.205.185.229",
+   "region": "southeastasia",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "jobs": [
+    {
+     "name": "rl-n-s0-Bp-lr3e-5",
+     "init": "n-s0-Bp.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E25-lr3e-5",
+     "init": "n-s0-E25.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-E10-lr3e-5",
+     "init": "n-s0-E10.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-09",
+   "ip": "52.237.121.67",
+   "region": "southeastasia",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "jobs": [
+    {
+     "name": "rl-n-s2-Bp-lr3e-5",
+     "init": "n-s2-Bp.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-E25-lr3e-5",
+     "init": "n-s2-E25.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s2-E10-lr3e-5",
+     "init": "n-s2-E10.pt",
+     "lr": 3e-05
+    }
+   ]
+  },
+  {
+   "vm": "crl-t4-10",
+   "ip": "20.212.35.140",
+   "region": "southeastasia",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "jobs": [
+    {
+     "name": "rl-n-s1-Bp-lr1e-5",
+     "init": "n-s1-Bp.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E25-lr1e-5",
+     "init": "n-s1-E25.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s1-E10-lr1e-5",
+     "init": "n-s1-E10.pt",
+     "lr": 1e-05
+    }
+   ]
   }
+ ],
+ "updated": "2026-12-28 00:40 IST",
+ "deleted_kaggle": [
+  "vivekkkkgg/kl, vivekgupta008/wave2-e, vivekkgg/wave2-p5, -p6 (00:00)",
+  "vivek00889/x1, -wave2-c (00:38)"
  ]
 }
