@@ -76,13 +76,15 @@ def main(argv=None):
         run = Path(args.work) / "rl" / job["name"]
         from rl.pair_job import prune_finished
         prune_finished(run)  # a finished run keeps its logs and final weights only (as on Kaggle); unfinished: untouched
-        if store and run.is_dir():
-            push(run, store, job["name"])
         log = Path(args.work) / "rl" / f"{job['name']}.log"
         if log.exists():
             (folder / log.name).write_text(log.read_text()[-20000:])
-        if store:
-            push(folder, store, folder.name)
+        for what, name in ((run, job["name"]), (folder, folder.name)):
+            if store and what.is_dir():
+                try:  # the run is complete on this disk either way; the dispatcher also copies it from here
+                    push(what, store, name)
+                except Exception as exc:
+                    print(f"HUB PUSH FAILED {name}: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
         status = status or (rc or 0)
     return status
 

@@ -137,7 +137,14 @@ for jf in sorted(d.glob("slot*.job")) if d.exists() else []:
     alive = any(a.startswith(f"bash slot.sh {k} ") for a in args)
     slots[k] = {"job": json.load(open(jf))["name"], "alive": alive, "rc": rc.read_text().split() if rc.exists() else None}
 chain = any("train.runpod_chain" in a for a in args)
-print(json.dumps({"fixed": fixed, "reserved": reserved, "slots": slots, "chain": chain}))
+finished = {}
+for seg in list(Path("prerl").glob("rl/rl-*/segment.json")) + list(Path(".").glob("prerl-d*/rl/rl-*/segment.json")):
+    try:
+        if json.loads(seg.read_text()).get("finished"):
+            finished[seg.parent.name] = str(seg.parent.resolve())
+    except Exception:
+        pass
+print(json.dumps({"fixed": fixed, "reserved": reserved, "slots": slots, "chain": chain, "finished": finished}))
 PY'''
 
 SLOT_SH = r'''#!/usr/bin/env bash
@@ -174,6 +181,29 @@ def start(ip, k, job, gpu):
            f"setsid nohup bash ~/slot.sh {k} >> ~/dispatch/slot{k}.log 2>&1 < /dev/null & sleep 1; echo started")
     code, out, _ = ssh(ip, cmd)
     return code == 0 and "started" in out
+
+
+SMALL = ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl")
+
+
+def fetch_finished(ip, name, remote_dir):
+    """Copy a finished run's small files from the VM into results/stage4/azure/<name>/ (the Hub refused uploads:
+    private storage limit, 2026-12-28 04:38). Never overwrites a copy already there."""
+    dest = ROOT / "results/stage4/azure" / name
+    if (dest / "segment.json").exists():
+        return True
+    tmp = DIR / "fetch" / name
+    tmp.mkdir(parents=True, exist_ok=True)
+    srcs = [f"crl@{ip}:{remote_dir}/{f}" for f in SMALL]
+    r = subprocess.run(["scp", "-q", "-i", KEY, "-o", "ConnectTimeout=15", *srcs, str(tmp)], capture_output=True, text=True,
+                       timeout=180)
+    if not (tmp / "segment.json").exists() or not json.loads((tmp / "segment.json").read_text()).get("finished"):
+        return False
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in SMALL:
+        if (tmp / f).exists():
+            (dest / f).write_bytes((tmp / f).read_bytes())
+    return True
 
 
 def failure_tail(ip, k, name):
@@ -255,6 +285,15 @@ def main(argv=None):
         held -= stolen
         kr = DIR / "kaggle_running.json"  # jobs inside a RUNNING Kaggle kernel: never taken back
         kaggle_running = set(json.loads(kr.read_text())) if kr.exists() else set()
+        for vm, pr in probes.items():  # finished runs on the VMs themselves (independent of the Hub)
+            for name, rdir in pr.get("finished", {}).items():
+                if name in jobs and name not in done:
+                    try:
+                        if fetch_finished(workers[vm]["ip"], name, rdir):
+                            done.add(name)
+                            log("finished run copied from the VM", job=name, vm=vm)
+                    except Exception as exc:
+                        log("fetch failed", job=name, vm=vm, error=str(exc)[:160])
         # slot results
         for vm, pr in probes.items():
             for k, s in pr["slots"].items():

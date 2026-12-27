@@ -361,6 +361,7 @@ class Ctx:
         self.rehearsal, self.poll_seconds = args.rehearsal, args.poll_seconds
         self.order = []
         self.hub_repo = getattr(args, "hub_repo", None)
+        self.no_push = getattr(args, "no_push", False)
 
     def pod_folders(self):
         return [(self.pod.folder, self.pod.folder.name)] if self.pod else []
@@ -434,7 +435,7 @@ def do_merge(ctx, seed, c_name=None, d_name=None):
         ctx.pusher.folders = [(d_run, d_run.name), (c_run, c_run.name)] + ctx.pod_folders()
         if not ctx.pusher.push_now():
             return "push_failed"
-    elif ctx.store is not None:
+    elif ctx.store is not None and not ctx.no_push:
         push(d_run, ctx.store)
     return "ok"
 
@@ -733,6 +734,8 @@ def parse(argv=None):
     p.add_argument("--rehearsal", action="store_true", help="Tiny shape and token counts / 10,000 (CPU rehearsal)")
     p.add_argument("--dry_run", action="store_true")
     p.add_argument("--pod_checks", action="store_true", help="Run train/pod_checks.py first (fail fast)")
+    p.add_argument("--no_push", action="store_true",
+                   help="Read from the checkpoint repo but never write to it (a VM whose disk outlives eviction)")
     p.add_argument("--measure_seeds", nargs="*", default=[],
                    help="After a successful plan: analysis.measure.run on these seeds' A, B, C, D")
     p.add_argument("--measure_minutes", type=float, default=6, help="Time cap per model in a measurement run")
@@ -777,7 +780,7 @@ def main(argv=None):
                     log("could not push the pod folder", error=str(exc)[:200])
             return EXIT["pod_checks"]
     pusher = None
-    if store is not None:
+    if store is not None and not args.no_push:
         pusher = Pusher(store, args.push_minutes * 60, args.push_retry_seconds)
         pusher.folders = [(pod.folder, pod.folder.name)]
         pusher.start()
