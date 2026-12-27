@@ -1,4 +1,4 @@
-*Last updated: 2026-12-28 01:35 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-28 01:32 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -848,7 +848,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
-- **2026-12-28 01:35 IST** — **Track S: C_S diverged.** Pod S ended at 00:06 and terminated itself. Balance $4.50, ≈ $3.77 for this attempt. B_S trained cleanly: 2,108 steps, 0 non-finite, full val_mix 2.315. C_S (constant 3e-3) went to NaN at step 1,109 (≈ 291M tokens) and stayed NaN, so the merge D_S is NaN too. The measurement step ran out of GPU memory on A_S. Calibration finished for A_S and B_S. Files: `results/stage3/track-s/`. What to do with C_S is waiting on the human.
+- **2026-12-28 01:32 IST** — **Track S: C_S diverged.** Pod S ended at 00:06 and terminated itself. Balance $4.50, ≈ $3.77 for this attempt. B_S trained cleanly: 2,108 steps, 0 non-finite, full val_mix 2.315. C_S (constant 3e-3) went to NaN at step 1,109 (≈ 291M tokens) and stayed NaN, so the merge D_S is NaN too. The measurement step ran out of GPU memory on A_S. Calibration finished for A_S and B_S. Files: `results/stage3/track-s/`. What to do with C_S is waiting on the human.
 - **2026-12-28 00:42 IST** — The 25 wave-2 runs still queued on Kaggle moved to Azure, queued behind the current runs on the same 10 VMs: Kaggle is empty now. Added a Spot watchdog. An X1 run takes ≈ 130 min on a T4 against ≈ 72 min for a wave-2 run. Last VMs finish ≈ 07:30–08:45.
 - **2026-12-28 ≈ 00:20 IST** (was stamped 00:45 by mistake) — Azure opened. 10 Spot T4 VMs (driver 580, the same vLLM/torch stack; 11.6 s per GRPO step) now run 35 RL runs, including all of X1 and KL. Wave 2 is spread over six Kaggle accounts, 25 of its runs still queued. The first 2 wave-2 runs are done on Colab.
 - **2026-12-27 21:50 IST** — Pod M done: 21 models + consistency recheck + interpolation + density, 5.0 h, ≈ $4.54. All 30 models are now measured. Trace rises with cooldown length on every seed; the merge D is the flattest model on every seed. Pre-registered density is 1.0 everywhere; at σ = 0.1 D is the most robust. Interpolation paths have no barrier.
