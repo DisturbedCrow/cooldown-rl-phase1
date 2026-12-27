@@ -1,0 +1,21 @@
++ 2026-12-27T11:14:31Z trap terminate EXIT
++ 2026-12-27T11:14:31Z nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 24564 MiB, 595.112.13
++ 2026-12-27T11:14:31Z '[' -d /workspace/code ']'
++ 2026-12-27T11:14:31Z git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /workspace/code
++ 2026-12-27T11:14:33Z cd /workspace/code
++ 2026-12-27T11:14:33Z git fetch -q
++ 2026-12-27T11:14:33Z git checkout -q fd4d264cc090c780a41f6a591a97b62fd7aa0558
++ 2026-12-27T11:14:33Z pip install -q transformers==4.57.6 huggingface_hub==0.36.2 hf-xet==1.8.2 kaggle==2.2.5 safetensors==0.8.0 pyyaml
++ 2026-12-27T11:14:41Z python -c 'import torch, transformers, huggingface_hub; print(torch.__version__, torch.version.cuda, transformers.__version__, huggingface_hub.__version__)'
+2.8.0+cu129 12.9 4.57.6 0.36.2
++ 2026-12-27T11:14:42Z '[' measure = measure ']'
++ 2026-12-27T11:14:42Z python -m train.measure_pod --pod_checks --pod_tag measure --hub_repo vivek008g/cooldown-rl-phase1-ckpts --runs /workspace/runs --max_hours 7.5
+[2026-12-27T11:14:42Z] [POD CHECK 1/3] gpu: PASS {"detail": "1 GPU(s): ['NVIDIA GeForce RTX 4090']"}
+[2026-12-27T11:14:42Z] [POD CHECK 2/3] disk: PASS {"detail": "42.7 GB free at /workspace/runs (need 15)"}
+[2026-12-27T11:14:43Z] [POD CHECK 3/3] hub write: PASS {"detail": "wrote and deleted runs/_probe/probe.txt"}
+[2026-12-27T11:14:55Z] step start {"step": "recheck", "name": "n-s1-C-recheck", "models": {"C": "s1:C"}}
+[2026-12-27T11:26:09Z] step end {"step": "recheck", "name": "n-s1-C-recheck", "returncode": 0, "seconds": 673.5}
+[2026-12-27T11:26:18Z] step start {"step": "list", "name": "n-s0-D", "models": {"D": "s0:D"}}
+[2026-12-27T11:37:34Z] step end {"step": "list", "name": "n-s0-D", "returncode": 0, "seconds": 675.8}

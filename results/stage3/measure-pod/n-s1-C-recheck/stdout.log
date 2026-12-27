@@ -1,0 +1,7 @@
+[measure 11:15:02] C: loaded /workspace/prerl/weights/n-s1-C.pt (81032320 params) losses {'val_mix': 3.3382015209626825}
+[measure 11:19:13] C val_mix: trace 998.193 +- 5.19 (251s)
+[measure 11:23:20] C val_mix: lambda_max 8.06922 rel change 0.000327 (247s)
+[measure 11:26:04] C val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.515625 (164s)
+[measure 11:26:06] C: entropy 0.0158 ECE 0.0011 (2s)
+[measure 11:26:08] C: spectra of 71 matrices
+[measure 11:26:08] wrote /workspace/runs/measure-pod/n-s1-C-recheck/measure.json in 672s

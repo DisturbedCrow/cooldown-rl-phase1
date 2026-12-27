@@ -1,0 +1,54 @@
+{
+ "colab": "results/stage3/measure-colab/n-s1-C/measure.json",
+ "pod": "results/stage3/measure-pod/n-s1-C-recheck/measure.json",
+ "colab_micro_batch": 2,
+ "pod_micro_batch": 4,
+ "colab_gpu": "Tesla T4",
+ "pod_gpu": "NVIDIA GeForce RTX 4090",
+ "rows": [
+  {
+   "what": "val_mix loss",
+   "colab": 3.3382015228271484,
+   "pod": 3.3382015209626825,
+   "diff": -1.8644659149913423e-09,
+   "limit": 0.0001,
+   "agree": true
+  },
+  {
+   "what": "Hessian trace",
+   "colab": 998.1811616790485,
+   "colab_se": 5.186207658821256,
+   "pod": 998.1933273942426,
+   "pod_se": 5.186001063575071,
+   "diff": 0.012165715194100812,
+   "limit": 14.66851824988714,
+   "agree": true
+  },
+  {
+   "what": "lambda_max",
+   "colab": 8.068799089579038,
+   "pod": 8.069223329693196,
+   "diff": 0.00042424011415853613,
+   "rel_diff": 5.257646855811815e-05,
+   "limit": "1% relative",
+   "agree": true
+  },
+  {
+   "what": "task-token entropy",
+   "colab": 0.015825085553497053,
+   "pod": 0.015825087266341385,
+   "diff": 1.7128443316472008e-09,
+   "limit": 0.0001,
+   "agree": true
+  },
+  {
+   "what": "ECE",
+   "colab": 0.0011490127601167443,
+   "pod": 0.0011490136065513863,
+   "diff": 8.464346419947977e-10,
+   "limit": 0.0001,
+   "agree": true
+  }
+ ],
+ "all_agree": true
+}
