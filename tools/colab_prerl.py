@@ -13,7 +13,9 @@ passk   = ``rl.calibrate`` report mode on the frozen config configs/stage4/task_
           problems, 64 samples each at T = 1.0, unbiased pass@k for k in 1..64, plus greedy (spec §6.1).
 measure = ``analysis.measure.run`` with the pods' settings (8 val_mix batches × 16, val seed 4242, 20 probes, 20 power
           iterations, σ ∈ {1e-3, 3e-3, 1e-2} × 20 draws, 2,000 entropy examples), except: one model per call, no
-          interpolation (it needs model pairs), and spectra kept as per-matrix summaries only (--no_spectra_values).
+          interpolation (it needs model pairs), spectra kept as per-matrix summaries only (--no_spectra_values), and
+          on a 15 GB T4 the notebook passes `-- --micro_batch 2` (rows per forward/HVP piece: memory only; the pods
+          used 4 and peaked at 18.6 GB, which is out of memory on a T4).
 """
 import argparse
 import base64
@@ -91,7 +93,7 @@ def run(cmd, log):
     t = time.time()
     with log.open("w") as fh:
         code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
-                              env={**__import__("os").environ, "PYTHONPATH": str(ROOT)}).returncode
+                              env={**__import__("os").environ, "PYTHONPATH": str(ROOT), "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}).returncode
     return code, time.time() - t
 
 
