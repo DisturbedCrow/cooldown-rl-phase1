@@ -38,8 +38,8 @@ SOURCES = {
 # Track N trains 0.8B stable + 0.2B branch tokens per seed and Track S 0.5B per
 # branch; the pools are a little larger so a run reuses few windows.
 TRACKS = {
-    "N": {"train_tokens": 1_200_000_000, "mix": {"fineweb_edu": 0.925, "tasks": 0.075}},
-    "S": {"train_tokens": 600_000_000,
+    "N": {"train_tokens": 1_200_000_000, "mix": {"fineweb_edu": 0.925, "tasks": 0.075}, "marker": gen.MARKERS["N"]},
+    "S": {"train_tokens": 600_000_000, "marker": gen.MARKERS["S"],  # D4 (2026-12-27): FineMath uses #### as a heading
           "mix": {"smollm_fwe_dedup": 0.60, "cosmopedia_v2": 0.20, "finemath_4plus": 0.125, "tasks": 0.075}},
 }
 VAL_MIX_TOKENS = 20_000_000
@@ -107,8 +107,8 @@ def hub_docs(source):
             yield text
 
 
-def task_docs(split):
-    for example in gen.stream(TASK_SEED, split):
+def task_docs(split, marker=gen.DEFAULT_MARKER):
+    for example in gen.stream(TASK_SEED, split, marker=marker):
         yield example["text"], example["question"]
 
 
@@ -188,7 +188,7 @@ def build(track, out, scale=1.0, log=print, tokenizer=None):
                         leak["train_questions"] += 1
                         leak["train_questions_not_in_train_split"] += gen.split_of(doc[1]) != split
                     return name
-                tokenize_into(tokenizer, task_docs(split), {name: writers[name]}, route, stats, samples)
+                tokenize_into(tokenizer, task_docs(split, spec["marker"]), {name: writers[name]}, route, stats, samples)
         else:
             alternate = [0]
 
@@ -212,7 +212,7 @@ def build(track, out, scale=1.0, log=print, tokenizer=None):
     if leak["train_questions_not_in_train_split"]:
         raise SystemExit(f"Leak check failed: {leak}")
     manifest = {
-        "track": track, "scale": scale, "tokenizer": {"repo": TOKENIZER[0], "revision": TOKENIZER[1],
+        "track": track, "marker": spec["marker"], "scale": scale, "tokenizer": {"repo": TOKENIZER[0], "revision": TOKENIZER[1],
                                                       "vocab_size": tokenizer.vocab_size,
                                                       "eos_token_id": tokenizer.eos_token_id},
         "sources": {s: dict(zip(("repo", "config", "revision"), SOURCES[s])) for s in spec["mix"] if s in SOURCES},

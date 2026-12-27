@@ -291,12 +291,13 @@ def sync_check(generator, policy, ref, prompts, completions, pad_id, use_amp, co
 def evaluate(generator, evalset, eval_prompts, tokenizer, cfg, step, eos_id):
     """pass@1 greedy, pass@1 and pass@8 at eval_temperature from eval_samples samples, overall and per task."""
     m, n = cfg["max_new_tokens"], cfg["eval_samples"]
+    marker = P.marker_of(cfg["task_config"])
     greedy = generator.generate(eval_prompts, 1, 0.0, m, seed=0)
     sampled = generator.generate(eval_prompts, n, cfg["eval_temperature"], m, seed_of(cfg["eval_seed"], "eval"))
     rows = []
     for problem, g, s in zip(evalset, greedy, sampled):
-        ok = verify.correct(tokenizer.decode(g[0], skip_special_tokens=True), problem["answer"])
-        c = sum(verify.correct(tokenizer.decode(x, skip_special_tokens=True), problem["answer"]) for x in s)
+        ok = verify.correct(tokenizer.decode(g[0], skip_special_tokens=True), problem["answer"], marker)
+        c = sum(verify.correct(tokenizer.decode(x, skip_special_tokens=True), problem["answer"], marker) for x in s)
         rows.append((f"{problem['kind']}-{problem['size']}", ok, c))
 
     def summary(subset):
@@ -415,6 +416,7 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
     task_cfg = validate(cfg)
     cfg["task_config"] = task_cfg
     tasks = task_cfg["tasks"]
+    marker = P.marker_of(task_cfg)
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     use_amp = device.startswith("cuda")
     torch.manual_seed(seed_of(cfg["seed"], "torch"))
@@ -509,7 +511,7 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
                                          seed_of(cfg["seed"], "rollout", step))
         t1 = _now(use_amp)
         texts = [[tokenizer.decode(c, skip_special_tokens=True) for c in row] for row in completions]
-        rewards = [[REWARD_FN(text, problem["answer"]) for text in row] for row, problem in zip(texts, batch)]
+        rewards = [[REWARD_FN(text, problem["answer"], marker) for text in row] for row, problem in zip(texts, batch)]
         advantages = group_advantages(rewards)
         metrics = optimise(policy, ref, opt, scaler, prompt_ids, completions, advantages, cfg, step, use_amp, pad_id)
         t2 = _now(use_amp)

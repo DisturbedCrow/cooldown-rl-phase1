@@ -1,8 +1,11 @@
 """Synthetic verifiable tasks with a fixed scratchpad format (brief §4.2, §6.1).
 
-Every example is ``Q: <question>\\nA: <scratchpad>\\n#### <answer>``. The RL
+Every example is ``Q: <question>\\nA: <scratchpad>\\n<marker> <answer>``. The RL
 prompt is everything up to and including ``A:``; the verifier compares the text
-after ``####`` (see ``tasks.verify``).
+after the marker (see ``tasks.verify``). The marker is per track (``MARKERS``):
+Track N keeps ``####``; Track S uses ``Final answer:`` because FineMath, part of
+Track S's pretraining mix, writes ``####`` as a markdown heading in 16% of its
+documents (human decision D4, 2026-12-27; ``analysis/STAGE1.md``).
 
 Splits are decided by a hash of the question text alone, so a question is in
 exactly one of train / val / test no matter which seed, difficulty or stage
@@ -13,6 +16,8 @@ import hashlib
 import random
 
 KINDS = ("add", "sub", "mul", "sort", "max", "min", "count")
+MARKERS = {"N": "####", "S": "Final answer:"}
+DEFAULT_MARKER = MARKERS["N"]
 SPLIT_BUCKETS = {"test": range(0, 5), "val": range(5, 7), "train": range(7, 100)}
 
 
@@ -122,8 +127,8 @@ def make(kind, rng, size):
     raise ValueError(kind)
 
 
-def format_example(question, steps, answer):
-    return f"Q: {question}\nA: {'; '.join(steps)}\n#### {answer}"
+def format_example(question, steps, answer, marker=DEFAULT_MARKER):
+    return f"Q: {question}\nA: {'; '.join(steps)}\n{marker} {answer}"
 
 
 def prompt_of(question):
@@ -138,7 +143,7 @@ PRETRAIN_SIZES = {"add": range(1, 9), "sub": range(1, 9), "mul": range(1, 6),
                   "count": range(3, 16)}
 
 
-def stream(seed, split, kinds=KINDS, sizes=None, max_tries=1000):
+def stream(seed, split, kinds=KINDS, sizes=None, max_tries=1000, marker=DEFAULT_MARKER):
     """Infinite deterministic stream of example dicts from one split."""
     sizes = sizes or PRETRAIN_SIZES
     rng = random.Random(f"tasks-{seed}-{split}")
@@ -152,4 +157,4 @@ def stream(seed, split, kinds=KINDS, sizes=None, max_tries=1000):
         else:
             continue
         yield {"kind": kind, "size": size, "question": question, "answer": answer,
-               "prompt": prompt_of(question), "text": format_example(question, steps, answer)}
+               "prompt": prompt_of(question), "text": format_example(question, steps, answer, marker)}

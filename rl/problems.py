@@ -31,6 +31,17 @@ from tasks import gen
 TASK_CONFIG_VERSION = 1
 
 
+def marker_of(task_cfg):
+    """The answer marker of a task config: its ``marker`` field, else Track N's ``####``.
+
+    Read, never written back: a Track N config without the field stays byte-identical, so the run identity of
+    every existing Track N run is unchanged."""
+    marker = task_cfg.get("marker", gen.DEFAULT_MARKER)
+    if marker not in gen.MARKERS.values():
+        raise SystemExit(f"Unknown answer marker {marker!r}; known: {sorted(gen.MARKERS.values())}")
+    return marker
+
+
 def load_task_config(source):
     """The frozen task config from a path or a dict, validated."""
     cfg = dict(source) if isinstance(source, dict) else json.loads(Path(source).read_text())
@@ -42,6 +53,7 @@ def load_task_config(source):
             raise SystemExit(f"Bad task entry {entry}")
     if len({(e["kind"], e["size"]) for e in tasks}) != len(tasks):
         raise SystemExit("Duplicate task entries")
+    marker_of(cfg)
     return cfg
 
 

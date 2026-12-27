@@ -21,7 +21,8 @@ def make_task_pass1(model, tokenizer, n=64, task_config=DEFAULT_TASK_CONFIG, see
     from rl import problems as P
     from rl.generation import HFGenerator
     from tasks import verify
-    tasks = P.load_task_config(task_config)["tasks"]
+    task_cfg = P.load_task_config(task_config)
+    tasks, marker = task_cfg["tasks"], P.marker_of(task_cfg)
     problems = P.eval_problems(tasks, n=n, seed=seed)
     prompter = P.Prompter(tasks)
     prompts = [list(tokenizer.encode(prompter.prompt(p))) for p in problems]
@@ -34,7 +35,7 @@ def make_task_pass1(model, tokenizer, n=64, task_config=DEFAULT_TASK_CONFIG, see
     def fn():
         outs = generator.generate(prompts, 1, 0, max_new_tokens, 0)
         texts = [tokenizer.decode(o[0], skip_special_tokens=True) for o in outs]
-        return sum(verify.reward(t, p["answer"]) == 1.0 for t, p in zip(texts, problems)) / len(problems)
+        return sum(verify.correct(t, p["answer"], marker) for t, p in zip(texts, problems)) / len(problems)
 
     questions = "\n".join(p["question"] for p in problems)
     info = {"definition": "greedy pass@1 (verifier reward 1.0) on held-out test-split problems of the task config",

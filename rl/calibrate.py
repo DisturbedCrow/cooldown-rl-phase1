@@ -98,7 +98,7 @@ def cell_summary(kind, size, counts, n, greedy_ok, completions, max_new_tokens, 
 
 def run(model, out, revision=None, backend="hf", task_config=None, grid=None, problems=32, n=64,
         max_new_tokens=256, temperature=1.0, few_shot=0, few_shot_seed=0, seed=0, settings=None,
-        device=None, generator=None, tokenizer=None):
+        device=None, generator=None, tokenizer=None, marker=None):
     """Write calibration.json/.csv (and task_config.json in sweep mode); returns (cells, selected or None)."""
     import torch
     out = Path(out)
@@ -116,12 +116,14 @@ def run(model, out, revision=None, backend="hf", task_config=None, grid=None, pr
     if task_config is not None:
         frozen = P.load_task_config(task_config)
         entries = frozen["tasks"]
+        marker = P.marker_of(frozen)
         evalset = P.eval_problems(entries, cfg["eval_problems"], cfg["eval_seed"])
         cells_problems = {(e["kind"], e["size"]): [p for p in evalset if (p["kind"], p["size"]) == (e["kind"], e["size"])]
                           for e in entries}
         split, mode = "test", "report"
     else:
         entries = [{"kind": k, "size": s} for k, sizes in (grid or GRID).items() for s in sizes]
+        marker = marker or gen.DEFAULT_MARKER
         cells_problems = sweep_problems(entries, problems, seed)
         split, mode = "val", "sweep"
     held_out = {p["question"] for ps in cells_problems.values() for p in ps}
@@ -134,9 +136,9 @@ def run(model, out, revision=None, backend="hf", task_config=None, grid=None, pr
             continue
         sampled = generator.generate(prompt_ids, n, temperature, max_new_tokens, seed_of(seed, "calib", kind, size))
         greedy = generator.generate(prompt_ids, 1, 0.0, max_new_tokens, 0)
-        counts = [sum(verify.correct(tokenizer.decode(c, skip_special_tokens=True), p["answer"]) for c in row)
+        counts = [sum(verify.correct(tokenizer.decode(c, skip_special_tokens=True), p["answer"], marker) for c in row)
                   for row, p in zip(sampled, picked)]
-        greedy_ok = [verify.correct(tokenizer.decode(g[0], skip_special_tokens=True), p["answer"])
+        greedy_ok = [verify.correct(tokenizer.decode(g[0], skip_special_tokens=True), p["answer"], marker)
                      for g, p in zip(greedy, picked)]
         cell = cell_summary(kind, size, counts, n, greedy_ok, [c for row in sampled for c in row],
                             max_new_tokens, eos_id)
@@ -147,7 +149,7 @@ def run(model, out, revision=None, backend="hf", task_config=None, grid=None, pr
     settings_rec = {"mode": mode, "model": str(model), "revision": revision, "backend": getattr(generator, "name", backend),
                     "split": split, "samples_per_problem": n, "problems_per_cell": problems if mode == "sweep" else None,
                     "temperature": temperature, "max_new_tokens": max_new_tokens, "few_shot": few_shot,
-                    "few_shot_seed": few_shot_seed, "seed": seed, "band": BAND, "target_pass1": TARGET_PASS1,
+                    "few_shot_seed": few_shot_seed, "seed": seed, "band": BAND, "target_pass1": TARGET_PASS1, "marker": marker,
                     "code_sha": sha.stdout.strip() or None}
     (out / "calibration.json").write_text(json.dumps({**settings_rec, "cells": cells}, indent=2) + "\n")
     with (out / "calibration.csv").open("w", newline="") as f:
@@ -157,7 +159,8 @@ def run(model, out, revision=None, backend="hf", task_config=None, grid=None, pr
     if mode == "report":
         return cells, None
     selected, decisions = choose(cells)
-    frozen = {"version": P.TASK_CONFIG_VERSION, "tasks": selected, "few_shot": few_shot,
+    frozen = {"version": P.TASK_CONFIG_VERSION, "tasks": selected,
+              **({} if marker == gen.DEFAULT_MARKER else {"marker": marker}), "few_shot": few_shot,
               "few_shot_seed": few_shot_seed, "calibration": {**settings_rec, "decisions": decisions,
                                                               "rule": "per kind: pass@1 in band and pass@32 in band; "
                                                                       "nearest pass@1 0.25, then smaller size"}}
@@ -181,10 +184,13 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="engineering values (rl.grpo DEFAULTS)")
     p.add_argument("--device")
+    p.add_argument("--marker", choices=sorted(gen.MARKERS.values()),
+                   help="sweep mode: the track's answer marker (default ####; report mode reads the config's)")
     args = p.parse_args(argv)
     cells, selected = run(args.model, args.out, args.revision, args.backend, args.task_config,
                           json.loads(args.grid) if args.grid else None, args.problems, args.n, args.max_new_tokens,
-                          1.0, args.few_shot, args.few_shot_seed, args.seed, grpo.parse_set(args.set), args.device)
+                          1.0, args.few_shot, args.few_shot_seed, args.seed, grpo.parse_set(args.set), args.device,
+                          marker=args.marker)
     if args.task_config is None:
         print(json.dumps({"selected": selected}))
         if not selected:
