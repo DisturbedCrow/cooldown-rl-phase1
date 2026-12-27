@@ -213,7 +213,11 @@ def h3(table, results):
                 m = rows.get((v["arm"], s))
                 if v["delta"][s] is not None and m:
                     pts.append((v["arm"], s, v["delta"][s], m))
-        out[f"{lr:.0e}"] = {"n_points": len(pts), **{
+        pre = [(v["pre"][s], v["delta"][s]) for v in table.values() if v["lr"] == lr for s in (0, 1, 2)
+               if v["pre"][s] is not None and v["delta"][s] is not None]
+        out[f"{lr:.0e}"] = {"n_points": len(pts),
+                            "delta_vs_pre_pass1": spearman([a for a, _ in pre], [b for _, b in pre]),  # headroom confound
+                            **{
             k: spearman([f(p[3]) for p in pts if f(p[3]) is not None], [p[2] for p in pts if f(p[3]) is not None])
             for k, f in keys.items()}}
     return out
