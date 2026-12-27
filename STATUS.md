@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-27 12:15 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 12:55 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
 
 ## Done since last update
 
@@ -16,6 +16,10 @@ Updated: 2026-12-27 12:15 (Asia/Kolkata). Narrative version with figures: [docs/
   `configs/stage4/task_config_track_n.json`. Pre-RL pass@1: A 0.23 / 0.26, B 0.60 / 0.78, C 0.35 / 0.43.
 - **Marker scan (20,000 Hub docs per source):** `####` starts a line in 0 FineWeb-Edu documents (Track N unaffected)
   and in 16% of FineMath-4+ documents (Track S affected). `results/stage1/marker_scan_hub20k.json`, `analysis/STAGE1.md`.
+- **Stage 4 pilot passed** (`results/stage4/pilot-n-s0/`): GRPO with vLLM on 2 × T4, seed-0 A and B at RL LR 1e-5 for
+  15 min (49 / 48 steps, 0 skipped). **14.8 s per step** (8.0 s generation, 6.8 s training), so a 300-step run with
+  13 evals takes ≈ 85 min. Eval pass@1 (T = 1.0, 512 problems), step 0 → 25: A 0.229 → 0.520, B 0.712 → 0.788.
+  Exploratory only: one LR, 25 steps.
 - **All four pods finished and are gone**: `seed0-a` (01:09 UTC), `seed0-b` (04:15), `seed2` (06:07), `seed1` (06:12),
   each status ok and self-terminated; the Runpod console lists no pods (checked 06:36 UTC).
 - **Weights of all 10 arms × 3 seeds are public on Kaggle**: `vivekgupta008/cooldown-phase1-n-s{0,1,2}-weights`
@@ -24,9 +28,13 @@ Updated: 2026-12-27 12:15 (Asia/Kolkata). Narrative version with figures: [docs/
 
 ## Running now (kernel ids, account, ETA)
 
-- Kaggle `vivekgupta008/cooldown-phase1-s4-pilot-n-s0` (2 × T4, v2): Stage 4 pilot, A and B at RL LR 1e-5, 15 min
-  of RL each. Running since ≈ 05:20 UTC, longer than planned (install + vLLM start + step-0 eval); its output decides
-  the full sweep launch.
+Stage 4 RL-LR sweep, wave 1: all 18 runs ({3e-6, 1e-5, 3e-5} × A, B × seeds 0-2, 300 steps each), pushed
+2026-12-27 12:50 IST. Pick rule pre-registered first: `configs/stage4/RL_LR_PREREG.md`. Each session runs one lane per
+T4, one run after another (≈ 85 min per run).
+
+- `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4): GPU 0 = A, GPU 1 = B; seed 0 at 1e-5 (resumes the pilot),
+  3e-6, 3e-5, then seed 1 at 1e-5, 3e-6. ≈ 7.5 h after it leaves the queue.
+- `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4): seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5. ≈ 6 h.
 
 ## Blocked
 
@@ -80,10 +88,13 @@ Per-pod amounts are hours × $0.90/h from the chain logs; the balance is the bil
 
 ## Quota used per account this week
 
-Kaggle: `vivekgupta008` ≈ 0.9 / 30 GPU h (RL smoke, 51 min) + the pilot; `gvivek008` 0.00 / 30. Refresh 2027-01-02 00:00 UTC.
+Kaggle: `vivekgupta008` ≈ 1.3 / 30 GPU h (RL smoke 51 min, pilot 20 min) + wave-1 session ≈ 6 h; `gvivek008`
+0 / 30 + wave-1 session ≈ 7.5 h. Refresh 2027-01-02 00:00 UTC. Wave 2 (other arms at the two picked LRs, ≈ 16-32
+runs) fits the remaining ≈ 45 h.
 
 ## Next 48 h
 
-- Pilot result → full Stage 4 RL-LR sweep on seed-0 A and B ({3e-6, 1e-5, 3e-5}, 300 steps, 2 runs per Kaggle
-  session, ≈ 6 h each), then the other arms at the best A and best B LR, in the pre-registered order.
-- Track S and the remaining measurements once the human decides on money and on density.
+- Wave 1 ends → collect, apply the pre-registered pick (best mean pass@1 at step 300, per arm) → RL-LR sweep table and
+  curves → STAGE4.md, UPDATES, Notion.
+- Wave 2: C, D, B′, F, E05-E50 × seeds 0-2 at both picks (both accounts, lanes of ≈ 6 runs).
+- Track S, the missing measurements and the open decisions wait for the human.
