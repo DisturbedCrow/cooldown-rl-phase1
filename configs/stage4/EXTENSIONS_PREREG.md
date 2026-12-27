@@ -1,6 +1,6 @@
 # Stage 4 extensions and analysis additions (pre-registered)
 
-**Written 2026-12-27 16:45 IST, before any step-300 eval of the wave-1 RL-LR sweep was opened.**
+**Written 2026-12-27 16:25 IST, before any step-300 eval of the wave-1 RL-LR sweep was opened.**
 
 What I had seen of wave 1 when I wrote this:
 - **Part a** (`gvivek008/cooldown-phase1-s4-sweep-w1a`): only `rl/pair_job.py`'s job lines in the Kaggle log. These were the start command of each run and, for seed-0 A and B at LR 1e-5, `status ok, returncode 0, finished true, minutes 77.4` (and `pruned_mb`).

@@ -59,6 +59,8 @@ Planning estimate at the Kaggle T4 rate (not yet measured on Azure): Track N 7.6
 | 18:39 | `az quota update lowPriorityCores 3→8`, southcentralus | CLI hung 15 min; no request recorded by Azure |
 | 19:1x | Same via Quota REST PUT, southcentralus / southeastasia / centralindia | `RequestThrottled: retry after 3600 seconds` |
 | 19:18, 20:21, 21:41 | Single retry each | `RequestThrottled` every time — throttle persists beyond its stated hour |
+| 12-27 10:42 | Quota REST PUT, all three regions, 13 h after the last try | `RequestThrottled` |
+| 12-27 10:43 | Legacy `Microsoft.Capacity` serviceLimits PUT, southcentralus | `RequestThrottled` — both quota APIs blocked for this subscription |
 
 Earlier (2026-11-18, before this probe) the Quota API recorded failed requests `STANDARDNCADSA100V4FAMILY` 24 (southcentralus, centralindia) and `STANDARDNVADSA10V5FAMILY` 36 (centralindia), error `ContactSupport`.
 
