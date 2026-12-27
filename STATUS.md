@@ -56,8 +56,7 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
-- **Delete the two never-run X1 copies on vivekgupta008?** (`cooldown-phase1-x1-verify-s0-{a,b}`, queued since 19:55; X1's check is done on Colab.) They hold that account's 2 GPU slots. Deleting is permanent, so I wait for a yes.
-- Kaggle accounts vivekkkkgg (nsut), memcode (memcodeoff) and vivekkgg (memcode.in) cannot run notebooks yet ("account too new", 22:25 / 22:45 / 22:50); retried later. 11 runs (wave2-d: B′, E25, E10 × 9; seed-2 F × 2) are unassigned until a slot frees.
+- Kaggle accounts vivekkkkgg (nsut), memcode (memcodeoff) and vivekkgg (memcode.in) cannot run notebooks yet ("account too new", 22:25 / 22:45 / 22:50); retried later. (No longer needed: the X1 copies on vivekgupta008 ran at 22:40 and freed its slots; wave2-d and seed-2 F were pushed there at 22:50. All 48 wave-2 runs + 9 X1 runs have a lane.)
 
 - **§2.4 watch:** wave-2 kernels queued on Kaggle since 21:38. If a wave-2 run has waited ≥ 3 h (≈ 00:40), I will propose RunPod for it with the per-run cost after a 10-step timing probe (≈ $0.10).
 

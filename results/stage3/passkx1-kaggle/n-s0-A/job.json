@@ -1,0 +1,25 @@
+{
+  "kernel_id": "vivekgupta008/cooldown-phase1-x1-verify-s0-a",
+  "code_sha": "5f6809e1d632dc0fe9eb027110ec0d228117290e",
+  "module": "rl.calibrate",
+  "args": [
+    "--model",
+    "/kaggle/input/datasets/vivekgupta008/cooldown-phase1-n-s0-weights/n-s0-stable.pt",
+    "--backend",
+    "vllm",
+    "--task-config",
+    "configs/stage4/task_config_x1.json",
+    "--out",
+    "/kaggle/working/x1-n-s0-A"
+  ],
+  "pip": [
+    "vllm==0.35.0",
+    "transformers==5.25.1"
+  ],
+  "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+  "inputs": [
+    "/kaggle/input/datasets/vivekgupta008"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 1069.884945991
+}
