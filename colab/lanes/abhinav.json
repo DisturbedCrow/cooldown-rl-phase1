@@ -1,0 +1,1 @@
+[{"name": "rl-n-s1-F-lr3e-5", "init": "n-s1-F.pt", "lr": 3e-05}, {"name": "rl-n-s1-F-lr1e-5", "init": "n-s1-F.pt", "lr": 1e-05}]
