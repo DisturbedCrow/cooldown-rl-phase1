@@ -70,7 +70,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from analysis.measure import calibration, common, curvature, density, interpolation, spectra  # noqa: E402
+from analysis.measure import calibration, common, curvature, density, interpolation, spectra, taskacc  # noqa: E402
 
 SCHEMA = "analysis.measure/v1"
 MEASURES = ("trace", "eig", "density", "entropy", "interp", "spectra")
@@ -102,6 +102,11 @@ def parser():
     p.add_argument("--draws", type=int, default=20)
     p.add_argument("--density_seed", type=int, default=0)
     p.add_argument("--density_threshold", type=float, default=common.DENSITY_THRESHOLD)
+    p.add_argument("--density_task_problems", type=int, default=0,
+                   help="> 0: the second density condition (task pass@1 retained, D1 amendment) on this many problems")
+    p.add_argument("--density_task_config", default=str(taskacc.DEFAULT_TASK_CONFIG))
+    p.add_argument("--density_task_retain", type=float, default=0.9)
+    p.add_argument("--density_task_max_new", type=int, default=256)
     p.add_argument("--interp", nargs="*", default=["A:B", "C:B"], metavar="X:Y")
     p.add_argument("--interp_points", type=int, default=11)
     p.add_argument("--entropy_examples", type=int, default=2000)
@@ -177,7 +182,8 @@ def main(argv=None):
         common.write_json(out, result)
 
     save()
-    needs_tok = "entropy" in args.measures or "tasks" in sets_wanted
+    needs_tok = "entropy" in args.measures or "tasks" in sets_wanted or (
+        "density" in args.measures and args.density_task_problems > 0)
     tokenizer = common.get_tokenizer(args.tokenizer) if needs_tok else None
     sizes = json.loads(args.task_sizes) if args.task_sizes else None
     loss_sets, entropy_examples, shape = None, None, None
@@ -230,10 +236,19 @@ def main(argv=None):
                     f"({r['seconds']:.0f}s)")
                 save()
             if "density" in args.measures:
+                task_fn, task_info = None, None
+                if args.density_task_problems > 0:
+                    task_fn, task_info = taskacc.make_task_pass1(
+                        model, tokenizer, args.density_task_problems, args.density_task_config,
+                        max_new_tokens=args.density_task_max_new, use_amp=device.startswith("cuda"))
                 r = density.solution_density(params, lambda ls=ls: common.mean_loss(model, ls, device, args.micro_batch),
-                                             args.sigmas, args.draws, args.density_seed, args.density_threshold)
+                                             args.sigmas, args.draws, args.density_seed, args.density_threshold,
+                                             task_fn=task_fn, task_retain=args.density_task_retain,
+                                             task_info=task_info)
                 result["density"].setdefault(arm, {})[ls.name] = r
-                log(f"{arm} {ls.name}: density {[s['density'] for s in r['by_sigma']]} ({r['seconds']:.0f}s)")
+                both = [s.get("density_both") for s in r["by_sigma"]] if task_fn else "n/a"
+                log(f"{arm} {ls.name}: density {[s['density'] for s in r['by_sigma']]} both {both} "
+                    f"base pass@1 {r.get('base_pass1')} ({r['seconds']:.0f}s)")
                 save()
         if "entropy" in args.measures:
             r = calibration.entropy_ece(model, entropy_examples, device, args.entropy_batch, args.ece_bins,

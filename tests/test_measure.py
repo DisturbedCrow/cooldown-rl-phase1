@@ -149,6 +149,37 @@ class DensityTest(unittest.TestCase):
             self.assertTrue(torch.equal(a, b.detach()))
         self.assertAlmostEqual(common.mean_loss(model, ls, "cpu", 3), r["base_loss"], places=6)
 
+    def test_task_condition_counts_draws_meeting_both_and_changes_no_loss_delta(self):
+        model = tiny_model()
+        _, params = common.params_of(model)
+        ls = random_set()
+        loss_fn = lambda: common.mean_loss(model, ls, "cpu", 3)  # noqa: E731
+        plain = density.solution_density(params, loss_fn, sigmas=[1e-7, 10.0], n_draws=4, seed=0)
+        scores = iter([0.5, 0.5, 0.2, 0.5, 0.2, 0.44, 0.2, 0.46, 0.2])  # clean, then (tiny, huge) per draw
+        r = density.solution_density(params, loss_fn, sigmas=[1e-7, 10.0], n_draws=4, seed=0,
+                                     task_fn=lambda: next(scores), task_info={"n_problems": 2})
+        self.assertEqual(set(density.KEYS) | set(density.TASK_KEYS), set(r))
+        self.assertEqual(r["base_pass1"], 0.5)
+        tiny_sigma, huge_sigma = r["by_sigma"]
+        for a, b in zip(plain["by_sigma"], r["by_sigma"]):
+            self.assertEqual(a["deltas"], b["deltas"], "the task evaluation must not change any direction")
+        self.assertEqual(tiny_sigma["pass1s"], [0.5, 0.5, 0.44, 0.46])
+        self.assertEqual(tiny_sigma["density_task"], 0.75, "0.44 < 0.9 x 0.5 = 0.45 <= 0.46: 3 of 4 kept")
+        self.assertEqual(tiny_sigma["density_both"], 0.75, "tiny sigma keeps the loss on every draw")
+        self.assertEqual(huge_sigma["density_task"], 0.0)
+        self.assertEqual(huge_sigma["density_both"], 0.0)
+        self.assertTrue(all(set(density.SIGMA_KEYS) | set(density.SIGMA_TASK_KEYS) == set(s) for s in r["by_sigma"]))
+
+    def test_task_pass1_is_deterministic_and_scored_by_the_verifier(self):
+        from analysis.measure import taskacc
+        model = tiny_model()
+        fn, info = taskacc.make_task_pass1(model, common.ByteTokenizer(), n=4, max_new_tokens=6)
+        self.assertEqual(info["n_problems"], 4)
+        self.assertEqual([t["kind"] for t in info["tasks"]], ["mul", "sort"])
+        first = fn()
+        self.assertEqual(first, fn(), "greedy decoding gives the same score twice")
+        self.assertTrue(0.0 <= first <= 1.0)
+
     def test_directions_are_filter_normalised_and_seeded(self):
         model = tiny_model()
         names, params = common.params_of(model)
@@ -315,7 +346,8 @@ class RunnerTest(unittest.TestCase):
                       "--batches", "2", "--batch_size", "2", "--micro_batch", "2", "--probes", "2", "--eig_iters", "2",
                       "--draws", "2", "--entropy_examples", "8", "--entropy_batch", "8", "--task_examples", "4",
                       "--task_batch", "4", "--task_kinds", "max", "min", "count", "--task_sizes", SIZES,
-                      "--interp_points", "3", "--device", "cpu"])
+                      "--interp_points", "3", "--device", "cpu", "--density_task_problems", "2",
+                      "--density_task_max_new", "4"])
             r = json.loads(out.read_text())
             arms = ["A", "B", "C", "D"]
             sets = ["val_mix", "tasks"]
@@ -333,12 +365,14 @@ class RunnerTest(unittest.TestCase):
                 for arm in arms:
                     self.assertEqual(sorted(r[section][arm]), sorted(sets))
                     for s in sets:
-                        self.assertEqual(set(keys), set(r[section][arm][s]), (section, arm, s))
+                        want = set(keys) | (set(density.TASK_KEYS) if section == "density" else set())
+                        self.assertEqual(want, set(r[section][arm][s]), (section, arm, s))
             self.assertEqual(r["hessian_trace"]["A"]["val_mix"]["n_probes"], 2)
             self.assertEqual(len(r["top_eigenvalue"]["B"]["tasks"]["rayleigh"]), 2)
             item = r["density"]["C"]["val_mix"]["by_sigma"]
             self.assertEqual(([x["sigma"] for x in item], len(item[0]["deltas"])), ([1e-3, 3e-3, 1e-2], 2))
-            self.assertTrue(all(set(density.SIGMA_KEYS) == set(x) for x in item))
+            self.assertTrue(all(set(density.SIGMA_KEYS) | set(density.SIGMA_TASK_KEYS) == set(x) for x in item))
+            self.assertEqual(r["density"]["C"]["val_mix"]["task"]["n_problems"], 2)
             for arm in arms:
                 self.assertEqual(set(calibration.KEYS), set(r["entropy_ece"][arm]))
                 self.assertEqual(set(spectra.KEYS), set(r["spectra"][arm]))

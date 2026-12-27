@@ -12,7 +12,8 @@ progress; the notebook output is read back and decoded by tools/colab_collect.py
 passk   = ``rl.calibrate`` report mode on the frozen config configs/stage4/task_config_track_n.json: the 512 GRPO eval
           problems, 64 samples each at T = 1.0, unbiased pass@k for k in 1..64, plus greedy (spec §6.1).
 measure = ``analysis.measure.run`` with the pods' settings (8 val_mix batches × 16, val seed 4242, 20 probes, 20 power
-          iterations, σ ∈ {1e-3, 3e-3, 1e-2} × 20 draws, 2,000 entropy examples), except: one model per call, no
+          iterations, σ ∈ {1e-3, 3e-3, 1e-2} × 20 draws with both density conditions (D1 amendment: loss and task
+          pass@1 on 64 problems), 2,000 entropy examples), except: one model per call, no
           interpolation (it needs model pairs), spectra kept as per-matrix summaries only (--no_spectra_values), and
           on a 15 GB T4 the notebook passes `-- --micro_batch 2` (rows per forward/HVP piece: memory only; the pods
           used 4 and peaked at 18.6 GB, which is out of memory on a T4).
@@ -117,7 +118,8 @@ def measure(model, extra):
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, "-m", "analysis.measure.run", "--models", f"{arm}={weights(seed, file)}",
            "--eval_dir", str(valmix()), "--out", str(out), "--loss_sets", "val_mix",
-           "--measures", "trace", "eig", "density", "entropy", "spectra", "--interp", "--no_spectra_values", *extra]
+           "--measures", "trace", "eig", "density", "entropy", "spectra", "--no_spectra_values",
+           "--density_task_problems", "64", *extra]
     code, secs = run(cmd, WORK / f"measure-n-s{seed}-{arm}.log")
     payload = {"kind": "measure", "seed": seed, "arm": arm, "returncode": code, "seconds": secs, "cmd": cmd[1:],
                "log_tail": (WORK / f"measure-n-s{seed}-{arm}.log").read_text()[-3000:]}
@@ -130,7 +132,10 @@ def measure(model, extra):
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("what", choices=("passk", "measure"))
-    p.add_argument("--models", nargs="+", required=True, help="seed:arm, e.g. s0:C (A = the stable checkpoint)")
+    p.add_argument("--models", nargs="+", help="seed:arm, e.g. s0:C (A = the stable checkpoint)")
+    p.add_argument("--reverse_list", action="store_true",
+                   help="measure: configs/stage3/measure_list.json in reverse, skipping a model whose measure.json "
+                        "is already on GitHub master (results/stage3/measure-{pod,colab}/; pod M walks it forwards)")
     p.add_argument("--keep_weights", action="store_true")
     argv = list(sys.argv[1:] if argv is None else argv)
     extra = argv[argv.index("--") + 1:] if "--" in argv else []  # after --: passed to the underlying tool
@@ -138,8 +143,20 @@ def main(argv=None):
     import subprocess as sp
     print(sp.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True,
                  text=True).stdout.strip(), flush=True)
+    if args.reverse_list:
+        sys.path.insert(0, str(ROOT))
+        from train.measure_pod import load_list
+        args.models = list(reversed(load_list()))
+    if not args.models:
+        p.error("give --models or --reverse_list")
     codes = {}
     for model in args.models:
+        if args.reverse_list:
+            from train.measure_pod import name_of, remote_done
+            where = remote_done(name_of(model))
+            if where:
+                print(f"@@SKIP {model} done: results/stage3/{where}/{name_of(model)}", flush=True)
+                continue
         t = time.time()
         codes[model] = (passk if args.what == "passk" else measure)(model, extra)
         print(f"@@DONE {model} rc={codes[model]} {time.time() - t:.0f}s", flush=True)

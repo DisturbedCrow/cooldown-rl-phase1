@@ -60,6 +60,9 @@ class ByteTokenizer:
     def encode(self, text):
         return list(text.encode("utf-8"))
 
+    def decode(self, ids, skip_special_tokens=True):
+        return bytes(i for i in ids if 0 < i < 256 or not skip_special_tokens).decode("utf-8", errors="replace")
+
 
 class HFTokenizer:
     """The pinned SmolLM2 tokenizer used by data/build.py, with its encoding call."""
@@ -69,6 +72,9 @@ class HFTokenizer:
 
     def encode(self, text):
         return self.tokenizer(text, add_special_tokens=False)["input_ids"]
+
+    def decode(self, ids, skip_special_tokens=True):
+        return self.tokenizer.decode(ids, skip_special_tokens=skip_special_tokens)
 
 
 def get_tokenizer(kind):

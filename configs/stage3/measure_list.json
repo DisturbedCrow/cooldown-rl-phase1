@@ -1,0 +1,31 @@
+{
+ "written": "2026-12-27 IST, Stage 4 round 2 prompt \u00a74.1",
+ "what": "the Stage 3 measurements the launch pods skipped (their 3-minute-per-model cap): D, E50, E05, B', E25, E10, F on seeds 0-2 (the dose-spanning arms first, the wave-2 push order), then C on seeds 0, 2, 1 (C's trace exists from the pods, its lambda_max/density/entropy did not)",
+ "rule": "train/measure_pod.py walks this list in order, tools/colab_prerl.py (Colab) in reverse; each skips a model whose measure.json exists in results/stage3/measure-{pod,colab}/ on GitHub master",
+ "order": [
+  "s0:D",
+  "s1:D",
+  "s2:D",
+  "s0:E50",
+  "s1:E50",
+  "s2:E50",
+  "s0:E05",
+  "s1:E05",
+  "s2:E05",
+  "s0:Bp",
+  "s1:Bp",
+  "s2:Bp",
+  "s0:E25",
+  "s1:E25",
+  "s2:E25",
+  "s0:E10",
+  "s1:E10",
+  "s2:E10",
+  "s0:F",
+  "s1:F",
+  "s2:F",
+  "s0:C",
+  "s2:C",
+  "s1:C"
+ ]
+}
