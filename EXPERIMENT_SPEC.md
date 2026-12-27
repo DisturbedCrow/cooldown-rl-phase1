@@ -287,3 +287,19 @@ ID; mark anything you cannot verify as `[unverified]`. IDs marked ✓ were check
 - Stop and ask the human only for: money, account problems, a G1 failure after the doubled budget, or any result that forces changing a pre-registered rule. For everything else, decide, write the decision down, and continue.
 
 Start with Stage 0 now.
+
+## 14. Dated addenda (each adds to the spec; nothing above is edited)
+
+- **2026-12-27, D4 (human): answer marker per track.**
+  - Track N keeps `####`. Track S uses `Final answer:`, because FineMath (part of Track S's mix) writes `####` as a heading in 16% of its documents.
+  - The verifier reads the marker from the task config.
+  - Details: `analysis/STAGE1.md` § Track S answer marker.
+- **2026-12-27, D1 (human): solution density.**
+  - The task condition of §8 is implemented.
+  - σ ∈ {0.03, 0.1, 0.3} (10 draws) is added beside the pre-registered σ.
+  - Details: `configs/stage3/MEASURE_AMENDMENTS.md`.
+- **2026-12-27, Q1 (human): extension X1 and analysis additions.**
+  - Pre-registered in `configs/stage4/EXTENSIONS_PREREG.md`, before any step-300 eval.
+  - H2 is still read on the pre-registered tasks.
+- **2026-12-27, D3 (human): the exploratory off-the-shelf SmolLM2-135M RL is dropped.**
+  - No task cell was in the calibration band. Track S is the controlled version.

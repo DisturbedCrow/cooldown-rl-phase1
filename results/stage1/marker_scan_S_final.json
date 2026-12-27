@@ -1,0 +1,106 @@
+{
+  "note": "marker scan of the rebuilt Track S samples (gvivek008/cooldown-phase1-s1-data-s-final, code 2de2fd3); line-initial counts as in tasks/marker_scan.py",
+  "samples": {
+    "S-final/cosmopedia_v2": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S-final/finemath_4plus": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 3,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 3,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 1500.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S-final/smollm_fwe_dedup": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 0
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 0.0
+      }
+    },
+    "S-final/tasks": {
+      "documents": 20,
+      "docs_with_marker": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 20
+      },
+      "line_starts": {
+        "####": 0,
+        "Answer:": 0,
+        ">>>>": 0,
+        "=>": 0,
+        "Final answer:": 20
+      },
+      "docs_per_10k": {
+        "####": 0.0,
+        "Answer:": 0.0,
+        ">>>>": 0.0,
+        "=>": 0.0,
+        "Final answer:": 10000.0
+      }
+    }
+  },
+  "task_samples_check": {
+    "n": 20,
+    "with_final_answer_line": 20,
+    "with_hashes": 0
+  }
+}

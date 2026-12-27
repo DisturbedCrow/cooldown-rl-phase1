@@ -58,3 +58,25 @@ The SmolLM2 tokenizer (vocab 49,152, EOS id 0) splits digits one per token, so s
 ## What would change my mind
 
 Measuring the `####` misuse rate on arm A at the start of Stage 4. If base models already write `####` mostly before correct-format answers, the FineMath overlap is harmless; if not, the answer marker should change before any RL result exists.
+
+## Track S answer marker: rebuilt with `Final answer:` (human decision D4, 2026-12-27)
+
+**Why.** `####` starts a line in 3,244 of 20,000 FineMath-4+ documents (16.2%), where it is a markdown heading (`results/stage1/marker_scan_hub20k.json`). FineMath is 12.5% of Track S's pretraining mix, so a Track S model would see `####` used for something other than the answer. FineWeb-Edu, Track N's only web source, has 0 such lines. So:
+- **Track N keeps `####`.**
+- **Track S's task examples end in `Final answer: <answer>`.** On the Hub scan, `Final answer:` starts a line in 1 of 20,000 FineMath documents.
+
+**Rebuild.** Kaggle CPU kernel [`gvivek008/cooldown-phase1-s1-data-s-final`](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final): code `2de2fd3`, return code 0, 1,204 s. Manifest: `results/stage1/S-manifest-final.json`.
+
+| Check | Result |
+| --- | --- |
+| Shards byte-identical to the first Track S build | 10 of 12: every web shard (smollm_fwe_dedup, cosmopedia_v2, finemath_4plus; train and val_mix) |
+| Shards that changed | `S/train/tasks_000.bin`, `S/val_mix/tasks_000.bin` (the marker only) |
+| Task documents for the same 45M + 1.5M token quotas | train 482,531 (was 493,065), val_mix 16,082 (was 16,434): the longer marker costs a few tokens per example |
+| Leak check | 483,000 task questions written to train, **0** outside the train split |
+| Marker scan of the rebuilt samples (20 per source) | `Final answer:` at a line start in 20/20 task samples and in 0/60 web samples. `####` in 0/20 task samples and in 3/20 FineMath samples (headings) |
+
+**How the tracks now differ.**
+- **The marker is a per-track parameter:** `tasks.gen.MARKERS = {"N": "####", "S": "Final answer:"}`.
+- **The verifier reads the marker from the task config** (`marker` field). Without the field it uses `####`, so every Track N config, run and result is unchanged; a test asserts the Track N configs keep their exact bytes.
+- **Everything else is the same between tracks:** the questions, the train/val/test split (a hash of the question alone) and the scratchpads.
+- **Not affected by the change:** Track S's converted SmolLM2 starting checkpoint saw neither marker in our format.

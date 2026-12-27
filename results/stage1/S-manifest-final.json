@@ -1,0 +1,206 @@
+{
+  "track": "S",
+  "marker": "Final answer:",
+  "scale": 1.0,
+  "tokenizer": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "vocab_size": 49152,
+    "eos_token_id": 0
+  },
+  "sources": {
+    "smollm_fwe_dedup": {
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "config": "fineweb-edu-dedup",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f"
+    },
+    "cosmopedia_v2": {
+      "repo": "HuggingFaceTB/smollm-corpus",
+      "config": "cosmopedia-v2",
+      "revision": "3ba9d605774198c5868892d7a8deda78031a781f"
+    },
+    "finemath_4plus": {
+      "repo": "HuggingFaceTB/finemath",
+      "config": "finemath-4plus",
+      "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594"
+    }
+  },
+  "tasks": {
+    "seed": 0,
+    "split_buckets": {
+      "test": [
+        0,
+        5
+      ],
+      "val": [
+        5,
+        7
+      ],
+      "train": [
+        7,
+        100
+      ]
+    },
+    "sizes": {
+      "add": [
+        1,
+        9
+      ],
+      "sub": [
+        1,
+        9
+      ],
+      "mul": [
+        1,
+        6
+      ],
+      "sort": [
+        2,
+        11
+      ],
+      "max": [
+        2,
+        13
+      ],
+      "min": [
+        2,
+        13
+      ],
+      "count": [
+        3,
+        16
+      ]
+    }
+  },
+  "mix": {
+    "smollm_fwe_dedup": 0.6,
+    "cosmopedia_v2": 0.2,
+    "finemath_4plus": 0.125,
+    "tasks": 0.075
+  },
+  "val_doc_buckets": 4,
+  "counts": {
+    "train/smollm_fwe_dedup": {
+      "docs": 334505,
+      "chars": 1612039268,
+      "tokens": 360000046,
+      "written": 360000000
+    },
+    "val_mix/smollm_fwe_dedup": {
+      "docs": 10933,
+      "chars": 53759312,
+      "tokens": 12002426,
+      "written": 12000000
+    },
+    "train/cosmopedia_v2": {
+      "docs": 166894,
+      "chars": 624952315,
+      "tokens": 120000356,
+      "written": 120000000
+    },
+    "val_mix/cosmopedia_v2": {
+      "docs": 5550,
+      "chars": 20861588,
+      "tokens": 4000171,
+      "written": 4000000
+    },
+    "train/finemath_4plus": {
+      "docs": 45812,
+      "chars": 231504503,
+      "tokens": 75013233,
+      "written": 75000000
+    },
+    "val_mix/finemath_4plus": {
+      "docs": 1601,
+      "chars": 7800587,
+      "tokens": 2507993,
+      "written": 2500000
+    },
+    "train/tasks": {
+      "docs": 482531,
+      "chars": 62065915,
+      "tokens": 45000101,
+      "written": 45000000
+    },
+    "val_mix/tasks": {
+      "docs": 16082,
+      "chars": 2072647,
+      "tokens": 1500080,
+      "written": 1500000
+    }
+  },
+  "leak_check": {
+    "train_questions": 483000,
+    "train_questions_not_in_train_split": 0
+  },
+  "files": [
+    {
+      "file": "S/train/smollm_fwe_dedup_000.bin",
+      "tokens": 100000000,
+      "sha256": "04e8959ceeb3037632789021658f35bb939c35bbf84e1fb3a45a22a32b2bd4b7"
+    },
+    {
+      "file": "S/train/smollm_fwe_dedup_001.bin",
+      "tokens": 100000000,
+      "sha256": "c19d4f6d17723d0e2fbf5c7723db8f52083260c9193167e859d17df8b45cd5e6"
+    },
+    {
+      "file": "S/train/smollm_fwe_dedup_002.bin",
+      "tokens": 100000000,
+      "sha256": "d675f7c18959e92c3e7420a97c56e9667d64934f7dcb4278af9a924c5db0578f"
+    },
+    {
+      "file": "S/train/smollm_fwe_dedup_003.bin",
+      "tokens": 60000000,
+      "sha256": "5ab5b71ad06bc72311cf52a00be7ff8783bb67ec60b8a324941fdfd9603055ec"
+    },
+    {
+      "file": "S/val_mix/smollm_fwe_dedup_000.bin",
+      "tokens": 12000000,
+      "sha256": "c2a042c5a59ef8be3ddaeeef1848ac1a16c49ca81e0ad914042396b5222244c3"
+    },
+    {
+      "file": "S/train/cosmopedia_v2_000.bin",
+      "tokens": 100000000,
+      "sha256": "a3067d643f18c7b5831c40caf70dc18ff04f42c0f2a36e26fb454002c75b0290"
+    },
+    {
+      "file": "S/train/cosmopedia_v2_001.bin",
+      "tokens": 20000000,
+      "sha256": "b77a430aa706bd1338946c55789ef444a8530f918cba63c0136b1938e234cc22"
+    },
+    {
+      "file": "S/val_mix/cosmopedia_v2_000.bin",
+      "tokens": 4000000,
+      "sha256": "45ffc41b4660bc21aaa3cd2582787e3b83700d59b09e0d62935b468730e76823"
+    },
+    {
+      "file": "S/train/finemath_4plus_000.bin",
+      "tokens": 75000000,
+      "sha256": "ffae4ff5627e87963beec01ab5f68dd22feb5e00cc98fddf27c30f6e864a93a3"
+    },
+    {
+      "file": "S/val_mix/finemath_4plus_000.bin",
+      "tokens": 2500000,
+      "sha256": "c02c302191b09b8c7235f0bb6ba8fbc3b6b3386239e99e50a430f6adfa9a51a3"
+    },
+    {
+      "file": "S/train/tasks_000.bin",
+      "tokens": 45000000,
+      "sha256": "a7f8f498c552166ae45135290f2631649792c3e228a0961f0db4e6a211f14a70"
+    },
+    {
+      "file": "S/val_mix/tasks_000.bin",
+      "tokens": 1500000,
+      "sha256": "3b90068b46804e096baeb74dc59f3a0df5993e8b06161af176517a34ccb45783"
+    }
+  ],
+  "seconds": 1159.8648849269998,
+  "versions": {
+    "datasets": "4.8.5",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "numpy": "2.1.3",
+    "huggingface_hub": "0.36.2"
+  }
+}

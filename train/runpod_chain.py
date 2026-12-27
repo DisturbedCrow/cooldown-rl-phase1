@@ -47,7 +47,8 @@ PHASES = {
     "tracks": ["configs/stage3/track_s.json"],
 }
 CONVERT_KERNEL = "vivekgupta008/cooldown-phase1-s2-convert-s/1"  # Track S starting checkpoint (tracks_s/convert_job.py)
-TRACK_S_CHECKS = dict(kernel="gvivek008/cooldown-phase1-s1-data-s/1", manifest_path=ROOT / "results/stage1/S-manifest.json",
+TRACK_S_CHECKS = dict(kernel="gvivek008/cooldown-phase1-s1-data-s-final/1",  # D4 rebuild with the "Final answer:" marker
+                      manifest_path=ROOT / "results/stage1/S-manifest-final.json",
                       expected_tokens={"train": 600_000_000, "val_mix": 20_000_000},
                       min_tok_s=70_000)  # 0.82 x the 85k benchmark, the same ratio as Track N's 150k / 176k guard
 LAUNCH_ARMS = ("B", "C")  # this round (launch-1 prompt §3); B', F, E come with launch 3
