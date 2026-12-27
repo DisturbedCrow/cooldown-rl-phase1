@@ -1,6 +1,18 @@
 # Phase 1 status
 
-Updated: 2026-12-27 12:55 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Updated: 2026-12-27 17:00 (Asia/Kolkata). Narrative version with figures: [docs/UPDATES.md](docs/UPDATES.md) (mirrored to Notion).
+Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
+
+## Running right now (17:00 IST)
+
+| Job | Where | What | Progress | ETA (estimate) |
+| --- | --- | --- | --- | --- |
+| RL-LR sweep part a | Kaggle `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4) | 10 GRPO runs, lanes GPU0 = A, GPU1 = B: s0 at 1e-5 → 3e-6 → 3e-5, then s1 at 1e-5 → 3e-6 | 2 of 10 finished (s0 A, B at 1e-5: return code 0, 77 min each); s0 at 3e-6 running since ≈ 15:18 | ≈ 21:15 IST |
+| RL-LR sweep part b | Kaggle `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4) | 8 runs: s1 at 3e-5, s2 at 1e-5, 3e-6, 3e-5 | RUNNING; its live log is visible only to the owner account, so progress is unknown until it ends | ≈ 19:50 IST |
+| Pod M (measurements) | Runpod RTX 4090 `cz2iqhl9mshw3k`, started 16:40 IST | `train/measure_pod.py`: recheck s1 C → 23 missing models (list order) → interpolation → density (both conditions; wide σ) | pod checks 3/3 PASS; recheck s1 C running | ≈ 23:00 IST (6.5 h; hard stop 7.5 h) |
+| Track S data rebuild | Kaggle CPU `gvivek008/cooldown-phase1-s1-data-s-final` | `data.build --track S` with `Final answer:` (D4), leak check | pushed 16:46 IST | a few hours |
+| Pre-RL pass@k | Colab T4 (Google account 2) | 30 models × 512 problems × 64 samples | 12 / 30 done at 16:15 | ≈ 18:40 IST |
+| Missing measurements | Colab T4 (Google account 3) | s0 C (old order) → then the list in **reverse**, skip-if-done (meets pod M) | s1 C done (76 min); s0 C finishing ≈ 17:25 | stops when it meets pod M |
 
 ## Done since last update
 
@@ -26,25 +38,22 @@ Updated: 2026-12-27 12:55 (Asia/Kolkata). Narrative version with figures: [docs/
   (checked from the second account). Every finished project kernel on both accounts is public; new kernels and
   datasets are public by default (`3c94d9f`).
 
-## Running now (kernel ids, account, ETA)
+## Decisions applied (human, 2026-12-27 round 2)
 
-Stage 4 RL-LR sweep, wave 1: all 18 runs ({3e-6, 1e-5, 3e-5} × A, B × seeds 0-2, 300 steps each), pushed
-2026-12-27 12:50 IST. Pick rule pre-registered first: `configs/stage4/RL_LR_PREREG.md`. Each session runs one lane per
-T4, one run after another (≈ 85 min per run).
+| Item | Decision | Done |
+| --- | --- | --- |
+| D1 density saturated | (a) wider σ {0.03, 0.1, 0.3} + the task condition | `configs/stage3/MEASURE_AMENDMENTS.md` (amendment 1); `analysis/measure/taskacc.py`, `density_both`; runs on pod M |
+| D2 money | $10 added, balance $13.08 | plan below |
+| D3 off-the-shelf SmolLM2 RL | dropped | recorded in UPDATES; nothing deleted |
+| D4 Track S marker | `Final answer:` (Track N keeps `####`) | `tasks/gen.py` MARKERS, verifier reads the config's marker, test that Track N stays `####`; rebuild kernel pushed |
+| Q1 B near the ceiling | (a) + (b) + extension X1 | `configs/stage4/EXTENSIONS_PREREG.md` (`996dd8a`, before any step-300 eval): X1 = mul 5 + sort 10, closest cells (no cell met both constraints) |
+| Q2 repetition saturated | report as pre-registered + after the marker | `rl/metrics.py` repetition_after_marker (logged per step in new runs) |
+| Q3 interpolation | run on pod M | 3 × (A→B, C→B), 11 points |
 
-- (both queued at 13:20 IST) `gvivek008/cooldown-phase1-s4-sweep-w1a` (2 × T4): GPU 0 = A, GPU 1 = B; seed 0 at 1e-5 (resumes the pilot),
-  3e-6, 3e-5, then seed 1 at 1e-5, 3e-6. ≈ 7.5 h after it leaves the queue.
-- `vivekgupta008/cooldown-phase1-s4-sweep-w1b` (2 × T4): seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5. ≈ 6 h.
+## Needs human decision
 
-Free Colab T4s (Chrome, two of the human's Google accounts; no Kaggle quota, no money), started 14:35 IST:
-
-- `colab/prerl_passk.ipynb` (account guptavivek… Gmail): pre-RL pass@k on the frozen tasks for all 30 models
-  (512 test problems × 64 samples, k = 1..64, + greedy). ≈ 520 s per model → ETA ≈ 19:10 IST. First result: seed-0 A
-  mul 3 pass@1 0.261, sort 8 0.207 (pilot step-0 eval on the same problems: 0.229 overall).
-- `colab/prerl_measure.ipynb` (account Memcode Gmail): the 24 measurements the pods' 3-minute cap skipped (C, D,
-  E05–E50, B′, F), `--micro_batch 2` (the first try ran out of memory on the 15 GB T4 at the pods' 4). Several hours.
-- The vivekgupta0… Gmail has no free Colab GPU left today. Results come back as one downloaded text file per batch
-  (`tools/colab_collect.py`), with the human's permission.
+Nothing right now. The next question comes only from the §2.4 RL-overflow rule (a run waiting ≥ 3 h in the Kaggle
+queue, or quota short of the wave), with the probed 4090 step time and the per-run cost.
 
 ## Blocked
 
@@ -63,48 +72,34 @@ Free Colab T4s (Chrome, two of the human's Google accounts; no Kaggle quota, no 
   exact pair the smoke's vLLM runs used.
 - **Seed-0 D calibration** hit the 20-minute cap; D's pre-RL pass@k comes from its RL run's step-0 eval.
 
-## Needs human decision
-
-1. **Solution density is saturated at the pre-registered σ.** At σ ∈ {1e-3, 3e-3, 1e-2} the largest loss increase
-   over 20 draws is 0.0018 nats against the 0.105 threshold, so every arm reads 1.0 and H3 cannot use it. Options:
-   (a) add σ ∈ {0.03, 0.1, 0.3} as a dated amendment, keeping the pre-registered σ in the report; (b) keep the
-   pre-registered σ and report "saturated at 50M". Also, the implementation checks only the val-loss condition, not
-   the spec's "≥ 90% of task pass@1". Nothing has been changed.
-2. **Money.** Runpod balance **$3.08** at 12:06 IST, with nothing running. That covers neither Track S (≈ $3.50) nor
-   the missing measurements on a 4090 (≈ $4.90). The measurements can instead run on free Kaggle T4s (≈ 3× slower,
-   ≈ 15 GPU-h, competing with RL for quota). A top-up of ≈ $5 runs Track S; ≈ $10 runs both on Runpod.
-3. **Exploratory SmolLM2 RL.** Off-the-shelf SmolLM2-135M (3-shot) has no cell in the calibration band (best pass@1
-   0.047). Drop it (Track S is the controlled version) or run it on the easiest cells, labelled out of band.
-4. **Answer marker for Track S.** At launch 1 you chose to keep `####`, before the Hub scan existed. The scan shows
-   `####` is a heading in 16% of FineMath-4+ documents (6 lines each on average), so by the reviewers' Q5 rule Track S
-   should switch to the rarest candidate: `Final answer:` (0.5 per 10k documents) or `>>>>` (1.0 per 10k). Track N
-   keeps `####` either way (0 hits in FineWeb-Edu). Switching costs ≈ 1 h of free CPU, as Track S is not tokenized yet.
-
 ## Spend
 
-Runpod balance **$3.08** at 2026-12-27 12:06 IST, no pods running ($6.56 at 09:48 IST − $3.48 billed since). Phase 1 cap $50.
+Runpod balance **$13.08** at 16:35 IST before pod M (no pods; a $0.008/h residual storage charge). Phase 1 cap $50;
+billed so far ≈ $17.
 
-| Item | Estimate | Billed |
-| --- | ---: | ---: |
-| Stage 0b benchmark pod | — | $0.44 |
-| Failed first attempt, pods 2-4 | — | ≈ $1.00 |
-| Pod 1 seed0-a: sweep → stable s0 → B, C → D | $2.70 | ≈ $3.0 (to 01:09 UTC) |
-| Pod 2 seed1: stable → B, C, D, B′, F, E05-E50 → export → measure | $4.40 | ≈ $4.8 (00:53-06:12 UTC) |
-| Pod 3 seed2: same | $4.40 | ≈ $4.7 (00:54-06:07 UTC) |
-| Pod 4 seed0-b: B′, F, E05-E50 → export s0 → measure s0 → calibrate s0 | $3.20 | ≈ $3.1 (to 04:15 UTC) |
-| Track S (if the balance allows) | $3.50 | — |
+| Pod | What | Estimate | Running total | Billed |
+| --- | --- | ---: | ---: | ---: |
+| M | 23 missing models + recheck + interpolation + density (`runpod/PREFLIGHT_M.md`) | ≈ $5.80 (guard 7.5 h ≈ $6.70) | $5.80 | running since 16:40 |
+| S | Track S: re-warm → B_S, C_S → D_S → val → export → measure → calibrate A_S | ≈ $3.50 | $9.30 | — |
+| Reserve | re-runs, or one RL overflow run after a timing probe (§2.4) | ≈ $3.78 | $13.08 | — |
 
-Per-pod amounts are hours × $0.90/h from the chain logs; the balance is the billed figure.
+Rule: before each pod, balance − estimate ≥ $1.00 (pod M: $13.08 − $5.80 = $7.28, OK).
+
+**Budget ladder.** After pods M and S, every extra $5 buys ≈ N RL runs on a 4090. N is not known until a 10-step
+timing probe runs (≈ $0.10). Guess: 3–5 runs per $5. First use: the X1 extension (9 runs), then wave-2 stragglers.
+
+Earlier pods (all terminated): benchmark $0.44; failed first attempt ≈ $1.00; seed0-a ≈ $3.0; seed1 ≈ $4.8; seed2 ≈ $4.7; seed0-b ≈ $3.1.
 
 ## Quota used per account this week
 
-Kaggle: `vivekgupta008` ≈ 1.3 / 30 GPU h (RL smoke 51 min, pilot 20 min) + wave-1 session ≈ 6 h; `gvivek008`
-0 / 30 + wave-1 session ≈ 7.5 h. Refresh 2027-01-02 00:00 UTC. Wave 2 (other arms at the two picked LRs, ≈ 16-32
-runs) fits the remaining ≈ 45 h.
+Kaggle (30 GPU h each, refresh 2027-01-02 00:00 UTC): `vivekgupta008` ≈ 1.3 h + wave-1 part b (≈ 6 h);
+`gvivek008` wave-1 part a (≈ 7.5 h). Left after wave 1 ≈ 22 h each. Wave 2: 24 runs (≈ 34 lane-hours, i.e.
+≈ 17 session-hours on 2 × T4) if the picks agree, 48 if not (then the spec's cut order and next week).
 
-## Next 48 h
+## Next
 
-- Wave 1 ends → collect, apply the pre-registered pick (best mean pass@1 at step 300, per arm) → RL-LR sweep table and
-  curves → STAGE4.md, UPDATES, Notion.
-- Wave 2: C, D, B′, F, E05-E50 × seeds 0-2 at both picks (both accounts, lanes of ≈ 6 runs).
-- Track S, the missing measurements and the open decisions wait for the human.
+- Wave 1 ends → `analysis/rl_lr_pick.py` (pre-registered rule) → STAGE4.md sweep table, curves, paired A–B, mixed groups.
+- Wave 2 within 30 min of the pick: C, D, E50, E05, B′, E25, E10, F × seeds 0–2, both accounts, lanes of ≤ 6 runs.
+- Pod M results land in `results/stage3/measure-pod/` (`tools/pull_pod_m.py` every 10 min); consistency check first.
+- Track S data rebuilt → marker scan + leak check → pod S pre-flight → pod S.
+- X1 Colab verification on seed-0 A and B (after pass@k), then X1 runs after wave 2; KL = 1e-3 after X1.

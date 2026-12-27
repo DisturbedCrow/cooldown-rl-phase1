@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 16:20 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 17:00 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -24,16 +24,18 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-27 16:20 IST)
+## Running right now (2026-12-27 17:00 IST)
 
-| Job | Where | What it runs | Progress at 16:20 IST | Expected finish (estimate) |
+| Job | Where | What it runs | Progress at 17:00 IST | Expected finish (estimate) |
 | --- | --- | --- | --- | --- |
-| RL-LR sweep, part a | [Kaggle gvivek008, 2× T4](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | 10 GRPO runs in two lanes (GPU0 = A, GPU1 = B): seed 0 at LR 1e-5 → 3e-6 → 3e-5, then seed 1 at 1e-5 → 3e-6 | Started ≈ 13:55 IST. **Runs 1–2 finished**: seed-0 A and B at 1e-5 (resumed from the pilot's step 49 / 48), 300 steps, return code 0, 77 min each. **Now:** seed-0 A and B at 3e-6 (started ≈ 15:18 IST) | ≈ 21:15 IST |
-| RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | Running since ≈ 13:55 IST (status RUNNING at 16:20). Its live log is visible only to the owner account, so progress shows when it ends | ≈ 19:50 IST |
-| Pre-RL pass@k, all 30 models | Colab T4 (Chrome, Google account 2) | 512 test problems (mul 3 + sort 8) × 64 samples at T = 1, plus greedy, per model | **12 of 30 done** (all of seed 0, seed-1 A and B), 441–514 s per model. Table below | ≈ 18:40 IST |
-| Missing pre-RL measurements, 24 models | Colab T4 (Chrome, Google account 3) | Hessian trace, λ_max, solution density, task-token entropy, weight spectra for C, D, B′, F, E05–E50 × 3 seeds (micro-batch 2 to fit 15 GB) | **1 of 24 done**: seed-1 C in **76 min** (trace 1893 s, λ_max 1886 s, density 723 s), peak memory 10.0 GB. Now seed-0 C | 23 × 76 min ≈ 29 h → ≈ **Dec 28 21:30 IST** on one T4 (D2: ≈ 5 h on a Runpod 4090) |
+| RL-LR sweep, part a | [Kaggle gvivek008, 2× T4](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | 10 GRPO runs in two lanes (GPU0 = A, GPU1 = B): seed 0 at LR 1e-5 → 3e-6 → 3e-5, then seed 1 at 1e-5 → 3e-6 | 2 runs finished (seed-0 A and B at 1e-5, 300 steps, return code 0, 77 min each); seed-0 A and B at 3e-6 running since ≈ 15:18 IST | ≈ 21:15 IST |
+| RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | Running. Its live log is visible only to the owner account, so progress shows when it ends | ≈ 19:50 IST |
+| **Pod M** (Runpod RTX 4090, $0.89/h) | `cz2iqhl9mshw3k`, started 16:40 IST, [pre-flight](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/runpod/PREFLIGHT_M.md) | Consistency recheck of seed-1 C → the 23 missing measurements → interpolation A→B, C→B per seed → density with both conditions, plus wider σ | Pod checks 3/3 PASS. Recheck of seed-1 C running: its val_mix loss, 3.33820152, matches Colab's to 8 decimals | ≈ 23:00 IST (≈ 6.5 h, ≈ $5.80; hard stop 7.5 h) |
+| Track S data rebuild | [Kaggle CPU gvivek008](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s1-data-s-final) | Track S data with the answer marker `Final answer:` (D4), leak check | Pushed 16:46 IST | a few hours |
+| Pre-RL pass@k (30 models) | Colab T4 (Google account 2) | 512 test problems × 64 samples at T = 1, plus greedy, per model | 12 of 30 done at 16:15 IST | ≈ 18:40 IST |
+| Missing measurements | Colab T4 (Google account 3) | After seed-0 C: the same list as pod M **in reverse**, skipping any model already done | seed-1 C done (76 min); seed-0 C finishing ≈ 17:25 IST | stops when it meets pod M |
 
-Nothing runs on Runpod (balance $3.08). Wave 2 of RL (the other 8 arms × 3 seeds) starts when the sweep picks its LRs.
+Runpod balance before pod M: **$13.08**.
 
 **Correction:** I estimated 1.5–2 h per measured model on a T4; the first one took 76 min.
 
@@ -83,21 +85,55 @@ C's trace is the same as A's (+0.1%), as on seeds 0 and 2. Its λ_max lies betwe
 
 ---
 
-## Decisions needed and open doubts (with the numbers behind each)
+## Decisions (all answered 2026-12-27, round 2)
 
-Answer in a comment on this page or in chat. Nothing below has been changed without an answer.
-
-| # | Question | The numbers | Options | What I would do |
-| --- | --- | --- | --- | --- |
-| D1 | **Solution density cannot separate the arms** at the pre-registered noise scales | σ ∈ {1e-3, 3e-3, 1e-2}, 20 draws each: density = 1.00 for every arm, σ and seed. Largest loss increase seen in any draw: 0.0018 nats (seed 0, B, σ = 1e-2), against a threshold of 0.1054. Also, the code checks only the val-loss condition, not the spec's "≥ 90% of task pass@1". | (a) Add σ ∈ {0.03, 0.1, 0.3} by dated amendment and still report the pre-registered σ; (b) keep σ and report "saturated at 50M" | (a), and add the pass@1 condition. ≈ 2 min per model per σ. |
-| D2 | **Money** | Runpod balance $3.08 (nothing running). Track S needs ≈ $3.50. The unfinished measurements need ≈ 24 models (B′, F, D, E05–E50 on 3 seeds, plus C's λ_max, density and entropy) × 12 min ≈ 4.8 GPU-h ≈ $4.30 on a 4090, or ≈ 14 GPU-h on free T4s. | (a) top up ≈ $5 (Track S); (b) ≈ $10 (both); (c) no top-up: measurements on Kaggle T4s, no Track S | (b). On (c), the measurements compete with RL for the 60 Kaggle GPU-h this week. |
-| D3 | **Exploratory SmolLM2-135M RL** (off-the-shelf model, not Track S) | 3-shot calibration: no task cell inside the band (pass@1 0.10–0.40 and pass@32 0.60–0.90); best pass@1 0.047. | (a) drop it (Track S is the controlled version); (b) run on the easiest cells, labelled out of band | (a) |
-| D4 | **Answer marker for Track S** | `####` starts a line in 0 of 20,000 FineWeb-Edu documents but in 3,244 of 20,000 FineMath-4+ documents (16.2%; 19,564 lines). Candidates: `Final answer:` 1 document, `>>>>` 2 documents. | (a) keep `####` (your launch-1 choice, made before this scan); (b) switch Track S to `Final answer:` | (b): ≈ 1 h of free CPU, as Track S is not tokenized yet. Track N keeps `####` either way. |
-| Q1 | **B starts near the ceiling on the RL tasks**, which limits how much Δ can show | Pre-RL pass@1 (512 problems): A 0.229, B 0.712. B's greedy pass@1 is 0.865 and pass@8 0.953. A gain over 1.0 is impossible. | (a) read H2 as pre-registered (final pass@1 and Δ); (b) also report the gain as a fraction of the remaining headroom, (p₁ − p₀)/(1 − p₀), labelled as not pre-registered | (a) + (b) |
-| Q2 | **The pre-registered repetition rate is saturated by the task format** | "fraction of rollouts with a 4-gram repeated ≥ 3×" reads 0.92–0.97 on every step for A and B. The sort scratchpad rewrites the growing list at every step (`take 34 -> 34; take 45 -> 34 45; …`), so almost every correct answer repeats 4-grams. | (a) report it as defined; (b) also report it on the text after the `####` marker only | (a) + (b) |
-| Q3 | **Interpolation (A→B, C→B loss paths) was never measured** | The 3-minute cap was reached before it on every seed. | Run it with the missing measurements (D2) | — |
+| # | Question | Decision | What was done |
+| --- | --- | --- | --- |
+| D1 | Solution density saturated at the pre-registered σ (max loss increase 0.0018 vs threshold 0.105; density 1.00 everywhere) | (a) add σ ∈ {0.03, 0.1, 0.3} by dated amendment and implement the task condition (≥ 90% of task pass@1 retained) | [MEASURE_AMENDMENTS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage3/MEASURE_AMENDMENTS.md). Runs on pod M |
+| D2 | Money | $10 added (balance $13.08) | Pod M ≈ $5.80, pod S ≈ $3.50, reserve ≈ $3.78 |
+| D3 | Off-the-shelf SmolLM2-135M RL | **Dropped**: no cell in band; Track S is the controlled version | Nothing deleted |
+| D4 | Track S answer marker | `Final answer:` (Track N keeps `####`) | Marker per track in the generator and verifier. Track N configs unchanged byte for byte (test). Rebuild kernel pushed |
+| Q1 | B starts near the ceiling | Report as is + headroom-normalised gain + **extension X1** | [EXTENSIONS_PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/stage4/EXTENSIONS_PREREG.md), committed `996dd8a` before any step-300 eval. X1 tasks: mul 5 + sort 10 (no cell met both constraints, so the closest cells were taken) |
+| Q2 | Repetition rate saturated by the task format | Report as pre-registered + the rate after the marker | `rl/metrics.py`, logged per step in new runs |
+| Q3 | Interpolation never measured | Run it on pod M | 3 seeds × (A→B, C→B), 11 points |
 
 ---
+
+## Extension X1: matched headroom (pre-registered 2026-12-27 16:25 IST, before any step-300 eval)
+
+**Why:** the frozen tasks were calibrated on A, so B starts near the ceiling there (seed 0, mul 3: pass@1 0.651, pass@64 1.000). X1 asks whether A's RL advantage survives when B has room to improve.
+
+**How the cells were chosen** (from seed-0 B's calibration CSV: 16 problems × 32 samples per cell):
+- B's pass@1 must be in [0.10, 0.40] and its pass@32 in [0.60, 0.90].
+- A's pass@8 must be ≥ 0.20, so A also has something to learn from.
+- No cell met all three, so per kind I took the cell closest to all of them (summed distance outside the ranges).
+
+| cell | B pass@1 | B pass@32 | A pass@8 | distance | chosen |
+| --- | --- | --- | --- | --- | --- |
+| mul 3 | 0.596 | 1.000 | 0.605 | 0.296 | |
+| mul 4 | 0.475 | 1.000 | 0.504 | 0.175 | |
+| mul 5 | 0.176 | 0.875 | 0.043 | 0.157 | **yes** |
+| sort 7 | 0.674 | 0.938 | 0.671 | 0.312 | |
+| sort 9 | 0.627 | 1.000 | 0.372 | 0.327 | |
+| sort 10 | 0.609 | 0.938 | 0.389 | 0.247 | **yes** |
+
+**Runs:** A, B, C × 3 seeds = 9 runs, each arm at its wave-1 LR pick (C at B's). The cells are checked first on Colab (256 problems × 64 samples). If B's pass@1 on a chosen cell comes out above 0.70, I stop and ask before running X1.
+
+**Predictions, written before any result:**
+- **If sharpness hurts RL (H1):** A's advantage persists. The mean over seeds of Δ_A − Δ_B is > 0, with all three seeds the same sign.
+- **If the ceiling explains it:** the advantage vanishes (mean ≤ 0).
+- Anything else is reported as mixed.
+
+**Caveats:**
+- A barely solves mul 5 (pass@8 0.043).
+- About a third of sort-10 samples hit the 256-token limit.
+
+**Also pre-registered** (CPU, free):
+- Every comparison is paired by seed.
+- The headroom-normalised gain is reported, labelled not pre-registered.
+- The mixed-group fraction per step (prompts with any gradient).
+- Repetition after the marker.
+- pass@8, greedy and pass@64 before and after RL, so "sharpening vs new problems" can be read.
 
 ## Phase 0 — Harness and verification (done)
 
@@ -639,6 +675,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-27 17:00 IST** — Round 2 started with the human's decisions on D1–D4 and Q1–Q3, and a $10 top-up. X1 and the analysis additions were pre-registered (`996dd8a`) before any step-300 eval. Pod M (Runpod 4090) started: missing measurements, interpolation, density with both conditions. Track S rebuild with `Final answer:` pushed to Kaggle CPU. The off-the-shelf SmolLM2 RL is dropped (no cell in band; Track S is the controlled version).
 - **2026-12-27 16:20 IST** — New section: what is running right now. RL sweep: the first 2 of 18 runs finished (seed-0 A and B at LR 1e-5, 300 steps, 77 min each). Colab pass@k: 12 of 30 models done; seed-0 mul 3 pass@1 runs from A 0.261 to B 0.651, and C (no cooldown) reaches 0.330. Colab measurements: seed-1 C done in 76 min (trace 998, as flat as A; λ_max 8.07, between A and B).
 - **2026-12-27 14:55 IST** — Two free Colab T4 jobs started (human's suggestion): pre-RL pass@k for all 30 models (first: seed-0 A mul 3 0.261 / sort 8 0.207) and the 24 skipped measurements. RL sweep running on both Kaggle accounts since ≈ 13:55 IST.
 - **2026-12-27 13:20 IST** — Page expanded: decisions and doubts with their numbers (D1–D4, Q1–Q3); seed 1 and 2 figures; pre-RL measurement and pilot figures; Appendix with every number (generated from the committed logs by `analysis/all_numbers.py`).
