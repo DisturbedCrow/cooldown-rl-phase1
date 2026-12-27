@@ -315,6 +315,23 @@ def evaluate(generator, evalset, eval_prompts, tokenizer, cfg, step, eos_id):
             "by_task": {k: summary([r for r in rows if r[0] == k]) for k in keys}}
 
 
+def read_log_rows(path):
+    """Rows of a JSON-lines log. A last line cut by a kill (a Spot eviction mid-write) is dropped; it is always past
+    the checkpoint being resumed from. A bad line anywhere else is an error."""
+    if not Path(path).exists():
+        return []
+    lines = [x for x in Path(path).read_text().splitlines() if x.strip()]
+    rows = []
+    for i, line in enumerate(lines):
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            if i == len(lines) - 1:
+                break
+            raise
+    return rows
+
+
 class RunLogs:
     """steps.jsonl and steps.csv (same rows), eval.jsonl, rollouts.jsonl; rows after ``keep_through`` dropped."""
 
@@ -322,7 +339,7 @@ class RunLogs:
         self.out = Path(out)
         for name in ("steps.jsonl", "eval.jsonl", "rollouts.jsonl"):
             path = self.out / name
-            rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+            rows = read_log_rows(path)
             path.write_text("".join(json.dumps(r) + "\n" for r in rows if r["step"] <= keep_through))
         with (self.out / "steps.csv").open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=STEP_FIELDS, extrasaction="ignore")

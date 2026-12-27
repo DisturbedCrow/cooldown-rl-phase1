@@ -35,6 +35,7 @@ X1 = "configs/stage4/task_config_x1.json"
 RESULT_DIRS = ("sweep", "wave2", "colab", "x1", "kl", "azure")
 A100_VLLM_MEM = 0.06  # x 80 GB = the 4.6 GB a T4 lane's vLLM gets (0.30 x 15 GB); a non-identity key in rl/grpo.py
 MAX_ATTEMPTS = 3
+PREFER_MINUTES = 20  # a job that failed or was evicted waits this long for its own VM (its checkpoints are there)
 
 
 def log(msg, **f):
@@ -197,6 +198,7 @@ def main(argv=None):
     state.setdefault("prepared", [])
     state.setdefault("deallocated", [])
     state.setdefault("failed_for_good", [])
+    state.setdefault("prefer", {})  # name -> [vm, unix time]; runs/dispatch/prefer.json adds hand-set ones
     hub = Hub()
     rounds = 0
     while True:
@@ -224,6 +226,7 @@ def main(argv=None):
                 lost = [n for n, (v, _) in state["running"].items() if v == vm]
                 for n in lost:
                     state["running"].pop(n)
+                    state["prefer"][n] = [vm, time.time()]
                 log("worker not running: starting it again; its jobs go back to the queue", vm=vm,
                     power=power.get(vm), requeued=lost)
                 try:
@@ -262,10 +265,15 @@ def main(argv=None):
                         state["failed_for_good"].append(name)
                         log("JOB FAILED FOR GOOD", job=name, vm=vm, attempts=a, tail=tail)
                     else:
+                        state["prefer"][name] = [vm, time.time()]
                         log("JOB FAILED: queued again", job=name, vm=vm, attempt=a, rc=s["rc"], tail=tail)
         busy = {(v, k) for n, (v, k) in state["running"].items()}
         todo = [n for n in jobs if n not in done and n not in reserved and n not in state["running"]
                 and n not in state["failed_for_good"]]
+        hand = json.loads((DIR / "prefer.json").read_text()) if (DIR / "prefer.json").exists() else {}
+        prefer = {n: v for n, (v, t0) in state["prefer"].items() if time.time() - t0 < PREFER_MINUTES * 60}
+        prefer.update(hand)
+        up = {v for v in workers if v not in state["deallocated"] and v in probes}
         started = []
         for vm, w in workers.items():
             pr = probes.get(vm)
@@ -274,10 +282,12 @@ def main(argv=None):
             free = [str(k) for k in range(w["slots"]) if (vm, str(k)) not in busy
                     and not (pr["slots"].get(str(k)) or {}).get("alive")]
             for k in free:
-                pick = None
-                if w["gpu"] == "A100":
-                    pick = next((n for n in todo if jobs[n].get("gpu") == "A100"), None)
-                pick = pick or next((n for n in todo if jobs[n].get("gpu") in (None, w["gpu"])), None)
+                ok = [n for n in todo if jobs[n].get("gpu") in (None, w["gpu"])
+                      and (prefer.get(n) in (None, vm) or prefer.get(n) not in up)]
+                pick = next((n for n in ok if prefer.get(n) == vm), None)
+                if pick is None and w["gpu"] == "A100":
+                    pick = next((n for n in ok if jobs[n].get("gpu") == "A100"), None)
+                pick = pick or (ok[0] if ok else None)
                 if pick is None:
                     break
                 if args.dry_run:

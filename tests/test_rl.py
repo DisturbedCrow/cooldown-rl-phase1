@@ -358,6 +358,35 @@ class ResumeTest(unittest.TestCase):
                            generator=StubGenerator(tok), tokenizer=tok)
 
 
+class EvictionResumeTest(unittest.TestCase):
+    def test_resume_in_place_after_a_kill_cut_the_last_log_lines(self):
+        """A Spot eviction kills the run mid-write; the restarted lane resumes in the same folder (2026-12-28)."""
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = small_cfg(tiny_init(root / "init"), steps=3, eval_every=2)
+            out = root / "run"
+            first = grpo.train(cfg, out, device="cpu", max_steps_this_segment=2, generator=StubGenerator(tok),
+                               tokenizer=tok)
+            self.assertEqual(first["step"], 2)
+            for name in ("steps.jsonl", "eval.jsonl", "rollouts.jsonl"):
+                with (out / name).open("a") as f:
+                    f.write('{"step": 3, "reward_mean": 0.12, "tru')  # cut mid-line, no newline
+            second = grpo.train(cfg, out, device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+            self.assertEqual((second["resumed_from_step"], second["step"], second["finished"]), (2, 3, True))
+            self.assertEqual([r["step"] for r in read_jsonl(out / "steps.jsonl")], [1, 2, 3])
+            self.assertEqual([e["step"] for e in read_jsonl(out / "eval.jsonl")], [0, 2, 3])
+
+    def test_a_bad_line_before_the_last_is_still_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "steps.jsonl"
+            p.write_text('{"step": 1}\n{"step": 2, "x\n{"step": 3}\n')
+            with self.assertRaises(json.JSONDecodeError):
+                grpo.read_log_rows(p)
+            p.write_text('{"step": 1}\n{"step": 2}\n{"step": 3, "x')
+            self.assertEqual([r["step"] for r in grpo.read_log_rows(p)], [1, 2])
+
+
 class HFBackendTest(unittest.TestCase):
     def test_hf_backend_runs_a_step_on_cpu_through_the_cli(self):
         from unittest import mock
