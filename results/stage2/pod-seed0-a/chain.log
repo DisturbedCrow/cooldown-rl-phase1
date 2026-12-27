@@ -30,3 +30,7 @@ NVIDIA GeForce RTX 4090, 49140 MiB, 595.112.13
 [2026-12-26T22:42:01Z] job start {"job": "n-sweep-lr1e-3-s1", "args": [], "total_tokens": 100000000, "peak_lr": 0.001}
 [2026-12-26T22:54:48Z] job end {"job": "n-sweep-lr1e-3-s1", "returncode": 0, "failure": null, "segment": {"step": 763, "tokens": 100007936, "finished": true, "nonfinite": 0, "seconds": 750.7964926190907}}
 [2026-12-26T22:54:48Z] LR PICK {"pick": 0.002, "tolerance": 0.02, "best": 3.9536352808635415, "stable": {"0.001": true, "0.002": true, "0.004": false}}
+[2026-12-26T22:54:51Z] freed local sweep checkpoint (identical copy in the repo) {"run": "n-sweep-lr1e-3-s0"}
+[2026-12-26T22:54:51Z] freed local sweep checkpoint (identical copy in the repo) {"run": "n-sweep-lr4e-3-s0"}
+[2026-12-26T22:54:52Z] freed local sweep checkpoint (identical copy in the repo) {"run": "n-sweep-lr1e-3-s1"}
+[2026-12-26T22:54:53Z] job start {"job": "n-s0-stable", "args": ["--resume_from", "/workspace/runs/n-s0-stable"], "total_tokens": 800000000, "peak_lr": 0.002}

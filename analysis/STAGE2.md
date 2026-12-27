@@ -35,3 +35,24 @@ Throughput on real data (median tok/s after step 50, from each `train_log.csv`):
 too large; the chosen LR sits at the upper edge of the good range, which is what the brief asks for (a large-LR
 stable phase). The sweep's seed noise (0.9% at 100M tokens) is an early hint of the seed std the G1 gate will use;
 it is measured properly on the full 1.0B-token arms.
+
+## Stable runs (0.8B tokens at constant peak LR 2e-3)
+
+### Seed 0 (pod `seed0-a`, 2026-12-26 22:57 – 2026-12-27 00:12 UTC)
+
+The seed-0 sweep run at 2e-3 was resumed, not restarted, by raising `total_tokens` to 0.8B (amendment 4), so steps
+1–763 are the sweep run and steps 764–6,104 continue it on the same data stream.
+
+![Seed-0 stable](fig/stage2_stable_seed0.png)
+
+| | Value | Source |
+| --- | --- | --- |
+| Steps / tokens | 6,104 / 800,063,488 | `results/stage2/n-s0-stable/segment.json` |
+| Non-finite steps | 0 (0.00%) | same |
+| Final full val_mix (all 19,979,190 tokens) | **3.268** | `results/stage2/n-s0-stable/eval.jsonl`, last line |
+| Final full val_fwe (all 4,994,286 tokens) | **3.501** | same |
+| Stability clauses 1, 2, 4 on the whole 0–0.8B log (amendment 6) | all pass | `lr_pick.checks` on the committed log |
+| Throughput | 167–168k tok/s | `train_log.csv` |
+
+This is arm **A** (the "stable" checkpoint every other arm of seed 0 branches from). The pod went straight on to
+arms B and C.
