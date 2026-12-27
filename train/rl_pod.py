@@ -74,6 +74,8 @@ def main(argv=None):
     for job in jobs:
         rc = colab_rl.main(["--jobs", json.dumps([job]), "--task_config", args.task_config, "--work", args.work])
         run = Path(args.work) / "rl" / job["name"]
+        from rl.pair_job import prune_finished
+        prune_finished(run)  # a finished run keeps its logs and final weights only (as on Kaggle); unfinished: untouched
         if store and run.is_dir():
             push(run, store, job["name"])
         log = Path(args.work) / "rl" / f"{job['name']}.log"
