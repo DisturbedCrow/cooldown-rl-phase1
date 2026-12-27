@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-27 13:20 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-27 16:20 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -21,6 +21,65 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 | 4. RL (GRPO) | Same recipe on every arm, pre-registered RL-LR sweep | Task config frozen (mul 3 + sort 8); pilot passed; **RL-LR sweep running** (18 runs, pick rule pre-registered) |
 | 5. SFT arms, SFT→RL | Replicate the published SFT finding at our scale | Not started |
 | 6. Write-up | RESULTS.md, paper skeleton, GO / CONDITIONAL / NO-GO | Not started |
+
+---
+
+## Running right now (2026-12-27 16:20 IST)
+
+| Job | Where | What it runs | Progress at 16:20 IST | Expected finish (estimate) |
+| --- | --- | --- | --- | --- |
+| RL-LR sweep, part a | [Kaggle gvivek008, 2× T4](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | 10 GRPO runs in two lanes (GPU0 = A, GPU1 = B): seed 0 at LR 1e-5 → 3e-6 → 3e-5, then seed 1 at 1e-5 → 3e-6 | Started ≈ 13:55 IST. **Runs 1–2 finished**: seed-0 A and B at 1e-5 (resumed from the pilot's step 49 / 48), 300 steps, return code 0, 77 min each. **Now:** seed-0 A and B at 3e-6 (started ≈ 15:18 IST) | ≈ 21:15 IST |
+| RL-LR sweep, part b | [Kaggle vivekgupta008, 2× T4](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | 8 GRPO runs: seed 1 at 3e-5, then seed 2 at 1e-5, 3e-6, 3e-5 (A and B) | Running since ≈ 13:55 IST (status RUNNING at 16:20). Its live log is visible only to the owner account, so progress shows when it ends | ≈ 19:50 IST |
+| Pre-RL pass@k, all 30 models | Colab T4 (Chrome, Google account 2) | 512 test problems (mul 3 + sort 8) × 64 samples at T = 1, plus greedy, per model | **12 of 30 done** (all of seed 0, seed-1 A and B), 441–514 s per model. Table below | ≈ 18:40 IST |
+| Missing pre-RL measurements, 24 models | Colab T4 (Chrome, Google account 3) | Hessian trace, λ_max, solution density, task-token entropy, weight spectra for C, D, B′, F, E05–E50 × 3 seeds (micro-batch 2 to fit 15 GB) | **1 of 24 done**: seed-1 C in **76 min** (trace 1893 s, λ_max 1886 s, density 723 s), peak memory 10.0 GB. Now seed-0 C | 23 × 76 min ≈ 29 h → ≈ **Dec 28 21:30 IST** on one T4 (D2: ≈ 5 h on a Runpod 4090) |
+
+Nothing runs on Runpod (balance $3.08). Wave 2 of RL (the other 8 arms × 3 seeds) starts when the sweep picks its LRs.
+
+**Correction:** I estimated 1.5–2 h per measured model on a T4; the first one took 76 min.
+
+**Not covered:** the measurement job loads one model at a time, so its `--interp` flag computes nothing (interpolation needs a pair of models). Q3 stays open.
+
+### First Colab measurement: seed-1 C (constant LR, no cooldown)
+
+| Seed 1 | Hessian trace (val_mix) | λ_max | Density (σ 1e-3 / 3e-3 / 1e-2) | Task-token entropy (nats) | ECE |
+| --- | --- | --- | --- | --- | --- |
+| A (stable) | 997 | 7.34 | 1.0 / 1.0 / 1.0 | 0.022 | — |
+| **C (constant)** | **998.2 ± 5.2** | **8.07** | 1.0 / 1.0 / 1.0 | **0.0158** | 0.0011 |
+| B (cooldown) | 1345 | 9.72 | 1.0 / 1.0 / 1.0 | 0.005 | — |
+
+C's trace is the same as A's (+0.1%), as on seeds 0 and 2. Its λ_max lies between A and B (+10% over A). Its entropy also lies between them (0.0158 vs A 0.022 and B 0.005). File: [measure.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/measure-colab/n-s1-C/measure.json).
+
+### Pre-RL pass@k from Colab (12 of 30 models so far)
+
+256 test problems per task, 64 samples each at T = 1.0, 256 new tokens. Unbiased pass@k estimator. Greedy = one sample at T = 0.
+
+| Seed | Arm | mul 3 pass@1 | pass@8 | pass@64 | greedy | sort 8 pass@1 | pass@8 | pass@64 | greedy | file |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | A | 0.261 | 0.701 | 0.941 | 0.488 | 0.207 | 0.581 | 0.828 | 0.438 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-A/calibration.json) |
+| 0 | C | 0.330 | 0.726 | 0.922 | 0.543 | 0.412 | 0.710 | 0.863 | 0.531 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-C/calibration.json) |
+| 0 | E05 | 0.495 | 0.894 | 0.988 | 0.711 | 0.599 | 0.863 | 0.953 | 0.762 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-E05/calibration.json) |
+| 0 | E10 | 0.561 | 0.937 | 1.000 | 0.805 | 0.680 | 0.934 | 0.988 | 0.852 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-E10/calibration.json) |
+| 0 | D | 0.573 | 0.947 | 1.000 | 0.797 | 0.646 | 0.892 | 0.957 | 0.812 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-D/calibration.json) |
+| 0 | E25 | 0.596 | 0.940 | 0.992 | 0.805 | 0.707 | 0.926 | 0.977 | 0.867 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-E25/calibration.json) |
+| 0 | E50 | 0.622 | 0.945 | 1.000 | 0.797 | 0.730 | 0.941 | 0.984 | 0.879 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-E50/calibration.json) |
+| 0 | F | 0.631 | 0.959 | 1.000 | 0.809 | 0.683 | 0.937 | 0.992 | 0.840 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-F/calibration.json) |
+| 0 | B′ | 0.650 | 0.947 | 1.000 | 0.824 | 0.776 | 0.959 | 0.988 | 0.902 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-Bp/calibration.json) |
+| 0 | B | 0.651 | 0.951 | 1.000 | 0.844 | 0.772 | 0.950 | 0.984 | 0.887 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s0-B/calibration.json) |
+| 1 | A | 0.121 | 0.442 | 0.742 | 0.352 | 0.316 | 0.683 | 0.832 | 0.492 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s1-A/calibration.json) |
+| 1 | B | 0.660 | 0.969 | 1.000 | 0.863 | 0.871 | 0.970 | 0.996 | 0.938 | [json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/stage3/passk-colab/n-s1-B/calibration.json) |
+
+- **Seed 0, mul 3, pass@1, from lowest to highest:**
+  - A 0.261 < C 0.330 < E05 0.495 < E10 0.561 < D 0.573 < E25 0.596 < E50 0.622 < F 0.631 < B′ 0.650 ≈ B 0.651.
+  - This is the order of the validation-loss gain for every arm except the merge D. By loss, D (87% of B's gain) sits between E25 (76%) and E50 (89%). By pass@1 it sits between E10 and E25.
+- **Seed 0, sort 8:** D (0.646) falls further, to between E05 (0.599) and E10 (0.680). F (0.683, 96.5% of the loss gain) also falls, to below E25 (0.707). So a weight merge buys less task accuracy than its loss suggests.
+- **Same tokens, no cooldown (seed 0):** C reaches about half of B's pass@1.
+  - mul 3: 0.330 vs 0.651.
+  - sort 8: 0.412 vs 0.772.
+- **Headroom (Q1):** B, B′, D, E10, E50 and F reach pass@64 = 1.000 on mul 3, while A reaches 0.941 and C 0.922. Pass@1 still has room on every arm.
+- **Seed 1 A is much weaker than seed 0 A on mul 3:**
+  - pass@1 0.121 vs 0.261.
+  - pass@64 0.742 vs 0.941.
+  - Seed-1 B is close to seed-0 B (0.660 vs 0.651). The spread across seeds for A is large, so RL comparisons must use all three seeds.
 
 ---
 
@@ -569,8 +628,10 @@ Each notebook page shows its code, the exact commit it cloned, its log, and its 
 | 2 | [s2-convert-s](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s2-convert-s) | vivekgupta008 | Track S: SmolLM2-135M pre-decay checkpoint conversion | Clean, optimizer state included |
 | 4 | [rl-smoke](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-rl-smoke) | vivekgupta008 | GRPO step time on a T4, HF vs vLLM backends | vLLM ≈ 58 s/step |
 | 4 | [s4-pilot-n-s0](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-pilot-n-s0) | vivekgupta008 | GRPO pilot, seed-0 A and B, LR 1e-5, 15 min (v1 failed at install; v2 ran) | 14.8 s/step, 0 skipped |
-| 4 | [s4-sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | gvivek008 | RL-LR sweep: seed 0 (3 LRs) + seed 1 (2 LRs), A and B | Queued since 07:20 UTC (13:20 IST: still queued) |
-| 4 | [s4-sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | vivekgupta008 | RL-LR sweep: seed 1 (3e-5) + seed 2 (3 LRs), A and B | Queued since 07:20 UTC (13:20 IST: still queued) |
+| 4 | [s4-sweep-w1a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) | gvivek008 | RL-LR sweep: seed 0 (3 LRs) + seed 1 (2 LRs), A and B | Running since ≈ 13:55 IST; 2 of 10 runs finished (16:20 IST) |
+| 4 | [s4-sweep-w1b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b) | vivekgupta008 | RL-LR sweep: seed 1 (3e-5) + seed 2 (3 LRs), A and B | Running since ≈ 13:55 IST |
+| 3 | Colab notebook [prerl_passk.ipynb](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/colab/prerl_passk.ipynb) | Colab (Chrome, Google account 2) | Pre-RL pass@k, 30 models | Running; 12 of 30 done (16:15 IST) |
+| 3 | Colab notebook [prerl_measure.ipynb](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/colab/prerl_measure.ipynb) | Colab (Chrome, Google account 3) | Missing pre-RL measurements, 24 models | Running; 1 of 24 done (76 min per model) |
 
 **Model weights (public Kaggle datasets, every arm, ≈ 225 MB each):** [seed 0](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s0-weights) · [seed 1](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s1-weights) · [seed 2](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s2-weights): `n-s<k>-stable.pt` (A), `-B`, `-Bp`, `-C`, `-D`, `-E05`, `-E10`, `-E25`, `-E50`, `-F`.
 
@@ -578,6 +639,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-27 16:20 IST** — New section: what is running right now. RL sweep: the first 2 of 18 runs finished (seed-0 A and B at LR 1e-5, 300 steps, 77 min each). Colab pass@k: 12 of 30 models done; seed-0 mul 3 pass@1 runs from A 0.261 to B 0.651, and C (no cooldown) reaches 0.330. Colab measurements: seed-1 C done in 76 min (trace 998, as flat as A; λ_max 8.07, between A and B).
 - **2026-12-27 14:55 IST** — Two free Colab T4 jobs started (human's suggestion): pre-RL pass@k for all 30 models (first: seed-0 A mul 3 0.261 / sort 8 0.207) and the 24 skipped measurements. RL sweep running on both Kaggle accounts since ≈ 13:55 IST.
 - **2026-12-27 13:20 IST** — Page expanded: decisions and doubts with their numbers (D1–D4, Q1–Q3); seed 1 and 2 figures; pre-RL measurement and pilot figures; Appendix with every number (generated from the committed logs by `analysis/all_numbers.py`).
 - **2026-12-27 12:55 IST** — GRPO pilot passed (14.8 s/step on a T4; ≈ 85 min per 300-step run). RL-LR pick rule pre-registered. **All 18 RL-LR sweep runs launched** on both Kaggle accounts (lanes of 4–5 runs per T4).
