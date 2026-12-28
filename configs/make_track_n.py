@@ -17,7 +17,7 @@ SWEEP = json.loads((ROOT / "stage2/lr_sweep_a.json").read_text())["jobs"][0]["co
 STABLE_TOKENS = 800_000_000
 T = 200_000_000                      # branch budget, brief §5 (Track N)
 ARMS_TOKENS = STABLE_TOKENS + T      # arms end at 1.0B tokens absolute
-SEEDS = (0, 1, 2)
+SEEDS = (0, 1, 2, 3, 4, 5)  # seeds 3-5: Phase 1.5 W6 (PREREG W6, A4: with the E arms)
 E_FRACTIONS = (0.05, 0.10, 0.25, 0.50)  # cooldown over the last fraction of T (E at 100% is B)
 
 
