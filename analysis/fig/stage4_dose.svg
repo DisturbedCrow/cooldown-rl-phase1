@@ -1,0 +1,75 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='620' viewBox='0 0 1180 620'>
+<rect width='1180' height='620' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Stage 4, Track N: RL outcome against cooldown length (H6)</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'></text>
+<rect x='24' y='74' width='12' height='12' rx='2' fill='#f47230'/>
+<text x='42.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>mean over 3 seeds</text>
+<line x1='170.2' x2='184.2' y1='80' y2='80' stroke='#666666' stroke-width='2' stroke-dasharray='4,4'/>
+<text x='188.2' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>one seed</text>
+<clipPath id='clip-dose0'><rect x='90' y='137' width='500' height='316'/></clipPath>
+<line x1='90' x2='590' y1='446.8' y2='446.8' stroke='#e6e6e6'/>
+<text x='82.0' y='450.8' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='90' x2='590' y1='392.0' y2='392.0' stroke='#e6e6e6'/>
+<text x='82.0' y='396.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.78</text>
+<line x1='90' x2='590' y1='337.1' y2='337.1' stroke='#e6e6e6'/>
+<text x='82.0' y='341.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.80</text>
+<line x1='90' x2='590' y1='282.3' y2='282.3' stroke='#e6e6e6'/>
+<text x='82.0' y='286.3' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.82</text>
+<line x1='90' x2='590' y1='227.5' y2='227.5' stroke='#e6e6e6'/>
+<text x='82.0' y='231.5' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.85</text>
+<line x1='90' x2='590' y1='172.6' y2='172.6' stroke='#e6e6e6'/>
+<text x='82.0' y='176.6' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.88</text>
+<text x='90.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>final pass@1 after RL, RL LR 3e-5</text>
+<text x='104.2' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>0%</text>
+<text x='127.7' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>5%</text>
+<text x='151.3' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>10%</text>
+<text x='222.1' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>25%</text>
+<text x='340.0' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>50%</text>
+<text x='575.8' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>100%</text>
+<text x='340.0' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>share of the 0.2B-token branch spent decaying the LR</text>
+<polyline points='104.2,326.9 127.7,288.3 151.3,263.7 222.1,280.3 340.0,226.7 575.8,262.1' fill='none' stroke='#666666' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4,4' clip-path='url(#clip-dose0)'/>
+<polyline points='104.2,246.0 127.7,228.3 151.3,223.5 222.1,245.5 340.0,183.9 575.8,191.9' fill='none' stroke='#666666' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4,4' clip-path='url(#clip-dose0)'/>
+<polyline points='104.2,302.8 127.7,281.3 151.3,265.8 222.1,274.4 340.0,272.8 575.8,282.4' fill='none' stroke='#666666' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4,4' clip-path='url(#clip-dose0)'/>
+<polyline points='104.2,291.9 127.7,266.0 151.3,251.0 222.1,266.7 340.0,227.8 575.8,245.5' fill='none' stroke='#f47230' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-dose0)'/>
+<circle cx='104.2' cy='291.9' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='127.7' cy='266.0' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='151.3' cy='251.0' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='222.1' cy='266.7' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='340.0' cy='227.8' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='575.8' cy='245.5' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='90.0' y='108.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Spearman ρ (seed means) = +0.77</text>
+<clipPath id='clip-dose1'><rect x='650' y='137' width='500' height='316'/></clipPath>
+<line x1='650' x2='1150' y1='446.8' y2='446.8' stroke='#e6e6e6'/>
+<text x='642.0' y='450.8' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='650' x2='1150' y1='392.0' y2='392.0' stroke='#e6e6e6'/>
+<text x='642.0' y='396.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.78</text>
+<line x1='650' x2='1150' y1='337.1' y2='337.1' stroke='#e6e6e6'/>
+<text x='642.0' y='341.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.80</text>
+<line x1='650' x2='1150' y1='282.3' y2='282.3' stroke='#e6e6e6'/>
+<text x='642.0' y='286.3' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.82</text>
+<line x1='650' x2='1150' y1='227.5' y2='227.5' stroke='#e6e6e6'/>
+<text x='642.0' y='231.5' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.85</text>
+<line x1='650' x2='1150' y1='172.6' y2='172.6' stroke='#e6e6e6'/>
+<text x='642.0' y='176.6' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.88</text>
+<text x='650.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>final pass@1 after RL, RL LR 1e-5</text>
+<text x='664.2' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>0%</text>
+<text x='687.7' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>5%</text>
+<text x='711.3' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>10%</text>
+<text x='782.1' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>25%</text>
+<text x='900.0' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>50%</text>
+<text x='1135.8' y='468.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>100%</text>
+<text x='900.0' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>share of the 0.2B-token branch spent decaying the LR</text>
+<polyline points='664.2,389.5 687.7,342.4 711.3,322.6 782.1,268.5 900.0,228.3 1135.8,228.9' fill='none' stroke='#666666' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4,4' clip-path='url(#clip-dose1)'/>
+<polyline points='664.2,353.1 687.7,290.4 711.3,266.3 782.1,247.6 900.0,229.9 1135.8,219.2' fill='none' stroke='#666666' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4,4' clip-path='url(#clip-dose1)'/>
+<polyline points='664.2,406.1 687.7,357.9 711.3,350.4 782.1,317.2 900.0,315.1 1135.8,278.1' fill='none' stroke='#666666' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4,4' clip-path='url(#clip-dose1)'/>
+<polyline points='664.2,382.9 687.7,330.3 711.3,313.1 782.1,277.8 900.0,257.8 1135.8,242.1' fill='none' stroke='#f47230' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' clip-path='url(#clip-dose1)'/>
+<circle cx='664.2' cy='382.9' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='687.7' cy='330.3' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='711.3' cy='313.1' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='782.1' cy='277.8' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='900.0' cy='257.8' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1135.8' cy='242.1' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='650.0' y='108.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='start' font-weight='normal'>Spearman ρ (seed means) = +1.00</text>
+<text x='24.0' y='520.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>C = 0% (constant LR), E05–E50 = cooldown over the last 5–50% of the branch, B = 100% (linear decay). H6 (EXPERIMENT_SPEC.md §7): a monotone trend of final pass@1 after RL against</text>
+<text x='24.0' y='538.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>cooldown length. A mean point is drawn only when all three seeds of that length are counted.</text>
+</svg>

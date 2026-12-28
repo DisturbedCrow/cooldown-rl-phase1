@@ -1,0 +1,148 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1180' height='640' viewBox='0 0 1180 640'>
+<rect width='1180' height='640' fill='#ffffff'/>
+<text x='24.0' y='32.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='17' fill='#191919' text-anchor='start' font-weight='600'>Stage 4, Track N: final pass@1 after RL, every arm</text>
+<text x='24.0' y='54.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='13' fill='#666666' text-anchor='start' font-weight='normal'>66 counted runs</text>
+<clipPath id='clip-h20'><rect x='90' y='137' width='500' height='336'/></clipPath>
+<line x1='90' x2='590' y1='431.7' y2='431.7' stroke='#e6e6e6'/>
+<text x='82.0' y='435.7' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.70</text>
+<line x1='90' x2='590' y1='354.9' y2='354.9' stroke='#e6e6e6'/>
+<text x='82.0' y='358.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='90' x2='590' y1='278.1' y2='278.1' stroke='#e6e6e6'/>
+<text x='82.0' y='282.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.80</text>
+<line x1='90' x2='590' y1='201.3' y2='201.3' stroke='#e6e6e6'/>
+<text x='82.0' y='205.3' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.85</text>
+<text x='90.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>final pass@1 after RL (step 300), RL LR 3e-5</text>
+<text x='119.4' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>A*</text>
+<line x1='105.4' x2='133.4' y1='315.0' y2='315.0' stroke='#191919' stroke-width='2'/>
+<circle cx='111.6' cy='299.4' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='119.4' cy='278.4' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='127.3' cy='367.3' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='119.4' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='168.4' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>B</text>
+<line x1='154.4' x2='182.4' y1='213.9' y2='213.9' stroke='#191919' stroke-width='2'/>
+<circle cx='160.6' cy='225.5' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='168.4' cy='176.4' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='176.3' cy='239.7' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='168.4' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='217.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>B′</text>
+<line x1='203.5' x2='231.5' y1='214.1' y2='214.1' stroke='#191919' stroke-width='2'/>
+<circle cx='209.6' cy='197.7' r='5' fill='#ee7fac' stroke='#ffffff' stroke-width='2'/>
+<circle cx='217.5' cy='199.6' r='5' fill='#ee7fac' stroke='#ffffff' stroke-width='2'/>
+<circle cx='225.3' cy='245.0' r='5' fill='#ee7fac' stroke='#ffffff' stroke-width='2'/>
+<text x='217.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='266.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>F</text>
+<line x1='252.5' x2='280.5' y1='216.6' y2='216.6' stroke='#191919' stroke-width='2'/>
+<circle cx='258.6' cy='221.7' r='5' fill='#008a17' stroke='#ffffff' stroke-width='2'/>
+<circle cx='266.5' cy='204.9' r='5' fill='#008a17' stroke='#ffffff' stroke-width='2'/>
+<circle cx='274.3' cy='223.2' r='5' fill='#008a17' stroke='#ffffff' stroke-width='2'/>
+<text x='266.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='315.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>C</text>
+<line x1='301.5' x2='329.5' y1='246.4' y2='246.4' stroke='#191919' stroke-width='2'/>
+<circle cx='307.6' cy='270.9' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='315.5' cy='214.2' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='323.3' cy='254.0' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='315.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='364.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>D</text>
+<line x1='350.5' x2='378.5' y1='213.9' y2='213.9' stroke='#191919' stroke-width='2'/>
+<circle cx='356.7' cy='224.7' r='5' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='364.5' cy='195.1' r='5' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='372.4' cy='221.7' r='5' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<text x='364.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='413.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E05</text>
+<line x1='399.5' x2='427.5' y1='228.2' y2='228.2' stroke='#191919' stroke-width='2'/>
+<circle cx='405.7' cy='243.9' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='413.5' cy='201.9' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='421.4' cy='239.0' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='413.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='462.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E10</text>
+<line x1='448.5' x2='476.5' y1='217.7' y2='217.7' stroke='#191919' stroke-width='2'/>
+<circle cx='454.7' cy='226.6' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='462.5' cy='198.5' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='470.4' cy='228.1' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='462.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='511.6' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E25</text>
+<line x1='497.6' x2='525.6' y1='228.7' y2='228.7' stroke='#191919' stroke-width='2'/>
+<circle cx='503.7' cy='238.2' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='511.6' cy='213.9' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='519.4' cy='234.1' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='511.6' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='560.6' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E50</text>
+<line x1='546.6' x2='574.6' y1='201.5' y2='201.5' stroke='#191919' stroke-width='2'/>
+<circle cx='552.7' cy='200.7' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='560.6' cy='170.7' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='568.4' cy='233.0' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='560.6' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<clipPath id='clip-h21'><rect x='650' y='137' width='500' height='336'/></clipPath>
+<line x1='650' x2='1150' y1='431.7' y2='431.7' stroke='#e6e6e6'/>
+<text x='642.0' y='435.7' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.70</text>
+<line x1='650' x2='1150' y1='354.9' y2='354.9' stroke='#e6e6e6'/>
+<text x='642.0' y='358.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='650' x2='1150' y1='278.1' y2='278.1' stroke='#e6e6e6'/>
+<text x='642.0' y='282.1' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.80</text>
+<line x1='650' x2='1150' y1='201.3' y2='201.3' stroke='#e6e6e6'/>
+<text x='642.0' y='205.3' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='end' font-weight='normal'>0.85</text>
+<text x='650.0' y='130.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>final pass@1 after RL (step 300), RL LR 1e-5</text>
+<text x='679.4' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>A</text>
+<line x1='665.4' x2='693.4' y1='388.0' y2='388.0' stroke='#191919' stroke-width='2'/>
+<circle cx='671.6' cy='363.9' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='679.4' cy='360.9' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<circle cx='687.3' cy='439.3' r='5' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='679.4' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='728.4' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>B*</text>
+<line x1='714.4' x2='742.4' y1='211.5' y2='211.5' stroke='#191919' stroke-width='2'/>
+<circle cx='720.6' cy='202.2' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='728.4' cy='195.5' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<circle cx='736.3' cy='236.7' r='5' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='728.4' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='777.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>B′</text>
+<line x1='763.5' x2='791.5' y1='219.2' y2='219.2' stroke='#191919' stroke-width='2'/>
+<circle cx='769.6' cy='201.9' r='5' fill='#ee7fac' stroke='#ffffff' stroke-width='2'/>
+<circle cx='777.5' cy='197.7' r='5' fill='#ee7fac' stroke='#ffffff' stroke-width='2'/>
+<circle cx='785.3' cy='258.1' r='5' fill='#ee7fac' stroke='#ffffff' stroke-width='2'/>
+<text x='777.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='826.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>F</text>
+<line x1='812.5' x2='840.5' y1='205.9' y2='205.9' stroke='#191919' stroke-width='2'/>
+<circle cx='818.6' cy='199.6' r='5' fill='#008a17' stroke='#ffffff' stroke-width='2'/>
+<circle cx='826.5' cy='188.0' r='5' fill='#008a17' stroke='#ffffff' stroke-width='2'/>
+<circle cx='834.3' cy='230.0' r='5' fill='#008a17' stroke='#ffffff' stroke-width='2'/>
+<text x='826.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='875.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>C</text>
+<line x1='861.5' x2='889.5' y1='310.1' y2='310.1' stroke='#191919' stroke-width='2'/>
+<circle cx='867.6' cy='314.8' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='875.5' cy='289.2' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<circle cx='883.3' cy='326.4' r='5' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='875.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='924.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>D</text>
+<line x1='910.5' x2='938.5' y1='246.1' y2='246.1' stroke='#191919' stroke-width='2'/>
+<circle cx='916.7' cy='250.6' r='5' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='924.5' cy='215.7' r='5' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<circle cx='932.4' cy='272.0' r='5' fill='#f2a600' stroke='#ffffff' stroke-width='2'/>
+<text x='924.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='973.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E05</text>
+<line x1='959.5' x2='987.5' y1='273.2' y2='273.2' stroke='#191919' stroke-width='2'/>
+<circle cx='965.7' cy='281.7' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='973.5' cy='245.4' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='981.4' cy='292.6' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='973.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='1022.5' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E10</text>
+<line x1='1008.5' x2='1036.5' y1='261.2' y2='261.2' stroke='#191919' stroke-width='2'/>
+<circle cx='1014.7' cy='267.9' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1022.5' cy='228.5' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1030.4' cy='287.4' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='1022.5' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='1071.6' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E25</text>
+<line x1='1057.6' x2='1085.6' y1='236.5' y2='236.5' stroke='#191919' stroke-width='2'/>
+<circle cx='1063.7' cy='230.0' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1071.6' cy='215.4' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1079.4' cy='264.1' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='1071.6' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='1120.6' y='488.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#191919' text-anchor='middle' font-weight='normal'>E50</text>
+<line x1='1106.6' x2='1134.6' y1='222.5' y2='222.5' stroke='#191919' stroke-width='2'/>
+<circle cx='1112.7' cy='201.9' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1120.6' cy='203.0' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<circle cx='1128.4' cy='262.6' r='5' fill='#666666' stroke='#ffffff' stroke-width='2'/>
+<text x='1120.6' y='504.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='10' fill='#666666' text-anchor='middle' font-weight='normal'>n=3</text>
+<text x='24.0' y='540.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>Dots: one per seed (0, 1, 2 left to right); black bar: mean over the counted seeds (n under each arm). * marks the arm's pre-registered pick (A 3e-5, B 1e-5); C, D, B′, F and E ran</text>
+<text x='24.0' y='558.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>at both picks. pass@1: 8 samples at T = 1 on 512 held-out problems (mul 3 + sort 8). H2 asks whether B ends below A, C or D (EXPERIMENT_SPEC.md §7); the paired-by-seed numbers are</text>
+<text x='24.0' y='576.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>in results/stage4/wave2_table.json.</text>
+</svg>

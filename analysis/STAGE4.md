@@ -96,3 +96,103 @@ Figures:
   - Caveat: this definition counts the 0.1 format reward as a difference. The correctness-only fraction is logged from wave 2 on.
 - **KL** at step 300 is 0.001–0.004 for B and 0.01–0.13 for A.
 - **Step time:** 14.4–15.5 s per step on a T4 (vLLM), ≈ 90 min per 300-step run including 13 evals.
+
+
+## Wave 2: every arm at both picks (done 2026-12-28 ≈ 07:45 IST)
+
+**Where the runs ran.** Every Track N run counts: step 300, ≤ 1% skipped. None fails the rule and there are no duplicates.
+- **Counts:** 48 wave-2 runs, plus the 18 of wave 1, plus X1 (9) and KL (6).
+- **Lanes:** Kaggle T4 (wave 1; Kaggle q-lanes 24 + 9), Colab T4 (3) and Azure Spot T4 (the rest).
+- **GPU type:** every Track N run was on a T4, so the 01:52 hardware amendment's A100 option was never used for Track N (`results/stage4/run_gpu.json`).
+- **Spot evictions:** 4 runs were cut and resumed from their own checkpoints after the two resume fixes (`rl/grpo.py`, tests). Each still has 300 unique steps and 0 skipped.
+- **Source:** `python analysis/stage4_wave2.py` → `results/stage4/wave2_table.json`; figures in `python analysis/fig_stage4_wave2.py`.
+
+![Final pass@1 after RL, every arm](fig/stage4_h2_final.png)
+
+### Every arm (pass@1 at T = 1 on the 512 held-out problems; mean ± sd over seeds 0–2)
+
+| Arm @ RL LR | pre-RL pass@1 (mean) | final pass@1 | per seed | Δ |
+| --- | ---: | ---: | --- | ---: |
+| A @ 3e-5 | 0.212 | 0.776 ± 0.030 | 0.786, 0.800, 0.742 | +0.564 ± 0.018 |
+| A @ 1e-5 | 0.212 | 0.728 ± 0.029 | 0.744, 0.746, 0.695 | +0.516 ± 0.014 |
+| B @ 3e-5 | 0.724 | 0.842 ± 0.022 | 0.834, 0.866, 0.825 | +0.118 ± 0.014 |
+| B @ 1e-5 | 0.724 | 0.843 ± 0.014 | 0.849, 0.854, 0.827 | +0.119 ± 0.026 |
+| Bp @ 3e-5 | 0.726 | 0.842 ± 0.017 | 0.852, 0.851, 0.822 | +0.115 ± 0.034 |
+| Bp @ 1e-5 | 0.726 | 0.838 ± 0.022 | 0.850, 0.852, 0.813 | +0.112 ± 0.030 |
+| F @ 3e-5 | 0.695 | 0.840 ± 0.007 | 0.837, 0.848, 0.836 | +0.145 ± 0.046 |
+| F @ 1e-5 | 0.695 | 0.847 ± 0.014 | 0.851, 0.859, 0.831 | +0.152 ± 0.046 |
+| C @ 3e-5 | 0.346 | 0.821 ± 0.019 | 0.805, 0.842, 0.816 | +0.475 ± 0.034 |
+| C @ 1e-5 | 0.346 | 0.779 ± 0.012 | 0.776, 0.793, 0.769 | +0.433 ± 0.024 |
+| D @ 3e-5 | 0.642 | 0.842 ± 0.011 | 0.835, 0.854, 0.837 | +0.199 ± 0.043 |
+| D @ 1e-5 | 0.642 | 0.821 ± 0.018 | 0.818, 0.841, 0.804 | +0.178 ± 0.041 |
+| E05 @ 3e-5 | 0.578 | 0.832 ± 0.015 | 0.822, 0.850, 0.825 | +0.255 ± 0.029 |
+| E05 @ 1e-5 | 0.578 | 0.803 ± 0.016 | 0.798, 0.821, 0.791 | +0.225 ± 0.031 |
+| E10 @ 3e-5 | 0.633 | 0.839 ± 0.011 | 0.833, 0.852, 0.833 | +0.206 ± 0.028 |
+| E10 @ 1e-5 | 0.633 | 0.811 ± 0.020 | 0.807, 0.832, 0.794 | +0.178 ± 0.021 |
+| E25 @ 3e-5 | 0.667 | 0.832 ± 0.008 | 0.826, 0.842, 0.829 | +0.165 ± 0.030 |
+| E25 @ 1e-5 | 0.667 | 0.827 ± 0.016 | 0.831, 0.841, 0.809 | +0.160 ± 0.028 |
+| E50 @ 3e-5 | 0.686 | 0.850 ± 0.020 | 0.850, 0.870, 0.829 | +0.164 ± 0.024 |
+| E50 @ 1e-5 | 0.686 | 0.836 ± 0.023 | 0.850, 0.849, 0.810 | +0.150 ± 0.031 |
+
+### H2 (pre-registered): after RL, is final pass@1(B) < pass@1(A or C or D)?
+
+B is at its pick (1e-5) and A at its pick (3e-5). C and D are at the better of their two LRs (the wave-1 pick rule); the other LR is in `wave2_table.json`. The differences are paired by seed, with 95% t-intervals (n = 3).
+
+| X − B (final pass@1) | mean | 95% CI | per seed | all same sign | gap / pooled seed sd |
+| --- | ---: | --- | --- | --- | ---: |
+| A (3e-5) − B | -0.067 | [-0.107, -0.028] | -0.063, -0.054, -0.085 | yes | 2.84 |
+| C (3e-5) − B | -0.023 | [-0.070, +0.025] | -0.045, -0.012, -0.011 | yes | 1.35 |
+| D (3e-5) − B | -0.002 | [-0.032, +0.029] | -0.015, +0.000, +0.010 | no | 0.12 |
+
+**Answer: no. After RL, B is not below A, C or D.**
+- **B ends above A on every seed.** The 95% CI excludes 0, and the gap is 2.8 pooled seed sd, over the spec's 2 seed-std GO threshold. "Seed-std" is not defined further in the spec. Here it is |mean paired difference| / the pooled seed sd of the two arms' final pass@1, a choice fixed in `analysis/stage4_wave2.py` before any wave-2 number was read. Measured against the sd of the paired differences instead, the gap is 4.2. The direction is the opposite of the "cooldown hurts RL" hypothesis.
+- **B ends above C on every seed, but the gap is small:** the CI includes 0 and the gap is 1.4 seed sd.
+- **B and D are level.**
+- A starts far lower (pre-RL pass@1 0.19–0.23 against B's 0.70–0.76). It gains far more (Δ +0.56 vs +0.12), and still ends lower.
+
+**GO / CONDITIONAL / NO-GO** (spec §7) needs "the same sign in Track S". Track S RL is still running (B_S at its pick, `rl-s-B-lr1e-5`), so the decision is not read here; see the Track S section below.
+
+### H6 (pre-registered): dose–response over cooldown length
+
+![RL outcome against cooldown length](fig/stage4_dose.png)
+
+- **At 1e-5:** final pass@1 rises monotonically with the share of the branch spent cooling down, from C (0%) 0.779 to B (100%) 0.843. Spearman ρ of the seed means = +1.00; per seed +0.94, +1.00, +1.00.
+- **At 3e-5:** the same rising trend, but not monotone. E50 (0.850) > B (0.842), and E25 dips. ρ = +0.77; per seed +0.89, +0.77, +0.26.
+- So **more cooldown gives a better RL outcome**, not a worse one. The gain shrinks after ≈ 25–50%.
+
+### H3 (pre-registered): does Δ track starting flatness?
+
+![Δ against Hessian trace](fig/stage4_h3_trace.png)
+
+| Spearman ρ with Δ (30 arm × seed points per LR) | 3e-5 | 1e-5 |
+| --- | ---: | ---: |
+| Hessian trace (higher = sharper) | -0.75 | -0.69 |
+| λ_max | -0.68 | -0.61 |
+| starting entropy | +0.87 | +0.84 |
+| solution density (σ = 0.1, both conditions) | -0.42 | -0.40 |
+| **pre-RL pass@1 (headroom)** | **-0.98** | **-0.97** |
+
+- **The flatness correlations are present:** a flatter, higher-entropy start goes with a larger Δ.
+- **But headroom explains Δ better than any flatness measure.** The flat arms (A, C) are the ones that start low.
+- So H3 cannot separate "flatness helps RL" from "less-trained models have more to gain". Reading it as a mechanism needs a control for the starting pass@1 (exploratory; not pre-registered).
+
+### H5 (merge) and the KL robustness runs
+
+- **H5:** D at 3e-5 ends level with B (-0.002, CI [-0.032, +0.029]). In Stage 3 it recovered 88% of the B–C loss gap without extra training. So the merge matches B's RL outcome, not A/C's.
+- **KL = 1e-3** (A and B at their picks): it changes almost nothing.
+  - Each arm moves by less than 0.005: A -0.003 ± 0.008, B -0.004 ± 0.004.
+  - A − B with KL = -0.067 ± 0.020, the same as without KL.
+
+### X1 (pre-registered extension): matched headroom (mul 5 + sort 10)
+
+**Reading by the pre-registered rule: "persists".** Δ_A − Δ_B = +0.245, +0.307, +0.239 (mean +0.263), the same sign on all three seeds. So A's larger Δ is not only B's ceiling on the frozen tasks.
+
+| X1 | final pass@1 (seeds 0, 1, 2) | Δ (seeds 0, 1, 2) |
+| --- | --- | --- |
+| A 3e-5 | 0.524, 0.482, 0.459 | +0.493, +0.453, +0.424 |
+| B 1e-5 | 0.666, 0.672, 0.586 | +0.248, +0.147, +0.185 |
+| C 1e-5 | 0.509, 0.564, 0.494 | +0.402, +0.453, +0.398 |
+
+- **What the rule does not cover:** B still ends higher on final pass@1 on X1 (mean 0.641 vs A 0.489).
+- **The pattern is the same on both task sets:** the cooled-down model ends better, and the un-cooled model improves more. That holds even when B has room to improve.
+- **Caveat from the pre-registration:** A barely solves mul 5.
