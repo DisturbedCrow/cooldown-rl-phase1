@@ -75,7 +75,8 @@ def main(argv=None):
         rc = colab_rl.main(["--jobs", json.dumps([job]), "--task_config", args.task_config, "--work", args.work])
         run = Path(args.work) / "rl" / job["name"]
         from rl.pair_job import prune_finished
-        prune_finished(run)  # a finished run keeps its logs and final weights only (as on Kaggle); unfinished: untouched
+        if not job.get("keep_state"):  # Phase 1.5 W3c jobs keep every checkpoint and the optimizer state
+            prune_finished(run)  # a finished run keeps its logs and final weights only (as on Kaggle); unfinished: untouched
         log = Path(args.work) / "rl" / f"{job['name']}.log"
         if log.exists():
             (folder / log.name).write_text(log.read_text()[-20000:])

@@ -261,5 +261,79 @@ class RLSeedKnobTest(unittest.TestCase):
 TASKS_DICT = {"version": 1, "tasks": [{"kind": "add", "size": 2}, {"kind": "max", "size": 3}]}
 
 
+class ExtensionTest(unittest.TestCase):
+    """W0.2: `steps` is not part of a run's identity, so `--set steps=<new total>` on the same --out continues the
+    same prompt stream and optimizer state: a 3 -> 6 extension equals an uninterrupted 6-step run."""
+
+    def test_extension_reproduces_the_first_rows_and_continues_like_one_run(self):
+        from train.load import load_model
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init = tiny_init(root / "init")
+            whole = small_cfg(init, steps=6, eval_every=3, keep_every=3, keep_checkpoints=1)
+            grpo.train(whole, root / "whole", device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+            first = small_cfg(init, steps=3, eval_every=3, keep_every=3, keep_checkpoints=1)
+            grpo.train(first, root / "ext", device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+            rows3 = (root / "ext/steps.jsonl").read_text()
+            evals3 = (root / "ext/eval.jsonl").read_text()
+            gen = StubGenerator(tok)
+            summary = grpo.train({**first, "steps": 6}, root / "ext", device="cpu", generator=gen, tokenizer=tok)
+            self.assertEqual((summary["resumed_from_step"], summary["step"], summary["finished"]), (3, 6, True))
+            self.assertTrue((root / "ext/steps.jsonl").read_text().startswith(rows3), "rows 1-3 byte-identical")
+            self.assertTrue((root / "ext/eval.jsonl").read_text().startswith(evals3))
+            rollout_calls = [c for c in gen.calls if c["n"] == 4]
+            want = [encode_batch(tok, step) for step in (4, 5, 6)]
+            self.assertEqual([c["prompts"] for c in rollout_calls], want, "the prompt stream continues at step 4")
+            a, b = strip(read_jsonl(root / "whole/steps.jsonl")), strip(read_jsonl(root / "ext/steps.jsonl"))
+            for ra, rb in zip(a, b):
+                for key in ("reward_mean", "loss", "kl", "update_norm"):
+                    self.assertAlmostEqual(ra[key], rb[key], places=6, msg=(ra["step"], key))
+            sa = torch.load(root / "whole/checkpoints/step_000006/trainer_state.pt", weights_only=False)
+            sb = torch.load(root / "ext/checkpoints/step_000006/trainer_state.pt", weights_only=False)
+            for ka, kb in zip(sa["opt"]["state"].values(), sb["opt"]["state"].values()):
+                self.assertTrue(torch.allclose(ka["exp_avg_sq"], kb["exp_avg_sq"], atol=1e-9))
+            ma, _ = load_model(root / "whole/checkpoints/step_000006")
+            mb, _ = load_model(root / "ext/checkpoints/step_000006")
+            for (n, x), (_, y) in zip(ma.state_dict().items(), mb.state_dict().items()):
+                self.assertTrue(torch.allclose(x, y, atol=1e-6), n)
+            # keep_every=3 with keep_checkpoints=1: the boundary step_000003 survives with its optimizer state
+            kept = sorted(d.name for d in (root / "whole/checkpoints").iterdir())
+            self.assertEqual(kept, ["step_000003", "step_000006"])
+            self.assertTrue((root / "whole/checkpoints/step_000003/trainer_state.pt").exists())
+
+    def test_keep_every_default_prunes_like_phase1_and_is_not_an_identity_key(self):
+        self.assertIn("keep_every", grpo.NON_IDENTITY_KEYS)
+        self.assertEqual(grpo.DEFAULTS["keep_every"], 0)
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = small_cfg(tiny_init(root / "init"), steps=4, eval_every=0, keep_checkpoints=1)
+            grpo.train(cfg, root / "run", device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+            self.assertEqual(sorted(d.name for d in (root / "run/checkpoints").iterdir()), ["step_000004"])
+
+    def test_rl_pod_keeps_state_only_when_the_job_says_so(self):
+        from unittest import mock
+        from train import rl_pod
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            for name in ("a", "b"):
+                run = work / "rl" / name
+                ck = run / "checkpoints/step_000002"
+                ck.mkdir(parents=True)
+                (ck / "trainer_state.pt").write_bytes(b"x")
+                (ck / "model.safetensors").write_bytes(b"x")
+                (run / "segment.json").write_text(json.dumps({"finished": True}))
+            jobs = [{"name": "a", "init": "x", "lr": 1e-5}, {"name": "b", "init": "x", "lr": 1e-5, "keep_state": True}]
+            with mock.patch("tools.colab_rl.main", return_value=0):
+                rl_pod.main(["--jobs", json.dumps(jobs), "--work", str(work)])
+            self.assertFalse((work / "rl/a/checkpoints/step_000002/trainer_state.pt").exists())
+            self.assertTrue((work / "rl/b/checkpoints/step_000002/trainer_state.pt").exists())
+
+
+def encode_batch(tok, step):
+    return [tok(f"Q: {p['question']}\nA:")["input_ids"] for p in P.rl_batch(TASKS_DICT["tasks"], 4, 0, step)]
+
+
 if __name__ == "__main__":
     unittest.main()

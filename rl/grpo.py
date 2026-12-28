@@ -115,11 +115,13 @@ DEFAULTS = dict(
     backend="hf", micro_batch=8, gen_batch=128, grad_ckpt=False, max_model_len=1024,
     vllm_gpu_memory_utilization=0.30, vllm_enforce_eager=True,
     ckpt_every=25, ckpt_minutes=15.0, keep_checkpoints=2, sync_check_every=25, log_rollouts=4, label="",
+    # Phase 1.5: checkpoints at multiples of keep_every are never pruned (0 = off, Phase 1's behaviour)
+    keep_every=0,
 )
 # May differ between segments of one run (they do not change the math).
 NON_IDENTITY_KEYS = ("steps", "ckpt_every", "ckpt_minutes", "keep_checkpoints", "sync_check_every", "log_rollouts",
                      "micro_batch", "gen_batch", "grad_ckpt", "vllm_gpu_memory_utilization", "vllm_enforce_eager",
-                     "label")
+                     "label", "keep_every")
 STEP_FIELDS = ["step", "lr", "loss", "reward_mean", "reward_std", "correct_frac", "format_frac",
                "zero_adv_group_frac", "correct_mixed_group_frac", "repetition_after_marker", "entropy", "kl", "kl_k1", "response_len", "max_len_frac", "repetition_rate",
                "grad_norm", "update_norm", "clip_frac", "grad_scale", "skipped", "gen_tokens",
@@ -411,7 +413,10 @@ def save_checkpoint(out, policy, tokenizer, opt, scaler, state, cfg):
     finally:
         os.close(dfd)
     done = sorted(d for d in folder.glob("step_*") if not d.name.endswith(".tmp"))
+    keep_every = cfg.get("keep_every") or 0
     for old in done[:-cfg["keep_checkpoints"]]:
+        if keep_every and int(old.name.split("_")[1]) % keep_every == 0:
+            continue  # a boundary checkpoint (Phase 1.5 R1/R2): kept with its optimizer state
         shutil.rmtree(old)
     return final
 
