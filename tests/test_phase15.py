@@ -739,5 +739,22 @@ class ColabLaneTest(unittest.TestCase):
             self.assertTrue(re.search(r"post_measure\(", Path(colab_rl.__file__).read_text()))
 
 
+class RestampAccumTest(unittest.TestCase):
+    """W7 (A5): a step-0 converted checkpoint's accum is re-stamped; a trained checkpoint never is."""
+
+    def test_step0_only(self):
+        from train import runpod_chain as RC
+        with tempfile.TemporaryDirectory() as tmp:
+            for step, want in ((0, 64), (5, 16)):
+                d = Path(tmp) / f"c{step}"
+                d.mkdir()
+                torch.save({"step": step, "config": {"accum": 16, "data_id": "x"}}, d / "ckpt.pt")
+                (d / "ckpt.json").write_text(json.dumps({"config": {"accum": 16}}))
+                RC.restamp_accum_step0(d, 64)
+                self.assertEqual(torch.load(d / "ckpt.pt", weights_only=False)["config"]["accum"], want)
+                self.assertEqual(json.loads((d / "ckpt.json").read_text())["config"]["accum"], want)
+            self.assertIsNone(RC.restamp_accum_step0(Path(tmp) / "c0", 64), "already 64: no-op")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -247,6 +247,34 @@ def restamp_step0(folder, train_dir):
     return old, new
 
 
+def restamp_accum_step0(folder, accum):
+    """Phase 1.5 W7 (PREREG A5): the converted SmolLM2 checkpoint at step 0 carries Phase 1's accum (16); a step-0
+    checkpoint has trained on none of our batches, so its accum is re-stamped with the job's (64 = SmolLM2's real
+    1,048,576-token batch). Never touches a checkpoint past step 0. A no-op for Phase 1's own Track S jobs (accum 16)."""
+    import torch
+    ckpt_path = Path(folder) / "ckpt.pt"
+    if not ckpt_path.exists():
+        return None
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    old = ckpt["config"].get("accum")
+    if ckpt.get("step") != 0 or old == accum:
+        return None
+    ckpt["config"]["accum"] = accum
+    torch.save(ckpt, ckpt_path)
+    meta = Path(folder) / "ckpt.json"
+    if meta.exists():
+        info = json.loads(meta.read_text())
+        if isinstance(info.get("config"), dict):
+            info["config"]["accum"] = accum
+            meta.write_text(json.dumps(info, indent=2) + "\n")
+    rec = Path(folder) / "restamp.json"
+    prev = json.loads(rec.read_text()) if rec.exists() else {}
+    rec.write_text(json.dumps({**prev, "step": 0, "old_accum": old, "new_accum": accum,
+                               "why_accum": "PREREG A5: SmolLM2's real batch"}, indent=2) + "\n")
+    log("re-stamped the step-0 converted checkpoint's accum", old=old, new=accum)
+    return old, accum
+
+
 def prepare(job, runs, data_dir, store):
     """Config with local data paths, plus --resume_from / --init_from arguments for train.pretrain."""
     cfg = dict(job["config"])
@@ -258,6 +286,7 @@ def prepare(job, runs, data_dir, store):
         args += ["--resume_from", str(own)]
         if job.get("resume_from_converted"):
             restamp_step0(own, cfg["data_dir"])
+            restamp_accum_step0(own, cfg["accum"])
     elif job.get("resume_from_converted"):
         # Track S: start the re-warm from the converted SmolLM2 pre-decay checkpoint (fetched by plan_tracks).
         src = Path(runs) / "_converted" / "track_s" / "ckpt"
@@ -265,6 +294,7 @@ def prepare(job, runs, data_dir, store):
             raise SystemExit(f"{job['name']}: converted checkpoint missing at {src}")
         shutil.copytree(src, own)
         restamp_step0(own, cfg["data_dir"])
+        restamp_accum_step0(own, cfg["accum"])
         args += ["--resume_from", str(own)]
     elif job.get("resume_from_sweep"):
         # Seed 0: continue the sweep run at the chosen LR (a copy, so the sweep folder stays intact).
