@@ -1,0 +1,26 @@
+[
+ {
+  "name": "rl-p15-w3a-n-s0-C-lr1e-4",
+  "wave": "w3a",
+  "init": "n-s0-C.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "A100"
+ },
+ {
+  "name": "rl-p15-w3a-n-s1-C-lr1e-4",
+  "wave": "w3a",
+  "init": "n-s1-C.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "A100"
+ },
+ {
+  "name": "rl-p15-w3a-n-s2-C-lr1e-4",
+  "wave": "w3a",
+  "init": "n-s2-C.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "A100"
+ }
+]

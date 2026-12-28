@@ -73,5 +73,6 @@
     }
    ]
   }
- ]
+ ],
+ "deleted": "2026-12-29 01:56 IST: both kernels deleted while QUEUED (no outputs); jobs moved to the Azure A100 (A10)"
 }

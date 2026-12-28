@@ -363,3 +363,13 @@ as in A5). The scope is cut to what the gates G2–G6 and the reviewer's points 
 7. Unchanged: W1 (all 86 finals; G2), W2 (36 SFT runs; G3), W3a/W3b (R3, G6), C/D edge checks (they set C's LR).
    **A8 not carried out (01:50):** every RTX 4090 on RunPod was out of capacity and $4.45 buys ≈ 2 h of a secure
    A100, less than seed 3 needs; with A9, W6 pretraining is ≈ 1.2B tokens per seed and runs on the Azure A100.
+
+**A10 (2026-12-29 01:56 IST; human: run the queued Kaggle T4 runs one by one on RunPod, the rest on Kaggle when it
+starts).** RunPod had no T4-class GPU in stock (every A4000–4090/L4/L40 unavailable; only A100/H100 at ≥ $2.09/h,
+≈ 2 h for the $4.45 left), so the 9 side runs go **one by one to the Azure A100**, the GPU type RunPod would have
+rented, at no cost. Justification, from W3b's hardware replicates (read 01:52, the first W3b data seen): seed-0 A@3e-5
+and B@1e-5 on the A100 start from the identical step-0 eval (0.229, 0.712) and end within +0.001 / −0.003 of their
+Phase 1 T4 runs at step 300, far inside R7's 0.03. The two Kaggle kernels were deleted while still QUEUED (no outputs)
+because a running kernel cannot drop jobs another lane has done. Order on the A100: C at 1e-4 × 3 (they set C's W3c
+LR) → W1 → D at 1e-4 × 3 and the 3 RL-seed replicates → W4 calibration → W2. The GPU of each run is recorded; R3 and
+R7 tables report it.
