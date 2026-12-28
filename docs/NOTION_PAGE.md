@@ -1,4 +1,4 @@
-*Last updated: 2026-12-28 02:22 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-28 07:55 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -22,20 +22,30 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-28 02:22 IST)
+## Running right now (2026-12-28 07:55 IST)
 
-**Target (human, 01:45):** Track S and all RL done by 11:00 IST, with every failure re-run.
+| Job | Where | Status | Expected finish |
+| --- | --- | --- | --- |
+| **Track N RL** (wave 1 + wave 2 + X1 + KL: 81 runs) | Kaggle T4 (6 accounts), Colab T4, Azure Spot T4 | **Done 07:45.** Every run counted (step 300, ≤ 1% skipped). Results: `analysis/STAGE4.md` § Wave 2 | done |
+| Track S RL | Azure Spot A100 (GRPO slots) | A_S at both picks and B_S 3e-5 done; B_S 1e-5 finishing; exploratory Cx, Dx (4 runs) running | ≈ 09:00–09:30 |
+| Track S measurements | Azure Spot A100 | A_S, B_S (+ exploratory Cx, Dx) with pod S's arguments; then calibration of Cx, Dx | ≈ 09:00 |
 
-| Job | Where | What it runs | Progress | Expected finish (estimate) |
-| --- | --- | --- | --- | --- |
-| **Track N RL** (63 runs: wave 2, X1, KL) | Azure: one queue (`tools/azure_dispatch.py`) feeding every free GPU slot; failures re-run (≤ 3 attempts) and evicted VMs restarted | 10 done at 02:05, 10 in progress, 43 queued | the 6 southeastasia T4s drain at their run boundaries (02:16–02:45, no run cut) so their 24 vCPUs can hold the A100 | ≤ 11:00 (target) |
-| Kaggle q-lanes | 12 kernels on all 6 accounts, 2 runs each (the queue's last 24) | wave-2 and KL runs, held from Azure while queued or running | all **queued** (Kaggle's T4 queue has been backed up since 21:30); deleted and released at 02:50 if still queued | — |
-| Colab | every account | — | **no GPU today**: usage limits on all five accounts | — |
-| **Track S C_S re-run** | Spot A100 80 GB, created as soon as southeastasia's quota frees (≈ 02:45) | s-C's exact job as **s-C-r2** (stability-watched) → D_S-r2 → measure A_S–D_S → calibrate (pre-registered 01:52) | waiting for the quota | ≈ 05:00 |
-| Track S RL | the A100's GRPO slots (one GPU type for all of Track S) | A_S, B_S, C_S, D_S × the two Track N picks | A_S, B_S start with the A100; C_S, D_S after the re-run | ≈ 08:00–10:00 |
+### The main result (pre-registered H2): after RL, the cooled-down model is *not* worse
 
-- **Two Spot evictions.** crl-t4-03 and crl-t4-04 were evicted at 01:46. Their runs had reached ≈ step 140, and the resume crashed on a log line the eviction had cut. This is fixed and tested. The two runs resume from their step-125 checkpoints on their own VMs.
-- **Track S: C_S diverged** on the 4090. Details are in the log below.
+| Paired by seed (final pass@1 after RL) | mean | 95% CI | seeds |
+| --- | ---: | --- | --- |
+| A (stable, no cooldown) − B (linear cooldown) | **−0.067** | [−0.107, −0.028] | −0.063, −0.054, −0.085 |
+| C (constant LR) − B | −0.023 | [−0.070, +0.025] | −0.045, −0.012, −0.011 |
+| D (merge of C) − B | −0.002 | [−0.032, +0.029] | −0.015, +0.000, +0.010 |
+
+![Final pass@1 after RL](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage4_h2_final.png)
+
+- **More cooldown → better RL outcome (H6).** At RL LR 1e-5, final pass@1 rises monotonically from C 0.779 to B 0.843 (ρ = +1.00).
+- **The model without a cooldown gains more but ends lower.** A: Δ +0.56 from 0.21; B: Δ +0.12 from 0.72. The same holds on the harder X1 tasks, where B has room to grow: Δ_A − Δ_B = +0.26 on every seed, and B still ends higher.
+- **The RL gain is mostly headroom:** ρ(Δ, pre-RL pass@1) = −0.98, stronger than any flatness measure (|ρ| 0.40–0.87).
+- **KL = 1e-3 changes nothing.**
+
+![Dose–response](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/fig/stage4_dose.png)
 
 Runpod balance: **$13.08** before pod M; **$11.49** at 18:27; **$10.06** at 19:50 (pod S attempt 2); **$6.64** at 21:45 with pod S still running (≈ $2.40 left to go, ≈ $4.20 expected at the end).
 
@@ -848,6 +858,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-28 07:55 IST** — **Track N RL complete** (Kaggle, Colab and Azure overnight). Pre-registered **H2: B is not below A, C or D after RL**. B beats A by 0.067 (CI excludes 0) and is level with D. More cooldown gives a better RL outcome. **Track S: C_S unstable on both attempts.** The re-run was stopped by the pre-registered stability clause at step 1,982. Exploratory C/D candidates were prepared for the human's decision. Night incidents: the Hub storage limit, 3 Spot evictions, and two resume bugs, fixed with tests.
 - **2026-12-28 02:22 IST** — Plan for the 11:00 deadline. All remaining RL now runs from one queue on Azure: a free T4 or a GRPO slot on a Spot A100 takes the next run, and failures are re-run. The A100 replaces the 6 southeastasia T4s once they drain (about 02:45). It re-runs C_S, then hosts Track S RL. Kaggle has 12 kernels on all 6 accounts, all still queued. Colab has no GPU today on any account. Two runs were hit by Spot evictions; that is fixed, and they resume from checkpoints.
 - **2026-12-28 01:32 IST** — **Track S: C_S diverged.** Pod S ended at 00:06 and terminated itself. Balance $4.50, ≈ $3.77 for this attempt. B_S trained cleanly: 2,108 steps, 0 non-finite, full val_mix 2.315. C_S (constant 3e-3) went to NaN at step 1,109 (≈ 291M tokens) and stayed NaN, so the merge D_S is NaN too. The measurement step ran out of GPU memory on A_S. Calibration finished for A_S and B_S. Files: `results/stage3/track-s/`. What to do with C_S is waiting on the human.
 - **2026-12-28 00:42 IST** — The 25 wave-2 runs still queued on Kaggle moved to Azure, queued behind the current runs on the same 10 VMs: Kaggle is empty now. Added a Spot watchdog. An X1 run takes ≈ 130 min on a T4 against ≈ 72 min for a wave-2 run. Last VMs finish ≈ 07:30–08:45.

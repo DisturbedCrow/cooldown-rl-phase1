@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 06:23 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 07:55 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,20 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **07:55 — TRACK N RL IS COMPLETE** (all 63 jobs + wave 1 counted; 0 failed the counting rule; every run on a T4). The write-up is in `analysis/STAGE4.md` § Wave 2, with 3 new figures.
+  - **H2 (pre-registered): no.** After RL, B is not below A, C or D.
+    - **A − B = −0.067** (95% CI [−0.107, −0.028]; all 3 seeds negative; 2.8 pooled seed sd). B ends *higher*.
+    - **C − B = −0.023** (CI includes 0).
+    - **D − B = −0.002**.
+  - **H6:** final pass@1 *rises* with cooldown length (1e-5: monotone, ρ = +1.00, C 0.779 → B 0.843; 3e-5: ρ = +0.77).
+  - **H3:** Δ tracks flatness (ρ trace −0.75, entropy +0.87), but headroom explains it better (ρ(Δ, pre-RL pass@1) = −0.98).
+  - **KL = 1e-3** changes nothing (each arm moves by less than 0.005).
+  - **X1: "persists"** (Δ_A − Δ_B = +0.26, all seeds), yet B still ends higher on final pass@1.
+  - **GO/NO-GO:** needs Track S's sign, read when B_S at its pick finishes.
+- **Track S: C_S unstable 2 of 2 attempts** (pre-registered reading). s-C-r2 was stopped by clause 2 at step 1,982 (loss 3.35 > 1.5 × 2.196), after a non-finite burst at 1,757–1,766.
+  - **Exploratory, pending your call:** Cx (snapshot 452M) and Dx (merge of the 16 pre-instability snapshots). Measured with A_S and B_S, calibrated, and given Track S RL (`TRACK_S_C_RERUN.md`, 07:42, written before their numbers).
+  - **Track S RL so far:** A_S 3e-5 0.209 → 0.899; A_S 1e-5 0.208 → 0.873; B_S 3e-5 0.948 → 0.973 (B_S at the ceiling).
+- **Azure now:** only the A100 runs (Track S RL + measurements). The 4 T4s were **deallocated, not deleted**, at 07:50.
 - **06:23.**
   - **s-C-r2 passed step 1,109 with no divergence**: loss 2.391 at 1,109; latest step 1,129; 1 non-finite step so far (591, skipped by the GradScaler). Attempt 1 on the 4090 was NaN from 1,109. The run can still diverge later, and the stability watch stays on. ETA ≈ 08:10. `cd_jobs_watch.sh` queues Track S RL for C_S and D_S when the merge is done.
   - **Second eviction fix.** An A100 power cut left `rl-s-A-lr1e-5`'s step-225 checkpoint with 0-byte files, and the resume crashed 3 times; the dispatcher had marked it failed for good. `rl.grpo` now skips such a checkpoint (and fsyncs before the rename, with a test). The job was reset and resumes from step 200.
