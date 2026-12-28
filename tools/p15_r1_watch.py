@@ -36,11 +36,18 @@ def ssh(ip, cmd, timeout=60):
                           text=True, timeout=timeout)
 
 
+AML = ROOT / "runs/aml15/lanes.json"
+
+
 def where(name, wave):
-    """('done', local dir) | ('vm', ip, remote dir) | (None,)."""
+    """('done', local dir) | ('vm', ip, remote dir) | ('aml', lane, job) | (None,)."""
     done = ROOT / "results/phase15" / wave / name
     if (done / "segment.json").exists():
         return ("done", done)
+    if AML.exists():
+        for lane, rec in json.loads(AML.read_text()).items():
+            if name in rec["jobs"]:
+                return ("aml", lane, rec["job"])
     state = json.loads((D15 / "state.json").read_text())
     workers = json.loads((D15 / "workers.json").read_text())
     run = state["running"].get(name)
@@ -59,6 +66,10 @@ def pull(name, wave):
         for f in ("eval.jsonl", "steps.jsonl"):
             if (w[1] / f).exists():
                 (dest / f).write_bytes((w[1] / f).read_bytes())
+        return w
+    if w[0] == "aml":
+        subprocess.run([sys.executable, str(ROOT / "tools/p15_aml_lane.py"), "pull", "--lane", w[1], "--name", name,
+                        "--dest", str(dest)], capture_output=True, timeout=300)
         return w
     if w[0] == "vm":
         subprocess.run(["scp", "-q", "-i", KEY, "-o", "ConnectTimeout=15", f"crl@{w[1]}:{w[2]}/eval.jsonl",
@@ -93,6 +104,9 @@ def stop_set(spec, S, decision, dry_run):
                                 *[f"crl@{w[1]}:{w[2]}/{f}" for f in ("config.json", "eval.jsonl", "steps.jsonl",
                                                                          "rollouts.jsonl")], str(marker.parent)],
                                capture_output=True, timeout=180)
+            if w[0] == "aml" and not dry_run:  # one W3c run per AML lane: cancel the lane's job (step S is synced)
+                subprocess.run(["az", "ml", "job", "cancel", "-n", w[2], "-g", "rg-cooldown-rl-scus", "-w",
+                                "cooldown-p15-ws"], capture_output=True, timeout=300)
             stopped.append([name, w[0]])
     return stopped
 
