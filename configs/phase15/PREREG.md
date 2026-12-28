@@ -382,7 +382,7 @@ has not started when it dies returns to the A100. C at 1e-4 × 3 stays first on 
 **R3 for A (applied 01:58, decisions.jsonl):** seed mean pass@1 at step 300: 1e-4 0.686 vs 3e-5 0.776, Δ = −0.090
 (< −0.028, every seed lower) → A keeps 3e-5, which is now an interior pick; no 3e-4 run.
 
-**A12 (2026-12-29 02:07 IST).** W5's six k = 4 runs (`configs/phase15/jobs/40_w5.json`) first go to a Colab T4 lane
+**A12 (2026-12-29 02:05 IST).** W5's six k = 4 runs (`configs/phase15/jobs/40_w5.json`) first go to a Colab T4 lane
 run by the human (`p15d`); a run's forgetting is measured on the lane right after it ends, with W1's settings (paired
 losses of init vs final on val_mix, val_fwe, tasks; 32 × 16 × 1,024 tokens, seed 4242; 512 task examples) and returned
 as `loss.json`. The val_fwe shard is published in the (public) checkpoint repo at `data/N/val_fwe/` (sha256 checked
