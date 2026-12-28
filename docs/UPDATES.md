@@ -1,6 +1,21 @@
-# Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
+# Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
 
 *Last updated: 2026-12-28 16:30 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+
+## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
+
+*Status: `STATUS.md` (top section). Pre-registration: [configs/phase15/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md) (R1–R9 decision rules, gates G2–G6 verbatim, wave designs, amendments A1–A4, written before any Phase 1.5 GPU step). Decision log: `results/phase15/decisions.jsonl`.*
+
+**What Phase 1.5 answers.** The external review of Phase 1 left eight open points: equivalence needs a margin and more seeds; the dose effect may be all headroom; 300 RL steps is short (the B − A gap was still closing); no forgetting or SFT contrast; tasks are in-distribution; A's RL LR was at the grid edge; no hardware or RL-seed replicate; Track S had one seed, B_S at the ceiling and no C_S. Phase 1.5 runs every one of those, with the rules that decide run length, LR and task difficulty fixed in advance.
+
+**2026-12-29 01:15 IST — W0 nearly green; first waves running on Azure** (all Spot: 4 × T4, 1 × A100 80 GB).
+- **Running:** W3a (A at RL LR 1e-4, 3 seeds: is 3e-5 A's best?), W3b (two RL-seed and two hardware replicates), the W1 smoke (forgetting + pass@64 + KL on existing RL finals), the OOD leak scan.
+- **Found:** no Phase 1 RL run kept its step-300 optimizer state, so the "run RL to saturation" wave (W3c) re-runs its 21 runs from step 0, straight to 1,500 steps (human's choice). 3 RL finals were lost with their Colab runtimes; the other 86 are being measured.
+- **Human decisions (00:49):** checkpoint repo made public (it was full); C and D also get an LR-edge check at 1e-4; seeds 3–5 include the E arms (36-point dose mediation); a failed replicate gate means pooled CIs, not NO-GO; fleet stays at 1 A100 + 4 T4s.
+- **Facts:** SmolLM2-135M's real batch is 1,048,576 tokens (8 × 64 × 2,048), 4× the 262k Phase 1 used for Track S — the first suspect for C_S's divergence (W7 re-trains B_S and C_S at that batch). OOD leak scan so far: 0 matches in the 987,073 pretraining task documents (regenerated and decoded from the actual shard).
+- **Budget:** ≈ $1 spent; projection ≈ $84–90 against the $80 cap (needs the human, STATUS).
+
+---
 
 ## Summary
 
