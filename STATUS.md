@@ -1,4 +1,80 @@
-# Phase 1 status
+# Phase 1.5 status
+
+Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
+`configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
+`results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
+
+## Running now (01:10 IST)
+
+| Job | GPU | What | Progress |
+| --- | --- | --- | --- |
+| W3a: A @ RL LR 1e-4 × seeds 0–2 | Azure Spot T4 crl-t4-01/02/03 | R3 LR-edge check, 300 steps | steps 112–124 of 300 (11.5–12.4 s/step); ETA ≈ 01:50 |
+| W3b: RL-seed replicate A@3e-5 seed=1 | T4 crl-t4-04 | R7 | step 119; seed=2 and B's two follow |
+| W3b: hardware replicates seed-0 A@3e-5, B@1e-5 | A100 80 GB slots 0, 1 | R7 (Phase 1 ran them on Kaggle T4s) | steps 156–160 (12 s/step) |
+| W1 smoke (rl-s-A-lr3e-5, rl-x1-n-s0-A-lr3e-5) | A100 slot 2 | paired losses, pass@64 + KL | Track S A_S losses done; pass@64 running |
+| W0.8 OOD leak scan | A100 slot 3 (CPU work) | regenerated + actual task shard, first 1,082,440 FineWeb-Edu docs | started 01:07 |
+
+Queued (in order): W3a C, D @ 1e-4 × 3 seeds (6, T4); W3c B × 3 seeds × main + X1 to 1,500 steps (6, T4).
+
+## W0 (code, tests, pre-registration)
+
+| Item | State |
+| --- | --- |
+| 1 PREREG.md | done (`6be855f`), amendments A1–A4 + time correction (`d4182f8`) |
+| 2 extension test | done (3 → 6 equals one run; `keep_every` boundaries kept with optimizer state; never-pruned W3c jobs) |
+| 3 RL-seed knob | done (`RLSeedKnobTest`) |
+| 4 updates_per_batch k = 2/4 | Phase 1 test covers k = 2; k = 4 + reference PPO-clip test **to do** |
+| 5 forgetting measure | done (`--measures loss`, `val_fwe`; val_fwe shard fetched, sha256 = manifest) |
+| 6 pass@k after RL | done (`rl/passk_after.py`, `rl/klmeasure.py` exact KL) |
+| 7 SFT script | done (`sft/sft.py`, 4 tests incl. lr 0 byte-identical) |
+| 8 OOD kinds + leak scan | kinds done (stream byte-identical to Phase 1, tested); scan running |
+| 9 decide.py | done (R1, R2, R3, R5, R7 + tests) |
+| 10 dispatcher | done (Phase 1.5 queue, cmd jobs, atomic slot script); W2/W4/W6/W7 job templates to do |
+| 11 GPU smoke | W1 smoke running; RL/SFT smoke to do |
+
+Tests: `tests/test_phase15.py` 21/21, Phase 1 suites of touched modules 49/49 (local CPU, tiny models).
+
+## Decisions taken (human, 2026-12-29 ≈ 00:49) — PREREG A4
+
+- W3c runs straight to 1,500 steps (R1 applied at each boundary to the logged curves).
+- Checkpoint repo `vivek008g/cooldown-rl-phase1-ckpts` made **public** (it was full); the VMs uploaded every Phase 1
+  RL final they held (all 5 done 01:08).
+- Fleet: 1 Spot A100 80 GB + 4 Spot T4s, no quota request.
+- Added: C, D at RL LR 1e-4 (edge check); E05–E50 for seeds 3–5 in W6; a G6 fail = pooled CIs, not NO-GO.
+
+## Facts found (2026-12-29)
+
+- **No Phase 1 RL run kept its step-300 optimizer state** (`prune_finished` deletes `trainer_state.pt`), so W3c
+  re-runs its 21 runs from step 0 (PREREG A1/A4).
+- **3 RL finals are lost** (Colab: F s0 3e-5, F s1 1e-5, F s1 3e-5; weights never left Colab). W1 measures the
+  other 86 (`configs/phase15/w1_plan.json`).
+- A Spot A100 allocation failed at 00:30 (`OverconstrainedZonalAllocationRequest`) and succeeded on a retry at 00:38.
+
+## Spend (Azure Spot; retail prices 2026-12-29: T4 $0.164–0.179/h, A100 80 GB $0.970/h)
+
+Phase 1.5 so far: 4 T4s + A100 up since ≈ 00:31 → ≈ 0.65 h × $1.66/h ≈ **$1.1** (plus disks, cents).
+
+| Wave | Estimate (measured rates: T4 11.8 s/step, A100 slot 12–22 s/step) |
+| --- | --- |
+| W3a + W3b + C/D edge (13 T4 runs, 2 A100 runs, 300 steps) | ≈ $2.4 T4 + ≈ $1.9 A100 |
+| W1 (86 finals: losses + pass@64 + KL; trace for 14) | ≈ 3–4 A100-h ≈ $3.5 |
+| W3c (21 runs × 1,500 steps on T4) | ≈ 117 T4-h ≈ $20 |
+| W2 (36 SFT runs) | ≈ 3 A100-h ≈ $3 |
+| W4 (calibration + 9 RL to 1,500 + 9 SFT) | ≈ $10 |
+| W5 (18 runs, k = 2/4/8) | ≈ 48 T4-h ≈ $8 |
+| W6 (pretraining seeds 3–5 incl. E arms ≈ 6B tokens; RL A/B/C/D to the saturation step + E arms) | ≈ $20 |
+| W7 (Track S at SmolLM2's batch, harder set, RL + SFT) | ≈ $15 |
+| **Total projected** | **≈ $84–90, above the $80 cap** (the A4 additions and the run-to-1,500 design add ≈ $15) |
+
+## Needs human decision
+
+1. **Budget:** the projection (≈ $84–90) passes the $80 Azure cap. R9 stops before the wave that would cross it
+   (likely W6 or W7). Options: raise the cap to ≈ $100, or cut (e.g. W5 k = 8 (≈ $4), W7's SFT, or W6's E arms).
+
+---
+
+# Phase 1 status (archived; last updated 2026-12-28 16:30)
 
 Updated: 2026-12-28 16:30 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
