@@ -1,0 +1,7 @@
+[measure 09:28:33] Cx: loaded /workspace/runs/s-C-r2/snapshots/tokens_000452428800.pt (134515008 params) losses {'val_mix': 2.4832898099867595}
+[measure 09:44:34] Cx val_mix: trace 933.184 +- 16.9 (960s)
+[measure 10:00:26] Cx val_mix: lambda_max 131.652 rel change 1.01e-09 (952s)
+[measure 10:06:33] Cx val_mix: density [1.0, 1.0, 1.0] both n/a base pass@1 None (367s)
+[measure 10:06:39] Cx: entropy 0.0070 ECE 0.0004 (6s)
+[measure 10:06:46] Cx: spectra of 211 matrices
+[measure 10:06:46] wrote /workspace/runs/measure-s-r2/measure_Cx.json in 2312s

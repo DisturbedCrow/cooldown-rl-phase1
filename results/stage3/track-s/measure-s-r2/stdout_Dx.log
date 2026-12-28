@@ -1,0 +1,7 @@
+[measure 10:07:08] Dx: loaded /workspace/runs/s-D-r2x (134515008 params) losses {'val_mix': 2.3865368767101627}
+[measure 10:23:11] Dx val_mix: trace 801.427 +- 15.7 (963s)
+[measure 10:39:04] Dx val_mix: lambda_max 119.432 rel change 1.12e-10 (953s)
+[measure 10:45:11] Dx val_mix: density [1.0, 1.0, 1.0] both n/a base pass@1 None (367s)
+[measure 10:45:17] Dx: entropy 0.0052 ECE 0.0010 (6s)
+[measure 10:45:23] Dx: spectra of 211 matrices
+[measure 10:45:23] wrote /workspace/runs/measure-s-r2/measure_Dx.json in 2310s

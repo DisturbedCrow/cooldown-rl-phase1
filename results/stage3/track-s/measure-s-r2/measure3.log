@@ -1,0 +1,19 @@
+PIECE interp exit 0 07:42:49
+Terminated
+PIECE B exit 143 07:57:56
+Terminated
+PIECE Dx exit 143 07:57:56
+Terminated
+PIECE Cx exit 143 07:57:56
+NEWSTART 07:58:01
+PIECE A exit 0 08:28:31
+MEASURE3_EXIT finished 2/5 08:28:31
+A already finished
+PIECE B exit 0 09:06:57
+RESTART 09:27:56 after eviction 09:11
+A already finished
+B already finished
+PIECE Cx exit 0 10:06:51
+PIECE Dx exit 0 10:45:24
+interp already finished
+MEASURE3_EXIT finished 5/5 10:45:24
