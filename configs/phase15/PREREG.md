@@ -305,3 +305,12 @@ only — losses, pass@k 0.900 / 0.934, KL 0.047 — and the leak scan's task-dat
    per arm only if R8 says so.
 3. **W5:** `updates_per_batch` ∈ {2, 4, 8} × A (at R3's pick) and B (1e-5) × seeds 0–2, 300 batches, on T4s; k = 1 is
    the W3c re-run's step 300 (same config and seed, kept with `keep_every`).
+
+**A3.3 output (2026-12-29 01:27 IST; `decide.py r1` on the Phase 1 300-step curves, logged in decisions.jsonl as
+exploratory; no Phase 1.5 RL data existed).** Window = steps 125–300 (8 points).
+- Set 1 (main tasks; A 3e-5, B 1e-5, C 3e-5, D 3e-5): **continue**. rise200 A +0.075, B +0.033, C +0.055, D +0.039
+  (no arm flat); gaprise200 B−A −0.042, B−C −0.022, B−D −0.006 (settled), C−A −0.020; σ̂ 0.003–0.006.
+- Set 2 (X1; A 3e-5, B 1e-5, C 1e-5): **continue**. rise200 A +0.058, B +0.057, C +0.090; gaprise200 B−A −0.001
+  (settled), B−C −0.032, C−A +0.032; σ̂ 0.002–0.009.
+So at 300 steps every arm is still rising by R1's measure; the per-point seed-mean noise σ̂ ≈ 0.002–0.009 is in the
+range A3's power estimate assumed.
