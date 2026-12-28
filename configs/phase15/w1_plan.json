@@ -1,0 +1,1274 @@
+{
+ "written": "by tools/p15_w1_plan.py",
+ "n_items": 86,
+ "lost_weights": [
+  "rl-n-s0-F-lr3e-5",
+  "rl-n-s1-F-lr1e-5",
+  "rl-n-s1-F-lr3e-5"
+ ],
+ "items": [
+  {
+   "name": "rl-s-A-lr1e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "A",
+   "lr": 1e-05,
+   "init": "/workspace/rl-init/runs/s-stable/ckpt.pt",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d1/rl/rl-s-A-lr1e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-s-A-lr3e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "/workspace/rl-init/runs/s-stable/ckpt.pt",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d0/rl/rl-s-A-lr3e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-s-B-lr1e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "/workspace/rl-init/runs/s-B/ckpt.pt",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d1/rl/rl-s-B-lr1e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-s-B-lr3e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "/workspace/rl-init/runs/s-B/ckpt.pt",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-s-Cx-lr1e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "Cx",
+   "lr": 1e-05,
+   "init": "/workspace/runs/s-C-r2/snapshots/tokens_000452428800.pt",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d1/rl/rl-s-Cx-lr1e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-s-Cx-lr3e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "Cx",
+   "lr": 3e-05,
+   "init": "/workspace/runs/s-C-r2/snapshots/tokens_000452428800.pt",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d0/rl/rl-s-Cx-lr3e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-s-Dx-lr1e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "Dx",
+   "lr": 1e-05,
+   "init": "/workspace/runs/s-D-r2x",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d3/rl/rl-s-Dx-lr1e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-s-Dx-lr3e-5",
+   "track": "S",
+   "set": "s",
+   "seed": 0,
+   "arm": "Dx",
+   "lr": 3e-05,
+   "init": "/workspace/runs/s-D-r2x",
+   "task_config": "configs/stage4/task_config_track_s.json",
+   "final_sources": [
+    "vm:crl-a100-01:/home/crl/prerl-d2/rl/rl-s-Dx-lr3e-5/checkpoints/step_000300",
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-kl-n-s0-A-lr3e-5",
+   "track": "N",
+   "set": "kl",
+   "seed": 0,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s0-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E05-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E05",
+   "lr": 1e-05,
+   "init": "n-s0-E05.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E05-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E05",
+   "lr": 3e-05,
+   "init": "n-s0-E05.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E25-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E25",
+   "lr": 1e-05,
+   "init": "n-s0-E25.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-F-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "F",
+   "lr": 1e-05,
+   "init": "n-s0-F.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E05-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E05",
+   "lr": 1e-05,
+   "init": "n-s1-E05.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E05-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E05",
+   "lr": 3e-05,
+   "init": "n-s2-E05.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E25-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E25",
+   "lr": 1e-05,
+   "init": "n-s2-E25.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E50-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E50",
+   "lr": 1e-05,
+   "init": "n-s2-E50.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E50-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E50",
+   "lr": 3e-05,
+   "init": "n-s2-E50.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-F-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "F",
+   "lr": 1e-05,
+   "init": "n-s2-F.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-F-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "F",
+   "lr": 3e-05,
+   "init": "n-s2-F.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s1-A-lr3e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 1,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s1-stable.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s1-B-lr1e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 1,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s1-B.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s1-C-lr1e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 1,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s1-C.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s2-A-lr3e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 2,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s2-stable.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s2-B-lr1e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 2,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s2-C-lr1e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 2,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s2-C.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-kl-n-s0-B-lr1e-5",
+   "track": "N",
+   "set": "kl",
+   "seed": 0,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s0-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-kl-n-s1-A-lr3e-5",
+   "track": "N",
+   "set": "kl",
+   "seed": 1,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s1-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:memcode/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-kl-n-s1-B-lr1e-5",
+   "track": "N",
+   "set": "kl",
+   "seed": 1,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s1-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:memcode/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-kl-n-s2-A-lr3e-5",
+   "track": "N",
+   "set": "kl",
+   "seed": 2,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s2-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkgg/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-kl-n-s2-B-lr1e-5",
+   "track": "N",
+   "set": "kl",
+   "seed": 2,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkgg/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-A-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "A",
+   "lr": 1e-05,
+   "init": "n-s0-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-A-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s0-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s0-A-lr3e-6",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "A",
+   "lr": 3e-06,
+   "init": "n-s0-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-B-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s0-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s0-B-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s0-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-B-lr3e-6",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "B",
+   "lr": 3e-06,
+   "init": "n-s0-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-Bp-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "Bp",
+   "lr": 1e-05,
+   "init": "n-s0-Bp.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkgg/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-Bp-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "Bp",
+   "lr": 3e-05,
+   "init": "n-s0-Bp.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-C-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s0-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qe"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-C-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "C",
+   "lr": 3e-05,
+   "init": "n-s0-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qe"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s0-D-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "D",
+   "lr": 1e-05,
+   "init": "n-s0-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-D-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "D",
+   "lr": 3e-05,
+   "init": "n-s0-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qe"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s0-E10-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E10",
+   "lr": 1e-05,
+   "init": "n-s0-E10.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E10-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E10",
+   "lr": 3e-05,
+   "init": "n-s0-E10.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E25-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E25",
+   "lr": 3e-05,
+   "init": "n-s0-E25.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E50-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E50",
+   "lr": 1e-05,
+   "init": "n-s0-E50.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:memcode/cooldown-phase1-s4-qe"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s0-E50-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 0,
+   "arm": "E50",
+   "lr": 3e-05,
+   "init": "n-s0-E50.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qe"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-A-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "A",
+   "lr": 1e-05,
+   "init": "n-s1-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-A-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s1-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s1-A-lr3e-6",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "A",
+   "lr": 3e-06,
+   "init": "n-s1-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-B-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s1-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s1-B-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s1-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-B-lr3e-6",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "B",
+   "lr": 3e-06,
+   "init": "n-s1-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-Bp-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "Bp",
+   "lr": 1e-05,
+   "init": "n-s1-Bp.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-Bp-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "Bp",
+   "lr": 3e-05,
+   "init": "n-s1-Bp.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:memcode/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-C-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s1-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qe"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-C-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "C",
+   "lr": 3e-05,
+   "init": "n-s1-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qe"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s1-D-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "D",
+   "lr": 1e-05,
+   "init": "n-s1-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-D-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "D",
+   "lr": 3e-05,
+   "init": "n-s1-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qc"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s1-E05-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E05",
+   "lr": 3e-05,
+   "init": "n-s1-E05.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E10-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E10",
+   "lr": 1e-05,
+   "init": "n-s1-E10.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E10-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E10",
+   "lr": 3e-05,
+   "init": "n-s1-E10.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E25-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E25",
+   "lr": 1e-05,
+   "init": "n-s1-E25.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E25-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E25",
+   "lr": 3e-05,
+   "init": "n-s1-E25.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E50-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E50",
+   "lr": 1e-05,
+   "init": "n-s1-E50.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s1-E50-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 1,
+   "arm": "E50",
+   "lr": 3e-05,
+   "init": "n-s1-E50.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-A-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "A",
+   "lr": 1e-05,
+   "init": "n-s2-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-A-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s2-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s2-A-lr3e-6",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "A",
+   "lr": 3e-06,
+   "init": "n-s2-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-B-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s2-B-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-B-lr3e-6",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "B",
+   "lr": 3e-06,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-Bp-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "Bp",
+   "lr": 1e-05,
+   "init": "n-s2-Bp.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkgg/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-Bp-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "Bp",
+   "lr": 3e-05,
+   "init": "n-s2-Bp.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-C-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s2-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qe"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-C-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "C",
+   "lr": 3e-05,
+   "init": "n-s2-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qe"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s2-D-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "D",
+   "lr": 1e-05,
+   "init": "n-s2-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-D-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "D",
+   "lr": 3e-05,
+   "init": "n-s2-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qc"
+   ],
+   "trace": true
+  },
+  {
+   "name": "rl-n-s2-E05-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E05",
+   "lr": 1e-05,
+   "init": "n-s2-E05.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:memcode/cooldown-phase1-s4-qc"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E10-lr1e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E10",
+   "lr": 1e-05,
+   "init": "n-s2-E10.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E10-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E10",
+   "lr": 3e-05,
+   "init": "n-s2-E10.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qd"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-n-s2-E25-lr3e-5",
+   "track": "N",
+   "set": "n",
+   "seed": 2,
+   "arm": "E25",
+   "lr": 3e-05,
+   "init": "n-s2-E25.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s0-A-lr3e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 0,
+   "arm": "A",
+   "lr": 3e-05,
+   "init": "n-s0-stable.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s0-B-lr1e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 0,
+   "arm": "B",
+   "lr": 1e-05,
+   "init": "n-s0-B.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-x1-n-s0-C-lr1e-5",
+   "track": "N",
+   "set": "x1",
+   "seed": 0,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s0-C.pt",
+   "task_config": "configs/stage4/task_config_x1.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  }
+ ]
+}

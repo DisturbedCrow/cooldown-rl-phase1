@@ -25,14 +25,14 @@ def overall(cells):
 
 
 def run(model, task_config, out, backend="vllm", n=64, ref=None, kl_prompts=256, device=None, generator=None,
-        tokenizer=None, eval_problems=512):
+        tokenizer=None, eval_problems=512, settings=None):
     import torch
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     frozen = P.load_task_config(task_config)
     max_new = frozen.get("max_new_tokens", 256)
     cells, _ = calibrate.run(str(model), out / "calib", backend=backend, task_config=task_config, n=n,
-                             max_new_tokens=max_new, settings={"eval_problems": eval_problems}, device=device,
+                             max_new_tokens=max_new, settings={"eval_problems": eval_problems, **(settings or {})}, device=device,
                              generator=generator, tokenizer=tokenizer)
     evalset = P.eval_problems(frozen["tasks"], eval_problems, 0)
     from rl.policy import load_policy, state_sha256
@@ -69,8 +69,12 @@ def main(argv=None):
     p.add_argument("--ref", help="the init (pi_0): adds KL(pi || pi_0)")
     p.add_argument("--kl_prompts", type=int, default=256)
     p.add_argument("--device")
+    p.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE",
+                   help="engineering values for the generator (rl.grpo DEFAULTS, e.g. vllm_gpu_memory_utilization=0.08)")
     args = p.parse_args(argv)
-    r = run(args.model, args.task_config, args.out, args.backend, args.n, args.ref, args.kl_prompts, args.device)
+    from rl.grpo import parse_set
+    r = run(args.model, args.task_config, args.out, args.backend, args.n, args.ref, args.kl_prompts, args.device,
+            settings=parse_set(args.set))
     print(json.dumps({"overall": r["overall"], "kl": r.get("kl", {}).get("kl_exact")}))
 
 

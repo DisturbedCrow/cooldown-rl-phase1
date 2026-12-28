@@ -11,9 +11,16 @@ Differences from the Phase 1 queue, nothing else:
 - the checkpoint repo is not polled (it is full since 2026-12-28; rl_pod's push failure is logged and harmless).
 
 Job names start with ``rl-p15-`` (the VM probe looks for ``rl-*`` folders; ``-s<seed>-`` gives the init's seed).
+
+Two job kinds. ``rl`` (default): Phase 1's train.rl_pod path, unchanged. ``cmd``: ``{"kind": "cmd", "script":
+"tools/x.py", "args": [...]}`` runs ``python <script> <args> --out ~/p15/<name>`` in the slot (with ~/.p15_env
+sourced when present: secrets stay on the VM), then writes ``~/p15/<name>/DONE`` = its return code. A cmd job is
+finished when DONE says 0; its small files (json, jsonl, csv, log, txt, md) are copied to
+``results/phase15/<wave>/<name>/``; a non-zero DONE is a failed attempt (re-queued, at most 3).
 """
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -31,7 +38,7 @@ def p15_jobs():
     out = {}
     for f in sorted(JOBS_DIR.glob("*.json")):
         for j in json.loads(f.read_text()):
-            if not j["name"].startswith("rl-p15-") or "wave" not in j:
+            if not j["name"].startswith(("rl-p15-", "p15-")) or "wave" not in j:
                 raise SystemExit(f"{f}: job {j.get('name')} needs an rl-p15- name and a wave")
             if j["name"] in out:
                 raise SystemExit(f"duplicate job {j['name']}")
@@ -70,6 +77,104 @@ def p15_fetch(ip, name, remote_dir):
     return True
 
 
+CMD_SLOT = r'''#!/usr/bin/env bash
+# Phase 1.5 slot (tools/p15_dispatch.py): a cmd job runs its script; an rl job runs Phase 1's slot body unchanged.
+K="$1"; D=~/dispatch; J=$D/slot$K.job
+kind=$(python3 -c "import json;print(json.load(open('$J')).get('kind','rl'))")
+if [ "$kind" = "cmd" ]; then
+  name=$(python3 -c "import json;print(json.load(open('$J'))['name'])")
+  script=$(python3 -c "import json;print(json.load(open('$J'))['script'])")
+  args=$(python3 -c "import json,shlex;print(' '.join(shlex.quote(a) for a in json.load(open('$J')).get('args',[])))")
+  cd ~/code-rl && . ~/venv/bin/activate
+  [ -f ~/.p15_env ] && . ~/.p15_env
+  export PYTHONPATH=~/code-rl HF_HUB_DISABLE_PROGRESS_BARS=1
+  mkdir -p ~/p15/$name; rm -f ~/p15/$name/DONE
+  echo "SLOT_START $K $name $(date -u +%FT%TZ)"
+  eval python "$script" $args --out ~/p15/$name >> ~/p15/$name/job.log 2>&1
+  rc=$?
+  echo $rc > ~/p15/$name/DONE
+  echo "$name $rc $(date -u +%FT%TZ)" > $D/slot$K.rc
+  echo "SLOT_END $K $name rc=$rc $(date -u +%FT%TZ)"
+  exit 0
+fi
+'''
+
+CMD_PROBE = '''
+for done in Path("p15").glob("*/DONE"):
+    try:
+        if done.read_text().strip() == "0":
+            finished[done.parent.name] = str(done.parent.resolve())
+    except Exception:
+        pass
+'''
+
+
+def p15_slot_sh():
+    """CMD_SLOT, then Phase 1's slot body (from its first line after the shebang/comment) for rl jobs."""
+    body = AD.SLOT_SH.split("\n", 2)[2]
+    return CMD_SLOT + body
+
+
+def p15_probe():
+    marker = 'print(json.dumps({"fixed"'
+    assert AD.PROBE.count(marker) == 1
+    return AD.PROBE.replace(marker, CMD_PROBE.strip("\n") + "\n" + marker)
+
+
+def p15_fetch_any(ip, name, remote_dir):
+    jobs = p15_jobs()
+    if jobs.get(name, {}).get("kind", "rl") != "cmd":
+        return p15_fetch(ip, name, remote_dir)
+    dest = result_dir(name, jobs)
+    if (dest / "DONE").exists():
+        return True
+    tmp = AD.DIR / "fetch" / name
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True, exist_ok=True)
+    pack = (f"cd {remote_dir} && find . -type f \\( -name '*.json' -o -name '*.jsonl' -o -name '*.csv' -o -name '*.log' "
+            f"-o -name '*.txt' -o -name '*.md' -o -name DONE \\) -size -20M -print0 | tar czf - --null -T -")
+    r = subprocess.run(["ssh", "-i", AD.KEY, "-o", "ConnectTimeout=15", f"crl@{ip}", pack], capture_output=True,
+                       timeout=600)
+    if r.returncode != 0:
+        return False
+    subprocess.run(["tar", "xzf", "-", "-C", str(tmp)], input=r.stdout, check=True)
+    if not (tmp / "DONE").exists() or (tmp / "DONE").read_text().strip() != "0":
+        return False
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(tmp), str(dest))
+    return True
+
+
+def p15_done_any(name):
+    jobs = p15_jobs()
+    if jobs.get(name, {}).get("kind", "rl") == "cmd":
+        done = result_dir(name, jobs) / "DONE"
+        return done.exists() and done.read_text().strip() == "0"
+    return p15_done(name)
+
+
+def p15_prepare_worker(ip, sha):
+    """Like Phase 1's, but the slot script is ~/slot15.sh, replaced atomically (a running bash reads its script as it
+    goes, so overwriting ~/slot.sh in place under a live Phase 1 slot would corrupt it)."""
+    cmd = (f"mkdir -p ~/dispatch ~/p15; [ -d ~/code-rl ] || git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 "
+           f"~/code-rl; cd ~/code-rl && git fetch -q && git checkout -q {sha} && cat > ~/slot15.sh.tmp && "
+           f"mv ~/slot15.sh.tmp ~/slot15.sh && echo ready")
+    code, out, err = AD.ssh(ip, cmd, timeout=180, stdin=AD.SLOT_SH)
+    return code == 0 and "ready" in out
+
+
+def p15_start(ip, k, job, gpu):
+    import base64
+    job = AD.for_gpu(job, gpu) if job.get("kind", "rl") == "rl" else {k2: v for k2, v in job.items() if k2 != "gpu"}
+    job.setdefault("work", f"/home/crl/prerl-d{k}" if gpu == "A100" else "/home/crl/prerl")
+    b64 = base64.b64encode(json.dumps(job).encode()).decode()
+    cmd = (f"mkdir -p ~/dispatch; rm -f ~/dispatch/slot{k}.rc; echo {b64} | base64 -d > ~/dispatch/slot{k}.job; "
+           f"setsid nohup bash ~/slot15.sh {k} >> ~/dispatch/slot{k}.log 2>&1 < /dev/null & sleep 1; echo started")
+    code, out, _ = AD.ssh(ip, cmd)
+    return code == 0 and "started" in out
+
+
 class NoHub:
     def __init__(self, *a, **k):
         self.finished = set()
@@ -80,9 +185,13 @@ class NoHub:
 
 def install():
     AD.all_jobs = p15_jobs
-    AD.done_in_repo = p15_done
-    AD.fetch_finished = p15_fetch
+    AD.done_in_repo = p15_done_any
+    AD.fetch_finished = p15_fetch_any
     AD.Hub = NoHub
+    AD.SLOT_SH = p15_slot_sh()
+    AD.PROBE = p15_probe()
+    AD.prepare_worker = p15_prepare_worker
+    AD.start = p15_start
 
 
 if __name__ == "__main__":
