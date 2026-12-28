@@ -1,0 +1,13 @@
+[
+ {
+  "name": "p15-w7-pretrain",
+  "wave": "w7",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_pretrain_job.py",
+  "args": [
+   "--plan",
+   "tracks15"
+  ]
+ }
+]
