@@ -1,0 +1,7 @@
+[measure 07:25:50] A: loaded /workspace/runs/s-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4604697458205687}
+[measure 08:06:25] A val_mix: trace 1006.36 +- 18 (2434s)
+[measure 08:22:11] A val_mix: lambda_max 118.613 rel change 1.48e-07 (946s)
+[measure 08:28:18] A val_mix: density [1.0, 1.0, 1.0] both n/a base pass@1 None (367s)
+[measure 08:28:24] A: entropy 0.0457 ECE 0.0019 (6s)
+[measure 08:28:31] A: spectra of 211 matrices
+[measure 08:28:31] wrote /workspace/runs/measure-s-r2/measure_A.json in 3772s

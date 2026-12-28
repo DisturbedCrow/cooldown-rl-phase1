@@ -1,0 +1,6 @@
+[measure 07:27:58] A: loaded /workspace/runs/s-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4604697458205687}
+[measure 07:28:49] B: loaded /workspace/rl-init/runs/s-B/ckpt.pt (134515008 params) losses {'val_mix': 2.3834338244105364}
+[measure 07:29:43] Cx: loaded /workspace/runs/s-C-r2/snapshots/tokens_000452428800.pt (134515008 params) losses {'val_mix': 2.4832898099867595}
+[measure 07:36:11] A->B: distance 593.132, barriers {'val_mix': 0.0}
+[measure 07:42:43] Cx->B: distance 482.783, barriers {'val_mix': 0.0}
+[measure 07:42:43] wrote /workspace/runs/measure-s-r2/measure_interp.json in 941s

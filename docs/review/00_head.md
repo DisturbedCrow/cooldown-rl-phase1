@@ -20,7 +20,7 @@
   - Stage 4 RL on Track N: 81 counted runs.
   - Track S: re-warm, B_S, both C_S attempts, and all 8 Track S RL runs.
 - **Still running:** the Track S measurements (Hessian trace, λ_max, density, entropy, spectra of A_S, B_S and the exploratory Cx, Dx), on an Azure Spot A100, ETA ≈ 16:00 IST. They are added to § 7 when done. Preliminary values from an attempt cut by a Spot eviction are in § 7.
-- **Not started:** Stage 5 (SFT arms, H1, SFT → RL), Stage 6 (RESULTS.md, paper), the optional RL-then-anneal. The required analyses that were not done are listed in § 3.
+- **Not started:** Stage 5 (SFT arms, H1, SFT → RL), Stage 6 (RESULTS.md, paper), the optional RL-then-anneal. The required analyses that were not done are listed in § 2.2.
 
 ## The bottom line (each point is detailed and sourced below)
 

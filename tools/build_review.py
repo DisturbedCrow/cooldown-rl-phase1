@@ -301,7 +301,7 @@ def track_s_measure():
     for name in ("A", "B", "Cx", "Dx"):
         p = d / f"measure_{name}.json"
         if not p.exists():
-            rows.append([name, "pending", "", "", "", "", "", ""])
+            rows.append([name + "_S" if name in ("A", "B") else name, "pending (running on the A100)", "", "", "", "", "", ""])
             continue
         m = json.loads(p.read_text())
         tr = (m.get("hessian_trace", {}).get(name) or {}).get("val_mix") or {}
