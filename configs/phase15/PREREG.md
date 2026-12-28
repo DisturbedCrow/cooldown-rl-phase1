@@ -387,3 +387,14 @@ run by the human (`p15d`); a run's forgetting is measured on the lane right afte
 losses of init vs final on val_mix, val_fwe, tasks; 32 × 16 × 1,024 tokens, seed 4242; 512 task examples) and returned
 as `loss.json`. The val_fwe shard is published in the (public) checkpoint repo at `data/N/val_fwe/` (sha256 checked
 against the Stage 1 manifest). W5 runs the lane does not reach run on the Azure T4s with the same code. GPU recorded.
+
+**A13 (2026-12-29 02:06 IST; dependency audit, no new data seen).**
+1. **W5's k = 1 point** (replaces "the W3c runs' step 300" in A5.3 and A9.5): the Phase 1 finals of A@3e-5 and
+   B@1e-5, seeds 0–2 (same config and seed, 300 steps, k = 1), whose forgetting W1 measures with the same settings
+   as W5's on-run measurement. The W3c runs' step-300 checkpoints are a cross-check, measured later.
+2. **W7's RL LRs** (corrects A9.6): each Track S arm at its Track N arm's pick under R3 — A_S 3e-5, B_S 1e-5, C_S and
+   D_S at C's and D's R3 outcomes (3e-5 unless their 1e-4 edge checks move them). W7 RL starts only after both.
+3. **Order of dependent work** (enforced by what is queued when): W3c C waits for C's edge check; the R1 watcher for
+   W3c starts once A, B, C are all queued; W4 RL waits for W4's calibration, R4 freeze and C's LR; W4 SFT waits for
+   W2's R8 picks; W6 RL waits for W6 pretraining, Set 1's saturation step (R1) and D's edge check; W7 RL waits for
+   W7 pretraining, measurement, the harder Track S calibration and A13.2.
