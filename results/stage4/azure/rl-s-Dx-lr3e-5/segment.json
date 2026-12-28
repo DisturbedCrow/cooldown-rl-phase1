@@ -1,0 +1,8 @@
+{
+  "step": 300,
+  "skipped": 0,
+  "segments": 1,
+  "finished": true,
+  "resumed_from_step": null,
+  "reconstructed": "segment.json was 0 bytes after the Spot eviction power cut at ~10:17 IST 2026-12-28 (the run had finished: 300 unique step rows, eval at step 300, final checkpoint step_000300 pruned to weights). Rebuilt by hand from checkpoints/step_000300/rl_state.json (step, skipped, segments) at ~10:24 IST; no other field is known."
+}

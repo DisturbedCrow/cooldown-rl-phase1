@@ -1,0 +1,138 @@
+ Attempted to load weight model.layers.2.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.20.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.20.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.21.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:03 [utils.py:344] Attempted to load weight model.layers.21.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.22.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.22.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.23.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.23.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.24.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.24.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.24.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.24.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.25.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.25.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:04 [utils.py:344] Attempted to load weight model.layers.25.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.25.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.26.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.26.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.26.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.26.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.27.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.27.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.27.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.27.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.28.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.28.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.28.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.28.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.29.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:05 [utils.py:344] Attempted to load weight model.layers.29.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.29.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.29.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.3.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.3.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.4.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.4.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.5.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.5.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:06 [utils.py:344] Attempted to load weight model.layers.6.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.6.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.7.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.7.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.8.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.8.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.9.mlp.down_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.layers.9.self_attn.o_proj.weight with dtype torch.float32 into parameter with dtype torch.float16
+(MainProcess pid=2560) WARNING 12-28 02:38:07 [utils.py:344] Attempted to load weight model.norm.weight with dtype torch.float32 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:07<00:00,  7.26s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:07<00:00,  7.26s/it]
+
+(MainProcess pid=2560) INFO 12-28 02:38:07 [default_loader.py:572] Loading weights took 7.31 seconds
+(MainProcess pid=2560) INFO 12-28 02:38:07 [utils.py:415] Backends selected for TransformersForCausalLM (/home/crl/prerl-d1/rl/rl-s-Cx-lr1e-5/init_hf):
+(MainProcess pid=2560) INFO 12-28 02:38:07 [utils.py:415]   layer     | count | backend                 | modules
+(MainProcess pid=2560) INFO 12-28 02:38:07 [utils.py:415]   attention |    30 | FLASH_ATTN              | model.layers.[0-29].self_attn.attn
+(MainProcess pid=2560) INFO 12-28 02:38:07 [utils.py:415]   linear    |   122 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-29].self_attn.{o_proj,qkv_proj}, model.layers.[0-29].mlp.{down_proj,gate_up_proj}, lm_head
+(MainProcess pid=2560) INFO 12-28 02:38:08 [model_runner.py:461] Model loading took 0.25 GiB memory and 10.602898 seconds
+(MainProcess pid=2560) INFO 12-28 02:38:08 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=2560) INFO 12-28 02:38:08 [torch_utils.py:302] Reducing Torch threads from 24 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=2560) INFO 12-28 02:38:08 [utils.py:428] Using LBNHC KV cache layout.
+(MainProcess pid=2560) INFO 12-28 02:38:13 [gpu_worker.py:866] Available KV cache memory: 3.29 GiB
+(MainProcess pid=2560) INFO 12-28 02:38:14 [gpu_worker.py:1237] Free memory on device (73.56/79.25 GiB) on startup. Desired GPU memory utilization is (0.06, 4.75 GiB). Actual usage is 1.29 GiB for consumed memory (weights + non-torch), 0.17 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=3380411925` (3.15 GiB) to fit into requested memory, or `--kv-cache-memory=77257854976` (71.95 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.29 GiB.
+(MainProcess pid=2560) INFO 12-28 02:38:14 [extensible_kv_cache.py:710] Memory after warmup: 66.9 GiB free, 0.23 GiB committed to the KV cache, 0.17 GiB kept for transient activations (0.17 GiB allocated at peak, 0.17 GiB of torch reservation growth); 0 KV cache blocks (0.0 GiB) fit within the requested 4.75 GiB. Torch may reserve up to 68.01 GiB.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/home/crl/code-rl/rl/grpo.py", line 633, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/crl/code-rl/rl/grpo.py", line 628, in main
+[rank0]:     print(json.dumps(train(cfg, args.out, args.resume_from, args.max_minutes, args.max_steps_this_segment,
+[rank0]:                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/code-rl/rl/grpo.py", line 497, in train
+[rank0]:     generator = make_generator(cfg["backend"], policy, cfg, eos_id, pad_id, use_amp, source, revision)
+[rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/code-rl/rl/generation.py", line 192, in make_generator
+[rank0]:     return VLLMGenerator(source, revision, TOKENIZER[0], TOKENIZER[1], eos_id, cfg)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/code-rl/rl/generation.py", line 132, in __init__
+[rank0]:     self.llm, self.dropped_kwargs = _construct(LLM, kwargs)
+[rank0]:                                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/code-rl/rl/generation.py", line 106, in _construct
+[rank0]:     return factory(**kwargs), dropped
+[rank0]:            ^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 362, in __init__
+[rank0]:     self.llm_engine = LLMEngine.from_engine_args(
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 195, in from_engine_args
+[rank0]:     return cls(
+[rank0]:            ^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 120, in __init__
+[rank0]:     self.engine_core = EngineCoreClient.make_client(
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 150, in make_client
+[rank0]:     return InprocClient(vllm_config, executor_class, collect_stats)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 419, in __init__
+[rank0]:     self.engine_core = EngineCore(
+[rank0]:                        ^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 181, in __init__
+[rank0]:     kv_cache_config = self._initialize_kv_caches(vllm_config)
+[rank0]:                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 413, in _initialize_kv_caches
+[rank0]:     num_blocks = finalize_extensible_kv_cache(
+[rank0]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_planning.py", line 1670, in finalize_extensible_kv_cache
+[rank0]:     shrink_kv_cache_configs(
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_planning.py", line 1623, in shrink_kv_cache_configs
+[rank0]:     _check_enough_kv_cache_memory(
+[rank0]:   File "/home/crl/venv/lib/python3.12/site-packages/vllm/v1/core/kv_cache_planning.py", line 108, in _check_enough_kv_cache_memory
+[rank0]:     raise ValueError(
+[rank0]: ValueError: No available memory for the cache blocks. The KV cache gets what is left after the model, its activations, CUDA graphs and warmup within `gpu_memory_utilization`=0.06; increase it (with the extensible KV cache it defaults to 1.0) or decrease `max_model_len` or `max_num_seqs`. CUDA graphs take less with fewer or smaller capture sizes in the compilation config. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details.
