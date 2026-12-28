@@ -18,8 +18,7 @@
 - **Final:**
   - Stages 0–3 for Track N (3 seeds × 10 arms = 30 models, all measured).
   - Stage 4 RL on Track N: 81 counted runs.
-  - Track S: re-warm, B_S, both C_S attempts, and all 8 Track S RL runs.
-- **Still running:** the Track S measurements (Hessian trace, λ_max, density, entropy, spectra of A_S, B_S and the exploratory Cx, Dx), on an Azure Spot A100, ETA ≈ 16:00 IST. They are added to § 7 when done. Preliminary values from an attempt cut by a Spot eviction are in § 7.
+  - Track S: the re-warm, B_S, both C_S attempts, all 8 Track S RL runs, and the measurements of A_S, B_S and the exploratory Cx, Dx (finished 16:15 IST on an Azure Spot A100).
 - **Not started:** Stage 5 (SFT arms, H1, SFT → RL), Stage 6 (RESULTS.md, paper), the optional RL-then-anneal. The required analyses that were not done are listed in § 2.2.
 
 ## The bottom line (each point is detailed and sourced below)
@@ -44,6 +43,7 @@
     - The constant-LR arm C_S is **unstable at 3e-3 on 2 of 2 attempts**.
     - A_S − B_S after RL = −0.083: the same sign as Track N.
     - B_S starts at the ceiling (pass@1 0.948).
+    - Before RL, B_S's Hessian trace is only 6% above A_S's (Track N: +33–35%) and its λ_max is 2% lower, but its task-token entropy is 15× lower. The exploratory merge Dx is the flattest of the four, as the merge was in Track N.
 11. **The Phase 1 GO rule, read mechanically, is met by the A–B comparison only**, with three caveats (§ 6, "decision rule"):
     - the direction is the opposite of the motivating hypothesis;
     - A trained on 0.2B fewer tokens than B (the same-token C − B gap is 1.35 seed-sd, below the 2-sd bar);

@@ -1,10 +1,10 @@
-*Last updated: 2026-12-28 13:30 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-28 16:30 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
 Recent papers show that the learning-rate cooldown at the end of pretraining lowers loss but leaves a sharper model that does **worse after supervised fine-tuning**. Nobody has tested whether the same holds for **reinforcement learning** (GRPO with verifiable rewards). Phase 1 is a small, free-GPU pilot (a 50M-parameter model trained from scratch, plus SmolLM2-135M) that asks one question in both directions: is a model that skipped its cooldown easier or harder to improve with RL? The arms differ only in their LR schedule; the hypotheses and decision rules were fixed before any RL result.
 
-**Where we are (2026-12-28 13:30 IST): all RL is done; only the Track S measurements are still running (ETA ≈ 16:00 IST).** Track N (81M model, 3 seeds): 81 RL runs, every one counted. **Pre-registered H2: no. After RL, the cooled-down model B is not below A, C or D.** B ends above A by 0.067 pass@1 (A − B 95% CI [−0.107, −0.028], negative on all 3 seeds), and level with C (−0.023, CI includes 0) and with the merge D (−0.002). More cooldown gives a better RL outcome (H6: at RL LR 1e-5, final pass@1 rises monotonically from C 0.779 to B 0.843). The RL gain tracks flatness, but headroom explains it better (ρ with pre-RL pass@1 = −0.98). KL = 1e-3 changes nothing. Track S (SmolLM2-135M, one seed): constant-LR C_S was unstable on both attempts; after RL, A_S − B_S = −0.083, the same sign as Track N, with B_S at the ceiling. Open for the human (STATUS.md): the GO/NO-GO reading, the exploratory Track S Cx/Dx, the full Hugging Face Hub, and the Azure VMs.
+**Where we are (2026-12-28 16:30 IST): Phase 1's runs are all done (Stages 0–4 and Track S, including its measurements). The full review dossier is [docs/REVIEW.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/REVIEW.md).** Track N (81M model, 3 seeds): 81 RL runs, every one counted. **Pre-registered H2: no. After RL, the cooled-down model B is not below A, C or D.** B ends above A by 0.067 pass@1 (A − B 95% CI [−0.107, −0.028], negative on all 3 seeds), and level with C (−0.023, CI includes 0) and with the merge D (−0.002). More cooldown gives a better RL outcome (H6: at RL LR 1e-5, final pass@1 rises monotonically from C 0.779 to B 0.843). The RL gain tracks flatness, but headroom explains it better (ρ with pre-RL pass@1 = −0.98). KL = 1e-3 changes nothing. Track S (SmolLM2-135M, one seed): constant-LR C_S was unstable on both attempts; after RL, A_S − B_S = −0.083, the same sign as Track N, with B_S at the ceiling. Open for the human (STATUS.md): the GO/NO-GO reading, the exploratory Track S Cx/Dx, the full Hugging Face Hub, and the Azure VMs.
 
 ---
 
@@ -22,13 +22,13 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-28 13:30 IST)
+## Running right now (2026-12-28 16:30 IST): nothing
 
 | Job | Where | Status | Expected finish |
 | --- | --- | --- | --- |
 | **Track N RL** (wave 1 + wave 2 + X1 + KL: 81 runs) | Kaggle T4 (6 accounts), Colab T4, Azure Spot T4 | **Done 07:45.** Every run counted (step 300, ≤ 1% skipped). Results: `analysis/STAGE4.md` § Wave 2 | done |
 | Track S RL (8 runs) | Azure Spot A100 (GRPO slots) | **Done 10:44.** A_S 0.209 → 0.899 (3e-5) / 0.873 (1e-5); B_S 0.948 → 0.973 / 0.982; exploratory Cx and Dx 0.974–0.981. Everything but A_S is at the ceiling | done |
-| Track S measurements | Azure Spot A100 | A_S, B_S (+ exploratory Cx, Dx), one model at a time. Attempt 1 measured A_S and B_S, then a Spot eviction at ≈ 12:36 cut it; the re-run keeps each finished model. Interpolation done: no loss barrier on A_S→B_S or Cx→B_S | ≈ 16:00 (estimate) |
+| Track S measurements | Azure Spot A100 | **Done 16:15.** Hessian trace A_S 1,006, B_S 1,071 (+6%; Track N +33–35%), exploratory Cx 933, Dx 801 (the merge is the flattest, as in Track N); B_S's entropy 15× lower than A_S's; no loss barrier. `analysis/STAGE3_S.md` | done |
 
 ### The main result (pre-registered H2): after RL, the cooled-down model is *not* worse
 
@@ -858,6 +858,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-28 16:30 IST** — **The Track S measurements are done** (A_S, B_S + exploratory Cx, Dx; Azure A100). B_S's Hessian trace is 6% above A_S's (Track N: +33–35%) and its λ_max 2% lower, but its task-token entropy is 15× lower. The merge Dx is the flattest (trace 801), as in Track N. No loss barrier. A fifth A100 eviction (14:41) and a laptop reboot (≈ 14:54) cost ≈ 20 min. The A100 is deallocated (not deleted). The review dossier (`docs/REVIEW.md`, also a Notion sub-page) collects all of Phase 1.
 - **2026-12-28 13:30 IST** — The Track S measurement is not done yet (ETA ≈ 16:00). A fourth A100 Spot eviction (≈ 12:36) cut it after A_S and B_S were measured. Its script also had a 2-hour cap that would have cut it anyway (my error). The re-run measures one model at a time and keeps each finished model across evictions. Preliminary, from attempt 1: B_S's Hessian trace is 6% above A_S's (1,071 vs 1,006), against +33% in Track N. No loss barrier on the A_S→B_S or Cx→B_S paths. Also fixed: commit `4bd3190` had deleted three sections of `analysis/STAGE3_S.md` by mistake; they are restored, with the Cx/Dx RL rows.
 - **2026-12-28 10:50 IST** — **All RL done** (Track N 81 runs; Track S 8 runs). The Track S measurement is still running (ETA ≈ 12:00–12:45). It was delayed by GPU contention and a third A100 Spot eviction. Decisions for the human: the GO rule reading, Cx/Dx, the Hub storage, and the VMs.
 - **2026-12-28 07:55 IST** — **Track N RL complete** (Kaggle, Colab and Azure overnight). Pre-registered **H2: B is not below A, C or D after RL**. B beats A by 0.067 (CI excludes 0) and is level with D. More cooldown gives a better RL outcome. **Track S: C_S unstable on both attempts.** The re-run was stopped by the pre-registered stability clause at step 1,982. Exploratory C/D candidates were prepared for the human's decision. Night incidents: the Hub storage limit, 3 Spot evictions, and two resume bugs, fixed with tests.

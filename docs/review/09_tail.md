@@ -23,7 +23,7 @@
   - The measurement OOMed (another process held 5 GB).
   - Calibration of C_S was cut by the time cap.
 - **Kaggle T4 queue backed up from ≈ 21:30 on 12-27.** Queued kernels that never started were deleted with no outputs. All remaining RL moved to Azure Spot (human decision), with Kaggle q-lanes as overflow (rounds 2–3 ran 33 runs).
-- **Spot evictions** (centralindia T4s ≈ 01:46 and 04:10; the A100 at ≈ 05:50, 08:05, 10:17 and 12:36). Four resume bugs were found and fixed with tests:
+- **Spot evictions** (centralindia T4s ≈ 01:46 and 04:10; the A100 at ≈ 05:50, 08:05, 10:17, 12:36 and 14:41). Four resume bugs were found and fixed with tests:
   1. a log line cut by the kill;
   2. 0-byte checkpoint files after a power cut (resume now skips them; saves fsync);
   3. evicted jobs restarted in another slot's folder (now sticky);
@@ -31,7 +31,10 @@
   - Every counted run has 300 unique steps and ≤ 3 skipped.
   - `rl-s-Dx-lr3e-5/segment.json` was rebuilt from the run's own step-300 state after a power cut emptied it, and is marked `"reconstructed"`.
 - **HF Hub private storage full (12-28 04:38).** Checkpoint pushes stopped. Final RL weights of runs that finished after that point are on the Azure VM disks (deallocated, not deleted) and in Kaggle outputs, not on the Hub. Needs a human decision.
-- **Track S measurement (12-28):** a 2-hour `timeout` in the script (agent error) plus the 12:36 eviction. Re-run one model at a time, each kept across evictions.
+- **Track S measurement (12-28):**
+  - A 2-hour `timeout` in the script (agent error) plus the 12:36 eviction. Re-run one model at a time, each kept across evictions.
+  - The 14:41 eviction came 5 min after B_S finished. The laptop running the watchers rebooted at ≈ 14:54 (its scratchpad and watchers were lost; they now live in the git-ignored `runs/watch/`), so the A100 was restarted by hand at 14:57.
+  - Finished 16:15; committed `79a7419`.
 - **Records fixed while compiling this dossier:**
   - Commit `4bd3190` had deleted three sections of `analysis/STAGE3_S.md`; restored in `e19356a`.
   - `run_gpu.json` lacked the Cx/Dx Track S runs, so they showed as "Azure T4"; all 8 Track S runs were on the A100.
@@ -43,7 +46,7 @@
 | Resource | Used for | Cost |
 | --- | --- | --- |
 | Runpod RTX 4090 | Benchmark $0.44; failed first launch ≈ $1.00; Track N pods seed0-a ≈ $3.0, seed1 ≈ $4.8, seed2 ≈ $4.7, seed0-b ≈ $3.1; pod M (measurements) ≈ $4.54; pod S ≈ $0.35 + ≈ $3.77 | **≈ $25.7 in total** (estimates from rate × time; they match the balance changes). Balance $4.50 |
-| Azure (sponsored subscription; Spot) | 10 T4s (NC4as_T4_v3) and 1 A100 80 GB (NC24ads_A100_v4); RL waves 2/X1/KL, C_S re-run, Track S RL and measurements | Paid from sponsorship credits, not metered here; **≈ $15–20 at Spot rates (rough estimate, not a bill)**. 6 T4s deleted (human yes); 4 T4s deallocated; the A100 is deallocated after the measurement |
+| Azure (sponsored subscription; Spot) | 10 T4s (NC4as_T4_v3) and 1 A100 80 GB (NC24ads_A100_v4); RL waves 2/X1/KL, C_S re-run, Track S RL and measurements | Paid from sponsorship credits, not metered here; **≈ $15–20 at Spot rates (rough estimate, not a bill)**. 6 T4s deleted (human yes); 4 T4s and the A100 deallocated, not deleted (A100 at 16:20 on 12-28) |
 | Kaggle (6 accounts, free T4) | Stage 0–1, data builds, RL wave 1 (18 runs), wave-2 q-lanes (33 runs) | $0 |
 | Colab (free T4) | pre-RL pass@k (30 models), measurements (C), 3 RL runs, X1 check | $0 |
 
@@ -67,7 +70,7 @@
 1. **GO / CONDITIONAL / NO-GO** (§ 6, "decision rule"; mechanically met by A–B only, with the caveats above).
 2. **Track S Cx/Dx:** adopt them as C_S/D_S with a dated amendment, or record Track S as A_S/B_S only.
 3. **HF Hub storage is full:** free space (for example s-C's NaN weights), make the checkpoint repo public, or upgrade.
-4. **Azure VMs:** keep or delete the 4 deallocated T4s and the A100.
+4. **Azure VMs:** keep or delete the 4 deallocated T4s and the deallocated A100 (all disks kept; nothing runs).
 
 **Options, with what each would resolve.** These are not recommendations. Costs are estimates.
 

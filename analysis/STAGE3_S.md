@@ -1,8 +1,8 @@
 # Track S (SmolLM2-135M re-warm, one seed): Stage 3 arms and pre-RL numbers
 
-*Updated 2026-12-28 13:30 IST.*
-- **What is final:** the re-warm (A_S), B_S, both C_S attempts (**unstable 2 of 2**), the calibration of A_S, B_S and the exploratory Cx, Dx, and **all 8 Track S RL runs**.
-- **Pending:** the measurements of A_S, B_S, Cx and Dx (running on the A100), and the human's call on Cx/Dx.
+*Updated 2026-12-28 16:30 IST.*
+- **What is final:** the re-warm (A_S), B_S, both C_S attempts (**unstable 2 of 2**), the calibration of A_S, B_S and the exploratory Cx, Dx, **all 8 Track S RL runs**, and **the measurements of A_S, B_S, Cx and Dx** (16:15 IST).
+- **Pending:** the human's call on Cx/Dx.
 - *Correction (13:00):* commit `4bd3190` (10:46) deleted the C_S verdict, the Track S RL table and the Cx/Dx calibration from this file by mistake. They are restored below, with the Cx/Dx RL rows that commit meant to add.
 
 ## The arms
@@ -85,21 +85,48 @@ The task config was frozen by the calibration of A_S (`configs/stage4/task_confi
 
 **B_S is at the ceiling** on the cells chosen for A_S: its pass@1 is 0.955–0.988. This is the same headroom problem that motivated X1 in Track N. Track S RL on B_S therefore has almost no room to gain, so its Δ cannot be read as a sharpness effect.
 
-## Still pending: the measurements of A_S, B_S, Cx and Dx
+## Measurements of A_S, B_S and the exploratory Cx, Dx (done 2026-12-28 16:15 IST)
 
-Pod S's arguments, with `--micro_batch 1` (memory only), on the A100.
+Azure Spot A100 80 GB, pod S's arguments, with `--micro_batch 1` (memory only):
+- **Loss surface:** 8 fixed val_mix batches × 16 × 1,024 tokens.
+- **Trace:** Hutchinson, 20 probes (± standard error). **λ_max:** 20 power iterations.
+- **Density:** σ ∈ {1e-3, 3e-3, 1e-2}, 20 draws, loss condition.
+- **Entropy and ECE:** 2,000 held-out task solutions (`Final answer:`), teacher-forced.
+- **Spectra:** means over the 211 two-dimensional weight matrices.
 
-- **Attempt 1** (10:44 IST, alone on the GPU) measured A_S and B_S fully, then Cx's trace. A Spot eviction at ≈ 12:36 IST cut it during Cx's λ_max. Its log is kept (`stdout.attempt1.txt`), and its numbers are preliminary until the re-run writes them to JSON:
+Source: `results/stage3/track-s/measure-s-r2/measure_{A,B,Cx,Dx,interp}.json` (one process per model; every measure is seeded).
 
-  | Model | loss (measurement subset) | Hessian trace | λ_max | task-token entropy | ECE |
-  | --- | ---: | ---: | ---: | ---: | ---: |
-  | A_S | 2.460 | 1,006 ± 18 | 118.6 | 0.0457 | 0.0019 |
-  | B_S | 2.383 | 1,071 ± 19 | 116.2 | 0.0031 | 0.0004 |
-  | *Cx* | *2.483* | *933 ± 17* | — | — | — |
+| Model | loss (measurement tokens) | Hessian trace | λ_max | density σ 1e-3 / 3e-3 / 1e-2 | task-token entropy | ECE | top singular value / stable rank / effective rank |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| A_S (no cooldown) | 2.4605 | 1,006.4 ± 18.0 | 118.61 | 1.0 / 1.0 / 1.0 | 0.0457 | 0.0019 | 33.96 / 65.4 / 391 |
+| **B_S (linear cooldown)** | **2.3834** | **1,070.6 ± 18.5** | **116.22** | 1.0 / 1.0 / 1.0 | **0.0031** | 0.0004 | 33.71 / 65.6 / 392 |
+| *Cx (exploratory: C_S-r2 snapshot, 452M tokens)* | *2.4833* | *933.2 ± 16.9* | *131.65* | *1.0 / 1.0 / 1.0* | *0.0070* | *0.0004* | *33.94 / 65.9 / 393* |
+| *Dx (exploratory: merge of 16 C_S-r2 snapshots)* | *2.3865* | *801.4 ± 15.7* | *119.43* | *1.0 / 1.0 / 1.0* | *0.0052* | *0.0010* | *33.90 / 65.4 / 391* |
 
-  Solution density is 1.0 at every σ for A_S and B_S (saturated, as in Track N).
-- **My error:** attempt 1's script had a 2-hour `timeout`. One model takes ≈ 38 min, so the run would have been cut before Dx and the interpolation even without the eviction.
-- **Re-run (12:55 IST):** one process per model, plus one for the interpolation (A_S→B_S, Cx→B_S). The measures are seeded, and the re-run's losses match attempt 1 to every printed digit. A piece that has finished is kept across evictions. There is no time cap.
-  - The pieces first ran in parallel. The GPU time-slices separate processes, so this gave no speed-up and would have banked nothing until the end. Since 13:28 IST they run one at a time (A_S, B_S, Cx, Dx).
-  - **Interpolation (done):** loss along the straight line between the weights, 11 points, measurement subset. **No barrier** on either path (the loss never rises above the line between the ends): A_S→B_S, distance 593; Cx→B_S, distance 483. On A_S→B_S the loss bottoms out at α = 0.8 (2.375), below both ends (A_S 2.460, B_S 2.383). On Cx→B_S it falls monotonically to B_S. Source: `measure_interp.json`. `finisher3.sh` commits the result to `results/stage3/track-s/measure-s-r2/`, then deallocates (does not delete) the A100.
-- **The human's call:** adopt Cx/Dx (dated amendment) or record Track S as A_S/B_S only.
+**Interpolation:** 11 points on the straight line between the weights, on the same tokens. **There is no barrier on either path**: the loss never rises above the chord.
+- **A_S → B_S:** distance 593. The loss bottoms out at α = 0.8 (2.375), below both ends.
+- **Cx → B_S:** distance 483. The loss falls monotonically to B_S.
+
+**Reading (descriptive; one seed; Cx and Dx are not pre-registered arms):**
+- **Sharpness. The cooldown sharpens the 135M model much less than the 81M Track N model.**
+  - B_S's trace is 6.4% above A_S's. The difference, 64, is ≈ 2.5× the combined standard error. In Track N it was +33–35% on every seed.
+  - B_S's λ_max is 2% *below* A_S's. In Track N it was 12–32% above.
+- **Confidence. The cooldown cuts task-token entropy 15×** (0.0457 → 0.0031), against 3–5× in Track N. ECE also falls (0.0019 → 0.0004).
+- **The merge Dx is the flattest model by trace** (801, 20% below A_S and 25% below B_S), at almost B_S's loss (2.3865 vs 2.3834). That is the same pattern as Track N, where the merge D had the lowest trace of all 10 arms.
+- **Cx (constant LR, fewer tokens)** has a lower trace than A_S, but the highest λ_max (131.7). Its run became unstable ≈ 30 steps later.
+- **Not informative here:**
+  - Solution density is 1.0 for every model and σ (saturated, as in Track N; the wider σ were not run for Track S).
+  - The weight spectra are the same for all four within 1%.
+- **Against RL, no correlation is computed** (four models, one seed, two of them exploratory). As in Track N, Δ follows the starting pass@1: A_S starts at 0.21 and gains +0.67/+0.69, while B_S, Cx and Dx start at 0.90–0.95 and gain +0.03–0.08. Dx and Cx are the flattest by trace but gain little.
+
+**How it ran (recorded):**
+- **Attempt 1** (10:44 IST, alone on the GPU) measured A_S and B_S, then Cx's trace. A Spot eviction at ≈ 12:36 cut it.
+  - **My error:** its script had a 2-hour `timeout`, and one model takes ≈ 38 min. It would have been cut before Dx anyway.
+  - The log is kept as `stdout.attempt1.txt`. Its A_S and B_S numbers equal the final ones to every printed digit.
+- **Re-run:** one process per model plus one for the interpolation, with no time cap; each finished model is kept across evictions.
+  - The pieces first ran in parallel. The GPU time-slices processes, so that gave no speed-up. From 13:28 they ran one at a time.
+  - A Spot eviction at 14:41 IST came 5 min after B_S finished. The laptop running the watchers rebooted at ≈ 14:54, so the A100 was restarted by hand at 14:57.
+  - Cx and Dx then ran to the end (16:15).
+- **GPU time:** ≈ 38 min per model alone on the A100, and 16 min for the interpolation.
+
+**The human's call:** adopt Cx/Dx (dated amendment) or record Track S as A_S/B_S only.

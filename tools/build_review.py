@@ -375,7 +375,7 @@ def main():
         include("analysis/STAGE2.md", "5. Stage 2 — Track N LR sweep and stable runs"),
         include("analysis/STAGE3.md", "5b. Stage 3 — Track N arms, G1 gate, pre-RL measurements"),
         stage4, h4_section(rv), dynamics_section(rv), late_section(rv), measures_section(), passk_section(),
-        include("analysis/STAGE3_S.md", "7. Track S — SmolLM2-135M (one seed)"), track_s_measure(),
+        include("analysis/STAGE3_S.md", "7. Track S — SmolLM2-135M (one seed)"),
         part("09_tail.md"), runs_appendix(rv),
     ]
     numbers = (ROOT / "docs/NUMBERS.md").read_text().replace("## Appendix: all numbers", "## Appendix B. Every number of Stages 2–3 (docs/NUMBERS.md, generated)", 1)
