@@ -26,6 +26,13 @@ def collect(text, results=ROOT / "results", account=None):
             folder = results / "stage4" / "colab" / rest
             if rest.startswith("rl-p15-"):  # Phase 1.5 job: results/phase15/<wave>/<name>/ (wave = rl-p15-<wave>-...)
                 folder = results / "phase15" / rest.split("-")[2] / rest
+                try:
+                    finished = json.loads(payload.get("segment.json") or "{}").get("finished")
+                except json.JSONDecodeError:
+                    finished = False
+                if not finished:  # a failed run is kept apart, so it never blocks its job's real result
+                    import hashlib
+                    folder = results / "phase15" / "_failed" / f"{rest}-{hashlib.sha256(blob.encode()).hexdigest()[:8]}"
             if (folder / "run.json").exists():
                 skipped.append(name)
                 continue

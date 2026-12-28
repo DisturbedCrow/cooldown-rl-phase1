@@ -27,7 +27,7 @@ export LD_LIBRARY_PATH=/usr/local/cuda/compat:${LD_LIBRARY_PATH:-}
 OUT="$1"; SHA="$2"; JOBS_B64="$3"
 W=/tmp/prerl; mkdir -p $W/rl "$OUT/rl"
 cp -r "$OUT/rl/." $W/rl/ 2>/dev/null || true          # a restarted (preempted) job resumes from what was synced
-apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv git rsync > /dev/null
+apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv python3-dev build-essential git rsync > /dev/null  # triton compiles a C helper at vLLM start
 python3 -m venv /tmp/v && . /tmp/v/bin/activate && pip install -q vllm==0.35.0 transformers==5.25.1 2>&1 | tail -1
 git clone -q https://github.com/DisturbedCrow/cooldown-rl-phase1 /tmp/code && cd /tmp/code && git checkout -q "$SHA"
 nvidia-smi --query-gpu=name,driver_version --format=csv
