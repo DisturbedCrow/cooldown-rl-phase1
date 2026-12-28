@@ -38,7 +38,7 @@ The task config was frozen by the calibration of A_S (`configs/stage4/task_confi
 | sub 2 | 0.158 | 0.625 | 0.971 | 1.000 |
 | sort 7 | 0.119 | 0.750 | 0.955 | 1.000 |
 
-**B_S is at the ceiling** on the cells chosen for A_S: its pass@1 is 0.97–0.99. This is the same headroom problem that motivated X1 in Track N. Track S RL on B_S therefore has almost no room to gain, so its Δ cannot be read as a sharpness effect.
+**B_S is at the ceiling** on the cells chosen for A_S: its pass@1 is 0.955–0.988. This is the same headroom problem that motivated X1 in Track N. Track S RL on B_S therefore has almost no room to gain, so its Δ cannot be read as a sharpness effect.
 
 ## Pending (filled in when it finishes)
 
