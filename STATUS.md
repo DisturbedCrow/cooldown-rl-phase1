@@ -5,17 +5,19 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
 
-## Running now (01:10 IST)
+## Running now (03:21 IST) — 15 GPUs
 
-| Job | GPU | What | Progress |
-| --- | --- | --- | --- |
-| W3a: A @ RL LR 1e-4 × seeds 0–2 | Azure Spot T4 crl-t4-01/02/03 | R3 LR-edge check, 300 steps | steps 112–124 of 300 (11.5–12.4 s/step); ETA ≈ 01:50 |
-| W3b: RL-seed replicate A@3e-5 seed=1 | T4 crl-t4-04 | R7 | step 119; seed=2 and B's two follow |
-| W3b: hardware replicates seed-0 A@3e-5, B@1e-5 | A100 80 GB slots 0, 1 | R7 (Phase 1 ran them on Kaggle T4s) | steps 156–160 (12 s/step) |
-| W1 smoke (rl-s-A-lr3e-5, rl-x1-n-s0-A-lr3e-5) | A100 slot 2 | paired losses, pass@64 + KL | Track S A_S losses done; pass@64 running |
-| W0.8 OOD leak scan | A100 slot 3 (CPU work) | regenerated + actual task shard, first 1,082,440 FineWeb-Edu docs | started 01:07 |
+| Where | GPU | Jobs |
+| --- | --- | --- |
+| Azure Spot VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2, W3c A seed 0 (1,500 cap; R1 stop) |
+| Azure Spot VM crl-a100-01 | A100 80 GB | C @1e-4 seed 0 (R3 for C); W1 parts 0–2 (forgetting / pass@64 / KL on 86 RL finals; trace for the 12 Track N picks). Evicted ≈ 02:43, restarted 02:47, every job resumed (nothing finished lost) |
+| Azure ML low-priority cluster t4-lp (A14) | 6 × T4 | aml1/aml2 C @1e-4 seeds 1, 2; aml3/aml4 W3c A seeds 1, 2; aml5/aml6 W5 k=4 seeds 1, 2 (training since ≈ 03:05: 10–13 s/step) |
+| Colab p15a (own account), p15b (Abhinav) | 2 × T4 | RL-seed replicates (A seed 2, B seeds 1, 2) then D @1e-4 |
+| Colab p15c, p15d (run by the human) | 2 × T4 | D @1e-4 s0/s2 then C @1e-4; W5 k=4 seed 0 |
 
-Queued (in order): W3a C, D @ 1e-4 × 3 seeds (6, T4); W3c B × 3 seeds × main + X1 to 1,500 steps (6, T4).
+Next decisions: R3 for C (when its 3 edge runs land, ≈ 04:00) → W3c C queued → R1 watcher starts on A, B, C.
+Done: W3a (R3 for A: keep 3e-5, interior), W3b hardware replicates (A100 = T4 within 0.003), leak scan (all 5 OOD kinds
+pass), W1 smoke, SFT smoke (W2's 36 runs queued on the A100).
 
 ## W0 (code, tests, pre-registration)
 
