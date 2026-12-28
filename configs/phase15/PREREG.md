@@ -339,7 +339,7 @@ pretraining (stable 0.8B → B, C, E05, E10, E25, E50, D = merge of C's snapshot
 training ≈ $3.2). Seeds 4 and 5 run on the Azure A100 after W1/W2 unless more RunPod credit is added. The GPU of every
 pretraining run is recorded; the W6 tables report it per seed.
 
-**A9 (2026-12-29 01:55 IST; human: "be sure you are not running completely unnecessary runs as 4 days is too
+**A9 (2026-12-29 01:46 IST; human: "be sure you are not running completely unnecessary runs as 4 days is too
 much"; state of the data: W3a/W3b step logs exist but no step-300 eval of them was read; W1 smoke and the leak scan
 as in A5). The scope is cut to what the gates G2–G6 and the reviewer's points need; A4.4(b) and A6.3 are revoked.**
 1. **W3c = Set 1 only: A, B, C × seeds 0–2** on the main tasks. Set 2 (X1) is dropped: by R1 on the Phase 1 curves
