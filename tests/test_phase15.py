@@ -677,5 +677,42 @@ class R4FreezeTest(unittest.TestCase):
             grpo.validate(grpo.make_config(init=str(init), lr=1e-5, task_config=frozen, max_new_tokens=384))
 
 
+class R1WatchTest(unittest.TestCase):
+    """A9.2: the R1 watcher decides each boundary on curves truncated at S, logs it, and marks a saturated set."""
+
+    def test_flat_set_is_stopped_at_its_first_saturated_boundary(self):
+        from unittest import mock
+        from analysis.phase15 import decide as D
+        from tools import p15_r1_watch as W
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            res = root / "results/phase15/w3c"
+            # A rises until step 450 then is flat; B flat from the start: saturated at 900, not at 600 (window 425-600
+            # still has A rising), and never at 300.
+            def a(t):
+                return 0.5 + 0.0006 * min(t, 450)
+            names = {"A": [f"a{s}" for s in range(3)], "B": [f"b{s}" for s in range(3)]}
+            for arm, ns in names.items():
+                for n in ns:
+                    fake_run(res, n, a if arm == "A" else (lambda t: 0.85), steps_to=1500)
+                    (res / n / "segment.json").write_text(json.dumps({"finished": True}))
+            (root / "configs/phase15").mkdir(parents=True)
+            (root / "configs/phase15/r1_sets.json").write_text(json.dumps(
+                {"set1": {"wave": "w3c", "arms": names, "pairs": [["B", "A"]]}}))
+            (root / "runs/dispatch15").mkdir(parents=True)
+            (root / "runs/dispatch15/state.json").write_text(json.dumps({"running": {}}))
+            (root / "runs/dispatch15/workers.json").write_text("{}")
+            with mock.patch.multiple(W, ROOT=root, SETS=root / "configs/phase15/r1_sets.json", LIVE=root / "runs/r1live",
+                                     D15=root / "runs/dispatch15"), mock.patch.object(D, "LOG", root / "decisions.jsonl"):
+                state = W.main(["--once", "--dry_run"])
+            self.assertEqual(state["set1"]["stopped"]["S"], 900)
+            self.assertEqual(state["set1"]["decided"], [300, 600, 900])
+            rows = read_jsonl(root / "decisions.jsonl")
+            self.assertEqual([r["outcome"] for r in rows],
+                             ["continue: another 300 steps", "continue: another 300 steps", "stop: saturated"])
+            marker = json.loads((res / "a0/r1_stop.json").read_text())
+            self.assertEqual(marker["saturation_step"], 900)
+
+
 if __name__ == "__main__":
     unittest.main()

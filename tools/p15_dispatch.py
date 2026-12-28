@@ -52,6 +52,8 @@ def result_dir(name, jobs=None):
 
 
 def p15_done(name):
+    if (result_dir(name) / "r1_stop.json").exists():  # stopped at its set's saturation step (PREREG A9.2)
+        return True
     seg = result_dir(name) / "segment.json"
     try:
         return seg.exists() and json.loads(seg.read_text()).get("finished", False)
