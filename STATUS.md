@@ -5,19 +5,21 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
 
-## Running now (03:21 IST) — 15 GPUs
+## Running now (04:15 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure Spot VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2, W3c A seed 0 (1,500 cap; R1 stop) |
-| Azure Spot VM crl-a100-01 | A100 80 GB | C @1e-4 seed 0 (R3 for C); W1 parts 0–2 (forgetting / pass@64 / KL on 86 RL finals; trace for the 12 Track N picks). Evicted ≈ 02:43, restarted 02:47, every job resumed (nothing finished lost) |
-| Azure ML low-priority cluster t4-lp (A14) | 6 × T4 | aml1/aml2 C @1e-4 seeds 1, 2; aml3/aml4 W3c A seeds 1, 2; aml5/aml6 W5 k=4 seeds 1, 2 (training since ≈ 03:05: 10–13 s/step) |
-| Colab p15a (own account), p15b (Abhinav) | 2 × T4 | RL-seed replicates (A seed 2, B seeds 1, 2) then D @1e-4 |
-| Colab p15c, p15d (run by the human) | 2 × T4 | D @1e-4 s0/s2 then C @1e-4; W5 k=4 seed 0 |
+| Azure VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2, W3c A seed 0 (cap 1,500; R1 stop watcher running since 04:14) |
+| Azure VM crl-a100-01 | A100 | W1 parts 0–2; a duplicate of C @1e-4 seed 1 (queue hold bug, fixed 04:10; kept as an A100-vs-AML cross-check) |
+| Azure ML t4-lp | 6 × T4 | aml2 C @1e-4 s2; aml3/aml4 W3c A s1/s2; aml5 W5 s1; aml7–9 W3c C s0–2 (queued until nodes free) |
+| Colab | 3 × T4 | p15a B seed=1 (then D s0, done elsewhere → skipped); p15c D @1e-4 s2 → C edges (done elsewhere → skipped); p15d W5 s0 |
 
-Next decisions: R3 for C (when its 3 edge runs land, ≈ 04:00) → W3c C queued → R1 watcher starts on A, B, C.
-Done: W3a (R3 for A: keep 3e-5, interior), W3b hardware replicates (A100 = T4 within 0.003), leak scan (all 5 OOD kinds
-pass), W1 smoke, SFT smoke (W2's 36 runs queued on the A100).
+**Decisions since 03:00 (decisions.jsonl):** R3 (C) determined by a bound: 1e-4 gave 0.779 (s0) and 0.338 (s1: KL 0.37 by
+step 25, responses 119 → 78 tokens), so even a perfect s2 leaves the mean 0.115 below 3e-5 → **C keeps 3e-5**. W3c C
+queued (Azure ML). W5 seed 2 moved off Azure ML to the queue (W5 decides no gate; W3c decides G4).
+**Results so far (300 steps, pass@1):** A RL-seed 2 0.787 (seed 0: 0.786, A100: 0.787); B RL-seed 2 0.849 (seed 0: 0.849,
+A100: 0.846); D @1e-4 s0 0.765 (3e-5: 0.835). Colab p15b ended (Abhinav's account hit its usage limit); its D s1 job is
+back on the A100 queue.
 
 ## W0 (code, tests, pre-registration)
 
