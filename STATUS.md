@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 06:03 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 06:23 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,10 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **06:23.**
+  - **s-C-r2 passed step 1,109 with no divergence**: loss 2.391 at 1,109; latest step 1,129; 1 non-finite step so far (591, skipped by the GradScaler). Attempt 1 on the 4090 was NaN from 1,109. The run can still diverge later, and the stability watch stays on. ETA ≈ 08:10. `cd_jobs_watch.sh` queues Track S RL for C_S and D_S when the merge is done.
+  - **Second eviction fix.** An A100 power cut left `rl-s-A-lr1e-5`'s step-225 checkpoint with 0-byte files, and the resume crashed 3 times; the dispatcher had marked it failed for good. `rl.grpo` now skips such a checkpoint (and fsyncs before the rename, with a test). The job was reset and resumes from step 200.
+  - **Track N: 53 of 63 done**; X1 seed 2 on the T4s; the last 9 jobs are **RUNNING** on Kaggle round 3.
 - **06:03.**
   - **Track N: 50 of 63 runs done.** Kaggle round 2 delivered **24 of 24** (12 kernels, all COMPLETE 05:38–05:55, collected into `results/stage4/{wave2,kl}`; the kernels are public). 4 X1 runs (seeds 1–2) are on the Azure T4s until ≈ 07:15. The last 9 jobs (C × 6, D s0 3e-5, E50 s0 × 2) are in **Kaggle round 3** (5 kernels, queued) and held there; an idle Azure slot takes one back.
   - **The A100 was evicted at ≈ 05:50.**
