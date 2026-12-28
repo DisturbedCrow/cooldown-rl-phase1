@@ -324,3 +324,11 @@ with our numbers and to test our hypothesis in all cases"; state of the data as 
 3. **W4 runs on 6 pretraining seeds from the start** (seeds 0–5; seeds 3–5 are W6's models), decided now so that G5
    is not read conditionally: G5 is evaluated at n = 6 (the n = 3 numbers are reported beside it). This replaces the
    conditional extension of A3.11. R5's rule stands: no seeds are added after a verdict is seen.
+
+**A7 (2026-12-29 01:42 IST; human: "too much time ... use free available colab and kaggle for small runs"; no new
+data seen).** The 300-step side runs move to one Kaggle account (`vivekgupta008`, 2 kernels × 2 T4,
+`configs/phase15/kaggle_plan.json`) so the 4 Azure T4s go straight to W3c: W3a's C and D at 1e-4 (their 3e-5
+comparison runs were Kaggle T4 runs in Phase 1) and W3b's remaining RL-seed replicates (A seed=2, B seed=1 and 2;
+the originals were Kaggle T4 runs; A seed=1 already runs on an Azure T4). Every run records where it ran
+(`where.json`); R3 and R7 tables report the GPU per run. A kernel still queued at 03:00 IST is deleted and its jobs
+return to the Azure queue unchanged.
