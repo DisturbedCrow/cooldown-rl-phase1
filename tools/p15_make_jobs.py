@@ -38,8 +38,9 @@ def rl_job(name, wave, arm, seed, lr, tc, extra_set=(), long=True, gpu="T4"):
 
 
 def w3c(lrs):
+    """PREREG A9: Set 1 only (main tasks); B is 30_w3c_B.json; the arms given in --lr (A, C)."""
     jobs = []
-    for tag, tc, arms in (("", TC_N, ("A", "C", "D")), ("x1-", TC_X1, ("A", "C"))):
+    for tag, tc, arms in (("", TC_N, tuple(a for a in ("A", "C") if a in lrs)),):
         for arm in arms:
             for s in (0, 1, 2):
                 lr = lrs[arm]
@@ -48,9 +49,10 @@ def w3c(lrs):
 
 
 def w5(lrs):
+    """PREREG A9.5: k = 4 only."""
     return [rl_job(f"rl-p15-w5-n-s{s}-{arm}-lr{lr_tag(lrs[arm])}-k{k}", "w5", arm, s, lrs[arm], TC_N,
                    extra_set=[f"updates_per_batch={k}"], long=False)
-            for k in (2, 4, 8) for arm in ("A", "B") for s in (0, 1, 2)]
+            for k in (4,) for arm in ("A", "B") for s in (0, 1, 2)]
 
 
 def w4rl(lrs, config):
@@ -66,7 +68,7 @@ def main(argv=None):
     p.add_argument("--dry_run", action="store_true")
     args = p.parse_args(argv)
     lrs = {k: float(v) for k, v in (x.split("=", 1) for x in args.lr)}
-    jobs, name = {"w3c": (lambda: (w3c(lrs), "31_w3c_ACD.json")), "w5": (lambda: (w5(lrs), "40_w5.json")),
+    jobs, name = {"w3c": (lambda: (w3c(lrs), f"31_w3c_{''.join(sorted(lrs))}.json")), "w5": (lambda: (w5(lrs), "40_w5.json")),
                   "w4rl": (lambda: (w4rl(lrs, args.config), "35_w4_rl.json"))}[args.what]()
     if args.dry_run:
         print(json.dumps([j["name"] for j in jobs], indent=1))
