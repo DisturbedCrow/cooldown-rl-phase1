@@ -5,21 +5,23 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
 
-## Running now (04:15 IST)
+## Running now (05:12 IST) — 17 GPUs
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2, W3c A seed 0 (cap 1,500; R1 stop watcher running since 04:14) |
-| Azure VM crl-a100-01 | A100 | W1 parts 0–2; a duplicate of C @1e-4 seed 1 (queue hold bug, fixed 04:10; kept as an A100-vs-AML cross-check) |
-| Azure ML t4-lp | 6 × T4 | aml2 C @1e-4 s2; aml3/aml4 W3c A s1/s2; aml5 W5 s1; aml7–9 W3c C s0–2 (queued until nodes free) |
-| Colab | 3 × T4 | p15a B seed=1 (then D s0, done elsewhere → skipped); p15c D @1e-4 s2 → C edges (done elsewhere → skipped); p15d W5 s0 |
+| Azure VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2, W3c A seed 0 (cap 1,500; R1 watcher) |
+| Azure VM crl-a100-01 (6 slots) | A100 | W1 parts 0–2 (≈ 36/86 measured at 04:45); D @1e-4 seed 1; W4 calibration (A first); **W7 pretraining** (Track S at 1,048,576 tokens/step; attempt 3 after a step-0 accum re-stamp fix). Evicted twice (02:43, 04:50); the queue restarted it and resumed every job |
+| Azure ML t4-lp | 6 × T4 | aml2 C @1e-4 s2; aml3/aml4 W3c A s1/s2; aml5 W5 s1; aml7/aml8 W3c C s0/s1; aml9 W3c C s2 (queued for a node) |
+| Kaggle (one account) | 2 × 2 T4 | **W2**: 36 SFT runs in 4 lanes (RUNNING since 04:50) |
+| Colab p15c, p15d (run by the human) | 2 × T4 | D @1e-4 s2 → C edges (skipped if done); W5 seed 0 |
 
-**Decisions since 03:00 (decisions.jsonl):** R3 (C) determined by a bound: 1e-4 gave 0.779 (s0) and 0.338 (s1: KL 0.37 by
-step 25, responses 119 → 78 tokens), so even a perfect s2 leaves the mean 0.115 below 3e-5 → **C keeps 3e-5**. W3c C
-queued (Azure ML). W5 seed 2 moved off Azure ML to the queue (W5 decides no gate; W3c decides G4).
-**Results so far (300 steps, pass@1):** A RL-seed 2 0.787 (seed 0: 0.786, A100: 0.787); B RL-seed 2 0.849 (seed 0: 0.849,
-A100: 0.846); D @1e-4 s0 0.765 (3e-5: 0.835). Colab p15b ended (Abhinav's account hit its usage limit); its D s1 job is
-back on the A100 queue.
+Colab p15a (own) and p15b (Abhinav) hit Colab's usage limits; their finished runs are collected.
+
+## Gate verdicts so far
+
+- **G6 PASS (05:15, R7):** hardware A100 vs T4: A +0.001, B −0.003 (limit 0.03); RL-seed sd over seeds 0–2: A 0.0032,
+  B 0.0028 (limit 0.02). RL-seed noise is ≈ 5× below the pretraining-seed sd: Phase 1's CIs stand.
+- **R3:** A keeps 3e-5 (1e-4: −0.090), C keeps 3e-5 (bound: 1e-4 at most 0.706 vs 0.821). D pending (s0: 0.765 vs 0.835).
 
 ## W0 (code, tests, pre-registration)
 
