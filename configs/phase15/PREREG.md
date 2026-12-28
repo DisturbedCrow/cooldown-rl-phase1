@@ -373,3 +373,11 @@ Phase 1 T4 runs at step 300, far inside R7's 0.03. The two Kaggle kernels were d
 because a running kernel cannot drop jobs another lane has done. Order on the A100: C at 1e-4 × 3 (they set C's W3c
 LR) → W1 → D at 1e-4 × 3 and the 3 RL-seed replicates → W4 calibration → W2. The GPU of each run is recorded; R3 and
 R7 tables report it.
+
+**A11 (2026-12-29 02:00 IST; human: "use colab t4").** Two Colab T4 lanes (the human's own account and Abhinav
+Raj's, the collaborator approved for this project in Phase 1; one lane each) take 6 of the side runs, on the GPU
+type of their Phase 1 originals: `p15a` = A seed=2, B seed=1, D s0 at 1e-4; `p15b` = B seed=2, D s1 and s2 at 1e-4
+(`colab/lanes/p15a.json`, `p15b.json`, pinned at `a4f4aac`). Their jobs are held from the Azure queue; a job a lane
+has not started when it dies returns to the A100. C at 1e-4 × 3 stays first on the A100 (it sets C's W3c LR).
+**R3 for A (applied 01:58, decisions.jsonl):** seed mean pass@1 at step 300: 1e-4 0.686 vs 3e-5 0.776, Δ = −0.090
+(< −0.028, every seed lower) → A keeps 3e-5, which is now an interior pick; no 3e-4 run.
