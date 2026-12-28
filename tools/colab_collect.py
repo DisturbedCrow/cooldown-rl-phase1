@@ -14,13 +14,16 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-LINE = re.compile(r"@@RESULT (\S+) ([A-Za-z0-9+/=]+)")
+LINE = re.compile(r"@@RESULT (\S+) ([A-Za-z0-9+/=]{100,})")  # a payload, not the notebook's own "@@RESULT rl-..." text
 
 
 def collect(text, results=ROOT / "results", account=None):
     written, skipped = [], []
     for name, blob in LINE.findall(text):
-        payload = json.loads(gzip.decompress(base64.b64decode(blob)))
+        try:
+            payload = json.loads(gzip.decompress(base64.b64decode(blob)))
+        except Exception:  # a cut or wrapped line: not a result
+            continue
         kind, rest = name.split("-", 1)
         if kind == "rl":  # tools/colab_rl.py: the run's small files, as the Kaggle lanes write them
             folder = results / "stage4" / "colab" / rest
