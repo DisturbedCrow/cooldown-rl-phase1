@@ -1,0 +1,77 @@
+{
+ "written": "2026-12-29 01:40 IST",
+ "why": "human: too much time; use free Kaggle for small runs (one account, PREREG A7)",
+ "kernels": [
+  {
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-p15-w3-side-a",
+   "jobs": [
+    {
+     "name": "rl-p15-w3a-n-s0-C-lr1e-4",
+     "init": "n-s0-C.pt",
+     "lr": 0.0001
+    },
+    {
+     "name": "rl-p15-w3a-n-s1-C-lr1e-4",
+     "init": "n-s1-C.pt",
+     "lr": 0.0001
+    },
+    {
+     "name": "rl-p15-w3a-n-s2-C-lr1e-4",
+     "init": "n-s2-C.pt",
+     "lr": 0.0001
+    },
+    {
+     "name": "rl-p15-w3a-n-s0-D-lr1e-4",
+     "init": "n-s0-D.pt",
+     "lr": 0.0001
+    }
+   ]
+  },
+  {
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-p15-w3-side-b",
+   "jobs": [
+    {
+     "name": "rl-p15-w3a-n-s1-D-lr1e-4",
+     "init": "n-s1-D.pt",
+     "lr": 0.0001
+    },
+    {
+     "name": "rl-p15-w3a-n-s2-D-lr1e-4",
+     "init": "n-s2-D.pt",
+     "lr": 0.0001
+    },
+    {
+     "name": "rl-p15-w3b-n-s0-A-lr3e-5-rlseed2",
+     "init": "n-s0-stable.pt",
+     "lr": 3e-05,
+     "args": [
+      "--set",
+      "seed=2"
+     ]
+    },
+    {
+     "name": "rl-p15-w3b-n-s0-B-lr1e-5-rlseed1",
+     "init": "n-s0-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "seed=1"
+     ]
+    },
+    {
+     "name": "rl-p15-w3b-n-s0-B-lr1e-5-rlseed2",
+     "init": "n-s0-B.pt",
+     "lr": 1e-05,
+     "args": [
+      "--set",
+      "seed=2"
+     ]
+    }
+   ]
+  }
+ ]
+}
