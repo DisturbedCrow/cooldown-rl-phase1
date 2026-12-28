@@ -1,0 +1,3 @@
+[measure 19:29:18] pre: loaded /workspace/rl-init/runs/s-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.423271859729278, 'tasks': 0.04325981325059517}
+[measure 19:30:07] post: loaded /home/crl/prerl-d0/rl/rl-s-A-lr3e-5/checkpoints/step_000300 (134515008 params) losses {'val_mix': 2.42465890770667, 'tasks': 0.050027020650930835}
+[measure 19:30:07] wrote /home/crl/p15/p15-w1-smoke/rl-s-A-lr3e-5/loss.json in 107s

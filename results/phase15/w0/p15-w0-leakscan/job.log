@@ -1,0 +1,18 @@
+regen {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+task_shard 987073 {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+fwe 1082440 {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+{"gcd": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "base": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "mod": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "reverse": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "dedupe": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}}
+Fatal Python error: PyGILState_Release: auto-releasing thread-state, but no thread-state for this thread
+Python runtime state: finalizing (tstate=0x0000000000dc6fd8)
+
+/home/crl/slot15.sh: line 15: 13238 Aborted                 (core dumped) /home/crl/venv-tools/bin/python tasks/ood_leak_scan.py --regen_docs 987073 --fetch_task_shard --fwe_docs 1082440 --out /home/crl/p15/p15-w0-leakscan
+regen {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+task_shard 987073 {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+Terminated
+regen {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+task_shard 987073 {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+fwe 1082440 {'gcd': 0, 'base': 0, 'mod': 0, 'reverse': 0, 'dedupe': 0}
+{"gcd": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "base": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "mod": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "reverse": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}, "dedupe": {"task_data_zero": true, "fwe_frac": 0.0, "pass": true}}

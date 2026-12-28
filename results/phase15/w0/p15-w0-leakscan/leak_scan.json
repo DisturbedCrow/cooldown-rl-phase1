@@ -1,0 +1,120 @@
+{
+ "patterns": {
+  "gcd": "(?m)^Q: gcd \\d+ \\d+",
+  "base": "(?m)^Q: \\d+ in base \\d",
+  "mod": "(?m)^Q: \\d+ mod \\d+",
+  "reverse": "(?m)^Q: reverse \\d+(?: \\d+)+",
+  "dedupe": "(?m)^Q: distinct \\d(?: \\d)+"
+ },
+ "loose": {
+  "gcd": "\\bgcd \\d+ \\d+",
+  "base": "\\b\\d+ in base \\d",
+  "mod": "\\b\\d+ mod \\d+",
+  "reverse": "\\breverse \\d+(?: \\d+)+",
+  "dedupe": "\\bdistinct \\d(?: \\d)+"
+ },
+ "fwe_max_frac": 0.0001,
+ "results": {
+  "regen": {
+   "documents": 987073,
+   "docs_with_question_pattern": {
+    "gcd": 0,
+    "base": 0,
+    "mod": 0,
+    "reverse": 0,
+    "dedupe": 0
+   },
+   "docs_with_loose_pattern": {
+    "gcd": 0,
+    "base": 0,
+    "mod": 0,
+    "reverse": 0,
+    "dedupe": 0
+   },
+   "examples": {
+    "gcd": [],
+    "base": [],
+    "mod": [],
+    "reverse": [],
+    "dedupe": []
+   }
+  },
+  "task_shard": {
+   "documents": 987073,
+   "docs_with_question_pattern": {
+    "gcd": 0,
+    "base": 0,
+    "mod": 0,
+    "reverse": 0,
+    "dedupe": 0
+   },
+   "docs_with_loose_pattern": {
+    "gcd": 0,
+    "base": 0,
+    "mod": 0,
+    "reverse": 0,
+    "dedupe": 0
+   },
+   "examples": {
+    "gcd": [],
+    "base": [],
+    "mod": [],
+    "reverse": [],
+    "dedupe": []
+   },
+   "path": "/home/crl/p15data/stage1-n/data/N/train/tasks_000.bin"
+  },
+  "fwe": {
+   "documents": 1082440,
+   "docs_with_question_pattern": {
+    "gcd": 0,
+    "base": 0,
+    "mod": 0,
+    "reverse": 0,
+    "dedupe": 0
+   },
+   "docs_with_loose_pattern": {
+    "gcd": 2,
+    "base": 6,
+    "mod": 25,
+    "reverse": 0,
+    "dedupe": 0
+   },
+   "examples": {
+    "gcd": [],
+    "base": [],
+    "mod": [],
+    "reverse": [],
+    "dedupe": []
+   }
+  }
+ },
+ "verdict": {
+  "gcd": {
+   "task_data_zero": true,
+   "fwe_frac": 0.0,
+   "pass": true
+  },
+  "base": {
+   "task_data_zero": true,
+   "fwe_frac": 0.0,
+   "pass": true
+  },
+  "mod": {
+   "task_data_zero": true,
+   "fwe_frac": 0.0,
+   "pass": true
+  },
+  "reverse": {
+   "task_data_zero": true,
+   "fwe_frac": 0.0,
+   "pass": true
+  },
+  "dedupe": {
+   "task_data_zero": true,
+   "fwe_frac": 0.0,
+   "pass": true
+  }
+ },
+ "seconds": 714
+}
