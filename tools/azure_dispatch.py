@@ -358,7 +358,14 @@ def main(argv=None):
                         log("prepare failed", vm=vm)
                         break
                     state["prepared"].append(vm)
-                if start(w["ip"], k, jobs[pick], w["gpu"]):
+                job_def = dict(jobs[pick])
+                sticky = state.setdefault("work", {}).get(pick)
+                if sticky and sticky[0] == vm:  # resume in the folder that holds its checkpoints (evictions reshuffle slots)
+                    job_def["work"] = sticky[1]
+                if w["gpu"] == "A100":
+                    job_def.setdefault("work", f"/home/crl/prerl-d{k}")
+                state["work"][pick] = [vm, job_def.get("work", "/home/crl/prerl")]
+                if start(w["ip"], k, job_def, w["gpu"]):
                     state["attempts"][pick] = state["attempts"].get(pick, 0) + 1
                     state["running"][pick] = [vm, k]
                     if pick in todo:
