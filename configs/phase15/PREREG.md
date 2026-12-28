@@ -338,3 +338,26 @@ pretraining (stable 0.8B → B, C, E05, E10, E25, E50, D = merge of C's snapshot
 --seed 3 --peak_lr 0.002`) runs on one RunPod RTX 4090, the GPU type of seeds 0–2's pretraining (estimate 3.2 h of
 training ≈ $3.2). Seeds 4 and 5 run on the Azure A100 after W1/W2 unless more RunPod credit is added. The GPU of every
 pretraining run is recorded; the W6 tables report it per seed.
+
+**A9 (2026-12-29 01:55 IST; human: "be sure you are not running completely unnecessary runs as 4 days is too
+much"; state of the data: W3a/W3b step logs exist but no step-300 eval of them was read; W1 smoke and the leak scan
+as in A5). The scope is cut to what the gates G2–G6 and the reviewer's points need; A4.4(b) and A6.3 are revoked.**
+1. **W3c = Set 1 only: A, B, C × seeds 0–2** on the main tasks. Set 2 (X1) is dropped: by R1 on the Phase 1 curves
+   (A3.3) X1's B−A was already settled at step 300 (gaprise200 −0.001); its step-300 tables stay. D is dropped
+   from W3c: D−B = −0.002 at step 300 and no gate uses D's saturation; R5's D−B is read at step 300 (6 seeds).
+2. **R1 stopping is restored** (replaces A4.1): runs still start with `steps=1500` and keep every 300-step
+   checkpoint, but at each boundary S the set's curves up to S are read with `decide.py r1`; if the set is
+   saturated, every run of the set is stopped at its step-S checkpoint (the remaining steps are not run), and S is
+   the saturation step. A run that is ahead of the others keeps running until the set's decision at S.
+3. **W6 = seeds 3–5 with stable → B, C (→ D merge) only** (no E arms: the dose mediation is reported on Phase 1's
+   18 seed-level points, as the reviewer's point 2 asks, "report it as mediation"). RL for seeds 3–5: **B and C to
+   Set 1's saturation step, D to step 300**; no A runs (R5 uses C−B and D−B only). R5: C−B at the saturation step,
+   D−B at step 300, each on 6 seeds.
+4. **W4 on 3 seeds** (A6.3 revoked): A, C, B × seeds 0–2, R1 with stopping (cap 1,500); SFT A, C, B × seeds 0–2 at
+   each arm's R8 LR. G5 is read at n = 3; an undecidable CI gives CONDITIONAL, as the gate says.
+5. **W5 = k = 4 only** (6 runs: A, B × seeds 0–2, 300 batches) against k = 1 (the W3c runs' step 300). Rule
+   (replaces A3.14): the thesis' prediction holds iff B's forgetting (Δ val_fwe) at k = 4 exceeds its k = 1 value and
+   (B − A)'s pass@1 at k = 4 is below its k = 1 value, on all 3 seeds, while A's forgetting changes by less than B's.
+6. **W7 RL: each arm at one LR** (A_S 3e-5, B_S/C_S/D_S 1e-5, the Track N picks), plus RL seeds 1, 2 for A_S and B_S
+   at those LRs; R1 with stopping (cap 1,500). SFT as before.
+7. Unchanged: W1 (all 86 finals; G2), W2 (36 SFT runs; G3), W3a/W3b (R3, G6), C/D edge checks (they set C's LR).
