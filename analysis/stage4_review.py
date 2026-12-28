@@ -167,6 +167,78 @@ def dynamics_figure(rows):
                     "correctness, entropy, KL, length, max-length rate, mixed groups")
 
 
+def eval_curves(rows, sets, arm, lr, track=None):
+    """Mean over seeds of eval pass@1 (T = 1) against RL step, for one set / arm / LR."""
+    runs = [r for r in rows if r["set"] in sets and r["arm"] == arm and r["lr"] == lr]
+    by_step = {}
+    for r in runs:
+        for e in W.jl(Path(r["path"]) / "eval.jsonl"):
+            if e.get("pass1") is not None:
+                by_step.setdefault(e["step"], []).append(e["pass1"])
+    return [(s, statistics.fmean(v)) for s, v in sorted(by_step.items())], len(runs)
+
+
+def curves_figures(rows):
+    import figures as base
+    from figures import INK2, S1, S2, S3, S4
+    from fig_stage2 import Axes, legend, notes
+    color = {"A": S1, "B": S2, "C": S3, "D": S4, "Cx": S3, "Dx": S4}
+    out = {}
+
+    def panel(body, name, box, title, lines, ylo=0.0):
+        ax = Axes(name, box, (0, 300), (ylo, 1.0))
+        ax.yaxis([ylo + k * (1 - ylo) / 4 for k in range(5)], lambda v: f"{v:.2f}", title)
+        ax.xaxis([0, 100, 200, 300], lambda v: f"{v:.0f}", "GRPO step")
+        for pts, col, width in lines:
+            ax.line(pts, col, width)
+            for x, y in pts:
+                ax.dot(x, y, col, r=3)
+        body += ax.body
+
+    # 1. the H2 comparison set at both RL LRs
+    body = []
+    for c, lr in enumerate((3e-5, 1e-5)):
+        lines = [(eval_curves(rows, ("main",), a, lr)[0], color[a], 2.5) for a in ("A", "C", "D", "B")]
+        panel(body, f"h2c{c}", (90 + c * 520, 150, 90 + c * 520 + 440, 470), f"pass@1 (T = 1), RL LR {lr:.0e}", lines)
+    leg, _ = legend(24, 100, [("A no cooldown", S1, None), ("C constant LR", S3, None), ("D merge of C", S4, None),
+                              ("B linear cooldown", S2, None)], max_x=1080)
+    cap, _ = notes(["Track N, frozen tasks (mul 3 + sort 8): eval pass@1 at T = 1 on the 512 held-out problems (8 samples each), every 25 steps, "
+                    "mean over seeds 0-2. A's pick is 3e-5 and B's 1e-5 (pre-registered rule); every arm ran at both. "
+                    "Source: results/stage4/*/rl-n-s*/eval.jsonl via analysis/stage4_review.py."], 24, 520, width=185)
+    out["stage4_eval_curves"] = base.svg(1100, 580, leg + body + cap, "Stage 4: RL learning curves of A, C, D and B",
+                                        "the cooled-down arms start higher and stay higher; A and C are still climbing at step 300")
+
+    # 2. dose: C (0%) ... B (100%) as a single-hue ramp
+    ramp = [("C", "C 0%", "#a9c8f2"), ("E05", "E05 5%", "#7fadea"), ("E10", "E10 10%", "#5591e0"), ("E25", "E25 25%", "#2f75cf"),
+            ("E50", "E50 50%", "#1d58a6"), ("B", "B 100%", "#0f3a72")]
+    body = []
+    for c, lr in enumerate((3e-5, 1e-5)):
+        lines = [(eval_curves(rows, ("main",), a, lr)[0], col, 2.2) for a, _, col in ramp]
+        panel(body, f"dose{c}", (90 + c * 520, 150, 90 + c * 520 + 440, 470), f"pass@1 (T = 1), RL LR {lr:.0e}", lines, ylo=0.2)
+    leg, _ = legend(24, 100, [(f"{lab} of the branch decaying", col, None) for _, lab, col in ramp], max_x=1080)
+    cap, _ = notes(["Track N, frozen tasks: the cooldown-length arms (E) between C (no decay) and B (decay over the whole branch); darker = "
+                    "longer cooldown. Mean over seeds 0-2 of eval pass@1 at T = 1. Source: analysis/stage4_review.py."], 24, 520, width=185)
+    out["stage4_dose_curves"] = base.svg(1100, 580, leg + body + cap, "Stage 4: RL learning curves by cooldown length (H6)",
+                                        "longer cooldown starts higher and ends higher")
+
+    # 3. X1 and Track S
+    body = []
+    x1 = [(eval_curves(rows, ("X1",), "A", 3e-5)[0], S1, 2.5), (eval_curves(rows, ("X1",), "C", 1e-5)[0], S3, 2.5),
+          (eval_curves(rows, ("X1",), "B", 1e-5)[0], S2, 2.5)]
+    panel(body, "x1", (90, 150, 400, 470), "X1 (mul 5 + sort 10): pass@1", x1)
+    for c, lr in enumerate((3e-5, 1e-5)):
+        lines = [(eval_curves(rows, ("Track S",), a, lr)[0], color[a], 2.5) for a in ("A", "Cx", "Dx", "B")]
+        panel(body, f"ts{c}", (470 + c * 330, 150, 470 + c * 330 + 260, 470), f"Track S, RL LR {lr:.0e}: pass@1", lines)
+    leg, _ = legend(24, 100, [("A / A_S no cooldown", S1, None), ("C (X1) / Cx (Track S, exploratory)", S3, None),
+                              ("Dx (Track S, exploratory)", S4, None), ("B / B_S linear cooldown", S2, None)], max_x=1080)
+    cap, _ = notes(["Left: extension X1, matched headroom, Track N, mean over seeds 0-2 (A at 3e-5, B and C at 1e-5). Right: Track S "
+                    "(SmolLM2-135M, one seed) on add 3 + sub 2 + sort 7; Cx and Dx are exploratory stand-ins for the unstable C_S. "
+                    "Source: analysis/stage4_review.py."], 24, 520, width=185)
+    out["stage4_x1_tracks_curves"] = base.svg(1100, 580, leg + body + cap, "Stage 4: RL learning curves on X1 and Track S",
+                                             "with headroom (X1) B still ends highest; on Track S everything but A_S starts at the ceiling")
+    return out
+
+
 def main():
     results = ROOT / "results"
     runs, dups, not_counted = W.load_runs(results)
@@ -192,6 +264,9 @@ def main():
     import figures as base
     for path in write_figure(dynamics_figure(rows), Path(base.FIG) / "stage4_dynamics"):
         print(path)
+    for name, doc in curves_figures(rows).items():
+        for path in write_figure(doc, Path(base.FIG) / name):
+            print(path)
 
 
 if __name__ == "__main__":

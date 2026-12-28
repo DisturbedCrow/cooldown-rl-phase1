@@ -180,7 +180,11 @@ def late_section(rv):
                      f"{f(late[0])} / {f(late[1])} / {f(late[2])}", f(late[2] - late[0], 3, True) if None not in late else "—",
                      arrow(g["pass8_pre"], g["pass8_final"]), arrow(g["greedy_pre"], g["greedy_final"]), tasks])
     return "\n".join([
-        "### 6C. Late-run trend, pass@8, greedy and per-task results (generated)", "",
+        "### 6C. Learning curves, late-run trend, pass@8, greedy and per-task results (generated)", "",
+        "**RL learning curves (eval pass@1 at T = 1 every 25 steps, mean over seeds):**", "",
+        f"![RL learning curves of A, C, D and B]({RAW}analysis/fig/stage4_eval_curves.png)", "",
+        f"![RL learning curves by cooldown length]({RAW}analysis/fig/stage4_dose_curves.png)", "",
+        f"![RL learning curves on X1 and Track S]({RAW}analysis/fig/stage4_x1_tracks_curves.png)", "",
         "Means over seeds, on the eval set (512 problems; pass@1 and pass@8 from 8 samples at T = 1; greedy pass@1). "
         "Source: `results/stage4/review_tables.json`.", "",
         table(["set", "arm @ RL LR", "pass@1 0 → 300", "pass@1 at 200 / 250 / 300", "300 − 200", "pass@8 0 → 300",
@@ -334,7 +338,7 @@ def track_s_measure():
 
 def figures_appendix(text):
     figs = sorted(p.name for p in (ROOT / "analysis/fig").glob("*.png"))
-    shown = set(re.findall(r"analysis/fig/([A-Za-z0-9_\-]+\.png)", text))
+    shown = set(re.findall(r"!\[[^\]]*\]\([^)]*analysis/fig/([A-Za-z0-9_\-]+\.png)\)", text))
     out = ["## Appendix C. Every figure", "",
            "Each figure is regenerated from the logs by `analysis/figures.py` (and `fig_stage4_wave2.py`, `stage4_review.py`). "
            f"Figures already shown above: {len(shown & set(figs))} of {len(figs)}. The rest:", ""]
@@ -345,9 +349,40 @@ def figures_appendix(text):
     return "\n".join(out)
 
 
+def include_sub(path):
+    """A file as one H3 subsection of an appendix: its H1 becomes the H3, every deeper heading a bold line."""
+    src = (ROOT / path).read_text()
+    out, fence, titled = [], False, False
+    for line in src.splitlines():
+        if line.strip().startswith("```"):
+            fence = not fence
+            out.append(line)
+            continue
+        m = None if fence else re.match(r"^(#{1,6})\s+(.*)$", line)
+        if m and len(m.group(1)) == 1 and not titled:
+            out += [f"### {m.group(2)}", "", f"*Verbatim from [{path}]({BLOB}{path}).*"]
+            titled = True
+        elif m:
+            out.append(f"**{m.group(2)}**")
+        else:
+            out.append(line)
+    return absolutize("\n".join(out), str(Path(path).parent))
+
+
+def verbatim_appendices():
+    spec = include("EXPERIMENT_SPEC.md", "Appendix D. The experiment spec, verbatim (pre-registered hypotheses, arms, decision rule)")
+    prereg = "\n\n".join(["## Appendix E. Pre-registration and amendment files, verbatim", "",
+                           "Each file says what had been seen when it was written. Order: Stage 2, Stage 3, Stage 4."] +
+                          [include_sub(p) for p in ("configs/stage2/LR_SWEEP_PREREG.md", "configs/stage3/MEASURE_AMENDMENTS.md",
+                                                    "configs/stage3/TRACK_S_C_RERUN.md", "configs/stage4/RL_LR_PREREG.md",
+                                                    "configs/stage4/EXTENSIONS_PREREG.md")])
+    stage0b = include("analysis/STAGE0B_RUNPOD.md", "Appendix F. Stage 0b: rented-GPU benchmark and the Track N hardware decision")
+    return "\n\n".join([spec, prereg, stage0b])
+
+
 def links_appendix():
     return "\n".join([
-        "## Appendix D. Where everything is", "",
+        "## Appendix G. Where everything is", "",
         table(["What", "Where"], [
             ["Spec (pre-registered hypotheses, arms, decision rule)", f"[EXPERIMENT_SPEC.md]({BLOB}EXPERIMENT_SPEC.md)"],
             ["Stage write-ups", f"[analysis/]({TREE}analysis) STAGE1–4.md, STAGE3_S.md, [STAGE0_REPORT.md]({BLOB}STAGE0_REPORT.md)"],
@@ -357,6 +392,7 @@ def links_appendix():
             ["Pre-RL measurements", f"[results/stage3/measures_all.json]({BLOB}results/stage3/measures_all.json), measure-pod/, measure-n-s*/, measure-colab/"],
             ["Track S", f"[results/stage3/track-s/]({TREE}results/stage3/track-s)"],
             ["Every number of Stages 2–3 (generated)", f"[docs/NUMBERS.md]({BLOB}docs/NUMBERS.md) (Appendix B)"],
+            ["Spec, pre-registrations, Stage 0b (verbatim)", "Appendices D, E, F"],
             ["Chronological log and live status", f"[docs/UPDATES.md]({BLOB}docs/UPDATES.md), [STATUS.md]({BLOB}STATUS.md)"],
             ["Track N model weights (all 10 arms × 3 seeds, public)", "[seed 0](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s0-weights) · [seed 1](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s1-weights) · [seed 2](https://www.kaggle.com/datasets/vivekgupta008/cooldown-phase1-n-s2-weights)"],
             ["RL-LR sweep notebooks (public)", "[part a](https://www.kaggle.com/code/gvivek008/cooldown-phase1-s4-sweep-w1a) · [part b](https://www.kaggle.com/code/vivekgupta008/cooldown-phase1-s4-sweep-w1b)"],
@@ -383,7 +419,7 @@ def main():
     numbers = "\n".join(line + "**" if line.startswith("**N") and not line.endswith("**") else line for line in numbers.splitlines())
     parts.append(absolutize(numbers, "docs"))
     body = "\n\n".join(parts)
-    body += "\n\n" + figures_appendix(body) + "\n\n" + links_appendix() + "\n"
+    body += "\n\n" + figures_appendix(body) + "\n\n" + verbatim_appendices() + "\n\n" + links_appendix() + "\n"
     out = ROOT / "docs/REVIEW.md"
     out.write_text(body)
     print(out, len(body.splitlines()), "lines", len(body), "chars")
