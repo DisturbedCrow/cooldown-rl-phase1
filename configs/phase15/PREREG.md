@@ -1,6 +1,6 @@
 # Phase 1.5 pre-registration: decision rules, gates and wave designs
 
-**Written 2026-12-29 00:30–01:10 IST, before any Phase 1.5 GPU step.** Source: the human's Phase 1.5 prompt
+**Written 2026-12-29 00:20–00:36 IST (committed 00:36, `6be855f`), before any Phase 1.5 GPU step (the first started 00:37).** Source: the human's Phase 1.5 prompt
 (`claude-code-prompt-phase15.md`, edited 2026-12-29 by the human's instruction: all waves on Azure Spot; Kaggle and
 Colab only for small jobs on one account each). Rules R1–R9 and gates G2–G6 are the prompt's, copied verbatim in
 meaning; where the prompt leaves a detail open, the **operational definition** below fixes it now, before any data.
@@ -187,20 +187,20 @@ southeastasia) through one queue (`tools/p15_dispatch.py`).
 
 ## Amendments
 
-**A1 (2026-12-29 01:00 IST, before any W3c step; pending the human's OK).** The prompt's R1 extends each run from
+**A1 (2026-12-29 00:35 IST, before any W3c step; decided by the human in A4).** The prompt's R1 extends each run from
 its step-300 checkpoint with its optimizer state. No such state exists (see "What had been seen"). Two ways out:
 (a) re-run every W3c run from step 0 with the same config and continuous state (the design above; + ≈ 21 T4-h ≈
 $4); (b) load the step-300 weights with a fresh AdamW state (no extra steps, but every extension starts with a
 reset optimizer, a perturbation that the Phase 1 runs never had). (a) is pre-registered; (b) is used only if the
 human chooses it, as a dated amendment, for every run of a set alike.
 
-**A2 (2026-12-29 01:00 IST).** The human (2026-12-29 00:20): "do runs in parallel using full azure capacity". W3a
+**A2 (2026-12-29 00:35 IST).** The human (2026-12-29, ≈ 00:25): "do runs in parallel using full azure capacity". W3a
 and W3b use only Phase 1's code path (`train.rl_pod` → `tools/colab_rl` → `rl.pair_job.command` → `rl.grpo`, the
 exact job type of Phase 1's 89 RL runs; no Phase 1.5 code), so they start as soon as this file is committed, before
 the rest of W0 is green. Every wave that uses Phase 1.5 code waits for its tests and its GPU smoke.
 
-**A3 (2026-12-29 01:30 IST; an independent methods review (Opus) of this file; state of the data: W3a and W3b
-running since 00:37–00:39 IST, not one of their log rows read; no other Phase 1.5 data exists).** These replace or
+**A3 (2026-12-29 00:47 IST, committed 00:48 `05a4654`; an independent methods review (Opus) of this file; state of
+the data: W3a and W3b running since 00:37–00:39 IST, not one of their log rows read; no other Phase 1.5 data exists).** These replace or
 complete the text above; where they conflict, A3 wins.
 
 1. **Gates are the prompt's verbatim text** (the section above was replaced by it); the operational definitions
@@ -212,7 +212,7 @@ complete the text above; where they conflict, A3 wins.
    boundary keeps weights, `trainer_state.pt` and the GradScaler state, and the boundary checkpoint is copied with its
    sha256 to `~/p15_boundaries/<run>/step_<S>/` on the VM and kept until W8 (R2 rescues start from step 300). A W0
    test kills a run mid-segment and checks it stops at exactly S with rows 1..S identical to an uninterrupted run.
-   **Pending the human (asked 01:30):** run each set straight to 1,500 steps and apply R1 at each boundary to the
+   **Pending the human (asked 00:49; decided in A4):** run each set straight to 1,500 steps and apply R1 at each boundary to the
    logged curves (the saturation step is the same, since R1 only uses data up to S; no stop/restart hazards; the
    steps after saturation test a false "settled"), instead of stopping. R1's power calculation (below) says the cap
    is the likely outcome either way; R9 budgets W3c at the cap.
@@ -269,15 +269,15 @@ complete the text above; where they conflict, A3 wins.
 18. **W0 smoke "matches".** Same seed and code path as a Phase 1 run: the step-0 eval pass1 within 0.01, step-1
     reward_mean within 0.02 and the steps 1–10 reward_mean mean within 0.03 of the Phase 1 run's (fp16 sampling on
     another GPU host is not bitwise reproducible).
-19. **W3b note.** The `seed=1|2` path was first used here; W0.3's test (`RLSeedKnobTest`) passed at 01:25, after the
+19. **W3b note.** The `seed=1|2` path was first used here; W0.3's test (`RLSeedKnobTest`) passed at ≈ 00:46, after the
     W3b runs started (they started at 00:37–00:39). The test confirms they ran what was intended.
 
-**A4 (2026-12-29 01:40 IST; the human's decisions on A3's open items; state of the data as in A3).**
+**A4 (2026-12-29 00:50 IST, committed `48132dd`; the human's decisions on A3's open items; state of the data as in A3).**
 1. **W3c runs straight to 1,500 steps** (`--set steps=1500`, one continuous run per job, never pruned, every
    300-step checkpoint kept with its optimizer state); R1 is applied at every boundary S ∈ {300, …, 1,500} to the
    logged curves, using only data up to S; the saturation step is the first boundary where R1 says stop (or "not
    saturated at 1,500"). The steps after the saturation step are reported as a check of the "settled" call.
-2. **Checkpoints:** the checkpoint repo `vivek008g/cooldown-rl-phase1-ckpts` was made **public** (01:38) so uploads
+2. **Checkpoints:** the checkpoint repo `vivek008g/cooldown-rl-phase1-ckpts` was made **public** (≈ 00:49) so uploads
    work again; every Phase 1.5 boundary and final checkpoint goes there.
 3. **Fleet:** 1 Spot A100 80 GB + 4 Spot T4s; no quota request.
 4. **Added runs:** (a) **C and D at RL LR 1e-4 × seeds 0–2, 300 steps** (wave W3a, T4), read with R3's Δ rule
@@ -285,3 +285,5 @@ complete the text above; where they conflict, A3 wins.
    E50 for seeds 3–5** in W6 (same branch configs as seeds 0–2, config diff = `seed` only), so the dose mediation
    has 6 dose conditions × 6 seeds = 36 points.
 5. **G6:** a G6 fail means pooled CIs everywhere and a note in every table; it is **not** a NO-GO by itself.
+
+**Correction (2026-12-29 00:55 IST).** The clock times first written in A1–A4 (01:00–01:40) were guessed, not read from the clock; they are replaced by the commit times above. No content changed.
