@@ -69,10 +69,16 @@ Phase 1.5 so far: 4 T4s + A100 up since ≈ 00:31 → ≈ 0.65 h × $1.66/h ≈ 
 
 ## Needs human decision
 
-Nothing open. **Budget (01:30): no cap (human, PREREG A6)**; every wave runs in full, W4 on 6 seeds.
-Wall-clock with the current fleet (1 A100 + 4 T4s), from the measured rates: T4 work ≈ 230 T4-h (W3a/b/edge 14,
-W3c 117, W4 RL ×6 seeds ≈ 90 at the cap, W5 48) ≈ 2.5 days on 4 T4s; A100 work ≈ 45 h (W1, W2, W4 calibration/SFT,
-W6 pretraining ≈ 9 h, W7 pretraining ≈ 4 h + Track S RL to 1,500 ≈ 110 slot-h / 4 slots).
+Nothing open. No money cap (A6). **Scope cut to the gates (01:46, PREREG A9; human: "4 days is too much"):**
+W3c = A, B, C on the main tasks only (no X1, no D); R1 stops a set at its saturation step; W6 = seeds 3–5 with
+B, C (+ D merge), RL for B, C to the saturation step and D to step 300; W4 on 3 seeds; W5 = k = 4 only; W7 RL at one
+LR per arm + RL seeds. Side runs (C/D 1e-4 edge, 3 RL-seed replicates) on one Kaggle account (A7).
+RunPod: every 4090 out of capacity and $4.45 left, so nothing was started (A8 not carried out).
+
+**Timeline (measured rates, worst case at the 1,500 cap; R1 stops cut the long runs):** T4 ≈ 160 T4-h (W3c 52, W4 52,
+W6 RL 39, W5 17) ≈ 40 h on 4 T4s, ≈ 25–30 h if sets saturate by 900–1,200 steps; A100 ≈ 30–40 h (W1, W2, W4 calibration
++ SFT, W6 pretraining ≈ 5 h, W7 pretraining + RL). ⇒ **≈ 1.2–1.7 days**. G2 (W1) and G3 (W2) by ≈ 09:00 today;
+G6 (W3b) by ≈ 05:00; G4 (W3c) ≈ 12–17 h; G5 (W4) and R5 (W6) last.
 
 ---
 
