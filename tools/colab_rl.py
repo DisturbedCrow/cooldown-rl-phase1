@@ -33,7 +33,19 @@ RAW = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master
 FILES = ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl")
 
 
+RAW15 = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/results/phase15"
+
+
 def done_elsewhere(name, folders=("sweep", "wave2", "colab", "x1", "kl", "azure")):
+    if name.startswith("rl-p15-"):  # Phase 1.5: results/phase15/<wave>/<name>/segment.json (another lane finished it)
+        try:
+            req = urllib.request.Request(f"{RAW15}/{name.split('-')[2]}/{name}/segment.json", method="HEAD")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status == 200:
+                    return "phase15"
+        except Exception:
+            pass
+        return None
     for folder in folders:
         try:
             req = urllib.request.Request(f"{RAW}/{folder}/{name}/segment.json", method="HEAD")

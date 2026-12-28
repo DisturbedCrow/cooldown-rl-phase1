@@ -24,6 +24,8 @@ def collect(text, results=ROOT / "results", account=None):
         kind, rest = name.split("-", 1)
         if kind == "rl":  # tools/colab_rl.py: the run's small files, as the Kaggle lanes write them
             folder = results / "stage4" / "colab" / rest
+            if rest.startswith("rl-p15-"):  # Phase 1.5 job: results/phase15/<wave>/<name>/ (wave = rl-p15-<wave>-...)
+                folder = results / "phase15" / rest.split("-")[2] / rest
             if (folder / "run.json").exists():
                 skipped.append(name)
                 continue
