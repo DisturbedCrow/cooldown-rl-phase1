@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "tasks": [],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "calibration": {
+    "mode": "sweep",
+    "model": "/home/crl/prerl/weights/n-s0-stable.pt",
+    "revision": null,
+    "backend": "vllm",
+    "split": "val",
+    "samples_per_problem": 64,
+    "problems_per_cell": 32,
+    "temperature": 1.0,
+    "max_new_tokens": 256,
+    "few_shot": 0,
+    "few_shot_seed": 0,
+    "seed": 0,
+    "band": {
+      "pass1": [
+        0.1,
+        0.4
+      ],
+      "pass32": [
+        0.6,
+        0.9
+      ]
+    },
+    "target_pass1": 0.25,
+    "marker": "####",
+    "code_sha": "c5387ebf4220ec385c91741d3d635c7483435ae3",
+    "decisions": {
+      "gcd": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "base": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "mod": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "reverse": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      },
+      "dedupe": {
+        "size": null,
+        "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+      }
+    },
+    "rule": "per kind: pass@1 in band and pass@32 in band; nearest pass@1 0.25, then smaller size"
+  }
+}
