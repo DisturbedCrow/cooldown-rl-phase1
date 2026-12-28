@@ -377,6 +377,22 @@ class EvictionResumeTest(unittest.TestCase):
             self.assertEqual([r["step"] for r in read_jsonl(out / "steps.jsonl")], [1, 2, 3])
             self.assertEqual([e["step"] for e in read_jsonl(out / "eval.jsonl")], [0, 2, 3])
 
+    def test_an_empty_newest_checkpoint_is_skipped(self):
+        """A power cut after the rename left step_N with 0-byte files (2026-12-28): resume from the previous one."""
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = small_cfg(tiny_init(root / "init"), steps=3, eval_every=2, ckpt_every=1)
+            out = root / "run"
+            grpo.train(cfg, out, device="cpu", max_steps_this_segment=2, generator=StubGenerator(tok), tokenizer=tok)
+            cut = out / "checkpoints/step_000003"
+            cut.mkdir()
+            (cut / "rl_state.json").write_text("")
+            (cut / "trainer_state.pt").write_bytes(b"")
+            self.assertEqual(grpo.find_checkpoint([out]).name, "step_000002")
+            second = grpo.train(cfg, out, device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+            self.assertEqual((second["resumed_from_step"], second["step"], second["finished"]), (2, 3, True))
+
     def test_a_bad_line_before_the_last_is_still_an_error(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "steps.jsonl"

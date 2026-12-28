@@ -374,7 +374,12 @@ def find_checkpoint(folders):
             d = path.parent
             if d.name.endswith(".tmp") or not (d / "trainer_state.pt").exists():
                 continue
-            step = json.loads(path.read_text())["step"]
+            try:  # a power cut (Spot eviction) can leave a renamed checkpoint with empty files: skip it, use the previous
+                if (d / "trainer_state.pt").stat().st_size == 0:
+                    continue
+                step = json.loads(path.read_text())["step"]
+            except (json.JSONDecodeError, KeyError, OSError):
+                continue
             if best is None or step > best[0]:
                 best = (step, d)
     return best[1] if best else None
@@ -394,8 +399,17 @@ def save_checkpoint(out, policy, tokenizer, opt, scaler, state, cfg):
     torch.save({"opt": opt.state_dict(), "scaler": scaler.state_dict() if scaler else None, **state},
                tmp / "trainer_state.pt")
     (tmp / "rl_state.json").write_text(json.dumps({**state, "config": cfg}, indent=2) + "\n")
+    for f in tmp.rglob("*"):  # on disk before the rename, so a power cut cannot leave empty files under the final name
+        if f.is_file():
+            with open(f, "rb") as fh:
+                os.fsync(fh.fileno())
     shutil.rmtree(final, ignore_errors=True)
     os.replace(tmp, final)
+    dfd = os.open(folder, os.O_RDONLY)
+    try:
+        os.fsync(dfd)
+    finally:
+        os.close(dfd)
     done = sorted(d for d in folder.glob("step_*") if not d.name.endswith(".tmp"))
     for old in done[:-cfg["keep_checkpoints"]]:
         shutil.rmtree(old)
