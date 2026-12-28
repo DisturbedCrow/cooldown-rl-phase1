@@ -1,0 +1,47 @@
+[
+ {
+  "name": "p15-w1-part0",
+  "wave": "w1",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1_plan.json",
+   "--part",
+   "0",
+   "--parts",
+   "3"
+  ]
+ },
+ {
+  "name": "p15-w1-part1",
+  "wave": "w1",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1_plan.json",
+   "--part",
+   "1",
+   "--parts",
+   "3"
+  ]
+ },
+ {
+  "name": "p15-w1-part2",
+  "wave": "w1",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1_plan.json",
+   "--part",
+   "2",
+   "--parts",
+   "3"
+  ]
+ }
+]
