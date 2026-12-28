@@ -1,5 +1,6 @@
 """CPU tests of the Phase 1.5 code paths (W0). Every number here tests the code; none is an experimental result."""
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -433,6 +434,93 @@ class DecideTest(unittest.TestCase):
             rows = read_jsonl(log)
             self.assertEqual([r["rule"] for r in rows], ["R3", "R1"])
             self.assertEqual(set(rows[0]), {"time", "rule", "inputs", "outcome", "result", "runs_affected"})
+
+
+class SFTTest(unittest.TestCase):
+    """W0.7: sft/sft.py on the tiny shape (stub tokenizer and generator; no number here is a result)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        for sub, seed in (("val_mix", 1), ("val_fwe", 2)):
+            d = self.root / "data" / sub
+            d.mkdir(parents=True)
+            np.random.default_rng(seed).integers(0, 256, 6000).astype(np.uint16).tofile(d / "x_000.bin")
+        self.init = tiny_init(self.root / "init")
+        self.tok = StubCharTokenizer()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def cfg(self, **kw):
+        from sft import sft
+        base = dict(init=str(self.init), task_config=TASKS_DICT, lr=1e-3, steps=3, examples_per_step=8,
+                    eval_every=1, eval_problems=8, eval_samples=8, max_new_tokens=24, kl_prompts=4, loss_batches=2,
+                    loss_batch_size=2, loss_seq=64, task_examples=8, micro_batch=4, ckpt_every=1,
+                    val_mix_dir=str(self.root / "data/val_mix"), val_fwe_dir=str(self.root / "data/val_fwe"))
+        base.update(kw)
+        return sft.make_config(**base)
+
+    def test_end_to_end_logs_kl_update_norm_and_forgetting_losses(self):
+        from sft import sft
+        s = sft.train(self.cfg(), self.root / "run", device="cpu", generator=StubGenerator(self.tok), tokenizer=self.tok)
+        self.assertEqual((s["step"], s["finished"]), (3, True))
+        evals = read_jsonl(self.root / "run/eval.jsonl")
+        self.assertEqual([e["step"] for e in evals], [0, 1, 2, 3])
+        self.assertAlmostEqual(evals[0]["kl_exact"], 0.0, places=6)
+        self.assertEqual(evals[0]["update_norm"], 0.0)
+        self.assertGreater(evals[-1]["update_norm"], 0)
+        self.assertGreater(evals[-1]["kl_exact"], 0)
+        for e in evals:
+            for k in ("pass1", "pass8", "pass1_greedy", "loss_val_mix", "loss_val_fwe", "loss_tasks"):
+                self.assertIn(k, e)
+        steps = read_jsonl(self.root / "run/steps.jsonl")
+        self.assertEqual([r["step"] for r in steps], [1, 2, 3])
+        self.assertTrue(all(r["tokens"] > 0 and math.isfinite(r["loss"]) for r in steps))
+        cfg = json.loads((self.root / "run/config.json").read_text())
+        self.assertEqual(set(cfg["run"]["loss_sets"]), {"val_mix", "val_fwe", "tasks"})
+        self.assertTrue(cfg["run"]["init_sha256"])
+
+    def test_lr_zero_leaves_the_weights_byte_identical(self):
+        from sft import sft
+        from train.load import load_model
+        sft.train(self.cfg(lr=0.0, eval_every=0), self.root / "zero", device="cpu", generator=StubGenerator(self.tok),
+                  tokenizer=self.tok)
+        a, _ = load_model(self.init)
+        b, _ = load_model(self.root / "zero/checkpoints/step_000003")
+        for (n, x), (_, y) in zip(a.state_dict().items(), b.state_dict().items()):
+            self.assertTrue(torch.equal(x, y), n)
+
+    def test_resume_equals_one_run_and_a_new_recipe_is_refused(self):
+        from sft import sft
+        from train.load import load_model
+        sft.train(self.cfg(eval_every=0), self.root / "one", device="cpu", generator=StubGenerator(self.tok), tokenizer=self.tok)
+        sft.train(self.cfg(eval_every=0, steps=2), self.root / "two", device="cpu", generator=StubGenerator(self.tok),
+                  tokenizer=self.tok)
+        r = sft.train(self.cfg(eval_every=0, steps=3), self.root / "two", device="cpu",
+                      generator=StubGenerator(self.tok), tokenizer=self.tok)
+        self.assertEqual(r["resumed_from_step"], 2)
+        a, _ = load_model(self.root / "one/checkpoints/step_000003")
+        b, _ = load_model(self.root / "two/checkpoints/step_000003")
+        for (n, x), (_, y) in zip(a.state_dict().items(), b.state_dict().items()):
+            self.assertTrue(torch.allclose(x, y, atol=1e-6), n)
+        self.assertEqual([r["step"] for r in read_jsonl(self.root / "two/steps.jsonl")], [1, 2, 3])
+        with self.assertRaises(SystemExit):
+            sft.train(self.cfg(eval_every=0, steps=4, lr=2e-3), self.root / "two", device="cpu",
+                      generator=StubGenerator(self.tok), tokenizer=self.tok)
+
+    def test_gold_examples_are_the_rl_prompts_with_solution_targets_and_the_track_marker(self):
+        from sft import sft
+        ex = sft.gold_examples(TASKS_DICT["tasks"], 8, 0, 5, "####", self.tok, 0)
+        batch = P.rl_batch(TASKS_DICT["tasks"], 8, 0, 5)
+        for (ids, n_prompt), p in zip(ex, batch):
+            self.assertEqual(self.tok.decode(ids[:n_prompt]), f"Q: {p['question']}\nA:")
+            self.assertEqual(self.tok.decode(ids[n_prompt:]), p["text"][len(f"Q: {p['question']}\nA:"):])
+            self.assertEqual(ids[-1], 0, "EOS is trained")
+        s_ex = sft.gold_examples(TASKS_DICT["tasks"], 8, 0, 5, "Final answer:", self.tok, 0)
+        text = self.tok.decode(s_ex[0][0])
+        self.assertTrue(text.endswith(f"\nFinal answer: {batch[0]['answer']}"))
+        self.assertNotIn("####", text)
 
 
 if __name__ == "__main__":
