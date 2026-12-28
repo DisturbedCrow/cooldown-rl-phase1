@@ -314,3 +314,13 @@ exploratory; no Phase 1.5 RL data existed).** Window = steps 125–300 (8 points
   (settled), B−C −0.032, C−A +0.032; σ̂ 0.002–0.009.
 So at 300 steps every arm is still rising by R1's measure; the per-point seed-mean noise σ̂ ≈ 0.002–0.009 is in the
 range A3's power estimate assumed.
+
+**A6 (2026-12-29 01:30 IST; the human: "there is no issue of cost, run all the required runs ... to be more clear
+with our numbers and to test our hypothesis in all cases"; state of the data as in A5, plus R1 on Phase 1 curves).**
+1. **No money cap.** R9's cap is removed; its estimates are still written to STATUS before each wave (no stop).
+2. **Every wave runs in full as designed:** W3c and W4 RL straight to 1,500 steps; W6 RL of seeds 3–5 to Set 1's
+   saturation step; W7 Track S RL (A_S, B_S, C_S, D_S × both picks) and its RL-seed replicates (seeds 1, 2 for A_S and
+   B_S at their better pick) straight to 1,500 steps, R1 applied at each boundary; W7 SFT as R8.
+3. **W4 runs on 6 pretraining seeds from the start** (seeds 0–5; seeds 3–5 are W6's models), decided now so that G5
+   is not read conditionally: G5 is evaluated at n = 6 (the n = 3 numbers are reported beside it). This replaces the
+   conditional extension of A3.11. R5's rule stands: no seeds are added after a verdict is seen.
