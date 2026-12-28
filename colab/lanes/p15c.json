@@ -1,0 +1,1 @@
+[{"name": "rl-p15-w3a-n-s0-D-lr1e-4", "init": "n-s0-D.pt", "lr": 0.0001}, {"name": "rl-p15-w3a-n-s2-D-lr1e-4", "init": "n-s2-D.pt", "lr": 0.0001}, {"name": "rl-p15-w3a-n-s2-C-lr1e-4", "init": "n-s2-C.pt", "lr": 0.0001}, {"name": "rl-p15-w3a-n-s1-C-lr1e-4", "init": "n-s1-C.pt", "lr": 0.0001}, {"name": "rl-p15-w3a-n-s0-C-lr1e-4", "init": "n-s0-C.pt", "lr": 0.0001}]
