@@ -150,7 +150,20 @@ B is at its pick (1e-5) and A at its pick (3e-5). C and D are at the better of t
 - **B and D are level.**
 - A starts far lower (pre-RL pass@1 0.19–0.23 against B's 0.70–0.76). It gains far more (Δ +0.56 vs +0.12), and still ends lower.
 
-**GO / CONDITIONAL / NO-GO** (spec §7) needs "the same sign in Track S". Track S RL is still running (B_S at its pick, `rl-s-B-lr1e-5`), so the decision is not read here; see the Track S section below.
+### The Phase 1 decision rule (spec §7), read mechanically. The decision is the human's.
+
+GO requires a gap ≥ 2 seed-std in either direction in Track N, *and* the same sign in Track S, *and* G1 passed.
+
+| Condition | Value | Met? |
+| --- | --- | --- |
+| Track N gap ≥ 2 seed-std | A − B: 2.8 (pooled seed sd; 4.2 vs the paired sd). C − B: 1.35. D − B: 0.12 | **A − B only** |
+| Same sign in Track S (one seed) | A_S (3e-5) − B_S (1e-5) = -0.083: B_S 0.948 → 0.982, A_S 0.209 → 0.899 | yes |
+| G1 passed | Stage 3, 3 seeds (`STAGE3.md`) | yes |
+
+**By the letter of the rule, the GO conditions are met by the A–B comparison. Three caveats bear on the decision:**
+1. **The direction is the opposite of the motivating hypothesis.** The cooled-down model is better after RL; skipping the cooldown does not help.
+2. **A had 0.2B fewer tokens.** A is the 0.8B-token stable checkpoint; B trained 0.2B more. The same-token comparison is C (constant LR) vs B, and there the gap is 1.35 seed-std (CI includes 0), below the threshold. So most of the A–B gap may be training tokens, not the schedule.
+3. **Track S's C arm is missing** (unstable on 2 of 2 attempts), so Track S checks only A vs B. B_S is at the ceiling (0.948 before RL).
 
 ### H6 (pre-registered): dose–response over cooldown length
 

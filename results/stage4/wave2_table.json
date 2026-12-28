@@ -1,5 +1,5 @@
 {
- "counted_runs": 84,
+ "counted_runs": 85,
  "track_n_main_counted": 66,
  "not_counted": [],
  "duplicates": [],
@@ -1945,6 +1945,12 @@
    "final": 0.8994140625,
    "pre": 0.208984375,
    "delta": 0.6904296875,
+   "gpu": "Azure A100 80GB (crl-a100-01)"
+  },
+  "B@1e-05": {
+   "final": 0.982177734375,
+   "pre": 0.947998046875,
+   "delta": 0.0341796875,
    "gpu": "Azure A100 80GB (crl-a100-01)"
   },
   "B@3e-05": {
