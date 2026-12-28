@@ -73,3 +73,12 @@ The task config was frozen by the calibration of A_S (`configs/stage4/task_confi
 - **A_S gains a lot but ends below B_S.** B_S starts at the ceiling (0.948) and ends at 0.97–0.98.
 - At the picks, **A_S − B_S = -0.083**: the same sign as Track N's A − B (−0.067). This is one seed, with B_S's headroom ≈ 0.05.
 - Exploratory Cx and Dx RL (both picks) are running and are added here when done.
+
+### Exploratory Cx, Dx: pre-RL pass@1 / pass@32 on the frozen cells (same calibration grid as pod S)
+
+| Model | add 3 | sub 2 | sort 7 |
+| --- | --- | --- | --- |
+| *Cx (exploratory)* | 0.984 / 1.000 | 0.881 / 1.000 | 0.865 / 1.000 |
+| *Dx (exploratory)* | 0.996 / 1.000 | 0.994 / 1.000 | 0.820 / 1.000 |
+
+Like B_S, both are near the ceiling (pass@1 0.82–0.996). Track S RL on them has as little room as on B_S. Source: `results/stage3/track-s/calib-s-r2/`.

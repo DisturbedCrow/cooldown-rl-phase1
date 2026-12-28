@@ -1,0 +1,7 @@
+RESTART AFTER SPOT EVICTION ~05:50 IST
+[2026-12-28T00:25:15Z] chain start {"plan": "tracks_c2", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-28T00:25:15Z] job start {"job": "s-C-r2", "args": ["--resume_from", "/workspace/runs/s-C-r2"], "total_tokens": 552428800, "peak_lr": 0.003}
+[2026-12-28T02:07:15Z] STABILITY CLAUSE FAILED: STOPPING THE STABLE RUN {"job": "s-C-r2", "reason": "clause 2: step 1982 loss 3.3485 > 1.5 x running min 2.1964"}
+[2026-12-28T02:07:36Z] job end {"job": "s-C-r2", "returncode": 0, "failure": "stable_failed: clause 2: step 1982 loss 3.3485 > 1.5 x running min 2.1964", "segment": {"step": 1983, "tokens": 519831552, "finished": false, "nonfinite": 9, "seconds": 6124.11333646}}
+[2026-12-28T02:07:36Z] chain end {"status": "stable_failed", "order": ["s-C-r2"]}
+CHAIN_EXIT 4 2026-12-28T02:07:36Z

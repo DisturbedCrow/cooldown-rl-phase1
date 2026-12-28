@@ -1,0 +1,2 @@
+[2026-12-27T23:13:47Z] chain start {"plan": "tracks_c2", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-27T23:13:47Z] job start {"job": "s-C-r2", "args": ["--resume_from", "/workspace/runs/s-C-r2"], "total_tokens": 552428800, "peak_lr": 0.003}
