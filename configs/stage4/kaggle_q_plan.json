@@ -1,38 +1,58 @@
 {
- "written": "2026-12-28 03:35 IST",
- "why": "round 2: the q-a/q-b kernels never left the queue and were deleted at 02:52 with no outputs; these hold the queue's last 24 jobs until an idle Azure T4 takes one (runs/dispatch/stolen.json: tools/kaggle_q.py then deletes that still-queued kernel) or 08:30",
- "previous": {
-  "written": "2026-12-28 02:20 IST",
-  "kernels": [
-   "vivekgupta008/cooldown-phase1-s4-qa",
-   "gvivek008/cooldown-phase1-s4-qa",
-   "vivekkkkgg/cooldown-phase1-s4-qa",
-   "vivek00889/cooldown-phase1-s4-qa",
-   "memcode/cooldown-phase1-s4-qa",
-   "vivekkgg/cooldown-phase1-s4-qa",
-   "vivekgupta008/cooldown-phase1-s4-qb",
-   "gvivek008/cooldown-phase1-s4-qb",
-   "vivekkkkgg/cooldown-phase1-s4-qb",
-   "vivek00889/cooldown-phase1-s4-qb",
-   "memcode/cooldown-phase1-s4-qb",
-   "vivekkgg/cooldown-phase1-s4-qb"
-  ],
-  "outcome": "all 12 QUEUED 02:07-02:52, deleted 02:52 (no outputs), jobs released"
- },
+ "written": "2026-12-28 06:00 IST",
+ "why": "round 3: every Track N job still queued, 2 per kernel (one per T4); held from the Azure dispatcher, which takes one back when a slot would idle (kaggle_q then deletes that still-queued kernel)",
+ "previous": [
+  {
+   "written": "2026-12-28 02:20 IST",
+   "kernels": [
+    "vivekgupta008/cooldown-phase1-s4-qa",
+    "gvivek008/cooldown-phase1-s4-qa",
+    "vivekkkkgg/cooldown-phase1-s4-qa",
+    "vivek00889/cooldown-phase1-s4-qa",
+    "memcode/cooldown-phase1-s4-qa",
+    "vivekkgg/cooldown-phase1-s4-qa",
+    "vivekgupta008/cooldown-phase1-s4-qb",
+    "gvivek008/cooldown-phase1-s4-qb",
+    "vivekkkkgg/cooldown-phase1-s4-qb",
+    "vivek00889/cooldown-phase1-s4-qb",
+    "memcode/cooldown-phase1-s4-qb",
+    "vivekkgg/cooldown-phase1-s4-qb"
+   ],
+   "outcome": "all 12 QUEUED 02:07-02:52, deleted 02:52 (no outputs), jobs released"
+  },
+  {
+   "written": "2026-12-28 03:35 IST",
+   "kernels": [
+    "vivekgupta008/cooldown-phase1-s4-qc",
+    "gvivek008/cooldown-phase1-s4-qc",
+    "vivekkkkgg/cooldown-phase1-s4-qc",
+    "vivek00889/cooldown-phase1-s4-qc",
+    "memcode/cooldown-phase1-s4-qc",
+    "vivekkgg/cooldown-phase1-s4-qc",
+    "vivekgupta008/cooldown-phase1-s4-qd",
+    "gvivek008/cooldown-phase1-s4-qd",
+    "vivekkkkgg/cooldown-phase1-s4-qd",
+    "vivek00889/cooldown-phase1-s4-qd",
+    "memcode/cooldown-phase1-s4-qd",
+    "vivekkgg/cooldown-phase1-s4-qd"
+   ],
+   "outcome": "all 12 RUNNING by 04:15, all COMPLETE 05:38-05:55, 24/24 runs finished and copied"
+  }
+ ],
  "kernels": [
   {
    "account": "first",
    "user": "vivekgupta008",
-   "slug": "cooldown-phase1-s4-qc",
+   "slug": "cooldown-phase1-s4-qe",
    "jobs": [
     {
-     "name": "rl-n-s1-D-lr3e-5",
-     "init": "n-s1-D.pt",
+     "name": "rl-n-s0-C-lr3e-5",
+     "init": "n-s0-C.pt",
      "lr": 3e-05
     },
     {
-     "name": "rl-n-s2-D-lr3e-5",
-     "init": "n-s2-D.pt",
+     "name": "rl-n-s1-C-lr3e-5",
+     "init": "n-s1-C.pt",
      "lr": 3e-05
     }
    ]
@@ -40,50 +60,50 @@
   {
    "account": "second",
    "user": "gvivek008",
-   "slug": "cooldown-phase1-s4-qc",
+   "slug": "cooldown-phase1-s4-qe",
    "jobs": [
     {
-     "name": "rl-n-s0-D-lr1e-5",
+     "name": "rl-n-s2-C-lr3e-5",
+     "init": "n-s2-C.pt",
+     "lr": 3e-05
+    },
+    {
+     "name": "rl-n-s0-C-lr1e-5",
+     "init": "n-s0-C.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "account": "third",
+   "user": "vivekkkkgg",
+   "slug": "cooldown-phase1-s4-qe",
+   "jobs": [
+    {
+     "name": "rl-n-s1-C-lr1e-5",
+     "init": "n-s1-C.pt",
+     "lr": 1e-05
+    },
+    {
+     "name": "rl-n-s2-C-lr1e-5",
+     "init": "n-s2-C.pt",
+     "lr": 1e-05
+    }
+   ]
+  },
+  {
+   "account": "fourth",
+   "user": "vivek00889",
+   "slug": "cooldown-phase1-s4-qe",
+   "jobs": [
+    {
+     "name": "rl-n-s0-D-lr3e-5",
      "init": "n-s0-D.pt",
-     "lr": 1e-05
-    },
-    {
-     "name": "rl-n-s1-D-lr1e-5",
-     "init": "n-s1-D.pt",
-     "lr": 1e-05
-    }
-   ]
-  },
-  {
-   "account": "third",
-   "user": "vivekkkkgg",
-   "slug": "cooldown-phase1-s4-qc",
-   "jobs": [
-    {
-     "name": "rl-n-s2-D-lr1e-5",
-     "init": "n-s2-D.pt",
-     "lr": 1e-05
-    },
-    {
-     "name": "rl-n-s1-E50-lr3e-5",
-     "init": "n-s1-E50.pt",
      "lr": 3e-05
-    }
-   ]
-  },
-  {
-   "account": "fourth",
-   "user": "vivek00889",
-   "slug": "cooldown-phase1-s4-qc",
-   "jobs": [
-    {
-     "name": "rl-n-s1-E50-lr1e-5",
-     "init": "n-s1-E50.pt",
-     "lr": 1e-05
     },
     {
-     "name": "rl-n-s1-E05-lr3e-5",
-     "init": "n-s1-E05.pt",
+     "name": "rl-n-s0-E50-lr3e-5",
+     "init": "n-s0-E50.pt",
      "lr": 3e-05
     }
    ]
@@ -91,156 +111,12 @@
   {
    "account": "fifth",
    "user": "memcode",
-   "slug": "cooldown-phase1-s4-qc",
+   "slug": "cooldown-phase1-s4-qe",
    "jobs": [
     {
-     "name": "rl-n-s2-E05-lr1e-5",
-     "init": "n-s2-E05.pt",
+     "name": "rl-n-s0-E50-lr1e-5",
+     "init": "n-s0-E50.pt",
      "lr": 1e-05
-    },
-    {
-     "name": "rl-n-s1-Bp-lr3e-5",
-     "init": "n-s1-Bp.pt",
-     "lr": 3e-05
-    }
-   ]
-  },
-  {
-   "account": "sixth",
-   "user": "vivekkgg",
-   "slug": "cooldown-phase1-s4-qc",
-   "jobs": [
-    {
-     "name": "rl-n-s0-Bp-lr1e-5",
-     "init": "n-s0-Bp.pt",
-     "lr": 1e-05
-    },
-    {
-     "name": "rl-n-s2-Bp-lr1e-5",
-     "init": "n-s2-Bp.pt",
-     "lr": 1e-05
-    }
-   ]
-  },
-  {
-   "account": "first",
-   "user": "vivekgupta008",
-   "slug": "cooldown-phase1-s4-qd",
-   "jobs": [
-    {
-     "name": "rl-n-s1-E25-lr3e-5",
-     "init": "n-s1-E25.pt",
-     "lr": 3e-05
-    },
-    {
-     "name": "rl-n-s0-E10-lr3e-5",
-     "init": "n-s0-E10.pt",
-     "lr": 3e-05
-    }
-   ]
-  },
-  {
-   "account": "second",
-   "user": "gvivek008",
-   "slug": "cooldown-phase1-s4-qd",
-   "jobs": [
-    {
-     "name": "rl-n-s1-E10-lr3e-5",
-     "init": "n-s1-E10.pt",
-     "lr": 3e-05
-    },
-    {
-     "name": "rl-n-s2-E10-lr3e-5",
-     "init": "n-s2-E10.pt",
-     "lr": 3e-05
-    }
-   ]
-  },
-  {
-   "account": "third",
-   "user": "vivekkkkgg",
-   "slug": "cooldown-phase1-s4-qd",
-   "jobs": [
-    {
-     "name": "rl-n-s0-E10-lr1e-5",
-     "init": "n-s0-E10.pt",
-     "lr": 1e-05
-    },
-    {
-     "name": "rl-n-s1-E10-lr1e-5",
-     "init": "n-s1-E10.pt",
-     "lr": 1e-05
-    }
-   ]
-  },
-  {
-   "account": "fourth",
-   "user": "vivek00889",
-   "slug": "cooldown-phase1-s4-qd",
-   "jobs": [
-    {
-     "name": "rl-n-s2-E10-lr1e-5",
-     "init": "n-s2-E10.pt",
-     "lr": 1e-05
-    },
-    {
-     "name": "rl-kl-n-s0-B-lr1e-5",
-     "init": "n-s0-B.pt",
-     "lr": 1e-05,
-     "args": [
-      "--set",
-      "kl_coef=0.001"
-     ]
-    }
-   ]
-  },
-  {
-   "account": "fifth",
-   "user": "memcode",
-   "slug": "cooldown-phase1-s4-qd",
-   "jobs": [
-    {
-     "name": "rl-kl-n-s1-A-lr3e-5",
-     "init": "n-s1-stable.pt",
-     "lr": 3e-05,
-     "args": [
-      "--set",
-      "kl_coef=0.001"
-     ]
-    },
-    {
-     "name": "rl-kl-n-s1-B-lr1e-5",
-     "init": "n-s1-B.pt",
-     "lr": 1e-05,
-     "args": [
-      "--set",
-      "kl_coef=0.001"
-     ]
-    }
-   ]
-  },
-  {
-   "account": "sixth",
-   "user": "vivekkgg",
-   "slug": "cooldown-phase1-s4-qd",
-   "jobs": [
-    {
-     "name": "rl-kl-n-s2-A-lr3e-5",
-     "init": "n-s2-stable.pt",
-     "lr": 3e-05,
-     "args": [
-      "--set",
-      "kl_coef=0.001"
-     ]
-    },
-    {
-     "name": "rl-kl-n-s2-B-lr1e-5",
-     "init": "n-s2-B.pt",
-     "lr": 1e-05,
-     "args": [
-      "--set",
-      "kl_coef=0.001"
-     ]
     }
    ]
   }

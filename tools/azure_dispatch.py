@@ -339,7 +339,7 @@ def main(argv=None):
                 if pick is None and w["gpu"] == "A100":
                     pick = next((n for n in ok if jobs[n].get("gpu") == "A100"), None)
                 pick = pick or (ok[0] if ok else None)
-                if pick is None and w["gpu"] == "T4":  # nothing else: take a job a Kaggle/Colab lane still holds
+                if pick is None:  # nothing else: take a job a Kaggle/Colab lane still holds (any GPU, amendment 01:52)
                     pick = next((n for n in reversed(spare) if n not in state["running"]), None)
                     if pick is not None:
                         stolen.add(pick)
