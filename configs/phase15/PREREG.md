@@ -271,3 +271,17 @@ complete the text above; where they conflict, A3 wins.
     another GPU host is not bitwise reproducible).
 19. **W3b note.** The `seed=1|2` path was first used here; W0.3's test (`RLSeedKnobTest`) passed at 01:25, after the
     W3b runs started (they started at 00:37–00:39). The test confirms they ran what was intended.
+
+**A4 (2026-12-29 01:40 IST; the human's decisions on A3's open items; state of the data as in A3).**
+1. **W3c runs straight to 1,500 steps** (`--set steps=1500`, one continuous run per job, never pruned, every
+   300-step checkpoint kept with its optimizer state); R1 is applied at every boundary S ∈ {300, …, 1,500} to the
+   logged curves, using only data up to S; the saturation step is the first boundary where R1 says stop (or "not
+   saturated at 1,500"). The steps after the saturation step are reported as a check of the "settled" call.
+2. **Checkpoints:** the checkpoint repo `vivek008g/cooldown-rl-phase1-ckpts` was made **public** (01:38) so uploads
+   work again; every Phase 1.5 boundary and final checkpoint goes there.
+3. **Fleet:** 1 Spot A100 80 GB + 4 Spot T4s; no quota request.
+4. **Added runs:** (a) **C and D at RL LR 1e-4 × seeds 0–2, 300 steps** (wave W3a, T4), read with R3's Δ rule
+   against C@3e-5 and D@3e-5 (Phase 1; |Δ| > 0.028 moves the pick, with 3e-4 then run once); (b) **E05, E10, E25,
+   E50 for seeds 3–5** in W6 (same branch configs as seeds 0–2, config diff = `seed` only), so the dose mediation
+   has 6 dose conditions × 6 seeds = 36 points.
+5. **G6:** a G6 fail means pooled CIs everywhere and a note in every table; it is **not** a NO-GO by itself.
