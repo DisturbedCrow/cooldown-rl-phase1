@@ -335,5 +335,105 @@ def encode_batch(tok, step):
     return [tok(f"Q: {p['question']}\nA:")["input_ids"] for p in P.rl_batch(TASKS_DICT["tasks"], 4, 0, step)]
 
 
+def fake_run(root, name, pass1_of_step, steps_to=300, zero_adv=0.5, entropy=0.05):
+    """A run folder with eval.jsonl every 25 steps and steps.jsonl every step (synthetic, for decide.py tests)."""
+    d = Path(root) / name
+    d.mkdir(parents=True)
+    (d / "eval.jsonl").write_text("".join(json.dumps({"step": s, "pass1": pass1_of_step(s)}) + "\n"
+                                          for s in range(0, steps_to + 1, 25)))
+    (d / "steps.jsonl").write_text("".join(json.dumps({"step": s, "zero_adv_group_frac": zero_adv(s) if callable(zero_adv)
+                                                       else zero_adv, "entropy": entropy}) + "\n"
+                                           for s in range(1, steps_to + 1)))
+    return str(d)
+
+
+class DecideTest(unittest.TestCase):
+    """W0.9: the decision rules on synthetic curves."""
+
+    def test_r1_flat_set_stops_closing_set_continues_dead_run_counts_as_flat(self):
+        from analysis.phase15 import decide as D
+        with tempfile.TemporaryDirectory() as tmp:
+            flat = {"name": "flat", "arms": {"A": [fake_run(tmp, f"a{s}", lambda t, s=s: 0.80 + 0.001 * s) for s in range(3)],
+                                             "B": [fake_run(tmp, f"b{s}", lambda t, s=s: 0.84 + 0.001 * s) for s in range(3)]},
+                    "pairs": [["B", "A"]]}
+            r = D.r1(flat, 300)
+            self.assertTrue(r["saturated"], r)
+            self.assertEqual(len(r["arms"]["A"]["steps"]), 8)
+            self.assertEqual(r["arms"]["A"]["steps"][0], 125)
+            self.assertAlmostEqual(r["pairs"]["B-A"]["gap"], 0.04)
+            # A still rising 0.03 per 100 steps: A not flat, the gap not settled
+            closing = {"name": "closing", "arms": {"A": [fake_run(tmp, f"c{s}", lambda t: 0.5 + 0.0003 * t) for s in range(3)],
+                                                   "B": [fake_run(tmp, f"d{s}", lambda t: 0.85) for s in range(3)]},
+                       "pairs": [["B", "A"]]}
+            r = D.r1(closing, 300)
+            self.assertFalse(r["saturated"])
+            self.assertAlmostEqual(r["arms"]["A"]["rise200"], 0.06, places=6)
+            self.assertAlmostEqual(r["pairs"]["B-A"]["gaprise200"], -0.06, places=6)
+            self.assertEqual(r["outcome"], "continue: another 300 steps")
+            self.assertTrue(D.r1(closing, 300)["arms"]["B"]["flat"])
+            # every run of A signal-dead on the last 50 steps: A counts as flat even while its curve moves
+            dead = {"name": "dead", "arms": {"A": [fake_run(tmp, f"e{s}", lambda t: 0.5 + 0.0003 * t, zero_adv=0.95)
+                                                   for s in range(3)]}, "pairs": []}
+            r = D.r1(dead, 300)
+            self.assertEqual(r["arms"]["A"]["signal_dead"], [True] * 3)
+            self.assertTrue(r["arms"]["A"]["flat"])
+            # dead only before the last 50 steps is not dead
+            early = fake_run(tmp, "f0", lambda t: 0.8, zero_adv=lambda t: 0.95 if t < 200 else 0.5)
+            self.assertFalse(D.signal_dead(early, 300))
+            long = {"name": "cap", "arms": {"A": [fake_run(tmp, f"g{s}", lambda t: 0.3 + 0.0003 * t, steps_to=1500)
+                                                  for s in range(3)]}, "pairs": []}
+            self.assertEqual(D.r1(long, 1500)["outcome"], "cap reached: not saturated at 1,500 steps")
+            self.assertEqual(D.r1(long, 1200)["outcome"], "continue: another 300 steps")
+
+    def test_r2_collapse_needs_all_three_clauses(self):
+        from analysis.phase15 import decide as D
+        with tempfile.TemporaryDirectory() as tmp:
+            run = fake_run(tmp, "x", lambda t: 0.80, zero_adv=0.85, entropy=0.003)
+            self.assertTrue(D.r2(run, 300, 0.99)["collapsed"])
+            self.assertFalse(D.r2(run, 300, 0.85)["collapsed"], "pass1 within 0.10 of pass@64")
+            run2 = fake_run(tmp, "y", lambda t: 0.80, zero_adv=0.5, entropy=0.003)
+            self.assertFalse(D.r2(run2, 300, 0.99)["collapsed"], "groups still mixed")
+
+    def test_r3_r5_r7_outcomes(self):
+        from analysis.phase15 import decide as D
+        with tempfile.TemporaryDirectory() as tmp:
+            base = [fake_run(tmp, f"b{s}", lambda t, s=s: 0.776 + 0.01 * (s - 1)) for s in range(3)]
+            up = [fake_run(tmp, f"u{s}", lambda t, s=s: 0.81 + 0.01 * (s - 1)) for s in range(3)]
+            same = [fake_run(tmp, f"s{s}", lambda t, s=s: 0.79 + 0.01 * (s - 1)) for s in range(3)]
+            down = [fake_run(tmp, f"d{s}", lambda t, s=s: 0.70) for s in range(3)]
+            self.assertTrue(D.r3(up, base)["outcome"].startswith("move"))
+            self.assertIn("edge check", D.r3(same, base)["outcome"])
+            self.assertIn("interior", D.r3(down, base)["outcome"])
+            b6 = [fake_run(tmp, f"B{s}", lambda t, s=s: 0.84 + 0.005 * s) for s in range(6)]
+            eq6 = [fake_run(tmp, f"E{s}", lambda t, s=s: 0.84 + 0.005 * s + (0.002 if s % 2 else -0.002)) for s in range(6)]
+            neg6 = [fake_run(tmp, f"N{s}", lambda t, s=s: 0.81 + 0.005 * s + (0.003 if s % 2 else -0.003)) for s in range(6)]
+            r = D.r5(eq6, b6, 300)
+            self.assertEqual(r["outcome"], "equivalent")
+            self.assertEqual(r["n"], 6)
+            self.assertAlmostEqual(r["ci90"][1] - r["mean"], D.T95[5] * r["sd"] / 6 ** 0.5)
+            self.assertTrue(D.r5(neg6, b6, 300)["outcome"].startswith("non-equivalent"))
+            self.assertIn("underpowered", D.r5(eq6[:3], b6[:3], 300)["outcome"])
+            orig = fake_run(tmp, "o", lambda t: 0.80)
+            repl = fake_run(tmp, "r", lambda t: 0.84)
+            r = D.r7([(orig, repl)], {"A": [orig, fake_run(tmp, "r1", lambda t: 0.81), fake_run(tmp, "r2", lambda t: 0.79)]})
+            self.assertTrue(r["fail"], "hardware differs by 0.04 > 0.03")
+            self.assertIn("not a NO-GO", r["outcome"])
+            r = D.r7([], {"A": [orig, fake_run(tmp, "r3", lambda t: 0.81), fake_run(tmp, "r4", lambda t: 0.79)]})
+            self.assertFalse(r["fail"])
+            self.assertAlmostEqual(r["rl_seed"]["A"]["sd"], 0.01)
+
+    def test_log_appends_one_row_per_application(self):
+        from analysis.phase15 import decide as D
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "decisions.jsonl"
+            with mock.patch.object(D, "LOG", log):
+                D.log("R3", {"x": 1}, {"outcome": "keep"}, ["run"])
+                D.log("R1", {"x": 2}, {"outcome": "continue"}, ["run"])
+            rows = read_jsonl(log)
+            self.assertEqual([r["rule"] for r in rows], ["R3", "R1"])
+            self.assertEqual(set(rows[0]), {"time", "rule", "inputs", "outcome", "result", "runs_affected"})
+
+
 if __name__ == "__main__":
     unittest.main()
