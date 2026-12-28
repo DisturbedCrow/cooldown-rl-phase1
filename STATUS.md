@@ -65,12 +65,14 @@ Phase 1.5 so far: 4 T4s + A100 up since ≈ 00:31 → ≈ 0.65 h × $1.66/h ≈ 
 | W5 (18 runs, k = 2/4/8) | ≈ 48 T4-h ≈ $8 |
 | W6 (pretraining seeds 3–5 incl. E arms ≈ 6B tokens; RL A/B/C/D to the saturation step + E arms) | ≈ $20 |
 | W7 (Track S at SmolLM2's batch, harder set, RL + SFT) | ≈ $15 |
-| **Total projected** | **≈ $84–90, above the $80 cap** (the A4 additions and the run-to-1,500 design add ≈ $15) |
+| **Total projected** | **≈ $100–110** with A6 (W4 on 6 seeds, W7 RL to 1,500); no cap (A6) |
 
 ## Needs human decision
 
-1. **Budget:** the projection (≈ $84–90) passes the $80 Azure cap. R9 stops before the wave that would cross it
-   (likely W6 or W7). Options: raise the cap to ≈ $100, or cut (e.g. W5 k = 8 (≈ $4), W7's SFT, or W6's E arms).
+Nothing open. **Budget (01:30): no cap (human, PREREG A6)**; every wave runs in full, W4 on 6 seeds.
+Wall-clock with the current fleet (1 A100 + 4 T4s), from the measured rates: T4 work ≈ 230 T4-h (W3a/b/edge 14,
+W3c 117, W4 RL ×6 seeds ≈ 90 at the cap, W5 48) ≈ 2.5 days on 4 T4s; A100 work ≈ 45 h (W1, W2, W4 calibration/SFT,
+W6 pretraining ≈ 9 h, W7 pretraining ≈ 4 h + Track S RL to 1,500 ≈ 110 slot-h / 4 slots).
 
 ---
 
