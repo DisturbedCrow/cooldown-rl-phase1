@@ -1,0 +1,36 @@
+{
+ "w3c-set1": {
+  "wave": "w3c",
+  "arms": {
+   "A": [
+    "rl-p15-w3c-n-s0-A-lr3e-5",
+    "rl-p15-w3c-n-s1-A-lr3e-5",
+    "rl-p15-w3c-n-s2-A-lr3e-5"
+   ],
+   "B": [
+    "rl-p15-w3c-n-s0-B-lr1e-5",
+    "rl-p15-w3c-n-s1-B-lr1e-5",
+    "rl-p15-w3c-n-s2-B-lr1e-5"
+   ],
+   "C": [
+    "rl-p15-w3c-n-s0-C-lr3e-5",
+    "rl-p15-w3c-n-s1-C-lr3e-5",
+    "rl-p15-w3c-n-s2-C-lr3e-5"
+   ]
+  },
+  "pairs": [
+   [
+    "B",
+    "A"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "C",
+    "A"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "name": "rl-p15-w3c-n-s0-C-lr3e-5",
+  "wave": "w3c",
+  "init": "n-s0-C.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300"
+  ],
+  "keep_state": true
+ },
+ {
+  "name": "rl-p15-w3c-n-s1-C-lr3e-5",
+  "wave": "w3c",
+  "init": "n-s1-C.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300"
+  ],
+  "keep_state": true
+ },
+ {
+  "name": "rl-p15-w3c-n-s2-C-lr3e-5",
+  "wave": "w3c",
+  "init": "n-s2-C.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300"
+  ],
+  "keep_state": true
+ }
+]
