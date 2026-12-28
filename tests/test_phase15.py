@@ -72,5 +72,194 @@ class MeasureLossTest(unittest.TestCase):
                           "--loss_sets", "val_fwe", "--tokenizer", "bytes", "--device", "cpu"])
 
 
+# sha256 over the first 3,000 texts of tasks.gen.stream(0, split, marker=...), computed with the 73dbbc4 tasks/gen.py.
+STREAM_GOLDEN = {
+    ("train", "####"): "250b412d976fe90d75d27e66b4f4a8bb89c925ea51763c94afeb611cc171c8c0",
+    ("train", "Final answer:"): "0cf89e9eaa034e16cc46e4f8ba2d6d5c148f629496274063a6ad18e5062f1006",
+    ("test", "####"): "a852e33c0c8bbb245c2d07fffcfac4453bd5f337a0b2234a69bf9cea10bd322c",
+    ("test", "Final answer:"): "8c47a94a99e9cac12559c6ab6d7b8c0ff53a5fe25fb9d352f0ae5a3e2dfc0479",
+}
+
+
+def solve_ood(question):
+    import math
+    w = question.split()
+    if w[0] == "gcd":
+        return str(math.gcd(int(w[1]), int(w[2])))
+    if len(w) == 4 and w[1:3] == ["in", "base"]:
+        n, k, digits = int(w[0]), int(w[3]), ""
+        while True:
+            digits = str(n % k) + digits
+            n //= k
+            if n == 0:
+                return digits
+    if len(w) == 3 and w[1] == "mod":
+        return str(int(w[0]) % int(w[2]))
+    if w[0] == "reverse":
+        return " ".join(reversed(w[1:]))
+    if w[0] == "distinct":
+        return str(len(set(w[1:])))
+    raise ValueError(question)
+
+
+class OODTasksTest(unittest.TestCase):
+    """W0.8: the OOD kinds are correct, verifiable, held out by the same hash split, and change nothing in Phase 1."""
+
+    def test_pretraining_stream_and_kinds_are_unchanged(self):
+        import hashlib
+        import itertools
+        from tasks import gen
+        self.assertEqual(gen.KINDS, ("add", "sub", "mul", "sort", "max", "min", "count"))
+        self.assertFalse(set(gen.OOD_KINDS) & set(gen.KINDS))
+        for (split, marker), want in STREAM_GOLDEN.items():
+            h = hashlib.sha256()
+            for ex in itertools.islice(gen.stream(0, split, marker=marker), 3000):
+                self.assertIn(ex["kind"], gen.KINDS)
+                h.update(ex["text"].encode())
+            self.assertEqual(h.hexdigest(), want, (split, marker))
+
+    def test_every_ood_kind_is_right_verifiable_and_split_by_hash(self):
+        import random
+        from collections import Counter
+        from tasks import gen, verify
+        rng = random.Random(0)
+        for kind in gen.OOD_KINDS:
+            splits = Counter()
+            answers = Counter()
+            for size in gen.OOD_SIZES[kind]:
+                for _ in range(300):
+                    q, steps, a = gen.make(kind, rng, size)
+                    self.assertEqual(a, solve_ood(q), q)
+                    text = gen.format_example(q, steps, a)
+                    self.assertEqual(verify.reward(text, a), 1.0, text)
+                    self.assertEqual(verify.reward(gen.format_example(q, steps, a, "Final answer:"), a,
+                                                   "Final answer:"), 1.0)
+                    self.assertTrue(text.startswith(f"Q: {q}\nA: "))
+                    splits[gen.split_of(q)] += 1
+                    answers[a] += 1
+            total = sum(splits.values())
+            self.assertGreater(splits["test"] / total, 0.03, kind)
+            self.assertLess(splits["test"] / total, 0.07, kind)
+            self.assertLess(max(answers.values()) / total, 0.25, f"{kind}: one answer dominates")
+
+    def test_task_configs_and_calibration_accept_ood_kinds_after_the_phase1_kinds(self):
+        from rl import calibrate
+        cfg = P.load_task_config({"version": 1, "tasks": [{"kind": "gcd", "size": 2}, {"kind": "base", "size": 3}]})
+        evalset = P.eval_problems(cfg["tasks"], 64, 0)
+        self.assertEqual(len({p["question"] for p in evalset}), 64)
+        self.assertEqual({p["kind"] for p in evalset}, {"gcd", "base"})
+        cells = [{"kind": "mul", "size": 3, "problems": 4, "pass1": 0.25, "pass32": 0.7},
+                 {"kind": "gcd", "size": 2, "problems": 4, "pass1": 0.2, "pass32": 0.8}]
+        selected, _ = calibrate.choose(cells)
+        self.assertEqual(selected, [{"kind": "mul", "size": 3}, {"kind": "gcd", "size": 2}])
+        with self.assertRaises(SystemExit):
+            P.load_task_config({"version": 1, "tasks": [{"kind": "nope", "size": 2}]})
+
+
+class KLMeasureTest(unittest.TestCase):
+    """W0.6/W1: exact KL(pi || pi_0) along greedy completions."""
+
+    def test_kl_is_zero_for_the_same_model_and_matches_brute_force(self):
+        from rl.klmeasure import token_kl
+        from rl.policy import load_policy
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            a = tiny_init(Path(tmp) / "a", seed=0)
+            b = tiny_init(Path(tmp) / "b", seed=1)
+            pa, _, _, pad = load_policy(a, tokenizer=tok)
+            pb, _, _, _ = load_policy(b, tokenizer=tok)
+            pa.eval(), pb.eval()
+            prompts = [tok("Q: 1 + 2\nA:")["input_ids"], tok("Q: max 3 4 5\nA:")["input_ids"]]
+            comps = [tok(" 3\n#### 3")["input_ids"], tok(" 5")["input_ids"]]
+            same, n = token_kl(pa, pa, prompts, comps, pad, False)
+            self.assertEqual(n, sum(len(c) for c in comps))
+            self.assertAlmostEqual(same, 0.0, places=6)
+            kl, _ = token_kl(pb, pa, prompts, comps, pad, False, micro=1)
+            brute, count = 0.0, 0
+            with torch.no_grad():
+                for p, c in zip(prompts, comps):
+                    ids = torch.tensor([list(p) + list(c)])
+                    lp = torch.log_softmax(pb(ids).logits[0].float(), -1)
+                    lq = torch.log_softmax(pa(ids).logits[0].float(), -1)
+                    for t in range(len(p) - 1, len(p) + len(c) - 1):
+                        brute += float((lp[t].exp() * (lp[t] - lq[t])).sum())
+                        count += 1
+            self.assertGreater(kl, 0)
+            self.assertAlmostEqual(kl, brute / count, places=5)
+
+
+class PassKAfterTest(unittest.TestCase):
+    """W0.6: pass@k after RL = rl.calibrate report mode on the 512 eval problems, aggregated, plus KL."""
+
+    def test_overall_is_the_problem_weighted_mean_and_kl_to_itself_is_zero(self):
+        from rl import passk_after
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init = tiny_init(root / "init")
+            stub = StubGenerator(tok, correct_count=lambda q: len(q) % 9)  # 0..8 of 64 samples right
+            r = passk_after.run(init, TASKS_FILE(root), root / "out", backend="hf", n=64, ref=init, kl_prompts=4,
+                                device="cpu", generator=stub, tokenizer=tok, eval_problems=16)
+            cells = r["by_task"].values()
+            self.assertEqual(r["overall"]["problems"], 16)
+            want = sum(c["pass8"] * c["problems"] for c in cells) / 16
+            self.assertAlmostEqual(r["overall"]["pass8"], want, places=12)
+            self.assertIn("pass64", r["overall"])
+            self.assertAlmostEqual(r["kl"]["kl_exact"], 0.0, places=6)
+            self.assertEqual(r["kl"]["kl_prompts"], 4)
+            saved = json.loads((root / "out/passk_after.json").read_text())
+            self.assertEqual(saved["eval_questions_hash"], r["eval_questions_hash"])
+            self.assertTrue((root / "out/calib/calibration.json").exists())
+
+
+def TASKS_FILE(root):
+    path = Path(root) / "tasks.json"
+    path.write_text(json.dumps({"version": 1, "tasks": [{"kind": "add", "size": 2}, {"kind": "max", "size": 3}]}))
+    return path
+
+
+class RLSeedKnobTest(unittest.TestCase):
+    """W0.3: config `seed` is the rollout/prompt seed; it changes the prompt stream and the sampled completions'
+    seeds, never the eval problems or the eval sampling (eval_seed)."""
+
+    def test_seed_changes_prompts_and_rollout_seeds_not_the_eval(self):
+        from rl.generation import seed_of
+
+        class SeedRecorder(StubGenerator):
+            def generate(self, prompt_ids, n, temperature, max_new_tokens, seed):
+                out = super().generate(prompt_ids, n, temperature, max_new_tokens, seed)
+                self.calls[-1].update(seed=seed, t=temperature)
+                return out
+
+        tok = StubCharTokenizer()
+        runs = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            init = tiny_init(Path(tmp) / "init")
+            for seed in (0, 1):
+                gen = SeedRecorder(tok)
+                cfg = small_cfg(init, steps=2, eval_every=2, seed=seed)
+                grpo.train(cfg, Path(tmp) / f"s{seed}", device="cpu", generator=gen, tokenizer=tok)
+                runs[seed] = (gen.calls, json.loads((Path(tmp) / f"s{seed}/config.json").read_text()))
+        (c0, cfg0), (c1, cfg1) = runs[0], runs[1]
+        rollouts0 = [c for c in c0 if c["n"] == 4 and c["t"] == 1.0]
+        rollouts1 = [c for c in c1 if c["n"] == 4 and c["t"] == 1.0]
+        evals0 = [c for c in c0 if c["n"] in (1, 8)]
+        evals1 = [c for c in c1 if c["n"] in (1, 8)]
+        self.assertEqual([c["seed"] for c in rollouts0], [seed_of(0, "rollout", s) for s in (1, 2)])
+        self.assertEqual([c["seed"] for c in rollouts1], [seed_of(1, "rollout", s) for s in (1, 2)])
+        self.assertNotEqual(rollouts0[0]["prompts"], rollouts1[0]["prompts"], "seed changes the prompt stream")
+        self.assertEqual(rollouts0[0]["prompts"], [list(x) for x in rollouts0[0]["prompts"]])
+        self.assertEqual([(c["seed"], c["prompts"]) for c in evals0], [(c["seed"], c["prompts"]) for c in evals1],
+                         "eval problems and eval sampling seeds do not depend on the RL seed")
+        self.assertEqual(cfg0["run"]["eval_questions_hash"], cfg1["run"]["eval_questions_hash"])
+        self.assertEqual(cfg0["run"]["init_sha256"], cfg1["run"]["init_sha256"])
+        batch0 = P.rl_batch(TASKS_DICT["tasks"], 4, 0, 1)
+        batch1 = P.rl_batch(TASKS_DICT["tasks"], 4, 1, 1)
+        self.assertNotEqual([p["question"] for p in batch0], [p["question"] for p in batch1])
+
+
+TASKS_DICT = {"version": 1, "tasks": [{"kind": "add", "size": 2}, {"kind": "max", "size": 3}]}
+
+
 if __name__ == "__main__":
     unittest.main()

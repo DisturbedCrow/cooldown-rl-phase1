@@ -49,7 +49,7 @@ def load_task_config(source):
     if not tasks:
         raise SystemExit("Task config has no tasks; rl.calibrate selected none (a human must decide)")
     for entry in tasks:
-        if entry.get("kind") not in gen.KINDS or not isinstance(entry.get("size"), int) or entry["size"] < 1:
+        if entry.get("kind") not in gen.ALL_KINDS or not isinstance(entry.get("size"), int) or entry["size"] < 1:
             raise SystemExit(f"Bad task entry {entry}")
     if len({(e["kind"], e["size"]) for e in tasks}) != len(tasks):
         raise SystemExit("Duplicate task entries")

@@ -53,9 +53,9 @@ def in_band(cell, band=BAND):
 
 
 def choose(cells, band=BAND):
-    """(selected task entries in gen.KINDS order, the decision for every kind)."""
+    """(selected task entries in gen.ALL_KINDS order, the decision for every kind)."""
     selected, decisions = [], {}
-    for kind in gen.KINDS:
+    for kind in gen.ALL_KINDS:  # pretraining kinds first, in their Phase 1 order; OOD kinds (Phase 1.5) after
         mine = [c for c in cells if c["kind"] == kind and c.get("problems")]
         if not mine:
             continue

@@ -135,26 +135,15 @@ retail API 2026-12-29), written to STATUS. If spent + estimate > the cap ($80 Az
 If a wave's measured rate is > 1.5 × its estimate after its first 2 runs: stop the wave, re-estimate, ask if the cap
 would be passed.
 
-## Gates for Phase 2 (verbatim; each evaluated only after the wave that decides it)
+## Gates for Phase 2 (the prompt's text, verbatim; each evaluated only after the wave that decides it)
 
-- **G2 — RL forgets little, equally.** W1: mean Δ val_fwe after RL < 0.02 nats for every arm at its pick, and no
-  arm's Δ exceeds another's by more than 2 × seed sd. *Pass* → on-policy RL does not forget at this scale, cooldown or
-  not. *Fail* (B forgets more) → the SFT story may already hold for RL; the thesis changes, report it.
-- **G3 — The published SFT effect reproduces on our models.** W2: at matched in-distribution accuracy, B's
-  forgetting (Δ val_fwe) exceeds C's by more than 2 × the paired-seed sd, and B − C in-distribution gain is ≤ 0 or
-  within noise. *Pass* → the SFT-vs-RL contrast exists on the same checkpoints. *Fail* → **NO-GO for scaling the
-  original question** until the reason is found (first suspect: SFT LR / steps too small — check ‖Δθ‖ and KL vs RL's).
-- **G4 — Coverage conversion holds to saturation.** W3c: at the saturation step, final pass@1 is still explained by
-  pre-RL pass@64 (logit-linear residuals within ±1.5 seed sd for every arm), and B − A at saturation is within ±0.03
-  or the pair is reported as not saturated. *Pass* → the head-start reading stands. *Fail* → cooldown helps RL beyond
-  coverage; a real positive effect, reported as such.
-- **G5 — Plasticity on new skills.** W4: sign and size of B − C at saturation on the OOD set, with its CI. The gate
-  is only that the CI excludes the undecidable band (|B − C| CI width < 0.06); if not, more OOD seeds before scaling.
-- **G6 — Pipeline stability.** W3b/R7: replicates agree (hardware < 0.03, RL-seed sd < 0.02). *Fail* → pooled CIs
-  everywhere and a note in every table.
+- **G2 — RL forgets little, equally.** W1: mean Δ val_fwe after RL < 0.02 nats for every arm at its pick, and no arm's Δ exceeds another's by more than 2 × seed sd. *Pass* → on-policy RL does not forget at this scale, cooldown or not. *Fail* (B forgets more) → the SFT story may already hold for RL; the thesis changes, report it.
+- **G3 — The published SFT effect reproduces on our models.** W2: at matched in-distribution accuracy, B's forgetting (Δ val_fwe) exceeds C's by more than 2 × the paired-seed sd, and B − C in-distribution gain is ≤ 0 or within noise. *Pass* → the SFT-vs-RL contrast exists on the same checkpoints. *Fail* → our setup cannot reproduce the premise (too small, tasks too easy, or the effect needs larger moves): **NO-GO for scaling the original question** until the reason is found (first suspect: SFT LR / steps too small to move the model — check ‖Δθ‖ and KL vs RL's).
+- **G4 — Coverage conversion holds to saturation.** W3c: at the saturation step, final pass@1 is still explained by pre-RL pass@64 (logit-linear residuals within ±1.5 seed sd for every arm), and B − A at saturation is within ±0.03 or the pair is reported as not saturated. *Pass* → the head-start reading stands. *Fail* (a persistent B − A gap at saturation on in-reach tasks with A's residual outside the band) → cooldown helps RL beyond coverage; a real positive effect, report it as such.
+- **G5 — Plasticity on new skills.** W4: sign and size of B − C at saturation on the OOD set, with its CI. Either sign is a result; the gate is only that the CI excludes the undecidable band (|B − C| CI width < 0.06) — if not, more seeds on OOD before scaling.
+- **G6 — Pipeline stability.** W3b/R7: replicates agree (hardware < 0.03, RL-seed sd < 0.02). *Fail* → pooled CIs everywhere and a note in every table.
 
-**Decision:** GO if G2, G3 and G6 pass, with G4 and G5 fixing the framing; CONDITIONAL if G5 is undecidable;
-NO-GO if G3 or G6 fails.
+**Decision:** GO to Phase 2 if G2, G3 and G6 pass (the contrast is real and the pipeline is stable), with G4 and G5 fixing the paper's framing; CONDITIONAL if G5 is undecidable (add OOD seeds first); NO-GO if G3 fails or G6 fails (fix the setup at this scale; it is cheap here and ruinous at 1.7B).
 
 Operational details fixed now: "seed sd" = the sd over seeds of the arm's per-seed values (n − 1 denominator); in
 G2 "2 × seed sd" uses the larger of the two arms' sds; "paired-seed sd" (G3) = sd of the per-seed paired
@@ -209,3 +198,76 @@ human chooses it, as a dated amendment, for every run of a set alike.
 and W3b use only Phase 1's code path (`train.rl_pod` → `tools/colab_rl` → `rl.pair_job.command` → `rl.grpo`, the
 exact job type of Phase 1's 89 RL runs; no Phase 1.5 code), so they start as soon as this file is committed, before
 the rest of W0 is green. Every wave that uses Phase 1.5 code waits for its tests and its GPU smoke.
+
+**A3 (2026-12-29 01:30 IST; an independent methods review (Opus) of this file; state of the data: W3a and W3b
+running since 00:37–00:39 IST, not one of their log rows read; no other Phase 1.5 data exists).** These replace or
+complete the text above; where they conflict, A3 wins.
+
+1. **Gates are the prompt's verbatim text** (the section above was replaced by it); the operational definitions
+   are below, kept separate.
+2. **Extension mechanics (W3c; replaces the last paragraph of R1's "How the extensions are run").** Every W3c run
+   is a fresh run from its pretrained init (A1 (a)). A segment ends at an absolute target, `--set steps=<S>` (`steps`
+   is not an identity key), so a Spot resume mid-segment still stops at exactly S (`--max_steps_this_segment`, which
+   counts steps of one process, is not used). W3c runs are never pruned (`train.rl_pod --keep_state`): every
+   boundary keeps weights, `trainer_state.pt` and the GradScaler state, and the boundary checkpoint is copied with its
+   sha256 to `~/p15_boundaries/<run>/step_<S>/` on the VM and kept until W8 (R2 rescues start from step 300). A W0
+   test kills a run mid-segment and checks it stops at exactly S with rows 1..S identical to an uninterrupted run.
+   **Pending the human (asked 01:30):** run each set straight to 1,500 steps and apply R1 at each boundary to the
+   logged curves (the saturation step is the same, since R1 only uses data up to S; no stop/restart hazards; the
+   steps after saturation test a false "settled"), instead of stopping. R1's power calculation (below) says the cap
+   is the likely outcome either way; R9 budgets W3c at the cap.
+3. **R1 power, recorded before W3c.** With 8 points 25 steps apart, SE(rise200) ≈ 1.23 σ (σ = per-point seed-mean
+   noise). A truly flat arm passes both criteria with probability ≈ 0.85 at σ = 0.005 and ≈ 0.13 at σ = 0.01; so
+   R1 will usually run to 1,500. "Settled" at |gaprise200| < 0.010 still allows ≈ 0.06 of drift over 1,200 steps.
+   `decide.py` logs σ̂ (the residual sd of each window's line) and the slope's CI (exploratory), and is run on the
+   Phase 1 300-step curves before W3c; its output is appended here.
+4. **R2 rescue mechanics.** `kl_coef` is an identity key, so a rescue is a new run that loads the boundary
+   checkpoint (weights, AdamW, scaler, step 300) with only `kl_coef` changed, keeps the KL reference = the pretrained
+   init, and continues the prompt stream at `rl_batch(seed, 301)` (code + CPU test written only if a run collapses).
+   Recorded now: clause 2 already holds at step 300 for every cooled arm (B ≈ 0.85 < pass@64 ≈ 0.99 − 0.10), and B
+   seed 0's step-300 entropy is 0.0045; clause 3 (zero-advantage > 0.80) is what decides.
+5. **R3, LRs of extensions and new task sets.** "Its own best step-300 LR among those already run" is read on the
+   main tasks (the only set with several LRs per arm): A 3e-5 (or R3's moved pick), B 1e-5, C 3e-5, D 3e-5, on every
+   task set. On X1, C therefore runs at 3e-5 in W3c (re-run anyway under A1); Phase 1's X1 C@1e-5 stays a reported
+   table. C's and D's 3e-5 is also the top of their two-point grid; **pending the human:** C and D at 1e-4 × 3 seeds,
+   300 steps (≈ 6 T4-h ≈ $1), with R3's Δ rule.
+6. **R5 outcomes.** CI inside (−0.02, +0.02) → "equivalent"; CI excludes 0 → "X − B ≠ 0" with sign and CI
+   ("non-equivalent" if the CI lies wholly outside the margin); otherwise "not equivalent at ±0.02; |difference| ≤
+   max |CI bound|". Seeds 0–2 enter from the W3c re-runs (all on one platform). Recorded now: at n = 6 the half-width
+   is 0.82 s, so D − B (Phase 1 s = 0.013) can pass, C − B (s = 0.019, mean −0.023) almost surely cannot.
+7. **R7 pooled variance.** s² = s_d² + 2 σ̂²_RL (σ̂²_RL = mean of A's and B's RL-seed variances), df = n − 1. The
+   RL-seed-0 member of the RL-seed sd is the Phase 1 run (Kaggle T4); the W3c re-run of the same config is reported
+   beside it as the re-execution floor (sd of re-run − Phase 1 step-300 differences over the 21 W3c runs).
+8. **G2.** Arms: A, B, C, D at the picks (others reported). "2 × seed sd" = 2 √((s_X² + s_Y²)/2) for each pair.
+   Runs whose Phase 1 final weights are gone (Colab: F s0 3e-5, F s1 1e-5, F s1 3e-5) are listed, not replaced.
+9. **G3.** Per seed, a* = min(B's, C's step-300 SFT pass1 at their R8 LRs); an arm's forgetting = Δ val_fwe
+   interpolated at the first eval step whose pass1 ≥ a* (0 if it starts ≥ a*). "Within noise" = the 95% paired
+   t-CI of (gain_B − gain_C) contains 0. Secondary: at matched steps.
+10. **G4.** p̃ = (k + 0.5) / 513 (k = problems solved by any of 64 pre-RL samples, i.e. pass@64 × 512); fit
+    logit(y) = a + b logit(p̃) over the set's (arm, seed) points; r = y − expit(fit); arm residual = mean of its
+    seeds' r; within iff |arm residual| ≤ 1.5 × the arm's seed sd of y. Gated on Set 1; X1 reported. Fail = at
+    saturation |B − A| > 0.03 and A outside the band; otherwise "undetermined".
+11. **G5.** 95% paired t-CI. If its width is ≥ 0.06, W4 RL (A, C, B) runs once more on seeds 3–5 (the W6 models)
+    and is read at n = 6 (no further seeds). Readings as CI rules: plasticity cost iff the CI < 0 and B's OOD
+    pre-RL pass@64 > C's; head start only iff the CI's lower bound ≥ 0; otherwise "undecided".
+12. **G6 vs the Decision line.** G6 says "Fail → pooled CIs everywhere"; the Decision says "NO-GO if … G6 fails".
+    The two disagree; **pending the human.** Until then both readings are reported. Recorded: with 2 df the RL-seed
+    sd exceeds 0.02 by chance in ≈ 10–45% of cases at a true sd of 0.010–0.014.
+13. **W4 kinds.** The OOD config takes the first two kinds, in the order gcd, base, mod, reverse, dedupe, that R4
+    does not discard. Noted: `reverse` reuses sort's "take v -> …" scratchpad (a new selection rule in a familiar
+    format).
+14. **W5 rule.** Per seed, OLS slope against log₂ k for k ∈ {1, 2, 4, 8} (k = 1 = the W3c re-run's step 300). The
+    thesis' prediction holds iff B's forgetting slope > 0 and the (B − A) slope < 0 (one-sided t, df 2, p < 0.05)
+    and the 95% CI of A's forgetting slope contains 0.
+15. **W6 mediation.** "36 seed-level points" = 6 dose conditions (C 0%, E05, E10, E25, E50, B 100%) × 6 seeds, so
+    it needs E05–E50 for seeds 3–5 (12 more branches + RL); **pending the human** (cost in STATUS). Statistic:
+    partial Spearman of final pass@1 with dose given pre-RL pass@1, and the same with pre-RL pass@64.
+16. **W7.** Harder set = R4's bands on A_S/B_S plus B_S pass@1 ≤ 0.70 on the chosen cell. Sign check: the A − B,
+    C − B, D − B point estimates have Track N's sign.
+17. **R8.** "1e-4 wins" = the highest seed mean by any margin (then 3e-4 once); a win at 1e-5 is reported as the
+    lower edge, nothing added.
+18. **W0 smoke "matches".** Same seed and code path as a Phase 1 run: the step-0 eval pass1 within 0.01, step-1
+    reward_mean within 0.02 and the steps 1–10 reward_mean mean within 0.03 of the Phase 1 run's (fp16 sampling on
+    another GPU host is not bitwise reproducible).
+19. **W3b note.** The `seed=1|2` path was first used here; W0.3's test (`RLSeedKnobTest`) passed at 01:25, after the
+    W3b runs started (they started at 00:37–00:39). The test confirms they ran what was intended.

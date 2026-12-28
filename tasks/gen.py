@@ -15,7 +15,11 @@ uses ``val``; RL and SFT evaluation use ``test``.
 import hashlib
 import random
 
-KINDS = ("add", "sub", "mul", "sort", "max", "min", "count")
+KINDS = ("add", "sub", "mul", "sort", "max", "min", "count")  # the pretraining kinds (data/build.py streams these)
+# Phase 1.5 W4: kinds that never appear in pretraining (out-of-distribution skills, same Q:/A:/marker format and
+# scratchpad style). Not in KINDS, so the pretraining stream, the Phase 1 configs and every default are unchanged.
+OOD_KINDS = ("gcd", "base", "mod", "reverse", "dedupe")
+ALL_KINDS = KINDS + OOD_KINDS
 MARKERS = {"N": "####", "S": "Final answer:"}
 DEFAULT_MARKER = MARKERS["N"]
 SPLIT_BUCKETS = {"test": range(0, 5), "val": range(5, 7), "train": range(7, 100)}
@@ -108,6 +112,67 @@ def count(rng, length):
     return f"count {target} in {' '.join(map(str, values))}", steps, str(seen)
 
 
+def gcd(rng, digits):
+    """gcd of two ``digits``-digit numbers that share a random factor (so the answer is rarely 1); Euclid's steps."""
+    lo, hi = 10 ** (digits - 1), 10 ** digits - 1
+    g = rng.randint(1, max(1, hi // 10))
+    a, b = (rng.randint(-(-lo // g), hi // g) * g for _ in range(2))
+    x, y = max(a, b), min(a, b)
+    steps = []
+    while y:
+        steps.append(f"{x}={x // y}*{y}+{x % y}")
+        x, y = y, x % y
+    return f"gcd {a} {b}", steps, str(x)
+
+
+BASES = (2, 3, 5)
+
+
+def base(rng, digits):
+    """A ``digits``-digit number written in base 2, 3 or 5; one division step per digit."""
+    n, k = _number(rng, digits), rng.choice(BASES)
+    m, steps, out = n, [], []
+    while True:
+        steps.append(f"{m}/{k}={m // k} r{m % k}")
+        out.append(str(m % k))
+        m //= k
+        if m == 0:
+            break
+    return f"{n} in base {k}", steps, "".join(reversed(out))
+
+
+def mod(rng, digits):
+    """a mod b for a ``digits``-digit a and a 1-2 digit b >= 2, with the quotient step."""
+    a, b = _number(rng, digits), rng.randint(2, 99)
+    q = a // b
+    return f"{a} mod {b}", [f"{q}*{b}={q * b}", f"{a}-{q * b}={a - q * b}"], str(a % b)
+
+
+def reverse_list(rng, length):
+    values = _values(rng, length)
+    done, steps = [], []
+    for v in reversed(values):
+        done.append(v)
+        steps.append(f"take {v} -> {' '.join(map(str, done))}")
+    return f"reverse {' '.join(map(str, values))}", steps, " ".join(map(str, done))
+
+
+def dedupe(rng, length):
+    """Number of distinct values in a list of digits."""
+    values = [rng.randint(0, 9) for _ in range(length)]
+    seen, steps = set(), []
+    for v in values:
+        steps.append(f"{v} {'seen' if v in seen else 'new'} {len(seen | {v})}")
+        seen.add(v)
+    return f"distinct {' '.join(map(str, values))}", steps, str(len(seen))
+
+
+OOD_MAKERS = {"gcd": gcd, "base": base, "mod": mod, "reverse": reverse_list, "dedupe": dedupe}
+# Calibration grid of the OOD kinds (sizes are digits for gcd/base/mod, list lengths for reverse/dedupe).
+OOD_SIZES = {"gcd": range(2, 5), "base": range(2, 5), "mod": range(2, 6), "reverse": range(4, 13),
+             "dedupe": range(4, 15)}
+
+
 def make(kind, rng, size):
     """One (question, scratchpad steps, answer) for ``size`` digits or list length."""
     if kind == "add":
@@ -124,6 +189,8 @@ def make(kind, rng, size):
         return _running(rng, size, min, "min")
     if kind == "count":
         return count(rng, size)
+    if kind in OOD_MAKERS:
+        return OOD_MAKERS[kind](rng, size)
     raise ValueError(kind)
 
 
