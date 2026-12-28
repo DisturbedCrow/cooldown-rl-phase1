@@ -523,5 +523,47 @@ class SFTTest(unittest.TestCase):
         self.assertNotIn("####", text)
 
 
+class LeakScanTest(unittest.TestCase):
+    """W0.8: the OOD question patterns hit their own kind only, never a pretraining task document."""
+
+    def test_patterns_are_specific_and_pretraining_tasks_never_match(self):
+        import itertools
+        import random
+        from tasks import gen, ood_leak_scan as L
+        rng = random.Random(1)
+        for kind in gen.OOD_KINDS:
+            q, steps, a = gen.make(kind, rng, list(gen.OOD_SIZES[kind])[1])
+            r = L.scan([gen.format_example(q, steps, a)])
+            self.assertEqual(r["docs_with_question_pattern"], {k: int(k == kind) for k in gen.OOD_KINDS}, q)
+        pre = L.scan(ex["text"] for ex in itertools.islice(gen.stream(0, "train"), 5000))
+        self.assertEqual(pre["documents"], 5000)
+        self.assertEqual(set(pre["docs_with_question_pattern"].values()), {0})
+        web = L.scan(["Euclid: the gcd of 12 and 18 is 6.", "Write 5 in base 2.", "Q: what is 7 mod 3?"])
+        self.assertEqual(set(web["docs_with_question_pattern"].values()), {0})
+        v = L.verdict({"regen": pre, "fwe": {"documents": 100000, "docs_with_question_pattern": {k: (11 if k == "mod" else 3)
+                                                                                                  for k in gen.OOD_KINDS}}})
+        self.assertFalse(v["mod"]["pass"], "11 of 100,000 documents > 0.01%")
+        self.assertTrue(v["gcd"]["pass"])
+
+    def test_shard_texts_splits_at_eos_and_decodes(self):
+        from tasks import ood_leak_scan as L
+
+        class Tok:
+            def decode(self, ids, skip_special_tokens=True):
+                return "".join(chr(i) for i in ids if i)
+
+            def batch_decode(self, rows, skip_special_tokens=True):
+                return [self.decode(r) for r in rows]
+
+        docs = ["Q: gcd 12 18\nA: x", "hello", "Q: 9 in base 2"]
+        ids = []
+        for d in docs:
+            ids += [ord(c) for c in d] + [0]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "t.bin"
+            np.array(ids, dtype=np.uint16).tofile(path)
+            self.assertEqual(list(L.shard_texts(path, Tok(), 0, chunk=7)), docs)
+
+
 if __name__ == "__main__":
     unittest.main()

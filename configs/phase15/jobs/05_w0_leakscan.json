@@ -1,0 +1,17 @@
+[
+ {
+  "name": "p15-w0-leakscan",
+  "wave": "w0",
+  "kind": "cmd",
+  "gpu": "A100",
+  "python": "~/venv-tools/bin/python",
+  "script": "tasks/ood_leak_scan.py",
+  "args": [
+   "--regen_docs",
+   "987073",
+   "--fetch_task_shard",
+   "--fwe_docs",
+   "1082440"
+  ]
+ }
+]

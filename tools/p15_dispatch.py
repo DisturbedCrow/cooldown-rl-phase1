@@ -85,12 +85,13 @@ if [ "$kind" = "cmd" ]; then
   name=$(python3 -c "import json;print(json.load(open('$J'))['name'])")
   script=$(python3 -c "import json;print(json.load(open('$J'))['script'])")
   args=$(python3 -c "import json,shlex;print(' '.join(shlex.quote(a) for a in json.load(open('$J')).get('args',[])))")
+  py=$(python3 -c "import json,os;print(os.path.expanduser(json.load(open('$J')).get('python','python')))")
   cd ~/code-rl && . ~/venv/bin/activate
   [ -f ~/.p15_env ] && . ~/.p15_env
   export PYTHONPATH=~/code-rl HF_HUB_DISABLE_PROGRESS_BARS=1
   mkdir -p ~/p15/$name; rm -f ~/p15/$name/DONE
   echo "SLOT_START $K $name $(date -u +%FT%TZ)"
-  eval python "$script" $args --out ~/p15/$name >> ~/p15/$name/job.log 2>&1
+  eval "$py" "$script" $args --out ~/p15/$name >> ~/p15/$name/job.log 2>&1
   rc=$?
   echo $rc > ~/p15/$name/DONE
   echo "$name $rc $(date -u +%FT%TZ)" > $D/slot$K.rc

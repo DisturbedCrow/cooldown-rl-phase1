@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 HUB = "vivek008g/cooldown-rl-phase1-ckpts"
 HOST = os.uname().nodename
+# The Kaggle CLI lives in a separate venv on the VMs (installing it into the RL venv could upgrade shared packages).
+TOOLS_PY = os.environ.get("P15_TOOLS_PY", str(Path.home() / "venv-tools/bin/python"))
 
 
 def sha256(path):
@@ -72,7 +74,7 @@ def fetch_final(item, work, logs):
         elif kind == "kaggle":
             dest = work / "kaggle" / item["name"]
             pattern = rf".*{item['name']}/checkpoints/step_000300/.*"
-            code, _ = run([sys.executable, "-m", "kaggle", "kernels", "output", where, "-p", str(dest),
+            code, _ = run([TOOLS_PY, "-m", "kaggle", "kernels", "output", where, "-p", str(dest),
                            "--file-pattern", pattern, "--page-size", "200", "-q"],
                           logs / f"kaggle-{where.replace('/', '_')}.log")
             hits = sorted(dest.rglob("step_000300/model.safetensors"))
