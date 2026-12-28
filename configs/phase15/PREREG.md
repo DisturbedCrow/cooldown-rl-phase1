@@ -406,3 +406,9 @@ compatibility from the official nvidia/cuda:13.0.0 image, probed 02:38: torch 2.
 aml3/aml4 W3c A seeds 1, 2 (same GPU type as the rest of Set 1); aml5/aml6 W5 seeds 1, 2 (A then B). Logs and every
 300-step checkpoint are synced to workspace storage every 5 minutes; a preempted job resumes from its newest synced
 checkpoint. The jobs are held from the Azure queue; the GPU of every run is recorded.
+
+**A15 (2026-12-29 04:49 IST; the human: "use all available GPUs properly for maximum parallelization").** W2's 36 SFT runs
+run on one Kaggle account (2 kernels × 2 T4, `configs/phase15/kaggle_plan_w2.json`; `tools/p15_two_lanes.py` →
+`tools/colab_rl.py` → the same `sft.sft` call and data as `tools/p15_sft_job.py`; T4 is also the RL runs' GPU), so
+the A100 goes from W1 and W4's calibration to W7 and W6 pretraining. Runs a kernel does not finish, or a kernel still
+queued at 06:30 IST, return to the A100 queue unchanged. GPU recorded per run.

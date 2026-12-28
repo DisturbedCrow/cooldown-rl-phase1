@@ -1,0 +1,895 @@
+{
+ "written": "2026-12-29 W2 SFT on one Kaggle account (A15)",
+ "kernels": [
+  {
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-p15-w2-sft-a",
+   "lanes": [
+    [
+     {
+      "name": "p15-w2-n-s0-A-lr3e-5",
+      "kind": "sft",
+      "init": "n-s0-stable.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-A-lr3e-5",
+      "kind": "sft",
+      "init": "n-s1-stable.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-A-lr3e-5",
+      "kind": "sft",
+      "init": "n-s2-stable.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-A-lr1e-5",
+      "kind": "sft",
+      "init": "n-s0-stable.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-A-lr1e-5",
+      "kind": "sft",
+      "init": "n-s1-stable.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-A-lr1e-5",
+      "kind": "sft",
+      "init": "n-s2-stable.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-A-lr1e-4",
+      "kind": "sft",
+      "init": "n-s0-stable.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-A-lr1e-4",
+      "kind": "sft",
+      "init": "n-s1-stable.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-A-lr1e-4",
+      "kind": "sft",
+      "init": "n-s2-stable.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     }
+    ],
+    [
+     {
+      "name": "p15-w2-n-s0-B-lr3e-5",
+      "kind": "sft",
+      "init": "n-s0-B.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-B-lr3e-5",
+      "kind": "sft",
+      "init": "n-s1-B.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-B-lr3e-5",
+      "kind": "sft",
+      "init": "n-s2-B.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-B-lr1e-5",
+      "kind": "sft",
+      "init": "n-s0-B.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-B-lr1e-5",
+      "kind": "sft",
+      "init": "n-s1-B.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-B-lr1e-5",
+      "kind": "sft",
+      "init": "n-s2-B.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-B-lr1e-4",
+      "kind": "sft",
+      "init": "n-s0-B.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-B-lr1e-4",
+      "kind": "sft",
+      "init": "n-s1-B.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-B-lr1e-4",
+      "kind": "sft",
+      "init": "n-s2-B.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     }
+    ]
+   ],
+   "jobs": [
+    {
+     "name": "p15-w2-n-s0-A-lr3e-5",
+     "kind": "sft",
+     "init": "n-s0-stable.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-A-lr3e-5",
+     "kind": "sft",
+     "init": "n-s1-stable.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-A-lr3e-5",
+     "kind": "sft",
+     "init": "n-s2-stable.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-A-lr1e-5",
+     "kind": "sft",
+     "init": "n-s0-stable.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-A-lr1e-5",
+     "kind": "sft",
+     "init": "n-s1-stable.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-A-lr1e-5",
+     "kind": "sft",
+     "init": "n-s2-stable.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-A-lr1e-4",
+     "kind": "sft",
+     "init": "n-s0-stable.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-A-lr1e-4",
+     "kind": "sft",
+     "init": "n-s1-stable.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-A-lr1e-4",
+     "kind": "sft",
+     "init": "n-s2-stable.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-B-lr3e-5",
+     "kind": "sft",
+     "init": "n-s0-B.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-B-lr3e-5",
+     "kind": "sft",
+     "init": "n-s1-B.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-B-lr3e-5",
+     "kind": "sft",
+     "init": "n-s2-B.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-B-lr1e-5",
+     "kind": "sft",
+     "init": "n-s0-B.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-B-lr1e-5",
+     "kind": "sft",
+     "init": "n-s1-B.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-B-lr1e-5",
+     "kind": "sft",
+     "init": "n-s2-B.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-B-lr1e-4",
+     "kind": "sft",
+     "init": "n-s0-B.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-B-lr1e-4",
+     "kind": "sft",
+     "init": "n-s1-B.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-B-lr1e-4",
+     "kind": "sft",
+     "init": "n-s2-B.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    }
+   ]
+  },
+  {
+   "account": "first",
+   "user": "vivekgupta008",
+   "slug": "cooldown-p15-w2-sft-b",
+   "lanes": [
+    [
+     {
+      "name": "p15-w2-n-s0-C-lr3e-5",
+      "kind": "sft",
+      "init": "n-s0-C.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-C-lr3e-5",
+      "kind": "sft",
+      "init": "n-s1-C.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-C-lr3e-5",
+      "kind": "sft",
+      "init": "n-s2-C.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-C-lr1e-5",
+      "kind": "sft",
+      "init": "n-s0-C.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-C-lr1e-5",
+      "kind": "sft",
+      "init": "n-s1-C.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-C-lr1e-5",
+      "kind": "sft",
+      "init": "n-s2-C.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-C-lr1e-4",
+      "kind": "sft",
+      "init": "n-s0-C.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-C-lr1e-4",
+      "kind": "sft",
+      "init": "n-s1-C.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-C-lr1e-4",
+      "kind": "sft",
+      "init": "n-s2-C.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     }
+    ],
+    [
+     {
+      "name": "p15-w2-n-s0-D-lr3e-5",
+      "kind": "sft",
+      "init": "n-s0-D.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-D-lr3e-5",
+      "kind": "sft",
+      "init": "n-s1-D.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-D-lr3e-5",
+      "kind": "sft",
+      "init": "n-s2-D.pt",
+      "lr": 3e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-D-lr1e-5",
+      "kind": "sft",
+      "init": "n-s0-D.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-D-lr1e-5",
+      "kind": "sft",
+      "init": "n-s1-D.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-D-lr1e-5",
+      "kind": "sft",
+      "init": "n-s2-D.pt",
+      "lr": 1e-05,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s0-D-lr1e-4",
+      "kind": "sft",
+      "init": "n-s0-D.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s1-D-lr1e-4",
+      "kind": "sft",
+      "init": "n-s1-D.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     },
+     {
+      "name": "p15-w2-n-s2-D-lr1e-4",
+      "kind": "sft",
+      "init": "n-s2-D.pt",
+      "lr": 0.0001,
+      "task_config": "configs/stage4/task_config_track_n.json",
+      "set": [
+       "keep_every=0",
+       "keep_checkpoints=1"
+      ],
+      "drop_checkpoints": true
+     }
+    ]
+   ],
+   "jobs": [
+    {
+     "name": "p15-w2-n-s0-C-lr3e-5",
+     "kind": "sft",
+     "init": "n-s0-C.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-C-lr3e-5",
+     "kind": "sft",
+     "init": "n-s1-C.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-C-lr3e-5",
+     "kind": "sft",
+     "init": "n-s2-C.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-C-lr1e-5",
+     "kind": "sft",
+     "init": "n-s0-C.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-C-lr1e-5",
+     "kind": "sft",
+     "init": "n-s1-C.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-C-lr1e-5",
+     "kind": "sft",
+     "init": "n-s2-C.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-C-lr1e-4",
+     "kind": "sft",
+     "init": "n-s0-C.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-C-lr1e-4",
+     "kind": "sft",
+     "init": "n-s1-C.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-C-lr1e-4",
+     "kind": "sft",
+     "init": "n-s2-C.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-D-lr3e-5",
+     "kind": "sft",
+     "init": "n-s0-D.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-D-lr3e-5",
+     "kind": "sft",
+     "init": "n-s1-D.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-D-lr3e-5",
+     "kind": "sft",
+     "init": "n-s2-D.pt",
+     "lr": 3e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-D-lr1e-5",
+     "kind": "sft",
+     "init": "n-s0-D.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-D-lr1e-5",
+     "kind": "sft",
+     "init": "n-s1-D.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-D-lr1e-5",
+     "kind": "sft",
+     "init": "n-s2-D.pt",
+     "lr": 1e-05,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s0-D-lr1e-4",
+     "kind": "sft",
+     "init": "n-s0-D.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s1-D-lr1e-4",
+     "kind": "sft",
+     "init": "n-s1-D.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    },
+    {
+     "name": "p15-w2-n-s2-D-lr1e-4",
+     "kind": "sft",
+     "init": "n-s2-D.pt",
+     "lr": 0.0001,
+     "task_config": "configs/stage4/task_config_track_n.json",
+     "set": [
+      "keep_every=0",
+      "keep_checkpoints=1"
+     ],
+     "drop_checkpoints": true
+    }
+   ]
+  }
+ ]
+}
