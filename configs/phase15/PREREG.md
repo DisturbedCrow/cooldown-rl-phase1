@@ -332,3 +332,9 @@ comparison runs were Kaggle T4 runs in Phase 1) and W3b's remaining RL-seed repl
 the originals were Kaggle T4 runs; A seed=1 already runs on an Azure T4). Every run records where it ran
 (`where.json`); R3 and R7 tables report the GPU per run. A kernel still queued at 03:00 IST is deleted and its jobs
 return to the Azure queue unchanged.
+
+**A8 (2026-12-29 01:48 IST; human: "also can use runpod with the budget remaining"; balance $4.45).** W6 seed 3's
+pretraining (stable 0.8B → B, C, E05, E10, E25, E50, D = merge of C's snapshots; `train.runpod_chain --plan seed
+--seed 3 --peak_lr 0.002`) runs on one RunPod RTX 4090, the GPU type of seeds 0–2's pretraining (estimate 3.2 h of
+training ≈ $3.2). Seeds 4 and 5 run on the Azure A100 after W1/W2 unless more RunPod credit is added. The GPU of every
+pretraining run is recorded; the W6 tables report it per seed.
