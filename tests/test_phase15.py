@@ -565,5 +565,66 @@ class LeakScanTest(unittest.TestCase):
             self.assertEqual(list(L.shard_texts(path, Tok(), 0, chunk=7)), docs)
 
 
+class OffPolicyUpdatesTest(unittest.TestCase):
+    """W0.4: updates_per_batch k > 1 (W5): pi_old is the batch-start policy for all k passes, the ratio leaves 1
+    after the first update, the clip binds, and the loss equals a hand-written PPO-clip reference."""
+
+    def test_policy_loss_equals_a_reference_ppo_clip(self):
+        gen = torch.Generator().manual_seed(0)
+        logp = torch.randn(50, generator=gen) * 0.3
+        old = torch.randn(50, generator=gen) * 0.3
+        adv = torch.randn(50, generator=gen)
+        ref_lp = torch.randn(50, generator=gen) * 0.3
+        for kl in (0.0, 0.05):
+            got, clipped = grpo.policy_loss(logp, old, adv, 400, 0.2, ref_lp, kl)
+            want, n_clip = 0.0, 0
+            for lp, ol, a, rl in zip(logp.tolist(), old.tolist(), adv.tolist(), ref_lp.tolist()):
+                r = math.exp(lp - ol)
+                rc = min(max(r, 0.8), 1.2)
+                want += -min(r * a, rc * a)
+                n_clip += rc * a < r * a
+                if kl:
+                    d = rl - lp
+                    want += kl * (math.exp(d) - d - 1)
+            self.assertAlmostEqual(float(got), want / 400, places=6)
+            self.assertEqual(clipped, n_clip)
+
+    def test_k_updates_keep_pi_old_fixed_and_go_off_policy(self):
+        from unittest import mock
+        from rl.policy import load_policy
+        import copy as _copy
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            for k in (2, 4):
+                policy, _, _, pad = load_policy(tiny_init(Path(tmp) / f"i{k}"), tokenizer=tok)
+                ref = _copy.deepcopy(policy).eval()
+                opt = torch.optim.AdamW(policy.parameters(), lr=3e-2)
+                prompts = [tok(f"Q: {i} + 1\nA:")["input_ids"] for i in range(4)]
+                comps = [[tok(f" {i + 1}\n#### {i + j}")["input_ids"] for j in range(4)] for i in range(4)]
+                adv = [[1.0, -1.0, 0.5, -0.5] for _ in range(4)]
+                cfg = small_cfg(str(Path(tmp) / f"i{k}"), updates_per_batch=k, micro_batch=8, prompts_per_step=4,
+                                group_size=4)
+                calls = []
+                real = grpo.policy_loss
+
+                def spy(logp, old, *a, **kw):
+                    calls.append((logp.detach().clone(), old.detach().clone()))
+                    return real(logp, old, *a, **kw)
+
+                with mock.patch.object(grpo, "policy_loss", spy):
+                    m = grpo.optimise(policy, ref, opt, None, prompts, comps, adv, cfg, 1, False, pad)
+                chunks = len(calls) // k
+                self.assertEqual(len(calls), k * chunks)
+                for c in range(chunks):
+                    first_lp, first_old = calls[c]
+                    self.assertTrue(torch.equal(first_lp, first_old), "pass 1 is on-policy: ratio 1")
+                    for it in range(1, k):
+                        lp, old = calls[it * chunks + c]
+                        self.assertTrue(torch.equal(old, first_old), "pi_old stays the batch-start policy")
+                        self.assertGreater(float((lp - old).abs().max()), 1e-4, "later passes are off-policy")
+                self.assertGreater(m["clip_frac"], 0)
+                self.assertEqual(m["skipped"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

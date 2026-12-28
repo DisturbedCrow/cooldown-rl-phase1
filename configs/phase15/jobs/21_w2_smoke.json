@@ -1,0 +1,27 @@
+[
+ {
+  "name": "p15-w2-smoke",
+  "wave": "w2",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2-smoke",
+   "--init",
+   "n-s0-B.pt",
+   "--seed",
+   "0",
+   "--lr",
+   "3e-5",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--steps",
+   "10",
+   "--no_push",
+   "--set",
+   "eval_every=5",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ }
+]

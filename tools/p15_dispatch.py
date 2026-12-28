@@ -195,6 +195,18 @@ def install():
     AD.start = p15_start
 
 
+def forget_prepared():
+    """A restart is how new code reaches the VMs: every worker is prepared again (git checkout of --sha, slot15.sh)
+    before its next job starts. Running jobs are untouched (they keep their processes and their slot15.sh inode)."""
+    path = AD.DIR / "state.json"
+    if path.exists():
+        state = json.loads(path.read_text())
+        state["prepared"] = []
+        path.write_text(json.dumps(state, indent=1))
+
+
 if __name__ == "__main__":
     install()
+    if "--dry_run" not in sys.argv:
+        forget_prepared()
     AD.main()
