@@ -306,7 +306,7 @@ only — losses, pass@k 0.900 / 0.934, KL 0.047 — and the leak scan's task-dat
 3. **W5:** `updates_per_batch` ∈ {2, 4, 8} × A (at R3's pick) and B (1e-5) × seeds 0–2, 300 batches, on T4s; k = 1 is
    the W3c re-run's step 300 (same config and seed, kept with `keep_every`).
 
-**A3.3 output (2026-12-29 01:27 IST; `decide.py r1` on the Phase 1 300-step curves, logged in decisions.jsonl as
+**A3.3 output (2026-12-29 01:26 IST; `decide.py r1` on the Phase 1 300-step curves, logged in decisions.jsonl as
 exploratory; no Phase 1.5 RL data existed).** Window = steps 125–300 (8 points).
 - Set 1 (main tasks; A 3e-5, B 1e-5, C 3e-5, D 3e-5): **continue**. rise200 A +0.075, B +0.033, C +0.055, D +0.039
   (no arm flat); gaprise200 B−A −0.042, B−C −0.022, B−D −0.006 (settled), C−A −0.020; σ̂ 0.003–0.006.
@@ -333,7 +333,7 @@ the originals were Kaggle T4 runs; A seed=1 already runs on an Azure T4). Every 
 (`where.json`); R3 and R7 tables report the GPU per run. A kernel still queued at 03:00 IST is deleted and its jobs
 return to the Azure queue unchanged.
 
-**A8 (2026-12-29 01:48 IST; human: "also can use runpod with the budget remaining"; balance $4.45).** W6 seed 3's
+**A8 (2026-12-29 01:43 IST; human: "also can use runpod with the budget remaining"; balance $4.45).** W6 seed 3's
 pretraining (stable 0.8B → B, C, E05, E10, E25, E50, D = merge of C's snapshots; `train.runpod_chain --plan seed
 --seed 3 --peak_lr 0.002`) runs on one RunPod RTX 4090, the GPU type of seeds 0–2's pretraining (estimate 3.2 h of
 training ≈ $3.2). Seeds 4 and 5 run on the Azure A100 after W1/W2 unless more RunPod credit is added. The GPU of every
@@ -361,3 +361,5 @@ as in A5). The scope is cut to what the gates G2–G6 and the reviewer's points 
 6. **W7 RL: each arm at one LR** (A_S 3e-5, B_S/C_S/D_S 1e-5, the Track N picks), plus RL seeds 1, 2 for A_S and B_S
    at those LRs; R1 with stopping (cap 1,500). SFT as before.
 7. Unchanged: W1 (all 86 finals; G2), W2 (36 SFT runs; G3), W3a/W3b (R3, G6), C/D edge checks (they set C's LR).
+   **A8 not carried out (01:50):** every RTX 4090 on RunPod was out of capacity and $4.45 buys ≈ 2 h of a secure
+   A100, less than seed 3 needs; with A9, W6 pretraining is ≈ 1.2B tokens per seed and runs on the Azure A100.
