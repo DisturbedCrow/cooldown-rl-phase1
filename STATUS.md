@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 07:55 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 10:50 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,22 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **10:50 — STATUS AT THE 11:00 TARGET.**
+  - **Done:**
+    - All Track N RL: 81 runs (07:45).
+    - The C_S re-run: unstable 2 of 2.
+    - **All Track S RL**: 8 runs on the A100 (10:44). A_S 0.209 → 0.899 / 0.873; B_S 0.948 → 0.982 / 0.973; exploratory Cx and Dx end at 0.974–0.981.
+    - The Cx/Dx calibration.
+    - Write-ups: `analysis/STAGE4.md` § Wave 2, `analysis/STAGE3_S.md`.
+  - **Still running: the Track S measurement** (A_S, B_S + exploratory Cx, Dx).
+    - It is alone on the A100 since 10:44, ETA ≈ 12:00–12:45.
+    - `finisher.sh` commits it, then deallocates the A100 (does not delete it).
+    - Why it is late: contention with 4 GRPO slots (A_S's Hessian trace alone took 54 min), and an eviction at 10:17 that restarted it.
+  - **Needs your decision:**
+    1. The Phase 1 GO/NO-GO (`STAGE4.md`: the GO conditions are met by A–B only, with 3 caveats).
+    2. Adopt the exploratory Cx/Dx for Track S, or not.
+    3. The HF Hub is full: free space, make the repo public, or upgrade.
+    4. Delete or keep the 4 deallocated T4s and the A100 after the measurement. All are kept until you say.
 - **07:55 — TRACK N RL IS COMPLETE** (all 63 jobs + wave 1 counted; 0 failed the counting rule; every run on a T4). The write-up is in `analysis/STAGE4.md` § Wave 2, with 3 new figures.
   - **H2 (pre-registered): no.** After RL, B is not below A, C or D.
     - **A − B = −0.067** (95% CI [−0.107, −0.028]; all 3 seeds negative; 2.8 pooled seed sd). B ends *higher*.

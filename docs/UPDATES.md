@@ -1,6 +1,6 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 updates
 
-*Last updated: 2026-12-28 07:55 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-28 10:50 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Summary
 
@@ -24,13 +24,13 @@ Recent papers show that the learning-rate cooldown at the end of pretraining low
 
 ---
 
-## Running right now (2026-12-28 07:55 IST)
+## Running right now (2026-12-28 10:50 IST)
 
 | Job | Where | Status | Expected finish |
 | --- | --- | --- | --- |
 | **Track N RL** (wave 1 + wave 2 + X1 + KL: 81 runs) | Kaggle T4 (6 accounts), Colab T4, Azure Spot T4 | **Done 07:45.** Every run counted (step 300, ≤ 1% skipped). Results: `analysis/STAGE4.md` § Wave 2 | done |
-| Track S RL | Azure Spot A100 (GRPO slots) | A_S at both picks and B_S 3e-5 done; B_S 1e-5 finishing; exploratory Cx, Dx (4 runs) running | ≈ 09:00–09:30 |
-| Track S measurements | Azure Spot A100 | A_S, B_S (+ exploratory Cx, Dx) with pod S's arguments; then calibration of Cx, Dx | ≈ 09:00 |
+| Track S RL (8 runs) | Azure Spot A100 (GRPO slots) | **Done 10:44.** A_S 0.209 → 0.899 (3e-5) / 0.873 (1e-5); B_S 0.948 → 0.973 / 0.982; exploratory Cx and Dx 0.974–0.981. Everything but A_S is at the ceiling | done |
+| Track S measurements | Azure Spot A100 | A_S, B_S (+ exploratory Cx, Dx), alone on the GPU since 10:44; slowed by contention, and restarted by an eviction at 10:17 | ≈ 12:00–12:45 |
 
 ### The main result (pre-registered H2): after RL, the cooled-down model is *not* worse
 
@@ -860,6 +860,7 @@ Notebooks pushed from now on are public from the start. Earlier ones were made p
 
 ## Log of updates
 
+- **2026-12-28 10:50 IST** — **All RL done** (Track N 81 runs; Track S 8 runs). The Track S measurement is still running (ETA ≈ 12:00–12:45). It was delayed by GPU contention and a third A100 Spot eviction. Decisions for the human: the GO rule reading, Cx/Dx, the Hub storage, and the VMs.
 - **2026-12-28 07:55 IST** — **Track N RL complete** (Kaggle, Colab and Azure overnight). Pre-registered **H2: B is not below A, C or D after RL**. B beats A by 0.067 (CI excludes 0) and is level with D. More cooldown gives a better RL outcome. **Track S: C_S unstable on both attempts.** The re-run was stopped by the pre-registered stability clause at step 1,982. Exploratory C/D candidates were prepared for the human's decision. Night incidents: the Hub storage limit, 3 Spot evictions, and two resume bugs, fixed with tests.
 - **2026-12-28 02:22 IST** — Plan for the 11:00 deadline. All remaining RL now runs from one queue on Azure: a free T4 or a GRPO slot on a Spot A100 takes the next run, and failures are re-run. The A100 replaces the 6 southeastasia T4s once they drain (about 02:45). It re-runs C_S, then hosts Track S RL. Kaggle has 12 kernels on all 6 accounts, all still queued. Colab has no GPU today on any account. Two runs were hit by Spot evictions; that is fixed, and they resume from checkpoints.
 - **2026-12-28 01:32 IST** — **Track S: C_S diverged.** Pod S ended at 00:06 and terminated itself. Balance $4.50, ≈ $3.77 for this attempt. B_S trained cleanly: 2,108 steps, 0 non-finite, full val_mix 2.315. C_S (constant 3e-3) went to NaN at step 1,109 (≈ 291M tokens) and stayed NaN, so the merge D_S is NaN too. The measurement step ran out of GPU memory on A_S. Calibration finished for A_S and B_S. Files: `results/stage3/track-s/`. What to do with C_S is waiting on the human.
