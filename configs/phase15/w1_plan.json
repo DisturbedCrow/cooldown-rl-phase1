@@ -35,7 +35,7 @@
     "vm:crl-a100-01:/home/crl/prerl-d0/rl/rl-s-A-lr3e-5/checkpoints/step_000300",
     "hub"
    ],
-   "trace": true
+   "trace": false
   },
   {
    "name": "rl-s-B-lr1e-5",
@@ -50,7 +50,7 @@
     "vm:crl-a100-01:/home/crl/prerl-d1/rl/rl-s-B-lr1e-5/checkpoints/step_000300",
     "hub"
    ],
-   "trace": true
+   "trace": false
   },
   {
    "name": "rl-s-B-lr3e-5",

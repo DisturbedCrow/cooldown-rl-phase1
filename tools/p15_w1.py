@@ -51,6 +51,14 @@ def run(cmd, log, env=None):
     return code, round(time.time() - t, 1)
 
 
+def finished(path):
+    """An analysis.measure.run output that ran to the end (a restarted item keeps its finished steps)."""
+    try:
+        return json.loads(Path(path).read_text())["meta"]["finished"]
+    except Exception:
+        return False
+
+
 def fetch_final(item, work, logs):
     """(local checkpoint dir, source used, downloaded?) or (None, reasons, False)."""
     tried = []
@@ -151,18 +159,18 @@ def main(argv=None):
                     "--task_marker", marker, "--micro_batch", args.micro_batch, "--out", str(mine / "loss.json")]
         if track_n:
             loss_cmd += ["--fwe_dir", args.valfwe_n]
-        rec["steps"]["loss"] = run(loss_cmd, logs / "loss.log")
+        rec["steps"]["loss"] = (0, "kept") if finished(mine / "loss.json") else run(loss_cmd, logs / "loss.log")
         pk_cmd = [sys.executable, "-m", "rl.passk_after", "--model", str(final), "--task-config", item["task_config"],
                   "--backend", "vllm", "--out", str(mine / "passk"), "--n", "64", "--ref", str(init),
                   "--set", f"vllm_gpu_memory_utilization={args.vllm_mem}"]
-        rec["steps"]["passk"] = run(pk_cmd, logs / "passk.log")
+        rec["steps"]["passk"] = (0, "kept") if (mine / "passk/passk_after.json").exists() else run(pk_cmd, logs / "passk.log")
         if item.get("trace"):
             tr_cmd = [sys.executable, "-m", "analysis.measure.run", "--models", f"post={final}", "--measures", "trace",
                       "entropy", "--loss_sets", "val_mix", "tasks", "--eval_dir",
                       args.valmix_n if track_n else args.valmix_s, "--batches", "8", "--batch_size", "16",
                       "--seq", "1024", "--task_marker", marker, "--micro_batch", "1",  # memory only (HVP sums exactly)
                       "--out", str(mine / "trace.json")]
-            rec["steps"]["trace"] = run(tr_cmd, logs / "trace.log")
+            rec["steps"]["trace"] = (0, "kept") if finished(mine / "trace.json") else run(tr_cmd, logs / "trace.log")
         rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         rec["ok"] = all(code == 0 for code, _ in rec["steps"].values())
         status = status or (0 if rec["ok"] else 1)

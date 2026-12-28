@@ -57,7 +57,7 @@ def main():
             trace = info["set"] == "n" and (info["arm"], info["lr"]) in PICKS_N
         else:
             init = extra[name]["init"]
-            trace = (info["arm"], info["lr"]) in PICKS_S
+            trace = False  # the prompt's W1 trace is for A, B, C, D at the picks (Track N); none for Track S
         sources = [s for s in vm.get(name, []) if s.startswith("vm:crl-a100-01:")] + ["hub"] + \
                   [f"kaggle:{k}" for k in kmap.get(name, [])]
         items.append({"name": name, **info, "init": init, "task_config": TC[info["set"] if info["set"] != "kl" else "n"],
