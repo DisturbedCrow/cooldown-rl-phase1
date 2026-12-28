@@ -398,3 +398,11 @@ against the Stage 1 manifest). W5 runs the lane does not reach run on the Azure 
    W3c starts once A, B, C are all queued; W4 RL waits for W4's calibration, R4 freeze and C's LR; W4 SFT waits for
    W2's R8 picks; W6 RL waits for W6 pretraining, Set 1's saturation step (R1) and D's edge check; W7 RL waits for
    W7 pretraining, measurement, the harder Track S calibration and A13.2.
+
+**A14 (2026-12-29 02:41 IST; free Azure ML low-priority quota, 24 vCPUs in southcentralus).** Six lanes on an Azure ML
+low-priority cluster of Standard_NC4as_T4_v3 nodes (the GPU of the Azure T4 VMs; driver 550 with CUDA 13 forward
+compatibility from the official nvidia/cuda:13.0.0 image, probed 02:38: torch 2.14.0+cu130, Python 3.12.3; software
+= every lane's) run `tools/colab_rl.py` via `tools/p15_aml_lane.py`: aml1/aml2 C at 1e-4 seeds 1, 2 (R3 for C);
+aml3/aml4 W3c A seeds 1, 2 (same GPU type as the rest of Set 1); aml5/aml6 W5 seeds 1, 2 (A then B). Logs and every
+300-step checkpoint are synced to workspace storage every 5 minutes; a preempted job resumes from its newest synced
+checkpoint. The jobs are held from the Azure queue; the GPU of every run is recorded.
