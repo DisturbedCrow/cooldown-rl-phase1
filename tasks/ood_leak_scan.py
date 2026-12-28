@@ -122,3 +122,9 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+    # datasets' streaming threads can abort the interpreter at shutdown (PyGILState_Release, exit 134) after the result
+    # is written; leave without finalisation so the exit code reflects the scan.
+    import os
+    import sys
+    sys.stdout.flush()
+    os._exit(0)
