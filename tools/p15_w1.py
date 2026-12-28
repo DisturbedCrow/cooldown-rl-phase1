@@ -46,7 +46,8 @@ def run(cmd, log, env=None):
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w") as fh:
         code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
-                              env={**os.environ, "PYTHONPATH": str(ROOT), **(env or {})}).returncode
+                              env={**os.environ, "PYTHONPATH": str(ROOT), "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+                                   **(env or {})}).returncode
     return code, round(time.time() - t, 1)
 
 
@@ -159,7 +160,7 @@ def main(argv=None):
             tr_cmd = [sys.executable, "-m", "analysis.measure.run", "--models", f"post={final}", "--measures", "trace",
                       "entropy", "--loss_sets", "val_mix", "tasks", "--eval_dir",
                       args.valmix_n if track_n else args.valmix_s, "--batches", "8", "--batch_size", "16",
-                      "--seq", "1024", "--task_marker", marker, "--micro_batch", args.micro_batch,
+                      "--seq", "1024", "--task_marker", marker, "--micro_batch", "1",  # memory only (HVP sums exactly)
                       "--out", str(mine / "trace.json")]
             rec["steps"]["trace"] = run(tr_cmd, logs / "trace.log")
         rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
