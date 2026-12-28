@@ -1,0 +1,18 @@
+{
+  "custom_metas": null,
+  "dp": 64,
+  "metas": {
+    "consumed_train_samples": 819200000,
+    "data_stages": [
+      {
+        "consumed_train_samples": 819200000,
+        "name": "stable",
+        "start_training_step": 1
+      }
+    ],
+    "last_stage_idx": 0,
+    "last_train_step": 1600000
+  },
+  "tp": 1,
+  "version": "1.4"
+}
