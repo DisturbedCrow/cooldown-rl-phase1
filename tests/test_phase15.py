@@ -714,5 +714,30 @@ class R1WatchTest(unittest.TestCase):
             self.assertEqual(marker["saturation_step"], 900)
 
 
+class ColabLaneTest(unittest.TestCase):
+    """A11/A12: a Colab lane's payload carries loss.json (W5 forgetting) and the collector files Phase 1.5 runs under
+    results/phase15/<wave>/<name>/."""
+
+    def test_loss_json_round_trip_and_destination(self):
+        import base64
+        import gzip
+        import re
+        from tools import colab_collect, colab_rl
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "rl"
+            run = out / "rl-p15-w5-n-s0-A-lr3e-5-k4"
+            run.mkdir(parents=True)
+            (run / "segment.json").write_text('{"finished": true}')
+            (run / "loss.json").write_text('{"models": {"pre": {"losses": {"val_fwe": 3.27}}}}')
+            payload = colab_rl.pack(out, run.name, 0, 1.0, Path(tmp) / "none.log")
+            self.assertIn("loss.json", payload)
+            blob = base64.b64encode(gzip.compress(json.dumps(payload).encode())).decode()
+            written, _ = colab_collect.collect(f"@@RESULT rl-{run.name} {blob}\n", results=Path(tmp) / "results")
+            dest = Path(tmp) / "results/phase15/w5" / run.name
+            self.assertEqual(written, [f"rl-{run.name}"])
+            self.assertEqual(json.loads((dest / "loss.json").read_text())["models"]["pre"]["losses"]["val_fwe"], 3.27)
+            self.assertTrue(re.search(r"post_measure\(", Path(colab_rl.__file__).read_text()))
+
+
 if __name__ == "__main__":
     unittest.main()

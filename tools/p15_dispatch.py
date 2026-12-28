@@ -67,13 +67,13 @@ def p15_fetch(ip, name, remote_dir):
         return True
     tmp = AD.DIR / "fetch" / name
     tmp.mkdir(parents=True, exist_ok=True)
-    srcs = [f"crl@{ip}:{remote_dir}/{f}" for f in AD.SMALL]
+    srcs = [f"crl@{ip}:{remote_dir}/{f}" for f in AD.SMALL + ("loss.json",)]  # loss.json: W5's on-run forgetting
     subprocess.run(["scp", "-q", "-i", AD.KEY, "-o", "ConnectTimeout=15", *srcs, str(tmp)], capture_output=True,
                    text=True, timeout=180)
     if not (tmp / "segment.json").exists() or not json.loads((tmp / "segment.json").read_text()).get("finished"):
         return False
     dest.mkdir(parents=True, exist_ok=True)
-    for f in AD.SMALL:
+    for f in AD.SMALL + ("loss.json",):
         if (tmp / f).exists():
             (dest / f).write_bytes((tmp / f).read_bytes())
     return True

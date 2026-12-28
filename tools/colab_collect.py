@@ -30,7 +30,7 @@ def collect(text, results=ROOT / "results", account=None):
                 skipped.append(name)
                 continue
             folder.mkdir(parents=True, exist_ok=True)
-            for f in ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl"):
+            for f in ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl", "loss.json"):
                 if f in payload:
                     (folder / f).write_text(payload.pop(f))
             payload["colab_account"] = account

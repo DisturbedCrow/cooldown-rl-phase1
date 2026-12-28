@@ -57,10 +57,41 @@ def done_elsewhere(name, folders=("sweep", "wave2", "colab", "x1", "kl", "azure"
     return None
 
 
+HUB = "vivek008g/cooldown-rl-phase1-ckpts"  # public since 2026-12-29: data/N/val_fwe without credentials
+VAL_FWE_SHA = "a24a08f8a429cce54165c60c4f170da413c43b3643aa96560e158b2e93b6a138"
+
+
+def post_measure(run, init, work):
+    """Phase 1.5 (W5 on Colab): W1's paired losses on [pre = init, post = the run's final checkpoint] -> run/loss.json.
+
+    Same settings as tools/p15_w1.py: val_mix, val_fwe, tasks; 32 x 16 x 1,024 tokens, seed 4242; 512 task examples."""
+    import hashlib
+    from huggingface_hub import hf_hub_download
+    from tools import colab_prerl as fetch
+    fetch.WORK = Path(work)
+    valmix = fetch.valmix()
+    fwe = Path(work) / "data/N/val_fwe"
+    fwe.mkdir(parents=True, exist_ok=True)
+    src = Path(hf_hub_download(HUB, "data/N/val_fwe/fineweb_edu_000.bin"))
+    if hashlib.sha256(src.read_bytes()).hexdigest() != VAL_FWE_SHA:
+        raise SystemExit("val_fwe shard does not match the Stage 1 manifest")
+    (fwe / src.name).write_bytes(src.read_bytes())
+    final = sorted((Path(run) / "checkpoints").glob("step_*"))[-1]
+    cmd = [sys.executable, "-m", "analysis.measure.run", "--models", f"pre={init}", f"post={final}", "--measures", "loss",
+           "--loss_sets", "val_mix", "val_fwe", "tasks", "--eval_dir", str(valmix), "--fwe_dir", str(fwe),
+           "--batches", "32", "--batch_size", "16", "--seq", "1024", "--task_examples", "512", "--micro_batch", "4",
+           "--out", str(Path(run) / "loss.json")]
+    with (Path(run) / "loss.log").open("w") as fh:
+        return subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                              env={**os.environ, "PYTHONPATH": str(ROOT)}).returncode
+
+
 def pack(out, name, code, secs, log):
     run = out / name
     payload = {"kind": "rl", "name": name, "returncode": code, "seconds": secs,
                "log_tail": log.read_text()[-3000:] if log.exists() else ""}
+    if (run / "loss.json").exists():
+        payload["loss.json"] = (run / "loss.json").read_text()
     for f in FILES:
         p = run / f
         if p.exists():
@@ -120,6 +151,8 @@ def main(argv=None):
             code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
                                   env={**os.environ, "PYTHONPATH": str(ROOT)}).returncode
         codes[name] = code
+        if code == 0 and job.get("post_measure"):
+            print(json.dumps({"job": name, "post_measure_rc": post_measure(out / name, weights, args.work)}), flush=True)
         emit(name, pack(out, name, code, time.time() - t, log))
         print(f"@@DONE {name} rc={code} {time.time() - t:.0f}s", flush=True)
     print("@@ALL", json.dumps(codes), flush=True)
