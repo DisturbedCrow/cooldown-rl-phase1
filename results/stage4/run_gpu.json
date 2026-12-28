@@ -30,5 +30,9 @@
  "rl-x1-n-s1-C-lr1e-5": "Azure T4 (crl-t4-01)",
  "rl-x1-n-s2-A-lr3e-5": "Azure T4 (crl-t4-02)",
  "rl-x1-n-s2-B-lr1e-5": "Azure T4 (crl-t4-04)",
- "rl-x1-n-s2-C-lr1e-5": "Azure T4 (crl-t4-03)"
+ "rl-x1-n-s2-C-lr1e-5": "Azure T4 (crl-t4-03)",
+ "rl-s-Cx-lr1e-5": "Azure A100 80GB (crl-a100-01)",
+ "rl-s-Cx-lr3e-5": "Azure A100 80GB (crl-a100-01)",
+ "rl-s-Dx-lr1e-5": "Azure A100 80GB (crl-a100-01)",
+ "rl-s-Dx-lr3e-5": "Azure A100 80GB (crl-a100-01)"
 }
