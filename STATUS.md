@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 04:50 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
+Updated: 2026-12-28 06:03 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST; failures re-run.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,13 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **06:03.**
+  - **Track N: 50 of 63 runs done.** Kaggle round 2 delivered **24 of 24** (12 kernels, all COMPLETE 05:38–05:55, collected into `results/stage4/{wave2,kl}`; the kernels are public). 4 X1 runs (seeds 1–2) are on the Azure T4s until ≈ 07:15. The last 9 jobs (C × 6, D s0 3e-5, E50 s0 × 2) are in **Kaggle round 3** (5 kernels, queued) and held there; an idle Azure slot takes one back.
+  - **The A100 was evicted at ≈ 05:50.**
+    - The dispatcher restarted it, and the 3 Track S RL runs resumed from their checkpoints (steps 225–266 of 300).
+    - The C_S chain was restarted by hand and `s-C-r2` resumed from its step-950 checkpoint (≈ 20 min lost). From now on `chain_watch.sh` restarts the chain automatically.
+    - `s-C-r2` reaches the attempt-1 divergence point (step 1,109) at ≈ 06:25.
+  - **Exploratory, not a result:** across 31 (arm × seed) points, ρ(Δ, pre-RL pass@1) = −0.96. The RL gain is almost entirely headroom, more than any flatness measure (|ρ| 0.62–0.90), so H3 must be read with that confound.
 - **04:50 — the checkpoint repo refuses uploads** (`vivek008g/cooldown-rl-phase1-ckpts`: *403 Private storage limit reached*, from 04:38).
   - The C_S chain stopped at step 612 by design (3 failed pushes). It now runs with `--no_push` and has resumed from its checkpoint; the A100's disk survives a Spot eviction.
   - RL results no longer go through the Hub: the dispatcher copies each finished run's 5 result files from the VM into `results/stage4/azure/`.
