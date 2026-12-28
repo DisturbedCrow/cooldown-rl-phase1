@@ -80,7 +80,11 @@ def main(argv=None):
     for job in json.loads(args.jobs):
         name = job["name"]
         local = out / name / "segment.json"
-        if local.exists() and json.loads(local.read_text()).get("finished"):
+        try:  # an empty or cut segment.json (a power cut) means "not known finished": rl.grpo resumes and rewrites it
+            local_done = local.exists() and json.loads(local.read_text()).get("finished")
+        except json.JSONDecodeError:
+            local_done = False
+        if local_done:
             print(f"@@SKIP {name} done here: {local}", flush=True)
             continue
         where = None if args.no_remote_check else done_elsewhere(name)
