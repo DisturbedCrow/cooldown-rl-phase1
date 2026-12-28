@@ -37,9 +37,11 @@ RAW15 = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/mast
 
 
 def done_elsewhere(name, folders=("sweep", "wave2", "colab", "x1", "kl", "azure")):
-    if name.startswith("rl-p15-"):  # Phase 1.5: results/phase15/<wave>/<name>/segment.json (another lane finished it)
+    if name.startswith(("rl-p15-", "p15-")):  # Phase 1.5: done by another lane (RL: segment.json; SFT job: DONE)
         try:
-            req = urllib.request.Request(f"{RAW15}/{name.split('-')[2]}/{name}/segment.json", method="HEAD")
+            path = (f"{name.split('-')[2]}/{name}/segment.json" if name.startswith("rl-") else
+                    f"{name.split('-')[1]}/{name}/DONE")
+            req = urllib.request.Request(f"{RAW15}/{path}", method="HEAD")
             with urllib.request.urlopen(req, timeout=30) as r:
                 if r.status == 200:
                     return "phase15"
@@ -84,6 +86,28 @@ def post_measure(run, init, work):
     with (Path(run) / "loss.log").open("w") as fh:
         return subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
                               env={**os.environ, "PYTHONPATH": str(ROOT)}).returncode
+
+
+def val_fwe_dir(work):
+    import hashlib
+    from huggingface_hub import hf_hub_download
+    fwe = Path(work) / "data/N/val_fwe"
+    fwe.mkdir(parents=True, exist_ok=True)
+    src = Path(hf_hub_download(HUB, "data/N/val_fwe/fineweb_edu_000.bin"))
+    if hashlib.sha256(src.read_bytes()).hexdigest() != VAL_FWE_SHA:
+        raise SystemExit("val_fwe shard does not match the Stage 1 manifest")
+    (fwe / src.name).write_bytes(src.read_bytes())
+    return fwe
+
+
+def sft_command(job, weights, out, work, minutes):
+    """The exact sft.sft call of tools/p15_sft_job.py (same recipe), with data fetched without credentials."""
+    from tools import colab_prerl as fetch
+    fetch.WORK = Path(work)
+    valmix = fetch.valmix()
+    return [sys.executable, "-m", "sft.sft", "--init", str(weights), "--task-config", str(ROOT / job["task_config"]),
+            "--lr", str(job["lr"]), "--backend", "vllm", "--out", str(Path(out) / job["name"]), "--max_minutes",
+            str(minutes), "--set", f"val_mix_dir={valmix}", f"val_fwe_dir={val_fwe_dir(work)}", *job.get("set", [])]
 
 
 def pack(out, name, code, secs, log):
@@ -143,7 +167,10 @@ def main(argv=None):
         else:
             seed = int(name.split("-s")[1].split("-")[0])
             weights = fetch.weights(seed, job["init"])
-        cmd = pair_job.command({**job, "init": str(weights)}, ROOT / args.task_config, "vllm", out, round(left - 6, 1))
+        if job.get("kind") == "sft":  # Phase 1.5 W2/W4/W7 SFT on a free lane: sft.sft with W2's loss-set data
+            cmd = sft_command(job, weights, out, args.work, round(left - 6, 1))
+        else:
+            cmd = pair_job.command({**job, "init": str(weights)}, ROOT / args.task_config, "vllm", out, round(left - 6, 1))
         log = out / f"{name}.log"
         t = time.time()
         print(json.dumps({"job": name, "cmd": cmd[1:]}), flush=True)
@@ -154,6 +181,10 @@ def main(argv=None):
         if code == 0 and job.get("post_measure"):
             print(json.dumps({"job": name, "post_measure_rc": post_measure(out / name, weights, args.work)}), flush=True)
         emit(name, pack(out, name, code, time.time() - t, log))
+        if job.get("drop_checkpoints"):  # a lane with a small disk (Kaggle): the logged curves are the result
+            import shutil
+            for sub in ("checkpoints", "init_hf"):
+                shutil.rmtree(out / name / sub, ignore_errors=True)
         print(f"@@DONE {name} rc={code} {time.time() - t:.0f}s", flush=True)
     print("@@ALL", json.dumps(codes), flush=True)
 

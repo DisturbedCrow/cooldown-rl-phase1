@@ -27,8 +27,9 @@ def collect(text, results=ROOT / "results", account=None):
         kind, rest = name.split("-", 1)
         if kind == "rl":  # tools/colab_rl.py: the run's small files, as the Kaggle lanes write them
             folder = results / "stage4" / "colab" / rest
-            if rest.startswith("rl-p15-"):  # Phase 1.5 job: results/phase15/<wave>/<name>/ (wave = rl-p15-<wave>-...)
-                folder = results / "phase15" / rest.split("-")[2] / rest
+            sft = rest.startswith("p15-")  # a Phase 1.5 SFT job (cmd-job layout: <name>/run/* + DONE)
+            if rest.startswith("rl-p15-") or sft:  # Phase 1.5 job: results/phase15/<wave>/<name>/
+                folder = results / "phase15" / rest.split("-")[1 if sft else 2] / rest
                 try:
                     finished = json.loads(payload.get("segment.json") or "{}").get("finished")
                 except json.JSONDecodeError:
@@ -40,9 +41,13 @@ def collect(text, results=ROOT / "results", account=None):
                 skipped.append(name)
                 continue
             folder.mkdir(parents=True, exist_ok=True)
+            target = folder / "run" if rest.startswith("p15-") and "_failed" not in str(folder) else folder
+            target.mkdir(parents=True, exist_ok=True)
             for f in ("config.json", "segment.json", "eval.jsonl", "steps.jsonl", "rollouts.jsonl", "loss.json"):
                 if f in payload:
-                    (folder / f).write_text(payload.pop(f))
+                    (target / f).write_text(payload.pop(f))
+            if target != folder:
+                (folder / "DONE").write_text("0\n")  # the queue's done marker for a cmd job (tools/p15_dispatch.py)
             payload["colab_account"] = account
             (folder / "run.json").write_text(json.dumps(payload, indent=1) + "\n")
             written.append(name)

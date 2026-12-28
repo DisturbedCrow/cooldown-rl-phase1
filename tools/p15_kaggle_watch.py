@@ -52,6 +52,10 @@ def collect(acct, ref):
                 shutil.copy2(run / f, target / f)
         (target / "where.json").write_text(json.dumps({"gpu": "Kaggle T4", "kernel": ref}) + "\n")
         copied.append(run.name)
+    import colab_collect  # lanes run by tools/p15_two_lanes.py print @@RESULT lines into the kernel log
+    for log in dest.rglob("*.log"):
+        written, _ = colab_collect.collect(log.read_text(errors="replace"), account=f"kaggle:{ref}")
+        copied += written
     return copied
 
 
@@ -59,9 +63,10 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--release_at", required=True)
     p.add_argument("--every", type=float, default=300)
+    p.add_argument("--plan", default=str(PLAN))
     args = p.parse_args(argv)
-    plan = json.loads(PLAN.read_text())["kernels"]
-    state_path = OUT / "state.json"
+    plan = json.loads(Path(args.plan).read_text())["kernels"]
+    state_path = OUT / f"state-{Path(args.plan).stem}.json"
     OUT.mkdir(parents=True, exist_ok=True)
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
     while True:
