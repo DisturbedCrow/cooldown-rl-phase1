@@ -74,7 +74,10 @@ def validate(cfg):
         raise SystemExit("R8: constant LR, no warmup")
     if cfg.get("task_config") is None:
         raise SystemExit("task_config is required (a frozen config written by rl.calibrate)")
-    return P.load_task_config(cfg["task_config"])
+    task_cfg = P.load_task_config(cfg["task_config"])
+    if "max_new_tokens" in task_cfg and task_cfg["max_new_tokens"] != cfg["max_new_tokens"]:  # R4's frozen value
+        raise SystemExit(f"The task config was frozen with max_new_tokens={task_cfg['max_new_tokens']}")
+    return task_cfg
 
 
 def gold_examples(tasks, n, seed, step, marker, tokenizer, eos_id, exclude=()):

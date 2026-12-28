@@ -168,8 +168,99 @@ def run(model, out, revision=None, backend="hf", task_config=None, grid=None, pr
     return cells, selected
 
 
+R4_B_BAND = (0.30, 0.60)       # Phase 1.5 PREREG R4: B's pass@64 band on the chosen cell
+R4_B_TARGET = 0.45
+R4_A_MIN, R4_A_DISCARD = 0.10, 0.05
+R4_LOW_BAND = (0.30, 0.50)     # the optional both-low-coverage config
+R4_MAX_LEN_FRAC = 0.10
+
+
+def r4_choose(cells_a, cells_b, kinds, take=2, band=R4_B_BAND):
+    """PREREG R4 (+ A3.13): per kind, the cell for the frozen OOD config from seed-0 A's and B's sweeps.
+
+    Returns (selected entries for the first ``take`` kinds not discarded, per-kind decisions with the numbers)."""
+    a = {(c["kind"], c["size"]): c for c in cells_a if c.get("problems")}
+    b = {(c["kind"], c["size"]): c for c in cells_b if c.get("problems")}
+    decisions, selected = {}, []
+    for kind in kinds:
+        sizes = sorted(s for k, s in a if k == kind and (k, s) in b)
+        rows = [{"size": s, "A_pass64": a[(kind, s)]["pass64"], "B_pass64": b[(kind, s)]["pass64"],
+                 "B_max_len_frac": b[(kind, s)].get("max_len_frac")} for s in sizes]
+        if not rows or all(r["A_pass64"] < R4_A_DISCARD for r in rows):
+            decisions[kind] = {"size": None, "discarded": True, "rows": rows,
+                               "reason": f"A's pass@64 < {R4_A_DISCARD} at every size: too hard for 81M models"}
+            continue
+        ok = [r for r in rows if band[0] <= r["B_pass64"] <= band[1] and r["A_pass64"] >= R4_A_MIN]
+        if ok:
+            best = min(ok, key=lambda r: (abs(r["B_pass64"] - R4_B_TARGET), r["size"]))
+            note = "B pass@64 in band and A pass@64 >= 0.10"
+        else:
+            reach = [r for r in rows if r["A_pass64"] >= R4_A_MIN]
+            if not reach:
+                decisions[kind] = {"size": None, "discarded": True, "rows": rows,
+                                   "reason": f"no size with A's pass@64 >= {R4_A_MIN} (and none with all < {R4_A_DISCARD})"}
+                continue
+            best = min(reach, key=lambda r: r["size"])
+            note = f"no size in both bands: smallest size with A's pass@64 >= {R4_A_MIN} (B's headroom stated)"
+        decisions[kind] = {"size": best["size"], "discarded": False, "rule": note, "rows": rows,
+                           "max_new_tokens": 384 if (best["B_max_len_frac"] or 0) > R4_MAX_LEN_FRAC else 256}
+    for kind in kinds:
+        d = decisions.get(kind)
+        if d and not d["discarded"] and len(selected) < take:
+            selected.append({"kind": kind, "size": d["size"]})
+    return selected, decisions
+
+
+def freeze_r4(arm_dirs, out, kinds, take=2, low_out=None):
+    """Write the frozen OOD task config (and, if every chosen kind has a cell in R4_LOW_BAND, the low-coverage one)."""
+    cells = {arm: json.loads((Path(d) / "calibration.json").read_text()) for arm, d in arm_dirs.items()}
+    selected, decisions = r4_choose(cells["A"]["cells"], cells["B"]["cells"], kinds, take)
+    if len(selected) < take:
+        raise SystemExit(f"R4 kept {len(selected)} kinds of {take}: {decisions}")
+    max_new = max(decisions[e["kind"]]["max_new_tokens"] for e in selected)
+    sources = {arm: {"dir": str(d), "model": c["model"], "split": c["split"], "samples": c["samples_per_problem"],
+                     "problems_per_cell": c["problems_per_cell"]} for (arm, d), c in zip(arm_dirs.items(), cells.values())}
+    frozen = {"version": P.TASK_CONFIG_VERSION, "tasks": selected, "few_shot": 0, "few_shot_seed": 0,
+              **({"max_new_tokens": max_new} if max_new != 256 else {}),
+              "calibration": {"rule": "PREREG R4 + A3.13 (first two kinds in order not discarded)", "kinds_order": kinds,
+                              "decisions": decisions, "sources": sources,
+                              "C_cells": [{k: v for k, v in c.items() if k != "correct"} for c in cells.get("C", {}).get("cells", [])
+                                          if c["kind"] in kinds]}}
+    evalset = P.eval_problems(selected, 512, 0)
+    frozen["calibration"]["eval_questions_hash"] = seed_of(*[p["question"] for p in evalset])
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text(json.dumps(frozen, indent=2) + "\n")
+    low = None
+    if low_out:
+        low_sel, low_dec = r4_choose(cells["A"]["cells"], cells["B"]["cells"], [e["kind"] for e in selected], take,
+                                     band=R4_LOW_BAND)
+        if len(low_sel) == take and all(low_dec[e["kind"]]["rule"].startswith("B pass@64 in band") for e in low_sel):
+            low = {**frozen, "tasks": low_sel,
+                   "calibration": {**frozen["calibration"], "rule": "R4 with B pass@64 in [0.30, 0.50] (low coverage)",
+                                   "decisions": low_dec}}
+            low_eval = P.eval_problems(low_sel, 512, 0)
+            low["calibration"]["eval_questions_hash"] = seed_of(*[p["question"] for p in low_eval])
+            Path(low_out).write_text(json.dumps(low, indent=2) + "\n")
+    return frozen, low
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    if argv is None:
+        import sys as _sys
+        argv = _sys.argv[1:]
+    if "--freeze-r4" in argv:
+        q = argparse.ArgumentParser(description="Phase 1.5 R4: freeze the OOD task config from seed-0 A, C, B sweeps")
+        q.add_argument("--freeze-r4", action="store_true")
+        q.add_argument("--arms", nargs="+", required=True, metavar="ARM=CALIB_DIR")
+        q.add_argument("--out", required=True)
+        q.add_argument("--low-out")
+        q.add_argument("--kinds", nargs="+", default=list(gen.OOD_KINDS))
+        q.add_argument("--take", type=int, default=2)
+        a = q.parse_args(argv)
+        frozen, low = freeze_r4(dict(x.split("=", 1) for x in a.arms), a.out, a.kinds, a.take, a.low_out)
+        print(json.dumps({"tasks": frozen["tasks"], "low": low and low["tasks"]}))
+        return
     p.add_argument("--model", required=True, help="checkpoint: Track N ckpt/run folder/snapshot, HF dir or hub id")
     p.add_argument("--revision")
     p.add_argument("--backend", required=True, choices=("hf", "vllm"))

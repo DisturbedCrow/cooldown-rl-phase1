@@ -1,0 +1,53 @@
+[
+ {
+  "name": "p15-w4-calib-n-s0-A",
+  "wave": "w4",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_calib_job.py",
+  "args": [
+   "--init",
+   "n-s0-stable.pt",
+   "--seed",
+   "0",
+   "--grid",
+   "{\"gcd\": [2, 3, 4], \"base\": [2, 3, 4], \"mod\": [2, 3, 4, 5], \"reverse\": [4, 5, 6, 7, 8, 9, 10, 11, 12], \"dedupe\": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}",
+   "--set",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ },
+ {
+  "name": "p15-w4-calib-n-s0-C",
+  "wave": "w4",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_calib_job.py",
+  "args": [
+   "--init",
+   "n-s0-C.pt",
+   "--seed",
+   "0",
+   "--grid",
+   "{\"gcd\": [2, 3, 4], \"base\": [2, 3, 4], \"mod\": [2, 3, 4, 5], \"reverse\": [4, 5, 6, 7, 8, 9, 10, 11, 12], \"dedupe\": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}",
+   "--set",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ },
+ {
+  "name": "p15-w4-calib-n-s0-B",
+  "wave": "w4",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_calib_job.py",
+  "args": [
+   "--init",
+   "n-s0-B.pt",
+   "--seed",
+   "0",
+   "--grid",
+   "{\"gcd\": [2, 3, 4], \"base\": [2, 3, 4], \"mod\": [2, 3, 4, 5], \"reverse\": [4, 5, 6, 7, 8, 9, 10, 11, 12], \"dedupe\": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}",
+   "--set",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ }
+]

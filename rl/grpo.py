@@ -159,6 +159,9 @@ def validate(cfg):
                          f"this run asks for few_shot={cfg['few_shot']}")
     if cfg["few_shot"] and task_cfg.get("few_shot_seed", cfg["few_shot_seed"]) != cfg["few_shot_seed"]:
         raise SystemExit("The task config was calibrated with other few-shot examples (few_shot_seed differs)")
+    if "max_new_tokens" in task_cfg and task_cfg["max_new_tokens"] != cfg["max_new_tokens"]:  # Phase 1.5 R4
+        raise SystemExit(f"The task config was frozen with max_new_tokens={task_cfg['max_new_tokens']}, "
+                         f"this run asks for {cfg['max_new_tokens']}")
     return task_cfg
 
 

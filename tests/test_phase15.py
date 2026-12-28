@@ -626,5 +626,56 @@ class OffPolicyUpdatesTest(unittest.TestCase):
                 self.assertEqual(m["skipped"], 0)
 
 
+class R4FreezeTest(unittest.TestCase):
+    """W4: R4 picks per kind from seed-0 A's and B's sweeps; the frozen config comes from the tool."""
+
+    @staticmethod
+    def cells(table):
+        return [{"kind": k, "size": s, "problems": 32, "pass64": p64, "max_len_frac": mlf}
+                for (k, s), (p64, mlf) in table.items()]
+
+    def test_r4_rules(self):
+        from rl import calibrate as C
+        a = self.cells({("gcd", 2): (0.6, 0), ("gcd", 3): (0.2, 0), ("gcd", 4): (0.05, 0),
+                        ("base", 2): (0.04, 0), ("base", 3): (0.01, 0),
+                        ("mod", 2): (0.5, 0), ("mod", 3): (0.3, 0),
+                        ("reverse", 4): (0.9, 0)})
+        b = self.cells({("gcd", 2): (0.9, 0), ("gcd", 3): (0.5, 0.2), ("gcd", 4): (0.35, 0),
+                        ("base", 2): (0.4, 0), ("base", 3): (0.3, 0),
+                        ("mod", 2): (0.95, 0), ("mod", 3): (0.8, 0),
+                        ("reverse", 4): (0.99, 0)})
+        sel, dec = C.r4_choose(a, b, ["gcd", "base", "mod", "reverse"])
+        self.assertEqual(dec["gcd"]["size"], 3, "gcd 3: B 0.50 in band, A 0.20 >= 0.10 (gcd 4 has A 0.05)")
+        self.assertEqual(dec["gcd"]["max_new_tokens"], 384, "B max_len_frac 0.2 > 0.10")
+        self.assertTrue(dec["base"]["discarded"], "A < 0.05 at every size")
+        self.assertEqual(dec["mod"]["size"], 2, "no size in both bands: smallest with A >= 0.10")
+        self.assertIn("smallest size", dec["mod"]["rule"])
+        self.assertEqual(sel, [{"kind": "gcd", "size": 3}, {"kind": "mod", "size": 2}], "first two not discarded")
+
+    def test_freeze_writes_a_config_rl_grpo_accepts_and_enforces_max_new_tokens(self):
+        from rl import calibrate as C
+        a = self.cells({("gcd", 2): (0.3, 0), ("dedupe", 5): (0.4, 0)})
+        b = self.cells({("gcd", 2): (0.45, 0.3), ("dedupe", 5): (0.35, 0)})
+        with tempfile.TemporaryDirectory() as tmp:
+            dirs = {}
+            for arm, cells in (("A", a), ("B", b), ("C", a)):
+                d = Path(tmp) / arm
+                d.mkdir()
+                (d / "calibration.json").write_text(json.dumps({"model": arm, "split": "val", "samples_per_problem": 64,
+                                                                "problems_per_cell": 32, "cells": cells}))
+                dirs[arm] = str(d)
+            out, low = Path(tmp) / "ood.json", Path(tmp) / "ood_low.json"
+            C.main(["--freeze-r4", "--arms", *[f"{k}={v}" for k, v in dirs.items()], "--out", str(out),
+                    "--low-out", str(low), "--kinds", "gcd", "dedupe"])
+            frozen = json.loads(out.read_text())
+            self.assertEqual(frozen["tasks"], [{"kind": "gcd", "size": 2}, {"kind": "dedupe", "size": 5}])
+            self.assertEqual(frozen["max_new_tokens"], 384)
+            self.assertTrue(low.exists(), "both chosen cells have B pass@64 in [0.30, 0.50]")
+            init = tiny_init(Path(tmp) / "init")
+            with self.assertRaises(SystemExit):
+                grpo.validate(grpo.make_config(init=str(init), lr=1e-5, task_config=frozen))
+            grpo.validate(grpo.make_config(init=str(init), lr=1e-5, task_config=frozen, max_new_tokens=384))
+
+
 if __name__ == "__main__":
     unittest.main()
