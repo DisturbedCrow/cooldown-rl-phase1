@@ -1,0 +1,1 @@
+[{"name": "rl-p15-w3b-n-s0-B-lr1e-5-rlseed2", "init": "n-s0-B.pt", "lr": 1e-05, "args": ["--set", "seed=2"]}, {"name": "rl-p15-w3a-n-s1-D-lr1e-4", "init": "n-s1-D.pt", "lr": 0.0001}, {"name": "rl-p15-w3a-n-s2-D-lr1e-4", "init": "n-s2-D.pt", "lr": 0.0001}]
