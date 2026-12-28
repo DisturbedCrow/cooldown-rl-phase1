@@ -287,3 +287,21 @@ complete the text above; where they conflict, A3 wins.
 5. **G6:** a G6 fail means pooled CIs everywhere and a note in every table; it is **not** a NO-GO by itself.
 
 **Correction (2026-12-29 00:55 IST).** The clock times first written in A1–A4 (01:00–01:40) were guessed, not read from the clock; they are replaced by the commit times above. No content changed.
+
+**A5 (2026-12-29 01:20 IST, before any W2, W4-RL, W6 or W7 step; data seen: the W1 smoke's numbers for rl-s-A-lr3e-5
+only — losses, pass@k 0.900 / 0.934, KL 0.047 — and the leak scan's task-data counts, all 0).**
+1. **W7 / R6 attempt (i), concretely.** SmolLM2-135M's pre-decay config (`results/phase15/w7/config.yaml`, pinned
+   revision `1d4b5389`) trained with `micro_batch_size` 8 × `batch_accumulation_per_replica` 1 × `dp` 64 ×
+   `sequence_length` 2,048 = **1,048,576 tokens per step**; Phase 1's Track S used 16 × 16 × 1,024 = 262,144. Our
+   Track S keeps sequence length 1,024 (its data and converted model are built for it), so the batch is matched in
+   tokens: 16 × 64 × 1,024 = 1,048,576. `accum` is part of a run's identity in `train.pretrain` (a branch may differ
+   from its parent only in the schedule), so the **re-warm is re-run at the new batch** too: `s15-stable` (same
+   52,428,800 tokens = 50 steps, same 3e-3, from the same converted checkpoint), then `s15-B` (linear decay to 0) and
+   `s15-C` (constant 3e-3, 20 snapshots every 25M tokens) over the same 0.5B tokens (≈ 477 steps), `s15-D` = merge of
+   s15-C's snapshots. A_S, B_S, C_S, D_S of W7 = the ends of s15-stable, s15-B, s15-C, s15-D; Phase 1's 262k-batch A_S,
+   B_S stay reported replicates. R6's divergence clauses apply to s15-C; if it diverges, attempt (ii) applies.
+2. **W2 SFT:** 36 runs `p15-w2-n-s<seed>-<arm>-lr<lr>` (A, B, C, D × seeds 0–2 × {1e-5, 3e-5, 1e-4}), 300 steps,
+   main tasks, vLLM on the A100 (8% of its memory per run), checkpoints every 100 steps kept; R8's 3e-4 runs are added
+   per arm only if R8 says so.
+3. **W5:** `updates_per_batch` ∈ {2, 4, 8} × A (at R3's pick) and B (1e-5) × seeds 0–2, 300 batches, on T4s; k = 1 is
+   the W3c re-run's step 300 (same config and seed, kept with `keep_every`).
