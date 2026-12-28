@@ -1,8 +1,9 @@
 # Track S (SmolLM2-135M re-warm, one seed): Stage 3 arms and pre-RL numbers
 
-*Updated 2026-12-28 10:48 IST.*
-- **What is final:** the re-warm (A_S), B_S, attempt 1 of C_S and the calibration of A_S and B_S.
-- **Pending:** C_S-r2 (the pre-registered re-run, `configs/stage3/TRACK_S_C_RERUN.md`), D_S-r2, the measurements and Track S RL. Their sections fill in when they finish.
+*Updated 2026-12-28 13:00 IST.*
+- **What is final:** the re-warm (A_S), B_S, both C_S attempts (**unstable 2 of 2**), the calibration of A_S, B_S and the exploratory Cx, Dx, and **all 8 Track S RL runs**.
+- **Pending:** the measurements of A_S, B_S, Cx and Dx (running on the A100), and the human's call on Cx/Dx.
+- *Correction (13:00):* commit `4bd3190` (10:46) deleted the C_S verdict, the Track S RL table and the Cx/Dx calibration from this file by mistake. They are restored below, with the Cx/Dx RL rows that commit meant to add.
 
 ## The arms
 
@@ -14,20 +15,63 @@
 | D_S, attempt 1 | uniform merge of attempt 1's 20 snapshots | — | — | NaN (NaN snapshots) | pod S |
 | **C_S-r2** | constant 3e-3, s-C's exact job | stopped at 519.8M (step 1,982 of 2,108) | 9 | — (**stopped by clause 2**: loss 3.35 > 1.5 × 2.196) | Azure A100 |
 | D_S-r2 | merge of C_S-r2's 20 snapshots | — | — | not built (C_S-r2 did not finish) | — |
+| *Cx (exploratory)* | *C_S-r2's 452.4M-token snapshot (≈ step 1,726), before its instability* | *452.4M* | *1 (step 591)* | — | *Azure A100* |
 | *Dx (exploratory)* | *merge of C_S-r2's 16 snapshots 77.4M–452.4M (before its instability)* | *≤ 452.4M* | — | *2.319* | *Azure A100* |
 
-Sources: `results/stage3/track-s/{s-stable,s-B,s-C,s-D}/`.
+Sources: `results/stage3/track-s/{s-stable,s-B,s-C,s-D,s-C-r2,s-D-r2x}/`.
 
 - **Cooldown effect on loss:** B_S − A_S = −0.081 nats on val_mix (full validation).
 - **C_S attempt 1:**
   - The loss was finite up to step 1,108. Grad-norm reached 1.13 at step 1,107 (typical 0.1–0.25).
   - From step 1,109 the loss was NaN, and it stayed NaN to the end: the early-stop watch covered stable-phase runs only.
   - Cost: part of pod S (≈ $3.77 for the whole pod).
-- **C_S-r2 so far:**
+- **C_S-r2:**
   - It shares s-C's seed, data order and branch point, on a different GPU.
   - It tracked attempt 1 closely early on: step 280 loss 2.3804 on both, step 320 2.3084 vs 2.3078.
-  - It **passed step 1,109 without diverging** (loss 2.391 there). It has had 1 non-finite step (591), which the GradScaler skipped.
-  - So attempt 1's divergence was not deterministic in the recipe. Whether C_S-r2 stays finite to the end is read when it finishes.
+  - It **passed step 1,109 without diverging** (loss 2.391 there), so attempt 1's NaN at that step was not deterministic in the recipe.
+  - It became unstable later instead (next section).
+
+## C_S verdict (pre-registered reading, `configs/stage3/TRACK_S_C_RERUN.md`)
+
+**C_S is unstable at constant 3e-3 on 135M: 2 of 2 attempts.**
+
+| Attempt | Where | What happened |
+| --- | --- | --- |
+| 1 | 4090 | NaN from step 1,109 |
+| 2 | A100 | passed 1,109; burst of 8 non-finite steps at 1,757–1,766; grad-norm 0.3–0.7; loss up from ≈ 2.35 to 2.5; then clause 2 at step 1,982 (loss 3.35) |
+
+- Nothing was re-tried and no LR was changed.
+- **Exploratory, pending the human's call:**
+  - **Cx** = the 452.4M-token snapshot (≈ step 1,726), before the instability.
+  - **Dx** = the merge of the 16 pre-instability snapshots: full val_mix **2.319**, against B_S's 2.315. It saw ≈ 100M fewer tokens than B_S, so the two are not the pre-registered equal-token pair.
+
+## Track S RL (A100 GRPO slots; frozen Track S tasks; 300 steps; pass@1 at T = 1)
+
+| Arm @ RL LR | pre-RL pass@1 | final pass@1 | Δ |
+| --- | ---: | ---: | ---: |
+| A_S @ 1e-5 | 0.208 | 0.873 | +0.665 |
+| **A_S @ 3e-5 (pick)** | 0.209 | **0.899** | +0.690 |
+| **B_S @ 1e-5 (pick)** | 0.948 | **0.982** | +0.034 |
+| B_S @ 3e-5 | 0.948 | 0.973 | +0.026 |
+| *Cx @ 1e-5 (exploratory)* | *0.901* | *0.981* | *+0.080* |
+| *Cx @ 3e-5 (exploratory)* | *0.901* | *0.974* | *+0.073* |
+| *Dx @ 1e-5 (exploratory)* | *0.927* | *0.977* | *+0.050* |
+| *Dx @ 3e-5 (exploratory)* | *0.927* | *0.979* | *+0.052* |
+
+Sources: `results/stage4/azure/rl-s-*/` (`eval.jsonl`; every run reached step 300 with 0 skipped steps). `rl-s-Dx-lr3e-5/segment.json` was rebuilt from the run's own step-300 `rl_state.json` after a power cut emptied it, and is marked `"reconstructed"`.
+
+- **A_S gains a lot but ends below B_S.** B_S starts at the ceiling (0.948) and ends at 0.97–0.98.
+- At the picks, **A_S − B_S = −0.083**: the same sign as Track N's A − B (−0.067). This is one seed, with B_S's headroom ≈ 0.05.
+- **Exploratory Cx and Dx end level with B_S**: within 0.006 of B_S at the same RL LR (Cx −0.001 / +0.000, Dx −0.005 / +0.005 at 1e-5 / 3e-5). All three start and end near the ceiling, so these rows carry no reading on sharpness or on H2. They are not pre-registered arms.
+
+### Exploratory Cx, Dx: pre-RL pass@1 / pass@32 on the frozen cells (same calibration grid as pod S)
+
+| Model | add 3 | sub 2 | sort 7 |
+| --- | --- | --- | --- |
+| *Cx (exploratory)* | 0.984 / 1.000 | 0.881 / 1.000 | 0.865 / 1.000 |
+| *Dx (exploratory)* | 0.996 / 1.000 | 0.994 / 1.000 | 0.820 / 1.000 |
+
+Like B_S, both are near the ceiling (pass@1 0.82–0.996). Track S RL on them has as little room as on B_S. Source: `results/stage3/track-s/calib-s-r2/`.
 
 ## Pre-RL pass@k on the frozen Track S RL tasks
 
@@ -41,9 +85,19 @@ The task config was frozen by the calibration of A_S (`configs/stage4/task_confi
 
 **B_S is at the ceiling** on the cells chosen for A_S: its pass@1 is 0.955–0.988. This is the same headroom problem that motivated X1 in Track N. Track S RL on B_S therefore has almost no room to gain, so its Δ cannot be read as a sharpness effect.
 
-## Still pending
+## Still pending: the measurements of A_S, B_S, Cx and Dx
 
-- **Measurements of A_S, B_S, Cx and Dx** on the A100, with pod S's arguments and `--micro_batch 1` (memory only).
-  - Under contention, A_S's Hessian trace took 54 min (1,006 ± 18). An eviction at 10:17 restarted the run, which now has the GPU to itself. ETA ≈ 12:00–12:45 IST.
-  - `finisher.sh` commits it to `results/stage3/track-s/measure-s-r2/` and then deallocates (does not delete) the A100.
+Pod S's arguments, with `--micro_batch 1` (memory only), on the A100.
+
+- **Attempt 1** (10:44 IST, alone on the GPU) measured A_S and B_S fully, then Cx's trace. A Spot eviction at ≈ 12:36 IST cut it during Cx's λ_max. Its log is kept (`stdout.attempt1.txt`), and its numbers are preliminary until the re-run writes them to JSON:
+
+  | Model | loss (measurement subset) | Hessian trace | λ_max | task-token entropy | ECE |
+  | --- | ---: | ---: | ---: | ---: | ---: |
+  | A_S | 2.460 | 1,006 ± 18 | 118.6 | 0.0457 | 0.0019 |
+  | B_S | 2.383 | 1,071 ± 19 | 116.2 | 0.0031 | 0.0004 |
+  | *Cx* | *2.483* | *933 ± 17* | — | — | — |
+
+  Solution density is 1.0 at every σ for A_S and B_S (saturated, as in Track N).
+- **My error:** attempt 1's script had a 2-hour `timeout`. One model takes ≈ 38 min, so the run would have been cut before Dx and the interpolation even without the eviction.
+- **Re-run (12:55 IST):** one process per model, plus one for the interpolation (A_S→B_S, Cx→B_S), all in parallel on the A100. The measures are seeded, and the re-run's losses match attempt 1 to every printed digit. A piece that has finished is kept across evictions. There is no time cap. `finisher3.sh` commits the result to `results/stage3/track-s/measure-s-r2/`, then deallocates (does not delete) the A100.
 - **The human's call:** adopt Cx/Dx (dated amendment) or record Track S as A_S/B_S only.
