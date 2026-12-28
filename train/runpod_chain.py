@@ -45,6 +45,7 @@ PHASES = {
     "stable": ["configs/stage2/stable_seed{seed}.json"],
     "arms": ["configs/stage3/arms_seed{seed}.json"],
     "tracks": ["configs/stage3/track_s.json"],
+    "tracks15": ["configs/phase15/track_s15.json"],  # Phase 1.5 W7: Track S at SmolLM2's real batch (PREREG A5)
 }
 CONVERT_KERNEL = "vivekgupta008/cooldown-phase1-s2-convert-s/1"  # Track S starting checkpoint (tracks_s/convert_job.py)
 TRACK_S_CHECKS = dict(kernel="gvivek008/cooldown-phase1-s1-data-s-final/1",  # D4 rebuild with the "Final answer:" marker
@@ -652,6 +653,24 @@ def post_tracks_c2(ctx, args):
         post_calibrate(ctx, "s", args.calibrate_minutes, arms=("C", "D"), names=TRACK_S_RERUN, out_name="calib-s-r2")
 
 
+def plan_tracks15(ctx):
+    """Phase 1.5 W7 (PREREG A5): re-warm at 1,048,576 tokens/step (arm A = s15-stable) -> s15-B, s15-C (C watched by the
+    stable-run clauses, so a divergence stops it early; R6 is read from its log) -> D = merge of s15-C's snapshots."""
+    if ensure_local("s15-stable", ctx.runs, ctx.store) is None and not fetch_converted(ctx):
+        return "job_failed"
+    jobs = load_jobs("tracks15", 0, None, ctx.rehearsal)
+    status = run_jobs([j for j in jobs if j["name"] == "s15-stable"], ctx)
+    if status != "ok":
+        return status
+    status = run_jobs([j for j in jobs if j["name"] == "s15-B"], ctx)
+    if status != "ok":
+        return status
+    status = run_jobs([j for j in jobs if j["name"] == "s15-C"], ctx, watch_stability=True)
+    if status != "ok":
+        return status
+    return do_merge(ctx, "s", c_name="s15-C", d_name="s15-D")
+
+
 def plan_launch1(ctx):
     status = run_jobs(load_jobs("sweep", 0, None, ctx.rehearsal), ctx)
     if status != "ok":
@@ -677,6 +696,8 @@ def describe(args):
         stages = [("tracks", 0, None, None)]
     elif args.plan == "tracks_c2":
         stages = [("tracks", 0, None, ["s-C"])]
+    elif args.plan == "tracks15":
+        stages = [("tracks15", 0, None, None)]
     else:
         stages = [(args.phase, args.seed, args.peak_lr, args.only)]
     rows, total_tokens = [], 0
@@ -716,7 +737,7 @@ def describe(args):
 
 def parse(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--plan", choices=["launch1", "seed", "arms", "tracks", "tracks_c2"])
+    p.add_argument("--plan", choices=["launch1", "seed", "arms", "tracks", "tracks_c2", "tracks15"])
     p.add_argument("--phase", choices=sorted(PHASES))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--peak_lr", type=float)
@@ -767,7 +788,7 @@ def main(argv=None):
     if args.pod_checks:
         from train import pod_checks
         extra = {}
-        if args.plan in ("tracks", "tracks_c2"):
+        if args.plan in ("tracks", "tracks_c2", "tracks15"):
             extra = dict(TRACK_S_CHECKS, warmup_config=__import__("train.pretrain", fromlist=["x"]).default_config(
                 **{k: v for k, v in load_jobs("tracks", 0, None)[0]["config"].items()}))
         if not pod_checks.run_all(store=store, data_root=Path(args.data_dir).parent.parent, runs=pod.folder, **extra):
@@ -806,6 +827,8 @@ def main(argv=None):
             status = plan_tracks_c2(ctx)
             if status == "ok":
                 post_tracks_c2(ctx, args)
+        elif args.plan == "tracks15":
+            status = plan_tracks15(ctx)
         else:
             status = run_jobs(load_jobs(args.phase, args.seed, args.peak_lr, args.rehearsal, args.only), ctx,
                               watch_stability=args.phase == "stable")
