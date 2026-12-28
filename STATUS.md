@@ -1,6 +1,6 @@
 # Phase 1 status
 
-Updated: 2026-12-28 10:50 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST.
+Updated: 2026-12-28 13:30 (Asia/Kolkata). Target (human, 01:45): Track S and all RL done by 11:00 IST.
 Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1–Q3 applied below; $10 added (balance $13.08).
 
 ## Running right now (03:35 IST)
@@ -64,6 +64,14 @@ Round 2 (prompt `claude-code-prompt-stage4-round2.md`): decisions D1–D4 and Q1
 
 ## Needs human decision
 
+- **13:30 — the Track S measurement is still running (ETA ≈ 16:00, estimate).**
+  - A fourth A100 Spot eviction (≈ 12:36) cut attempt 1 after A_S and B_S were fully measured and Cx's trace was done. Its log is kept.
+  - **My error:** its script had a 2-hour `timeout`; one model takes ≈ 38 min, so it would have been cut before Dx anyway.
+  - Re-run: one process per model, no time cap, each finished model kept across evictions (`a100_measure3.sh`). The 4 models first ran in parallel (12:55), but the GPU time-slices them, so this gained nothing and banked nothing until the end. Since 13:28 they run one at a time.
+  - Done in the re-run: the interpolation (A_S→B_S and Cx→B_S: no loss barrier). Running: A_S, then B_S, Cx, Dx.
+  - `finisher3.sh` commits it to `results/stage3/track-s/measure-s-r2/` and deallocates (does not delete) the A100; `a100_keepalive.sh` restarts the A100 after an eviction.
+  - Preliminary (attempt 1): trace A_S 1,006 ± 18, B_S 1,071 ± 19 (+6%; Track N +33%); λ_max 118.6 vs 116.2; entropy 0.046 vs 0.003.
+  - **Fixed:** commit `4bd3190` (10:46) deleted the C_S verdict, the Track S RL table and the Cx/Dx calibration from `analysis/STAGE3_S.md` by mistake; restored in `e19356a`.
 - **10:50 — STATUS AT THE 11:00 TARGET.**
   - **Done:**
     - All Track N RL: 81 runs (07:45).

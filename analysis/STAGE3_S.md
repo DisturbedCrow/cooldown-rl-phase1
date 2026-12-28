@@ -1,6 +1,6 @@
 # Track S (SmolLM2-135M re-warm, one seed): Stage 3 arms and pre-RL numbers
 
-*Updated 2026-12-28 13:00 IST.*
+*Updated 2026-12-28 13:30 IST.*
 - **What is final:** the re-warm (A_S), B_S, both C_S attempts (**unstable 2 of 2**), the calibration of A_S, B_S and the exploratory Cx, Dx, and **all 8 Track S RL runs**.
 - **Pending:** the measurements of A_S, B_S, Cx and Dx (running on the A100), and the human's call on Cx/Dx.
 - *Correction (13:00):* commit `4bd3190` (10:46) deleted the C_S verdict, the Track S RL table and the Cx/Dx calibration from this file by mistake. They are restored below, with the Cx/Dx RL rows that commit meant to add.
@@ -99,5 +99,7 @@ Pod S's arguments, with `--micro_batch 1` (memory only), on the A100.
 
   Solution density is 1.0 at every σ for A_S and B_S (saturated, as in Track N).
 - **My error:** attempt 1's script had a 2-hour `timeout`. One model takes ≈ 38 min, so the run would have been cut before Dx and the interpolation even without the eviction.
-- **Re-run (12:55 IST):** one process per model, plus one for the interpolation (A_S→B_S, Cx→B_S), all in parallel on the A100. The measures are seeded, and the re-run's losses match attempt 1 to every printed digit. A piece that has finished is kept across evictions. There is no time cap. `finisher3.sh` commits the result to `results/stage3/track-s/measure-s-r2/`, then deallocates (does not delete) the A100.
+- **Re-run (12:55 IST):** one process per model, plus one for the interpolation (A_S→B_S, Cx→B_S). The measures are seeded, and the re-run's losses match attempt 1 to every printed digit. A piece that has finished is kept across evictions. There is no time cap.
+  - The pieces first ran in parallel. The GPU time-slices separate processes, so this gave no speed-up and would have banked nothing until the end. Since 13:28 IST they run one at a time (A_S, B_S, Cx, Dx).
+  - **Interpolation (done):** loss along the straight line between the weights, 11 points, measurement subset. **No barrier** on either path (the loss never rises above the line between the ends): A_S→B_S, distance 593; Cx→B_S, distance 483. On A_S→B_S the loss bottoms out at α = 0.8 (2.375), below both ends (A_S 2.460, B_S 2.383). On Cx→B_S it falls monotonically to B_S. Source: `measure_interp.json`. `finisher3.sh` commits the result to `results/stage3/track-s/measure-s-r2/`, then deallocates (does not delete) the A100.
 - **The human's call:** adopt Cx/Dx (dated amendment) or record Track S as A_S/B_S only.
