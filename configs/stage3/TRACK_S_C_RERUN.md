@@ -50,3 +50,21 @@ Files: `results/stage3/track-s/s-C/`.
   (77M–277M tokens), or Track S goes on with A_S and B_S only, is the human's call (a dated amendment if so).
 - **Either way:** the cost and the machine are reported. No H1/H2 claim is made from Track S's single seed beyond
   "same sign / not".
+
+## Result and exploratory follow-up (dated 2026-12-28 07:42 IST, written before any number below exists)
+
+**Result (the pre-registered reading applies).**
+- s-C-r2 was stopped by **clause 2 at step 1,982**: loss 3.3485 > 1.5 × running min 2.1964; grad-norm 6.13.
+- It had passed step 1,109 cleanly (loss 2.391). Then came a burst of 8 non-finite steps at 1,757–1,766, all skipped by the GradScaler; grad-norm rose to 0.3–0.7 and the loss drifted up from ≈ 2.35 to 2.45–2.6 before the spike. 9 non-finite steps in total.
+- So **C_S is unstable at constant 3e-3 on 135M: 2 of 2 attempts**. Attempt 1: NaN from step 1,109 (4090). Attempt 2: spike at step 1,982 (A100), after an Azure Spot eviction and resume at step 950.
+- Nothing is re-tried, and no LR is changed.
+- Using a D_S built from finite snapshots, or going on with A_S and B_S only, is **the human's call**.
+
+**Exploratory, prepared while the human sleeps.** This is labelled exploratory everywhere, and it is not used for any pre-registered Track S statement unless the human adopts it with a dated amendment.
+- **Cx** (candidate C_S) = s-C-r2's last snapshot before the instability: `tokens_000452428800.pt`, ≈ step 1,726, before the first non-finite step of the burst (1,757).
+- **Dx** (candidate D_S) = uniform merge of s-C-r2's 16 snapshots from 77.4M to 452.4M tokens (`train/merge.py`, k = 16), saved as `s-D-r2x`.
+  - Pre-registered D was a 20-snapshot merge ending at 552M; 20 finite pre-instability snapshots do not exist.
+- **Measured** with pod S's arguments, together with A_S and B_S, into `runs/measure-s-r2`. A_S and B_S are needed anyway: pod S's measurement ran out of memory.
+- **Calibrated** with pod S's grid, into `runs/calib-s-r2/{Cx,Dx}`.
+- **Track S RL** at both Track N picks: `rl-s-Cx-lr*`, `rl-s-Dx-lr*`, on the A100.
+- **Caveat:** Cx saw ≈ 452M tokens against B_S's 552.6M (≈ 100M fewer), so B_S − Cx is not the pre-registered equal-token comparison.
