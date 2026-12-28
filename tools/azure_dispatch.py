@@ -261,6 +261,7 @@ def main(argv=None):
                 for n in lost:
                     state["running"].pop(n)
                     state["prefer"][n] = [vm, time.time()]
+                    state["attempts"][n] = max(0, state["attempts"].get(n, 1) - 1)  # an eviction is not a failed attempt
                 log("worker not running: starting it again; its jobs go back to the queue", vm=vm,
                     power=power.get(vm), requeued=lost)
                 try:
