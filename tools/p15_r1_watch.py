@@ -46,7 +46,7 @@ def where(name, wave):
         return ("done", done)
     if AML.exists():
         for lane, rec in json.loads(AML.read_text()).items():
-            if name in rec["jobs"]:
+            if not lane.startswith("_") and name in rec["jobs"]:
                 return ("aml", lane, rec["job"])
     state = json.loads((D15 / "state.json").read_text())
     workers = json.loads((D15 / "workers.json").read_text())
