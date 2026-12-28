@@ -76,6 +76,9 @@ SCHEMA = "analysis.measure/v1"
 MEASURES = ("trace", "eig", "density", "entropy", "interp", "spectra")
 SECTIONS = {"trace": "hessian_trace", "eig": "top_eigenvalue", "density": "density", "entropy": "entropy_ece",
             "interp": "interpolation", "spectra": "spectra"}
+# Phase 1.5 (W0.5): "loss" = the losses only (no curvature), for the forgetting measurement. Not in the default
+# --measures list, so a default run's JSON is unchanged.
+EXTRA_MEASURES = ("loss",)
 RESULT_KEYS = ("schema", "meta", "settings", "models", "loss_sets", "entropy_set")
 # batch_size 4 = the default micro_batch, so a smoke run reaches the real run's peak memory per HVP piece.
 SMOKE = dict(batches=1, batch_size=4, probes=2, eig_iters=2, draws=2, entropy_examples=32, task_examples=16,
@@ -87,8 +90,10 @@ def parser():
     p.add_argument("--models", nargs="+", required=True, metavar="NAME=PATH")
     p.add_argument("--eval_dir", help="val_mix folder of uint16 *.bin shards (or a glob matching one folder)")
     p.add_argument("--out", required=True)
-    p.add_argument("--measures", nargs="+", default=list(MEASURES), choices=MEASURES)
-    p.add_argument("--loss_sets", nargs="+", default=["val_mix", "tasks"], choices=["val_mix", "tasks"])
+    p.add_argument("--measures", nargs="+", default=list(MEASURES), choices=MEASURES + EXTRA_MEASURES)
+    p.add_argument("--loss_sets", nargs="+", default=["val_mix", "tasks"], choices=["val_mix", "tasks", "val_fwe"],
+                   help="val_fwe (Phase 1.5) = held-out pure FineWeb-Edu shards from --fwe_dir, same batching as val_mix")
+    p.add_argument("--fwe_dir", help="val_fwe folder of uint16 *.bin shards (data/N/val_fwe; a glob matching one folder)")
     p.add_argument("--batches", type=int, default=8)
     p.add_argument("--batch_size", type=int, default=16)
     p.add_argument("--seq", type=int, help="default: the model's training seq (1024 for Track N)")
@@ -157,10 +162,12 @@ def main(argv=None):
     for pair in pairs:
         if len(pair) != 2 or not set(pair) <= set(models):
             raise SystemExit(f"--interp {':'.join(pair)} names models not in --models")
-    per_set = [m for m in ("trace", "eig", "density", "interp") if m in args.measures]
+    per_set = [m for m in ("trace", "eig", "density", "interp", "loss") if m in args.measures]
     sets_wanted = list(dict.fromkeys(args.loss_sets)) if per_set else []
     if "val_mix" in sets_wanted and not args.eval_dir:
         raise SystemExit("--eval_dir is required for the val_mix loss set")
+    if "val_fwe" in sets_wanted and not args.fwe_dir:
+        raise SystemExit("--fwe_dir is required for the val_fwe loss set")
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -173,7 +180,8 @@ def main(argv=None):
                        "seconds": None, "peak_mem_gb": None, "finished": False},
               "settings": vars(args), "models": {}, "loss_sets": {}, "entropy_set": None}
     for m in args.measures:
-        result[SECTIONS[m]] = {}
+        if m in SECTIONS:
+            result[SECTIONS[m]] = {}
     out = Path(args.out)
 
     def save():
@@ -202,6 +210,9 @@ def main(argv=None):
                 if name == "val_mix":
                     loss_sets.append(common.val_loss_set(common.find_dir(args.eval_dir), args.batches,
                                                          args.batch_size, seq, vocab, args.val_seed))
+                elif name == "val_fwe":
+                    loss_sets.append(common.val_loss_set(common.find_dir(args.fwe_dir), args.batches,
+                                                         args.batch_size, seq, vocab, args.val_seed, name="val_fwe"))
                 else:
                     ex, info = common.task_examples(tokenizer, args.task_examples, args.task_seed,
                                                     args.task_kinds, sizes, max_len=seq, marker=args.task_marker)
