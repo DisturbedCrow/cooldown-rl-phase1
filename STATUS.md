@@ -5,23 +5,29 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
 
-## Running now (05:12 IST) — 17 GPUs
+## Running now (06:19 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2, W3c A seed 0 (cap 1,500; R1 watcher) |
-| Azure VM crl-a100-01 (6 slots) | A100 | W1 parts 0–2 (≈ 36/86 measured at 04:45); D @1e-4 seed 1; W4 calibration (A first); **W7 pretraining** (Track S at 1,048,576 tokens/step; attempt 3 after a step-0 accum re-stamp fix). Evicted twice (02:43, 04:50); the queue restarted it and resumed every job |
-| Azure ML t4-lp | 6 × T4 | aml2 C @1e-4 s2; aml3/aml4 W3c A s1/s2; aml5 W5 s1; aml7/aml8 W3c C s0/s1; aml9 W3c C s2 (queued for a node) |
-| Kaggle (one account) | 2 × 2 T4 | **W2**: 36 SFT runs in 4 lanes (RUNNING since 04:50) |
-| Colab p15c, p15d (run by the human) | 2 × T4 | D @1e-4 s2 → C edges (skipped if done); W5 seed 0 |
+| Azure VMs crl-t4-01..04 | 4 × T4 | W3c B seeds 0–2 (steps 975–1,100), W3c A seed 0 (1,025); cap 1,500, R1 watcher |
+| Azure VM crl-a100-01 | A100 | **W6 pretraining** seed 3 (then 4, 5; 0.8B stable → B, C → D merge) and **W7** Track S (s15-B at 1,048,576 tokens/step). W1 paused (A16) |
+| Azure ML t4-lp | 6 × T4 | W3c A s1/s2 (725/475), C s0/s1/s2 (475/450/200); W5 s1 |
+| Kaggle (one account) | 2 × 2 T4 | **W2**: 36 SFT runs (RUNNING since 04:50) |
+| Colab p15d (run by the human) | T4 | W5 seed 0 |
 
-Colab p15a (own) and p15b (Abhinav) hit Colab's usage limits; their finished runs are collected.
+Queued for the next free T4: D@1e-4 seed 1 (moved off the A100), W5 seed 2 A and B.
+Colab p15a (own) and p15b (Abhinav) are at Colab's usage limits; p15c (the human's) finished its jobs.
 
-## Gate verdicts so far
+## Decisions so far (results/phase15/decisions.jsonl)
 
-- **G6 PASS (05:15, R7):** hardware A100 vs T4: A +0.001, B −0.003 (limit 0.03); RL-seed sd over seeds 0–2: A 0.0032,
-  B 0.0028 (limit 0.02). RL-seed noise is ≈ 5× below the pretraining-seed sd: Phase 1's CIs stand.
-- **R3:** A keeps 3e-5 (1e-4: −0.090), C keeps 3e-5 (bound: 1e-4 at most 0.706 vs 0.821). D pending (s0: 0.765 vs 0.835).
+- **G6 PASS (R7):** hardware A100 vs T4 +0.001 / −0.003; RL-seed sd 0.0032 (A), 0.0028 (B); limits 0.03 / 0.02.
+- **R3:** A keeps 3e-5 (1e-4: −0.090); C keeps 3e-5 (1e-4 mean 0.632 vs 0.821, formal); D: 1e-4 cannot win (seeds 0, 2:
+  0.765, 0.741 vs 0.842), downstream D uses 3e-5, formal R3 when seed 1 lands.
+- **R4 / W4 (A17):** all five OOD kinds discarded (A's pass@64 ≤ 0.06, pass@1 ≤ 0.008, 50–70% of samples hit 256
+  tokens without the marker). W4 RL not run; **G5 not evaluable at 81M**, deferred to Phase 2. W4 SFT on gcd 2 + base 4
+  after W2's R8 picks. Exploratory: pre-RL pass@64 C ≥ B > A (format adherence, seed 0 only).
+- **A100 scheduling (A16):** six jobs time-sharing the GPU slowed vLLM 25× and pretraining 5×; now W6/W7 pretraining
+  first, W1 (36/86 → 41/86 measured) resumes after.
 
 ## W0 (code, tests, pre-registration)
 
