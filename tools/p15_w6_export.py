@@ -23,6 +23,20 @@ DONE = Path.home() / "p15/p15-w6-pretrain"
 PY = str(Path.home() / "venv-pt/bin/python")
 
 
+def fetch_finals(seed):
+    """Only each training run's final ckpt.pt + segment.json (C's 20 snapshots stay on the Hub); D, small, is pulled
+    whole by the exporter itself."""
+    import shutil
+    from huggingface_hub import hf_hub_download
+    for arm in ("stable", "B", "C"):
+        run = RUNS / f"n-s{seed}-{arm}"
+        if (run / "ckpt.pt").exists():
+            continue
+        run.mkdir(parents=True, exist_ok=True)
+        for f in ("segment.json", "ckpt.pt"):
+            shutil.copyfile(hf_hub_download(HUB, f"runs/{run.name}/{f}"), run / f)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--seeds", type=int, nargs="+", required=True)
@@ -37,6 +51,7 @@ def main(argv=None):
             continue
         while not (DONE / f"seed{seed}.done").exists():
             time.sleep(a.poll)
+        fetch_finals(seed)
         code = subprocess.run([PY, "-m", "train.export_kaggle", "--seed", str(seed), "--runs", str(RUNS), "--hub_repo",
                                HUB], cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}).returncode
         if code:
@@ -44,6 +59,9 @@ def main(argv=None):
         for path in RUNS.glob(f"n-s{seed}-*/**/*"):
             if path.is_file() and path.stat().st_size >= (8 << 20):
                 path.unlink()
+        for blob in (Path.home() / ".cache/huggingface/hub").glob("models--vivek008g--cooldown-rl-phase1-ckpts/blobs/*"):
+            if blob.stat().st_size >= (64 << 20):  # the Hub cache's copies of the files just used
+                blob.unlink()
         export = RUNS / f"kaggle-n-s{seed}" / "export.json"
         marker.write_text(export.read_text() if export.exists() else json.dumps({"seed": seed}) + "\n")
     return 0
