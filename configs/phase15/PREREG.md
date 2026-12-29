@@ -616,3 +616,6 @@ run below exists).** **Exploratory:** RL B at 3e-5 with k = 4 updates per batch,
 Phase 1's A and B at 3e-5 (k = 1, W1's losses) this gives the k = 1 → k = 4 rise in forgetting of A and B **at the same
 RL LR**. Reading (A5.5's, at matched LR): "the thesis' prediction holds at matched LR" iff on all 3 seeds B's Δ val_fwe
 rises from k = 1 to k = 4 by more than A's does. W5 as logged is unchanged.
+   *Scheduling note (2026-12-30 05:19 IST; no rule changed).* The A100 is shared by three pretraining runs and W1b/A30, so
+   the last E branches land about 08:50–09:20. Their RL runs (E50 of seeds 3–5, E25 of seed 5) may run on the A100 as
+   well as on T4s, whichever is free first (G6: hardware difference ≤ 0.003); each run's GPU is in its config/log.
