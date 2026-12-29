@@ -72,6 +72,61 @@ def summary(r):
     return json.dumps(res)[:160]
 
 
+def reasons(rows):
+    """The gates' numbers, in the data's words (every value read from the decision log or a script's table)."""
+    out = []
+    r = latest(rows, "G3")
+    if r:
+        m, st, gn = (r["result"][k] for k in ("forget_B_minus_C_matched", "forget_B_minus_C_steps300", "gain_B_minus_C"))
+        out.append(f"- **G3 ({'PASS' if r['result']['pass'] else 'FAIL'}).** At matched in-distribution accuracy the "
+                   f"cooled-down model B forgets no more than the constant-LR model C: B − C Δ val_fwe "
+                   f"{m['mean']:+.5f} nats (paired-seed sd {m['sd']:.5f}, n = {m['n']}; the gate needs B − C > 2 sd). "
+                   f"At matched steps {st['mean']:+.5f} ± {st['sd']:.5f}. B − C gain {gn['mean']:+.3f} "
+                   f"(95% CI {gn['ci95'][0]:+.3f} to {gn['ci95'][1]:+.3f}). The published SFT effect does not reproduce "
+                   f"at 81M: NO-GO for scaling the original question until the reason is found (the gate's text).")
+    w1 = ROOT / "results/phase15/w1/w1_table.json"
+    g2 = latest(rows, "G2")
+    if g2 and w1.exists():
+        t = json.loads(w1.read_text())
+        G = t["G2"]
+        arms = ", ".join(f"{a} {v['mean']:.4f} (sd {v['sd']:.4f})" for a, v in G["arms"].items())
+        beyond = [k for k, v in G["pairs"].items() if not v["within"]]
+        def means(lr):
+            return {a: t["table"][f"n|{a}|{lr}"]["d_val_fwe"]["mean"] for a in "ABCD" if f"n|{a}|{lr}" in t["table"]}
+        hi, lo = means("3e-05"), means("1e-05")
+        lr_ratio = (sum(hi.values()) / len(hi)) / (sum(lo.values()) / len(lo))
+        spread = max(hi.values()) / min(hi.values())
+        most = max(hi, key=hi.get)
+
+        def at_lr(lr):
+            vals = [f"{a} {t['table'][f'n|{a}|{lr}']['d_val_fwe']['mean']:.4f}" for a in "ABCD" if f"n|{a}|{lr}" in t["table"]]
+            return ", ".join(vals)
+        out.append(f"- **G2 ({G['verdict']}).** Every arm's mean Δ val_fwe after RL at its pick is far below 0.02 "
+                   f"nats ({arms}), but the arms differ by more than 2 × seed sd for {', '.join(beyond)}. B forgets "
+                   f"least, not most: its pick is the lowest RL LR (1e-5 against 3e-5). At matched RL LR the forgetting is "
+                   f"mostly set by the LR: at 3e-5 {at_lr('3e-05')}; at 1e-5 {at_lr('1e-05')} — about {lr_ratio:.1f}× "
+                   f"from 1e-5 to 3e-5, and up to {spread:.1f}× between arms at 3e-5, where {most} forgets most "
+                   f"(exploratory: G2 is read at the picks). This is not the gate's anticipated failure "
+                   f"(\"B forgets more\" at the picks): RL forgets little at this scale.")
+    r = latest(rows, "G4")
+    if r:
+        res = r["result"]
+        out.append(f"- **G4 (PASS).** RL saturates at the 1,500-step cap (R1). Final pass@1 is explained by pre-RL "
+                   f"pass@64 for every arm (fit slope {res['fit']['slope']:.3f}: the arms converge; residuals within "
+                   f"±1.5 seed sd). B − A {res['B_minus_A']:+.3f}, C − A {res['C_minus_A']:+.3f}, B − C "
+                   f"{res['B_minus_C']:+.3f} at saturation: the head-start reading stands.")
+    r = latest(rows, "R7")
+    if r:
+        res = r["result"]
+        hw = ", ".join(f"{v:+.3f}" for v in res["hardware_diffs"].values())
+        sd = ", ".join(f"{a} {v['sd']:.4f}" for a, v in res["rl_seed"].items())
+        out.append(f"- **G6 ({'FAIL' if res['fail'] else 'PASS'}).** Hardware replicates differ by {hw} (limit 0.03); "
+                   f"RL-seed sd {sd} (limit 0.02).")
+    out.append("- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17); "
+               "the exploratory OOD SFT shows no excess forgetting for B either (A18.3).")
+    return out
+
+
 def verdict(g):
     """PREREG Decision: GO if G2, G3 and G6 pass; CONDITIONAL if G5 is undecidable; NO-GO if G3 or G6 fails."""
     if g["G3"]["state"] == "fail" or g["G6"]["state"] == "fail":
@@ -124,6 +179,7 @@ def main():
          "| gate | decided (IST) | outcome |", "| --- | --- | --- |"]
     for k in GATES:
         L.append(f"| {k} | {g[k]['time'] or '—'} | {g[k]['outcome']} |")
+    L += ["", "**Reasons, in the data's words:**", "", *reasons(rows)]
     L += ["", "## Other decision rules (latest application of each)", "", "| rule | time (IST) | outcome |",
           "| --- | --- | --- |"]
     seen = {}

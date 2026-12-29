@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-29 23:29 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 00:52 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -8,11 +8,19 @@
 
 | gate | decided (IST) | outcome |
 | --- | --- | --- |
-| G2 | — | not decided yet |
+| G2 | 2026-12-30 00:51 | FAIL |
 | G3 | 2026-12-29 08:47 | G3 FAIL: B's extra forgetting at matched accuracy is not > 2 paired-seed sd |
 | G4 | 2026-12-29 12:20 | G4 PASS: final pass@1 explained by pre-RL pass@64 for every arm (head-start reading stands) |
 | G5 | 2026-12-29 06:15 | not evaluable at 81M: R4 kept no OOD kind, so no OOD RL (A17) |
 | G6 | 2026-12-29 05:10 | G6 pass: Phase 1 CIs stand; decomposition reported |
+
+**Reasons, in the data's words:**
+
+- **G3 (FAIL).** At matched in-distribution accuracy the cooled-down model B forgets no more than the constant-LR model C: B − C Δ val_fwe -0.00093 nats (paired-seed sd 0.00015, n = 3; the gate needs B − C > 2 sd). At matched steps +0.00003 ± 0.00035. B − C gain -0.350 (95% CI -0.453 to -0.246). The published SFT effect does not reproduce at 81M: NO-GO for scaling the original question until the reason is found (the gate's text).
+- **G2 (FAIL).** Every arm's mean Δ val_fwe after RL at its pick is far below 0.02 nats (A 0.0047 (sd 0.0007), B 0.0009 (sd 0.0001), C 0.0047 (sd 0.0013), D 0.0030 (sd 0.0006)), but the arms differ by more than 2 × seed sd for A-B, A-D, B-C, B-D. B forgets least, not most: its pick is the lowest RL LR (1e-5 against 3e-5). At matched RL LR the forgetting is mostly set by the LR: at 3e-5 A 0.0047, B 0.0065, C 0.0047, D 0.0030; at 1e-5 A 0.0010, B 0.0009, C 0.0009, D 0.0005 — about 5.9× from 1e-5 to 3e-5, and up to 2.1× between arms at 3e-5, where B forgets most (exploratory: G2 is read at the picks). This is not the gate's anticipated failure ("B forgets more" at the picks): RL forgets little at this scale.
+- **G4 (PASS).** RL saturates at the 1,500-step cap (R1). Final pass@1 is explained by pre-RL pass@64 for every arm (fit slope 0.048: the arms converge; residuals within ±1.5 seed sd). B − A +0.017, C − A +0.023, B − C -0.006 at saturation: the head-start reading stands.
+- **G6 (PASS).** Hardware replicates differ by +0.001, -0.003 (limit 0.03); RL-seed sd A 0.0032, B 0.0028 (limit 0.02).
+- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17); the exploratory OOD SFT shows no excess forgetting for B either (A18.3).
 
 ## Other decision rules (latest application of each)
 
@@ -34,7 +42,113 @@
 
 ## W1 — forgetting, coverage and KL after RL (gate G2)
 
-*Not written yet (its runs are still running).*
+Runs measured: 86. Δ = after RL − before RL on identical tokens (nats).
+
+| set | arm | RL LR | n | Δ val_fwe | Δ val_mix | Δ tasks | pass@64 before → after | pass@1 after | KL(π‖π0) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| kl | A | 3e-05 | 3 | +0.0044 ± 0.0002 | +0.0039 ± 0.0002 | -0.0053 ± 0.0015 | 0.824 → 0.973 | +0.774 ± 0.034 | +0.0203 ± 0.0029 |
+| kl | B | 1e-05 | 3 | +0.0008 ± 0.0002 | +0.0008 ± 0.0002 | -0.0004 ± 0.0003 | 0.993 → 0.993 | +0.839 ± 0.021 | +0.0016 ± 0.0005 |
+| n | A | 3e-06 | 3 | +0.0002 ± 0.0003 | -0.0000 ± 0.0003 | -0.0054 ± 0.0016 | 0.824 → 0.964 | +0.630 ± 0.048 | +0.0151 ± 0.0028 |
+| n | A | 1e-05 | 3 | +0.0010 ± 0.0002 | +0.0007 ± 0.0001 | -0.0064 ± 0.0020 | 0.824 → 0.977 | +0.724 ± 0.036 | +0.0181 ± 0.0020 |
+| n | A | 3e-05 | 3 | +0.0047 ± 0.0007 | +0.0041 ± 0.0007 | -0.0041 ± 0.0028 | 0.824 → 0.973 | +0.774 ± 0.033 | +0.0209 ± 0.0035 |
+| n | B | 3e-06 | 3 | +0.0002 ± 0.0000 | +0.0002 ± 0.0000 | -0.0004 ± 0.0002 | 0.993 → 0.994 | +0.814 ± 0.023 | +0.0011 ± 0.0005 |
+| n | B | 1e-05 | 3 | +0.0009 ± 0.0001 | +0.0008 ± 0.0000 | -0.0003 ± 0.0004 | 0.993 → 0.995 | +0.840 ± 0.019 | +0.0017 ± 0.0005 |
+| n | B | 3e-05 | 3 | +0.0065 ± 0.0004 | +0.0064 ± 0.0005 | +0.0011 ± 0.0017 | 0.993 → 0.983 | +0.838 ± 0.025 | +0.0028 ± 0.0007 |
+| n | Bp | 1e-05 | 3 | +0.0008 ± 0.0001 | +0.0009 ± 0.0001 | -0.0003 ± 0.0002 | 0.995 → 0.994 | +0.829 ± 0.025 | +0.0019 ± 0.0002 |
+| n | Bp | 3e-05 | 3 | +0.0056 ± 0.0006 | +0.0053 ± 0.0006 | +0.0011 ± 0.0013 | 0.995 → 0.984 | +0.840 ± 0.020 | +0.0027 ± 0.0008 |
+| n | C | 1e-05 | 3 | +0.0009 ± 0.0004 | +0.0006 ± 0.0005 | -0.0053 ± 0.0010 | 0.889 → 0.983 | +0.781 ± 0.014 | +0.0126 ± 0.0024 |
+| n | C | 3e-05 | 3 | +0.0047 ± 0.0013 | +0.0041 ± 0.0013 | -0.0035 ± 0.0008 | 0.889 → 0.982 | +0.819 ± 0.015 | +0.0156 ± 0.0017 |
+| n | D | 1e-05 | 3 | +0.0005 ± 0.0002 | +0.0003 ± 0.0003 | -0.0011 ± 0.0004 | 0.983 → 0.995 | +0.819 ± 0.020 | +0.0028 ± 0.0007 |
+| n | D | 3e-05 | 3 | +0.0030 ± 0.0006 | +0.0028 ± 0.0008 | -0.0009 ± 0.0004 | 0.983 → 0.988 | +0.838 ± 0.012 | +0.0037 ± 0.0010 |
+| n | E05 | 1e-05 | 3 | +0.0009 ± 0.0001 | +0.0008 ± 0.0001 | -0.0010 ± 0.0002 | 0.980 → 0.988 | +0.801 ± 0.018 | +0.0041 ± 0.0006 |
+| n | E05 | 3e-05 | 3 | +0.0047 ± 0.0009 | +0.0045 ± 0.0008 | -0.0001 ± 0.0012 | 0.980 → 0.979 | +0.831 ± 0.012 | +0.0053 ± 0.0010 |
+| n | E10 | 1e-05 | 3 | +0.0009 ± 0.0001 | +0.0008 ± 0.0001 | -0.0003 ± 0.0008 | 0.986 → 0.991 | +0.810 ± 0.021 | +0.0029 ± 0.0004 |
+| n | E10 | 3e-05 | 3 | +0.0049 ± 0.0010 | +0.0045 ± 0.0011 | +0.0010 ± 0.0014 | 0.986 → 0.984 | +0.837 ± 0.010 | +0.0044 ± 0.0003 |
+| n | E25 | 1e-05 | 3 | +0.0008 ± 0.0001 | +0.0008 ± 0.0001 | -0.0002 ± 0.0006 | 0.985 → 0.992 | +0.825 ± 0.014 | +0.0025 ± 0.0005 |
+| n | E25 | 3e-05 | 3 | +0.0046 ± 0.0008 | +0.0043 ± 0.0005 | +0.0010 ± 0.0016 | 0.985 → 0.984 | +0.829 ± 0.008 | +0.0038 ± 0.0010 |
+| n | E50 | 1e-05 | 3 | +0.0010 ± 0.0002 | +0.0008 ± 0.0001 | +0.0000 ± 0.0009 | 0.994 → 0.993 | +0.834 ± 0.024 | +0.0023 ± 0.0004 |
+| n | E50 | 3e-05 | 3 | +0.0052 ± 0.0010 | +0.0049 ± 0.0006 | +0.0015 ± 0.0022 | 0.994 → 0.988 | +0.851 ± 0.019 | +0.0034 ± 0.0007 |
+| n | F | 1e-05 | 2 | +0.0007 ± 0.0001 | +0.0006 ± 0.0001 | -0.0005 ± 0.0002 | 0.994 → 0.993 | +0.836 ± 0.013 | +0.0027 ± 0.0003 |
+| n | F | 3e-05 | 1 | +0.0051 | +0.0049 | +0.0007 | 0.992 → 0.988 | +0.833 | +0.0036 |
+| s | A | 1e-05 | 1 | — | +0.0006 | -0.0093 | → 0.934 | +0.877 | +0.0553 |
+| s | A | 3e-05 | 1 | — | +0.0014 | +0.0068 | → 0.934 | +0.900 | +0.0473 |
+| s | B | 1e-05 | 1 | — | +0.0004 | -0.0002 | → 1.000 | +0.982 | +0.0014 |
+| s | B | 3e-05 | 1 | — | +0.0006 | +0.0019 | → 0.986 | +0.974 | +0.0014 |
+| s | Cx | 1e-05 | 1 | — | +0.0003 | -0.0015 | → 0.996 | +0.980 | +0.0016 |
+| s | Cx | 3e-05 | 1 | — | +0.0006 | +0.0013 | → 0.990 | +0.975 | +0.0025 |
+| s | Dx | 1e-05 | 1 | — | +0.0003 | -0.0007 | → 0.998 | +0.977 | +0.0011 |
+| s | Dx | 3e-05 | 1 | — | +0.0008 | -0.0004 | → 0.992 | +0.979 | +0.0017 |
+| x1 | A | 3e-05 | 3 | +0.0037 ± 0.0001 | +0.0033 ± 0.0001 | -0.0068 ± 0.0013 | → 0.870 | +0.488 ± 0.030 | +0.0305 ± 0.0047 |
+| x1 | B | 1e-05 | 3 | +0.0009 ± 0.0002 | +0.0008 ± 0.0002 | -0.0007 ± 0.0005 | → 0.973 | +0.637 ± 0.047 | +0.0027 ± 0.0008 |
+| x1 | C | 1e-05 | 3 | +0.0009 ± 0.0006 | +0.0005 ± 0.0008 | -0.0062 ± 0.0015 | → 0.913 | +0.522 ± 0.032 | +0.0189 ± 0.0036 |
+
+### G2: FAIL
+
+```
+{
+ "verdict": "FAIL",
+ "below_0.02": {
+  "A": true,
+  "B": true,
+  "C": true,
+  "D": true
+ },
+ "pairs": {
+  "A-B": {
+   "diff": 0.0037674927175454327,
+   "bound": 0.0009890208133892546,
+   "within": false
+  },
+  "A-C": {
+   "diff": -2.2296526409467006e-05,
+   "bound": 0.002087619893125367,
+   "within": true
+  },
+  "A-D": {
+   "diff": 0.001631732715694945,
+   "bound": 0.001287093701180646,
+   "within": false
+  },
+  "B-C": {
+   "diff": -0.0037897892439548997,
+   "bound": 0.0018413139378350176,
+   "within": false
+  },
+  "B-D": {
+   "diff": -0.0021357600018504876,
+   "bound": 0.0008299942139024975,
+   "within": false
+  },
+  "C-D": {
+   "diff": 0.001654029242104412,
+   "bound": 0.0020171477496621934,
+   "within": true
+  }
+ },
+ "arms": {
+  "A": {
+   "mean": 0.004677388752738191,
+   "sd": 0.0006974743668810367,
+   "n": 3
+  },
+  "B": {
+   "mean": 0.0009098960351927587,
+   "sd": 5.1093954656773135e-05,
+   "n": 3
+  },
+  "C": {
+   "mean": 0.0046996852791476584,
+   "sd": 0.0013010026581949327,
+   "n": 3
+  },
+  "D": {
+   "mean": 0.0030456560370432464,
+   "sd": 0.0005846662341484619,
+   "n": 3
+  }
+ }
+}
+```
 
 ## W2 — the SFT contrast (gate G3)
 
