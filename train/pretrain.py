@@ -296,6 +296,14 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         if parent_log.exists() and parent_log.resolve() != (out / "train_log.csv").resolve():
             shutil.copy(parent_log, out / "train_log.csv")
     state["segments"] += 1
+    if parent is None:  # a fresh start: rows left by an earlier attempt that never checkpointed are not this run's
+        for name in ("train_log.csv", "eval.jsonl"):  # (Phase 1.5, 2026-12-29: they fooled the stability watch)
+            old = out / name
+            if old.exists():
+                k = 1
+                while (out / f"{old.stem}.discarded-{k}{old.suffix}").exists():
+                    k += 1
+                old.rename(out / f"{old.stem}.discarded-{k}{old.suffix}")
     # The compiled module shares parameters with ``model``; checkpoints and eval use ``model``.
     forward = torch.compile(model) if cfg.get("compile") and use_amp else model
     (out / "config.json").write_text(json.dumps({**cfg, "branched_from": branched_from}, indent=2) + "\n")

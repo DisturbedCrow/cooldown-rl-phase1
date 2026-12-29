@@ -161,6 +161,26 @@ class BranchTest(unittest.TestCase):
             self.assertEqual(pretrain.data_id(staged_cfg["data_dir"]), pretrain.data_id(cfg["data_dir"]))
 
 
+class FreshStartLogTest(unittest.TestCase):
+    """A fresh start (no checkpoint to resume) moves an earlier, never-checkpointed attempt's logs aside."""
+
+    def test_stale_rows_moved_aside(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "run"
+            out.mkdir()
+            (out / "train_log.csv").write_text("step,loss\n1,9.0\n2,0.1\n")  # a lost attempt's rows
+            (out / "eval.jsonl").write_text('{"step": 0}\n')
+            pretrain.train(tiny(), out, max_steps_this_segment=2, device="cpu")
+            self.assertEqual((out / "train_log.discarded-1.csv").read_text(), "step,loss\n1,9.0\n2,0.1\n")
+            self.assertTrue((out / "eval.discarded-1.jsonl").exists())
+            rows = (out / "train_log.csv").read_text().splitlines()
+            self.assertTrue(rows[0].startswith("step,"))
+            self.assertEqual([r.split(",")[0] for r in rows[1:]], ["1", "2"])
+            pretrain.train(tiny(), out, resume_from=[out], max_steps_this_segment=1, device="cpu")  # a resume appends
+            self.assertEqual(len((out / "train_log.csv").read_text().splitlines()), 4)
+            self.assertFalse((out / "train_log.discarded-2.csv").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -450,3 +450,12 @@ KL/‖Δθ‖ table, B − C Δ val_fwe at matched steps per LR and at matched �
 statistics on W4's OOD SFT runs. Reading, fixed now: "needs larger moves" iff at 3e-4 the matched-step B − C > 2 ×
 paired-seed sd and exceeds its 1e-4 value; if B's or C's 3e-4 pass1 ends below its step 0, "undetermined (LR too
 high)"; otherwise "not reproduced at 81M up to the largest ‖Δθ‖ reached". No other wave changes.
+
+**A19 (2026-12-29 11:58 IST; engineering fault, no analysis change).** W6 seed 4's stable run was stopped by stability
+clause 2 at step 62 ("loss 6.52 > 1.5 × running min 4.01"). Cause: the A100 rebooted at ≈ 11:49 before the run's first
+checkpoint (its first attempt had reached step 535, loss 4.01); the restart began afresh (identical: same step-0
+eval, 10.9548), but `train.pretrain` appended to the lost attempt's `train_log.csv`, so the clause compared the
+new run's step-62 warm-up loss with the old attempt's step-533 minimum. Not an instability: on its own rows step 62's
+loss is ≤ 1.04 × its running minimum. Fix: a fresh start moves an earlier attempt's `train_log.csv`/`eval.jsonl` aside
+(`*.discarded-<k>`, tested); seed 4's folder was split the same way by hand (lost attempt → `*.discarded-1`) and the
+run resumes from its own step-63 checkpoint. The clauses are unchanged and are evaluated on the run's own rows.
