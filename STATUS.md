@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-29 16:03 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-29 18:26 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -11,34 +11,30 @@ Updated: 2026-12-29 16:03 IST (times from the clock). Prompt: `claude-code-promp
    precedent it was stopped. Provisionally W7 RL/SFT run on the **main Track S config** with **RL seed 0 only** (4 RL
    runs instead of 8). Alternatives: no W7 RL ("not run (R4)", as W4), or add RL seeds 1–2 back.
 
-## Running now (16:03 IST)
+## Running now (18:26 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01, crl-t4-03 | 2 × T4 | W6 seed 3 RL to 1,500: B (t4-01), C (t4-03, evicted 15:44, resumed from step 950 at 15:58); end about 17:30 |
-| Azure VMs crl-t4-02, crl-t4-04 | 2 × T4 | W7 SFT on B_S (A22): 1e-5 and 3e-5 done, 1e-4 running; A_S queued at R8's pick by a watcher |
-| Azure VM crl-a100-01 | A100 | W6 seed 4 branches (141k tok/s alone; export about 16:45), then seed 5 (pretraining + export about 19:25), then W1 (resume) |
-| Azure ML t4-lp | 6 × T4 | aml22/23: W7 RL A_S, B_S; aml26/27: W7 RL C_S, D_S (submitted 15:50; end about 00:00); aml24/25: W5 seed 0 A, B |
-| Kaggle (vivekgupta008) | T4 × 2 per seed | W6 seeds 4, 5 RL, one notebook per seed, pushed when the seed's weights are exported (end about 22:45 and 01:30) |
+| Azure VMs crl-t4-01, 02, 04 | 3 × T4 | W6 seed 4 RL: B 1e-5 and C 3e-5 to 1,500 (end about 23:20), D 3e-5 300 steps (end about 19:20); started 18:19 |
+| Azure VM crl-t4-03 | T4 | free until seed 5's release (about 19:20) |
+| Azure VM crl-a100-01 | A100 | W6 seed 5 branches B, C, then D merge and export (about 19:20); then W1 (resume) and W7 measurements (released by a watcher) |
+| Azure ML t4-lp | 6 × T4 | aml22/23: W7 RL A_S, B_S (end about 20:30–21:00); aml26/27: W7 RL C_S, D_S (end about 00:00); aml34: W6 seed 4 pre-RL measurements |
+| Kaggle | — | not in use: seed 4's notebook waited in the queue while 3 VMs were idle, so it was withdrawn (A23) |
 
-Since 14:05:
-1. Azure rebooted the A100 at about 14:05. Seed 4 resumed, but a chain bug left two trainers on one run for about
-   40 minutes (A21; fixed in abe0a0e).
-2. The reboot also left NUL bytes in seed 4's training log, and seed 4's chain failed 3 times on them (15:15–15:18).
-   The log was repaired and the trainer now cleans it on resume (b9b1e55). Seed 4's stable run passed every stability
-   clause.
-3. A release script emptied the dispatcher's hold list, which crashed the dispatcher (restored and fixed).
-4. t4-03's eviction left W6 seed 3 C stranded (the dispatcher now requeues a dead slot; a33e645).
+At seed 5's export: B and C go to the VM queue (t4-03, t4-04), D to Azure ML lane aml21, and the pre-RL measurements
+to aml35. Overall end estimate: about 00:30 (W6 seed 5's B and C, then W7 C_S/D_S), then W8.
 
-Overall end estimate: about 01:30, set by W6 seed 5's RL. Then the W8 analysis.
-
-Queued: W6 seeds 4–5 pre-RL measurements (Azure ML, at export); after the A100's pretraining: W1 (resume), W7 measurements.
+Since 14:05: two A100 evictions (14:05, 16:13) and two t4-03 evictions, all recovered from checkpoints. Fixes: one
+trainer per run, NUL-padded logs, a lost attempt's eval rows, and a dead slot being requeued (A21, A23). The laptop
+rebooted at about 18:07; the queue and watchers were restarted at 18:09.
 
 ## Done
 
 W0, W2 (36 + 3), W3a (edge checks), W3b (replicates), **W3c Set 1** (9 runs to 1,500), W4 calibration + W4 SFT (9),
-w2x probe (6), W5 seeds 1–2 (s1 A/B, s2 A/B), W6 seed 3 pretraining + export + pre-RL measurements (pass@64 B 0.99,
-D 0.98, C 0.90, A 0.72: same pattern as seeds 0–2), W6 seed 3 D RL (300), W7 s15-stable, s15-B, calibration.
+w2x probe (6), **W5** (seeds 0–2 × A/B at k = 4: A 0.807/0.823/0.749, B 0.857/0.868/0.856 at 300), **W6 seed 3**
+(pretraining, export, pre-RL measurements, RL: B 0.894 and C 0.920 at 1,500, D at 300), W6 seed 4 pretraining +
+export, W7 pretraining (s15-stable, B, C, D), calibration, **W7 SFT** (B_S sweep: 1e-5 0.976, 3e-5 0.977, 1e-4 0.969 →
+R8 pick 3e-5; A_S at 3e-5: 0.067 → 0.875, val_mix +0.005 nats vs B_S's +0.001).
 
 ## Decisions so far (results/phase15/decisions.jsonl)
 
