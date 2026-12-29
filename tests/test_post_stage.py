@@ -64,7 +64,7 @@ class PostCalibrateTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             calls = []
             orig_paths, orig_run = runpod_chain.arm_paths, runpod_chain.run_capped
-            runpod_chain.arm_paths = lambda ctx, seed: {a: Path(tmp) / a for a in "ABCD"}
+            runpod_chain.arm_paths = lambda ctx, seed, **kw: {a: Path(tmp) / a for a in "ABCD"}
             runpod_chain.run_capped = lambda cmd, minutes, log: (calls.append(cmd), (3 if "/A" in cmd[-5] else 0, False))[1]
             try:
                 args = types.SimpleNamespace(runs=tmp, data_dir=tmp, max_minutes=5, ckpt_minutes=15, max_steps=None,
@@ -82,7 +82,7 @@ class PostCalibrateTrackSTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             calls = []
             orig_paths, orig_run = runpod_chain.arm_paths, runpod_chain.run_capped
-            runpod_chain.arm_paths = lambda ctx, seed: {a: Path(tmp) / a for a in "ABCD"}
+            runpod_chain.arm_paths = lambda ctx, seed, **kw: {a: Path(tmp) / a for a in "ABCD"}
             runpod_chain.run_capped = lambda cmd, minutes, log: (calls.append(cmd), (0, False))[1]
             try:
                 args = types.SimpleNamespace(runs=tmp, data_dir=tmp, max_minutes=5, ckpt_minutes=15, max_steps=None,

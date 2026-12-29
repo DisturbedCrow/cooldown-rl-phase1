@@ -1,0 +1,264 @@
+{
+ "aml1": {
+  "job": "strong_peach_w5npp51v71",
+  "jobs": [
+   "rl-p15-w3a-n-s1-C-lr1e-4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 21:36:24",
+  "end": "2026-12-28 22:34:49"
+ },
+ "aml2": {
+  "job": "maroon_nest_ykztxypnsk",
+  "jobs": [
+   "rl-p15-w3a-n-s2-C-lr1e-4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 21:36:26",
+  "end": "2026-12-28 23:47:53"
+ },
+ "aml3": {
+  "job": "sweet_scooter_2cf140znwb",
+  "jobs": [
+   "rl-p15-w3c-n-s1-A-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 21:36:40",
+  "end": "2026-12-29 03:50:33"
+ },
+ "aml4": {
+  "job": "upbeat_oregano_ps91jpy6nd",
+  "jobs": [
+   "rl-p15-w3c-n-s2-A-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 21:36:50",
+  "end": "2026-12-29 03:55:26"
+ },
+ "aml5": {
+  "job": "good_drop_nqrj8s5sgg",
+  "jobs": [
+   "rl-p15-w5-n-s1-A-lr3e-5-k4",
+   "rl-p15-w5-n-s1-B-lr1e-5-k4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 21:39:51",
+  "end": "2026-12-29 02:26:40"
+ },
+ "aml7": {
+  "job": "sharp_dream_zz560q3by1",
+  "jobs": [
+   "rl-p15-w3c-n-s0-C-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 22:42:49",
+  "end": "2026-12-29 04:36:15"
+ },
+ "aml8": {
+  "job": "purple_dog_6fvt1l69t6",
+  "jobs": [
+   "rl-p15-w3c-n-s1-C-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 22:44:35",
+  "end": "2026-12-29 04:44:26"
+ },
+ "aml9": {
+  "job": "zen_book_2vm3jy85z5",
+  "jobs": [
+   "rl-p15-w3c-n-s2-C-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-28 23:48:07",
+  "end": "2026-12-29 06:41:04"
+ },
+ "aml11": {
+  "job": "jovial_puppy_sgplm1cgh4",
+  "jobs": [
+   "p15-w2x-n-s0-B-lr3e-4",
+   "p15-w2x-n-s0-C-lr3e-4",
+   "p15-w2x-n-s1-B-lr3e-4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 04:08:38",
+  "end": "2026-12-29 05:19:13"
+ },
+ "aml12": {
+  "job": "epic_fly_bd1yzrm3yb",
+  "jobs": [
+   "p15-w2x-n-s1-C-lr3e-4",
+   "p15-w2x-n-s2-B-lr3e-4",
+   "p15-w2x-n-s2-C-lr3e-4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 04:10:31",
+  "end": "2026-12-29 05:18:50"
+ },
+ "aml13": {
+  "job": "placid_bone_z81jdcd0nh",
+  "jobs": [
+   "p15-w4-sft-n-s0-B-lr3e-5",
+   "p15-w4-sft-n-s1-B-lr3e-5",
+   "p15-w4-sft-n-s0-C-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 04:36:30",
+  "end": "2026-12-29 06:12:29"
+ },
+ "aml14": {
+  "job": "green_quill_rlyjbh7hg3",
+  "jobs": [
+   "passk --models s3:A s3:B s3:C s3:D",
+   "measure --models s3:A s3:B -- --micro_batch 2"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 06:14:53",
+  "end": "2026-12-29 09:06:21"
+ },
+ "aml15": {
+  "job": "olden_owl_9d315xf5w6",
+  "jobs": [
+   "measure --models s3:C s3:D -- --micro_batch 2"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 06:17:16",
+  "end": "2026-12-29 08:33:10"
+ },
+ "aml22": {
+  "job": "bold_carrot_w78x7t4h58",
+  "jobs": [
+   "rl-p15-w7-s-A-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 06:52:15",
+  "end": "2026-12-29 18:01:52"
+ },
+ "aml23": {
+  "job": "salmon_goat_545ctp9krx",
+  "jobs": [
+   "rl-p15-w7-s-B-lr1e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 06:52:18",
+  "end": "2026-12-29 15:55:17"
+ },
+ "aml24": {
+  "job": "gifted_knee_4k6t7clh2d",
+  "jobs": [
+   "rl-p15-w5-n-s0-A-lr3e-5-k4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 08:19:24",
+  "end": "2026-12-29 10:43:46"
+ },
+ "aml25": {
+  "job": "patient_octopus_g60wghd9yh",
+  "jobs": [
+   "rl-p15-w5-n-s0-B-lr1e-5-k4"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 08:19:23",
+  "end": "2026-12-29 10:51:00"
+ },
+ "aml26": {
+  "job": "boring_snail_q275fnrx9k",
+  "jobs": [
+   "rl-p15-w7-s-C-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 10:18:02",
+  "end": "2026-12-29 19:16:34"
+ },
+ "aml27": {
+  "job": "orange_cord_59rlgz3pmy",
+  "jobs": [
+   "rl-p15-w7-s-D-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 10:18:35",
+  "end": "2026-12-29 19:07:16"
+ },
+ "aml34": {
+  "job": "tender_frame_ldxjc94nbw",
+  "jobs": [
+   "passk --models s4:A s4:B s4:C s4:D",
+   "measure --models s4:A s4:B s4:C s4:D -- --micro_batch 2"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 12:46:21",
+  "end": "2026-12-29 17:35:24"
+ },
+ "aml28": {
+  "job": "lime_beach_7df61lc8wx",
+  "jobs": [
+   "rl-p15-w7-s-A-lr3e-5-rlseed1"
+  ],
+  "status": "Running",
+  "start": "2026-12-29 13:24:50",
+  "end": null
+ },
+ "aml21": {
+  "job": "nifty_island_p10hxyhwmp",
+  "jobs": [
+   "rl-p15-w6-n-s5-D-lr3e-5"
+  ],
+  "status": "Completed",
+  "start": "2026-12-29 15:55:34",
+  "end": "2026-12-29 17:15:29"
+ },
+ "aml35": {
+  "job": "silver_chin_ftvfjsyngt",
+  "jobs": [
+   "passk --models s5:A s5:B s5:C s5:D",
+   "measure --models s5:A s5:B s5:C s5:D -- --micro_batch 2"
+  ],
+  "status": "Canceled",
+  "start": "2026-12-29 17:15:45",
+  "end": "2026-12-29 17:36:54"
+ },
+ "aml29": {
+  "job": "affable_town_gm38t5z6kk",
+  "jobs": [
+   "rl-p15-w7-s-A-lr3e-5-rlseed2"
+  ],
+  "status": "Running",
+  "start": "2026-12-29 17:35:40",
+  "end": null
+ },
+ "aml30": {
+  "job": "sleepy_parsnip_3d4khfbq4s",
+  "jobs": [
+   "rl-p15-w7-s-B-lr1e-5-rlseed1"
+  ],
+  "status": "Running",
+  "start": "2026-12-29 17:37:09",
+  "end": null
+ },
+ "aml31": {
+  "job": "bright_fox_vjvkg81v3v",
+  "jobs": [
+   "rl-p15-w7-s-B-lr1e-5-rlseed2"
+  ],
+  "status": "Running",
+  "start": "2026-12-29 18:02:07",
+  "end": null
+ },
+ "aml36": {
+  "job": "goofy_hat_zpd244c6rd",
+  "jobs": [
+   "rl-p15-w6-n-s5-B-lr3e-5"
+  ],
+  "status": "Running",
+  "start": "2026-12-29 22:05:06",
+  "end": null
+ },
+ "aml37": {
+  "job": "olden_snail_ts9kbqbzms",
+  "jobs": [
+   "rl-p15-w6-n-s5-C-lr1e-5"
+  ],
+  "status": "Running",
+  "start": "2026-12-29 22:05:05",
+  "end": null
+ }
+}

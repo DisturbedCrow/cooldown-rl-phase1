@@ -1,0 +1,265 @@
+{
+ "computed": "2026-12-30 03:44 IST",
+ "per_wave": {
+  "w0": {
+   "a100_h": 0.12645833333333334,
+   "t4_vm_h": 0.0,
+   "t4_aml_h": 0.0,
+   "usd": 0.12269999166666667,
+   "inr": 11.399902604166666
+  },
+  "w1": {
+   "a100_h": 7.744819444444446,
+   "t4_vm_h": 0.0,
+   "t4_aml_h": 0.0,
+   "usd": 7.514643410555559,
+   "inr": 698.1761108680557
+  },
+  "w2": {
+   "a100_h": 0.15722685185185187,
+   "t4_vm_h": 1.639722222222222,
+   "t4_aml_h": 0.0,
+   "usd": 0.44598564092592596,
+   "inr": 41.43595723842592
+  },
+  "w2x": {
+   "a100_h": 0.0,
+   "t4_vm_h": 0.0,
+   "t4_aml_h": 2.3149999999999995,
+   "usd": 0.29169,
+   "inr": 27.100547499999998
+  },
+  "w3a": {
+   "a100_h": 0.85825,
+   "t4_vm_h": 5.059166666666666,
+   "t4_aml_h": 3.1644444444444444,
+   "usd": 2.11814639,
+   "inr": 196.794313375
+  },
+  "w3b": {
+   "a100_h": 0.6897222222222222,
+   "t4_vm_h": 1.2641666666666667,
+   "t4_aml_h": 0.0,
+   "usd": 0.8768049011111112,
+   "inr": 81.46286069444443
+  },
+  "w3c": {
+   "a100_h": 0.0,
+   "t4_vm_h": 25.174722222222222,
+   "t4_aml_h": 31.311944444444443,
+   "usd": 8.258856821111111,
+   "inr": 767.3200554166667
+  },
+  "w4": {
+   "a100_h": 0.2060787037037037,
+   "t4_vm_h": 1.952777777777778,
+   "t4_aml_h": 1.5997222222222223,
+   "usd": 0.7509725335185186,
+   "inr": 69.77190202546296
+  },
+  "w5": {
+   "a100_h": 0.0,
+   "t4_vm_h": 7.614444444444445,
+   "t4_aml_h": 9.713333333333333,
+   "usd": 2.512350395555556,
+   "inr": 233.41935177777782
+  },
+  "w6": {
+   "a100_h": 9.417157407407409,
+   "t4_vm_h": 46.43277777777777,
+   "t4_aml_h": 11.62472222222222,
+   "usd": 18.58815341814815,
+   "inr": 1727.0021433009258
+  },
+  "w6e (A27)": {
+   "a100_h": 0.13145833333333334,
+   "t4_vm_h": 0.5383333333333333,
+   "t4_aml_h": 0.3030555555555555,
+   "usd": 0.256803905,
+   "inr": 23.859331743055556
+  },
+  "w7": {
+   "a100_h": 7.373828703703703,
+   "t4_vm_h": 4.028888888888889,
+   "t4_aml_h": 60.279722222222226,
+   "usd": 15.454109002407407,
+   "inr": 1435.821778761574
+  }
+ },
+ "total_attributed_usd": 57.19121641,
+ "total_attributed_inr": 5313.564255305556,
+ "billed": {
+  "queried": "2026-12-30 03:44 IST",
+  "currency": [
+   "INR"
+  ],
+  "rows": [
+   {
+    "Cost": 0.00114439877625555,
+    "ResourceGroupName": "rg-cooldown-rl-ci",
+    "MeterSubCategory": "Bandwidth Inter-Region",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 38.0925875000002,
+    "ResourceGroupName": "rg-cooldown-rl-ci",
+    "MeterSubCategory": "IP Addresses",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 389.217251189069,
+    "ResourceGroupName": "rg-cooldown-rl-ci",
+    "MeterSubCategory": "Premium SSD Managed Disks",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 79.2483731183347,
+    "ResourceGroupName": "rg-cooldown-rl-ci",
+    "MeterSubCategory": "Rtn Preference: MGN",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 638.722664042646,
+    "ResourceGroupName": "rg-cooldown-rl-ci",
+    "MeterSubCategory": "Virtual Machines NCasT4 v3 Series",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 1.05722805239379,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Bandwidth Inter-Region",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 76.2041604942643,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Blob Storage",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 0.000947669250000003,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Files",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 46.9955684687502,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "IP Addresses",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 0.0563027025000002,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Key Vault",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 135.7685714778,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Load Balancer",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 556.794141164802,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Premium SSD Managed Disks",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 0.0,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Rtn Preference: MGN",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 2163.63254567674,
+    "ResourceGroupName": "rg-cooldown-rl-scus",
+    "MeterSubCategory": "Virtual Machines NCasT4 v3 Series",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 0.000463513277471069,
+    "ResourceGroupName": "rg-cooldown-rl-sea",
+    "MeterSubCategory": "Bandwidth Inter-Region",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 19.0462937500001,
+    "ResourceGroupName": "rg-cooldown-rl-sea",
+    "MeterSubCategory": "IP Addresses",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 2656.36841683299,
+    "ResourceGroupName": "rg-cooldown-rl-sea",
+    "MeterSubCategory": "NCads A100 v4 Series Linux",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 98.4470034240004,
+    "ResourceGroupName": "rg-cooldown-rl-sea",
+    "MeterSubCategory": "Premium SSD Managed Disks",
+    "Currency": "INR"
+   },
+   {
+    "Cost": 281.742399312477,
+    "ResourceGroupName": "rg-cooldown-rl-sea",
+    "MeterSubCategory": "Rtn Preference: MGN",
+    "Currency": "INR"
+   }
+  ],
+  "total": 7181.3960627880715
+ },
+ "prices": {
+  "Standard_NC24ads_A100_v4|southeastasia|Spot": {
+   "USD": {
+    "price": 0.97028,
+    "meter": "NC24ads_A100_v4 Spot",
+    "product": "NCads A100 v4 Series Linux"
+   },
+   "INR": {
+    "price": 90.1475,
+    "meter": "NC24ads_A100_v4 Spot",
+    "product": "NCads A100 v4 Series Linux"
+   }
+  },
+  "Standard_NC4as_T4_v3|centralindia|Spot": {
+   "USD": {
+    "price": 0.164204,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   },
+   "INR": {
+    "price": 15.256,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   }
+  },
+  "Standard_NC4as_T4_v3|southcentralus|Low Priority": {
+   "USD": {
+    "price": 0.126,
+    "meter": "NC4as T4 v3 Low Priority",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   },
+   "INR": {
+    "price": 11.7065,
+    "meter": "NC4as T4 v3 Low Priority",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   }
+  },
+  "Standard_NC4as_T4_v3|southcentralus|Spot": {
+   "USD": {
+    "price": 0.178952,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   },
+   "INR": {
+    "price": 16.6262,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   }
+  }
+ },
+ "cap": "prompt: Azure <= $80 without asking; lifted by A6 (the human: cost is no issue)"
+}

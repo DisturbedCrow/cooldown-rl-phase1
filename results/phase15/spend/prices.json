@@ -1,0 +1,53 @@
+{
+ "fetched": "2026-12-30 03:42 IST",
+ "items": {
+  "Standard_NC24ads_A100_v4|southeastasia|Spot": {
+   "USD": {
+    "price": 0.97028,
+    "meter": "NC24ads_A100_v4 Spot",
+    "product": "NCads A100 v4 Series Linux"
+   },
+   "INR": {
+    "price": 90.1475,
+    "meter": "NC24ads_A100_v4 Spot",
+    "product": "NCads A100 v4 Series Linux"
+   }
+  },
+  "Standard_NC4as_T4_v3|centralindia|Spot": {
+   "USD": {
+    "price": 0.164204,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   },
+   "INR": {
+    "price": 15.256,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   }
+  },
+  "Standard_NC4as_T4_v3|southcentralus|Low Priority": {
+   "USD": {
+    "price": 0.126,
+    "meter": "NC4as T4 v3 Low Priority",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   },
+   "INR": {
+    "price": 11.7065,
+    "meter": "NC4as T4 v3 Low Priority",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   }
+  },
+  "Standard_NC4as_T4_v3|southcentralus|Spot": {
+   "USD": {
+    "price": 0.178952,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   },
+   "INR": {
+    "price": 16.6262,
+    "meter": "NC4as T4 v3 Spot",
+    "product": "Virtual Machines NCasT4 v3 Series"
+   }
+  }
+ }
+}
