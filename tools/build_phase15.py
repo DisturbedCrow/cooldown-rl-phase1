@@ -211,6 +211,10 @@ def main():
     for a, d, first in amendments():
         L.append(f"| {a} | {d[:60]} | {first[:200]} |")
     (ROOT / "docs/PHASE15.md").write_text("\n".join(L) + "\n")
+    design, est = ROOT / "docs/phase2/DESIGN_TEXT.md", ROOT / "analysis/phase15/PHASE2_ESTIMATE.md"
+    if design.exists() and est.exists():  # docs/PHASE2_DESIGN.md = the design text + tools/phase2_estimate.py's table
+        table = "\n".join(l for l in est.read_text().splitlines() if not l.startswith("# ")).strip()
+        (ROOT / "docs/PHASE2_DESIGN.md").write_text(design.read_text().replace("{{ESTIMATE}}", table))
     print(f"docs/PHASE15.md: verdict {v}; {len(rows)} decisions; {len(amendments())} amendments")
 
 
