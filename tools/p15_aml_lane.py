@@ -44,8 +44,17 @@ sync_out() {
 }
 ( while true; do sleep 300; sync_out; done ) &
 SYNC=$!
-PYTHONPATH=/tmp/code python tools/colab_rl.py --jobs "$(echo $JOBS_B64 | base64 -d)" --work $W --max_minutes 1400
-rc=$?
+JOBS_JSON="$(echo $JOBS_B64 | base64 -d)"
+if python3 -c "import json,sys; d=json.loads(sys.argv[1]); sys.exit(0 if isinstance(d, dict) and 'prerl' in d else 1)" "$JOBS_JSON"; then
+  # {"prerl": [[args...], ...]}: Phase 1's pre-RL measurements (tools/colab_prerl.py; @@RESULT lines in this log)
+  rc=0
+  while IFS= read -r line; do
+    eval "PRERL_WORK=$W PYTHONPATH=/tmp/code python tools/colab_prerl.py $line" || rc=$?
+  done < <(python3 -c "import json,shlex,sys; [print(' '.join(shlex.quote(a) for a in x)) for x in json.loads(sys.argv[1])['prerl']]" "$JOBS_JSON")
+else
+  PYTHONPATH=/tmp/code python tools/colab_rl.py --jobs "$JOBS_JSON" --work $W --max_minutes 1400
+  rc=$?
+fi
 kill $SYNC; sync_out
 exit $rc
 '''
