@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-29 20:23 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-29 23:08 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -11,18 +11,17 @@ Updated: 2026-12-29 20:23 IST (times from the clock). Prompt: `claude-code-promp
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
 
-## Running now (20:23 IST): every GPU busy
+## Running now (23:08 IST): every GPU busy
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| crl-t4-01, crl-t4-02 | 2 × T4 | W6 seed 4 RL B, C to 1,500 (end about 23:20) |
-| crl-t4-03, crl-t4-04 | 2 × T4 | W6 seed 5 RL B (started 19:16), C (19:49) to 1,500 (end about 00:15, 00:50) |
-| crl-a100-01 | A100 | W1 parts 0–3 (48 of 86 done; part 3 helps part 1, A25; end about 00:30–01:00) and W7 measurements |
-| Azure ML t4-lp | 6 × T4 | W7 RL A_S, B_S, C_S, D_S (seed 0); W6 seed 4 pre-RL measurements; W7 A_S RL seed 1 |
-| Azure ML queue | — | W6 seed 5 D and pre-RL measurements; W7 A_S RL seed 2, B_S RL seeds 1, 2 (A24, A25) |
+| crl-t4-01, crl-t4-02 | 2 × T4 | W6 seed 4 RL B, C to 1,500 (end about 23:20); then W6 seed 5 pre-RL measurements, A+B and C+D (A26; end about 02:00) |
+| crl-t4-03, crl-t4-04 | 2 × T4 | W6 seed 5 RL B, C to 1,500 (both evicted once and resumed; end about 01:00–01:20) |
+| crl-a100-01 | A100 | W1: 73 of 86 done, the rest by about 00:45; W7 measurements paused until W1 ends (A26), then about 2–3 h |
+| Azure ML t4-lp | 6 × T4 | W7 RL A_S (seed 0, near its end), C_S, D_S; W7 A_S RL seed 1; W6 seed 4 pre-RL measurements; W6 seed 5 D |
+| Azure ML queue | — | W7 A_S RL seed 2, B_S RL seeds 1, 2 (A24) |
 
-W6 pretraining (seeds 3–5) and export are done. W7 pre-RL pass@k: A_S 0.068 / 0.785, B_S 0.853 / 0.992, C_S
-0.849 / 0.982, D_S 0.768 / 0.975 (pass@1 / pass@64).
+Main results (G2, R5, W6 table) about 01:30. W7 table once its replicates end (about 07:00–08:30).
 
 **A24 (your answer):** W7's RL seeds 1–2 for A_S and B_S are restored, on capacity no other job needs. The main runs end
 about 01:00 (W6 seed 5's B and C); the W7 replicates about 03:00–05:00, and the W7 table is updated then.
