@@ -1,0 +1,8 @@
+usage: p15_w7_measure.py [-h] --out OUT [--micro_batch MICRO_BATCH]
+                         [--set [SET ...]] [--arms [ARMS ...]]
+p15_w7_measure.py: error: unrecognized arguments: --parts passk
+{"cmd": ["-m", "rl.calibrate", "--model", "/home/crl/prerl/weights/s15-stable/ckpt.pt", "--backend", "vllm", "--task-config", "configs/stage4/task_config_track_s.json", "--out", "/home/crl/p15/p15-w7-passk/passk/A"]}
+{"cmd": ["-m", "rl.calibrate", "--model", "/home/crl/prerl/weights/s15-B/ckpt.pt", "--backend", "vllm", "--task-config", "configs/stage4/task_config_track_s.json", "--out", "/home/crl/p15/p15-w7-passk/passk/B"]}
+{"cmd": ["-m", "rl.calibrate", "--model", "/home/crl/prerl/weights/s15-C/ckpt.pt", "--backend", "vllm", "--task-config", "configs/stage4/task_config_track_s.json", "--out", "/home/crl/p15/p15-w7-passk/passk/C"]}
+{"cmd": ["-m", "rl.calibrate", "--model", "/home/crl/prerl/weights/s15-D", "--backend", "vllm", "--task-config", "configs/stage4/task_config_track_s.json", "--out", "/home/crl/p15/p15-w7-passk/passk/D"]}
+{"passk_A": 0, "passk_B": 0, "passk_C": 0, "passk_D": 0}

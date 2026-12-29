@@ -1,0 +1,25 @@
+{
+  "plan": "seed",
+  "phase": null,
+  "seed": 5,
+  "order": [
+    {
+      "job": "n-s5-stable",
+      "skipped": true
+    },
+    {
+      "job": "n-s5-B",
+      "skipped": true
+    },
+    {
+      "job": "n-s5-C",
+      "skipped": false
+    },
+    {
+      "job": "n-s5-D",
+      "skipped": false
+    }
+  ],
+  "status": "ok",
+  "pushes": 3
+}
