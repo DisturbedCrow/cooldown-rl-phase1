@@ -1,0 +1,3 @@
+[measure 16:58:14] pre: loaded /home/crl/prerl/weights/n-s2-stable.pt (81032320 params) losses {'val_mix': 3.297896791646441, 'val_fwe': 3.490064956575545, 'tasks': 0.016116171539045446}
+[measure 16:59:04] post: loaded /home/crl/p15work/kaggle/rl-n-s2-A-lr3e-5/rl-n-s2-A-lr3e-5/checkpoints/step_000300 (81032320 params) losses {'val_mix': 3.3027760980182843, 'val_fwe': 3.4955182471699495, 'tasks': 0.010035360863169885}
+[measure 16:59:04] wrote /home/crl/p15/p15-w1-part2/rl-n-s2-A-lr3e-5/loss.json in 118s

@@ -1,0 +1,274 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "pre=/workspace/rl-init/runs/s-B/ckpt.pt",
+   "post=/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300",
+   "--measures",
+   "loss",
+   "--loss_sets",
+   "val_mix",
+   "tasks",
+   "--eval_dir",
+   "/workspace/data/data/S/val_mix",
+   "--batches",
+   "32",
+   "--batch_size",
+   "16",
+   "--seq",
+   "1024",
+   "--task_examples",
+   "512",
+   "--task_marker",
+   "Final answer:",
+   "--micro_batch",
+   "4",
+   "--out",
+   "/home/crl/p15/p15-w1-part0/rl-s-B-lr3e-5/loss.json"
+  ],
+  "code_sha": "1c3ae9db08a52a98807852eadfd7c55dd469452b",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.16",
+  "started": "2026-12-28T20:18:37+0000",
+  "seconds": 182.85173603899966,
+  "peak_mem_gb": 2.69535232,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "pre=/workspace/rl-init/runs/s-B/ckpt.pt",
+   "post=/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300"
+  ],
+  "eval_dir": "/workspace/data/data/S/val_mix",
+  "out": "/home/crl/p15/p15-w1-part0/rl-s-B-lr3e-5/loss.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_mix",
+   "tasks"
+  ],
+  "fwe_dir": null,
+  "batches": 32,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "Final answer:",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "pre": {
+   "path": "/workspace/rl-init/runs/s-B/ckpt.pt",
+   "local_path": "/workspace/rl-init/runs/s-B/ckpt.pt",
+   "config": {
+    "shape": "smollm2_135m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 0,
+    "micro_batch": 16,
+    "accum": 16,
+    "peak_lr": 0.003,
+    "warmup_tokens": 52428800,
+    "total_tokens": 552428800,
+    "decay_start_tokens": 52428800,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/S/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/S/val_mix"
+    },
+    "eval_every_tokens": 25000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "393e669ccc88a5fdd6fac3ad7009559a2a3df7499a4904599d061d9c276bbf15"
+   },
+   "n_params": 134515008,
+   "weights_sha256": "64fdbb676b857e674f1db12ddac739608394d5c0a098d65fdba562f4033524e7",
+   "weights_norm": 3966.6582268793186,
+   "losses": {
+    "val_mix": 2.339992953884986,
+    "tasks": 0.0018799427792657445
+   },
+   "load_seconds": 91.01346727700002
+  },
+  "post": {
+   "path": "/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300",
+   "local_path": "/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300",
+   "config": null,
+   "n_params": 134515008,
+   "weights_sha256": "413a8f020a1d1b6873a2f905cf896b35b5f4ed4cb0c38dae99cf91455d68bc30",
+   "weights_norm": 3966.6604651974276,
+   "losses": {
+    "val_mix": 2.3406420294723436,
+    "tasks": 0.0037817568706337507
+   },
+   "load_seconds": 89.5879077919999
+  }
+ },
+ "loss_sets": {
+  "val_mix": {
+   "name": "val_mix",
+   "n_batches": 32,
+   "rows": 512,
+   "n_input_tokens": 524288,
+   "n_targets": 523776,
+   "tokens_sha256": "0d6dab8e7d962d3270ea0919e5a26c24893764e5f80ec095b69a3c454bfbb911",
+   "source": "/workspace/data/data/S/val_mix",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  },
+  "tasks": {
+   "name": "tasks",
+   "n_batches": 16,
+   "rows": 512,
+   "n_input_tokens": 52480,
+   "n_targets": 37233,
+   "tokens_sha256": "3958abff6f27d15b1f1342fe625875ef3772125edab954eba004d234a2a935de",
+   "source": "tasks.gen test split",
+   "batch_size": 32,
+   "split": "test",
+   "task_seed": 0,
+   "marker": "Final answer:",
+   "kinds": [
+    "add",
+    "sub",
+    "mul",
+    "sort",
+    "max",
+    "min",
+    "count"
+   ],
+   "sizes": {
+    "add": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "sub": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "mul": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "sort": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "max": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "min": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "count": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "max_len": 1024,
+   "tokenizer": "HuggingFaceTB/SmolLM2-135M@93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+   "skipped_too_long": 0,
+   "boundary_fallbacks": 0,
+   "n_examples": 512
+  }
+ },
+ "entropy_set": null
+}

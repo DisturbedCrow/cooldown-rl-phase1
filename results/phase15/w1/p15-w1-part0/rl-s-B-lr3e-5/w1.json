@@ -1,0 +1,26 @@
+{
+ "name": "rl-s-B-lr3e-5",
+ "host": "crl-a100-01",
+ "started": "2026-12-28T20:18:34+0000",
+ "steps": {
+  "loss": [
+   0,
+   185.6
+  ],
+  "passk": [
+   0,
+   426.2
+  ]
+ },
+ "final": {
+  "source": "vm:crl-a100-01:/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300",
+  "path": "/home/crl/prerl-d2/rl/rl-s-B-lr3e-5/checkpoints/step_000300",
+  "model_safetensors_sha256": "8199fd7100e8fb055fa2851b937aa13588c855053882f62a08c725edb31a711e"
+ },
+ "init": {
+  "path": "/workspace/rl-init/runs/s-B/ckpt.pt",
+  "sha256": "2961b627c7878def0c6a65ff29e9ea6e57befe2829e91aebb3886328d7516f5d"
+ },
+ "finished": "2026-12-28T20:28:47+0000",
+ "ok": true
+}

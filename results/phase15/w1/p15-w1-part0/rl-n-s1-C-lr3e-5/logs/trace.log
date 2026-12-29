@@ -1,0 +1,5 @@
+[measure 15:19:27] post: loaded /home/crl/p15work/kaggle/rl-n-s1-C-lr3e-5/rl-n-s1-C-lr3e-5/checkpoints/step_000300 (81032320 params) losses {'val_mix': 3.3433738568195035, 'tasks': 0.006072626271893901}
+[measure 15:49:48] post val_mix: trace 1002.01 +- 5.26 (1821s)
+[measure 16:28:01] post tasks: trace 42.0346 +- 1.54 (2292s)
+[measure 16:28:24] post: entropy 0.0055 ECE 0.0003 (24s)
+[measure 16:28:24] wrote /home/crl/p15/p15-w1-part0/rl-n-s1-C-lr3e-5/trace.json in 4162s

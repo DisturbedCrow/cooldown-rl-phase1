@@ -1,0 +1,137 @@
+{
+ "model": "/home/crl/p15work/kaggle/rl-kl-n-s2-A-lr3e-5/rl-kl-n-s2-A-lr3e-5/checkpoints/step_000300",
+ "weights_sha256": "e25277f5bb548881",
+ "task_config": {
+  "version": 1,
+  "tasks": [
+   {
+    "kind": "mul",
+    "size": 3
+   },
+   {
+    "kind": "sort",
+    "size": 8
+   }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "calibration": {
+   "mode": "sweep",
+   "model": "/workspace/runs/n-s0-stable/ckpt.pt",
+   "revision": null,
+   "backend": "hf",
+   "split": "val",
+   "samples_per_problem": 32,
+   "problems_per_cell": 16,
+   "temperature": 1.0,
+   "max_new_tokens": 256,
+   "few_shot": 0,
+   "few_shot_seed": 0,
+   "seed": 0,
+   "band": {
+    "pass1": [
+     0.1,
+     0.4
+    ],
+    "pass32": [
+     0.6,
+     0.9
+    ]
+   },
+   "target_pass1": 0.25,
+   "code_sha": "91da04effa04646ba50fe6f438d12a0719816ad7",
+   "decisions": {
+    "add": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "sub": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "mul": {
+     "size": 3,
+     "in_band": [
+      3,
+      4
+     ]
+    },
+    "sort": {
+     "size": 8,
+     "in_band": [
+      6,
+      7,
+      8
+     ]
+    },
+    "max": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "min": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "count": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    }
+   },
+   "rule": "per kind: pass@1 in band and pass@32 in band; nearest pass@1 0.25, then smaller size"
+  }
+ },
+ "eval_questions_hash": 454495389588772351,
+ "samples": 64,
+ "max_new_tokens": 256,
+ "overall": {
+  "pass1": 0.7344970703125,
+  "pass8": 0.9086152725090919,
+  "pass64": 0.9609375,
+  "pass1_greedy": 0.81640625,
+  "problems": 512
+ },
+ "by_task": {
+  "mul-3": {
+   "kind": "mul",
+   "size": 3,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.6221923828125,
+   "pass2": 0.7558865017361112,
+   "pass4": 0.8402534667956454,
+   "pass8": 0.8942959996718047,
+   "pass16": 0.9291358514566295,
+   "pass32": 0.9498571659763207,
+   "pass64": 0.9609375,
+   "pass1_greedy": 0.76171875,
+   "response_len": 63.495361328125,
+   "max_len_frac": 0.0032958984375,
+   "repetition_rate": 0.93072509765625
+  },
+  "sort-8": {
+   "kind": "sort",
+   "size": 8,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.8468017578125,
+   "pass2": 0.8881177145337301,
+   "pass4": 0.908252917121122,
+   "pass8": 0.9229345453463791,
+   "pass16": 0.9361725609765565,
+   "pass32": 0.9491163907736333,
+   "pass64": 0.9609375,
+   "pass1_greedy": 0.87109375,
+   "response_len": 174.53192138671875,
+   "max_len_frac": 0.00067138671875,
+   "repetition_rate": 0.99969482421875
+  }
+ },
+ "kl": {
+  "kl_exact": 0.022753714681302786,
+  "kl_tokens": 30403,
+  "kl_prompts": 256,
+  "kl_method": "exact per-token KL(pi || pi_0) over the vocabulary along pi's greedy completions",
+  "ref": "/home/crl/prerl/weights/n-s2-stable.pt",
+  "ref_sha256": "a6b0736e7a1d214f"
+ }
+}

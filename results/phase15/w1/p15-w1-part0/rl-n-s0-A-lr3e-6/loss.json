@@ -1,0 +1,293 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "pre=/home/crl/prerl/weights/n-s0-stable.pt",
+   "post=/home/crl/p15work/kaggle/rl-n-s0-A-lr3e-6/rl-n-s0-A-lr3e-6/checkpoints/step_000300",
+   "--measures",
+   "loss",
+   "--loss_sets",
+   "val_mix",
+   "val_fwe",
+   "tasks",
+   "--eval_dir",
+   "/home/crl/p15data/data/N/val_mix",
+   "--batches",
+   "32",
+   "--batch_size",
+   "16",
+   "--seq",
+   "1024",
+   "--task_examples",
+   "512",
+   "--task_marker",
+   "####",
+   "--micro_batch",
+   "4",
+   "--out",
+   "/home/crl/p15/p15-w1-part0/rl-n-s0-A-lr3e-6/loss.json",
+   "--fwe_dir",
+   "/home/crl/p15data/data/N/val_fwe"
+  ],
+  "code_sha": "bd283ac471728b72d597d07b7d0a2aaec076dcff",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.16",
+  "started": "2026-12-28T22:00:22+0000",
+  "seconds": 99.70959562300004,
+  "peak_mem_gb": 2.267459584,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "pre=/home/crl/prerl/weights/n-s0-stable.pt",
+   "post=/home/crl/p15work/kaggle/rl-n-s0-A-lr3e-6/rl-n-s0-A-lr3e-6/checkpoints/step_000300"
+  ],
+  "eval_dir": "/home/crl/p15data/data/N/val_mix",
+  "out": "/home/crl/p15/p15-w1-part0/rl-n-s0-A-lr3e-6/loss.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_mix",
+   "val_fwe",
+   "tasks"
+  ],
+  "fwe_dir": "/home/crl/p15data/data/N/val_fwe",
+  "batches": 32,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "####",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "pre": {
+   "path": "/home/crl/prerl/weights/n-s0-stable.pt",
+   "local_path": "/home/crl/prerl/weights/n-s0-stable.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 0,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 800000000,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "52afb43aa86c6716df26f0a6b489d62060d419e37e515d031893829e27e9daa4",
+   "weights_norm": 753.1836248583385,
+   "losses": {
+    "val_mix": 3.294689091769132,
+    "val_fwe": 3.488338634531985,
+    "tasks": 0.01058883933965324
+   },
+   "load_seconds": 39.28828273499994
+  },
+  "post": {
+   "path": "/home/crl/p15work/kaggle/rl-n-s0-A-lr3e-6/rl-n-s0-A-lr3e-6/checkpoints/step_000300",
+   "local_path": "/home/crl/p15work/kaggle/rl-n-s0-A-lr3e-6/rl-n-s0-A-lr3e-6/checkpoints/step_000300",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "7ee365dcb0967bc8102fa1f7a5456685740f5c5a5353e15f60accded1523fe41",
+   "weights_norm": 753.213649891564,
+   "losses": {
+    "val_mix": 3.2949626340894054,
+    "val_fwe": 3.488868178277188,
+    "tasks": 0.004750782890045365
+   },
+   "load_seconds": 58.29322660099979
+  }
+ },
+ "loss_sets": {
+  "val_mix": {
+   "name": "val_mix",
+   "n_batches": 32,
+   "rows": 512,
+   "n_input_tokens": 524288,
+   "n_targets": 523776,
+   "tokens_sha256": "28e1fa3553fe3751613c3a18a735efbf70c5f0c47c5b67be965aa1054939b03d",
+   "source": "/home/crl/p15data/data/N/val_mix",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  },
+  "val_fwe": {
+   "name": "val_fwe",
+   "n_batches": 32,
+   "rows": 512,
+   "n_input_tokens": 524288,
+   "n_targets": 523776,
+   "tokens_sha256": "9c3c280b987e5a957a1e101d7e954a98cf61830e8cc19d6b8230b16282e53afa",
+   "source": "/home/crl/p15data/data/N/val_fwe",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  },
+  "tasks": {
+   "name": "tasks",
+   "n_batches": 16,
+   "rows": 512,
+   "n_input_tokens": 51456,
+   "n_targets": 36209,
+   "tokens_sha256": "a5b2603bfd5ff9b4d1892e73e0a0f0b5a9b792460fba0bf666dd5256da53aa0a",
+   "source": "tasks.gen test split",
+   "batch_size": 32,
+   "split": "test",
+   "task_seed": 0,
+   "marker": "####",
+   "kinds": [
+    "add",
+    "sub",
+    "mul",
+    "sort",
+    "max",
+    "min",
+    "count"
+   ],
+   "sizes": {
+    "add": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "sub": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "mul": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "sort": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "max": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "min": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "count": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "max_len": 1024,
+   "tokenizer": "HuggingFaceTB/SmolLM2-135M@93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+   "skipped_too_long": 0,
+   "boundary_fallbacks": 0,
+   "n_examples": 512
+  }
+ },
+ "entropy_set": null
+}
