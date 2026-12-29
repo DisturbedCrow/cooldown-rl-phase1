@@ -523,3 +523,24 @@ two Azure T4 VMs that W6 seed 4's B and C free at about 23:20. They are split in
 with micro-batch 2, through `tools/p15_prerl_job.py`). aml35 is cancelled before it starts. (2) While W1 (gate G2)
 runs its last Hessian-trace items, the W7 measurement process on the A100 is paused (SIGSTOP) and resumed when no W1
 part is left. No result depends on the order.
+
+**A27 (2026-12-30 03:15 IST; the human: "use all available gpus properly with max parallelization possible logically";
+restores A4.4(b), the human's own addition, on capacity no other job needs, as A24 did for W7's replicates; no
+result of these runs exists yet).** A6.3 dropped W6's E arms for time and reported the dose mediation on Phase 1's 18
+points; that entry stays in `decisions.jsonl` as logged. With W6's RL done, three T4 VMs and two Azure ML nodes idle
+and the A100 at about 30% use (W7's measurement), A4.4(b) runs now:
+1. **Pretraining:** E05, E10, E25, E50 for seeds 3, 4, 5 (12 branches from each seed's stable run, Phase 1's configs
+   `configs/stage3/arms_seed{3,4,5}.json`, config diff against seed 0 = `seed` only), on the A100 next to W7's
+   measurement, one job per seed (`tools/p15_pretrain_job.py --plan arms`), every branch pushed to the checkpoint
+   repo; 0 non-finite expected.
+2. **Pre-RL pass@64** of the 12 new models: `tools/colab_prerl.py passk` (512 problems × 64 samples), the same
+   tool and settings as every other model, on a T4; weights are each run's final `ckpt.pt` from the checkpoint repo
+   (fp32) instead of a Kaggle fp16 export (there is none for these runs).
+3. **RL, 300 steps, at both of Phase 1's mediation LRs (3e-5 and 1e-5)**, on T4s (Azure VMs and Azure ML): E05–E50 ×
+   seeds 3–5 × 2 LRs (24 runs, init from the same `ckpt.pt`), plus B at 3e-5 and C at 1e-5 for seeds 3–5 (6 runs;
+   W6 ran B at 1e-5 and C at 3e-5, whose step-300 evals are the other two points). No R1 extension: the mediation
+   reads step 300, as Phase 1's 18 points do.
+4. **Analysis:** A3.15's statistic, unchanged (partial Spearman of final pass@1 at step 300 with the cooldown
+   fraction, given step-0 pass@1, and given pre-RL pass@64), on 6 doses × 6 seeds = 36 points per LR, logged once
+   as "Mediation 36 (A3.15/A27)" when all 30 runs are in. No gate reads it; the verdict does not change with it.
+   Seeds 3–5's points come from Azure hardware, seeds 0–2's from Phase 1's (G6: hardware differences ≤ 0.003).

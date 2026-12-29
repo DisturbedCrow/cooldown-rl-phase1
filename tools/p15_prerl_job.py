@@ -19,13 +19,17 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--models", nargs="+", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--parts", nargs="+", choices=("passk", "measure"), default=["passk", "measure"],
+                   help="passk only for W6's E arms (A27: the dose mediation reads pre-RL pass@64, not the measures)")
     a = p.parse_args(argv)
     out = Path(a.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "PYTHONPATH": str(ROOT), "PRERL_WORK": str(Path.home() / "prerl-vm" / out.name)}
     status = 0
     with (out / "results.txt").open("a") as res:
-        for cmd in (["passk", "--models", *a.models], ["measure", "--models", *a.models, "--", "--micro_batch", "2"]):
+        cmds = {"passk": ["passk", "--models", *a.models],
+                "measure": ["measure", "--models", *a.models, "--", "--micro_batch", "2"]}
+        for cmd in (cmds[part] for part in a.parts):
             proc = subprocess.Popen([sys.executable, str(ROOT / "tools/colab_prerl.py"), *cmd], cwd=ROOT, env=env,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             for line in proc.stdout:

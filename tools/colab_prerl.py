@@ -36,10 +36,13 @@ TASK_CONFIG = ROOT / "configs/stage4/task_config_track_n.json"
 
 
 def parse(model):
-    seed, arm = model.split(":")
+    """seed:arm, e.g. s0:C (weights from the seed's public Kaggle dataset); seed:arm@hub takes the run's final ckpt.pt
+    from the public checkpoint repo instead (PREREG A27: W6's E arms of seeds 3-5 have no Kaggle export)."""
+    spec, _, source = model.partition("@")
+    seed, arm = spec.split(":")
     seed = int(seed.lstrip("s"))
     file = f"n-s{seed}-stable.pt" if arm == "A" else f"n-s{seed}-{arm}.pt"
-    return seed, arm, file
+    return seed, arm, (f"hub:n-s{seed}-{'stable' if arm == 'A' else arm}" if source == "hub" else file)
 
 
 def fetch(url, dest, tries=4):
@@ -62,6 +65,9 @@ def fetch(url, dest, tries=4):
 
 
 def weights(seed, file):
+    if file.startswith("hub:"):
+        from colab_rl import hub_weights  # tools/ is this script's folder
+        return hub_weights(file[4:], WORK)
     dest = WORK / "weights" / file
     if not dest.exists():
         fetch(f"{API}/cooldown-phase1-n-s{seed}-weights/{file}", dest)

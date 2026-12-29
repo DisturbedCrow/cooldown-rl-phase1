@@ -2,6 +2,7 @@
 
     python tools/p15_pretrain_job.py --plan tracks15 --out ~/p15/<name>                      # W7 (PREREG A5)
     python tools/p15_pretrain_job.py --plan seed --seeds 3 4 5 --arms B C --out ~/p15/<name>  # W6 (PREREG A9.3)
+    python tools/p15_pretrain_job.py --plan arms --seeds 3 --arms E05 E10 E25 E50 --out ~/p15/<name>  # W6 E arms (A27)
 
 Runs Phase 1's chain (``train.runpod_chain``) with Phase 1's pod software (``~/venv-pt``: torch 2.8.0+cu129,
 transformers 4.57.6), into /workspace/runs15, pushing every job folder to the (public) checkpoint repo as it goes.
@@ -13,6 +14,10 @@ W6 seeds run one after another (several pretraining runs time-sharing the GPU wi
 everything down), and a finished seed's large files are deleted from the VM only after every one of them is on the Hub
 with the same sha256 (the VM's disk does not hold three seeds plus W7); its logs stay. A seed marked done is skipped on
 a retry.
+
+``--plan arms`` (PREREG A27) branches more arms from a seed's finished stable run (pulled from the Hub when the VM
+no longer holds it), one chain call per arm; each arm's large files are deleted from the VM as soon as the Hub holds
+them with the same sha256 (several of these jobs share the VM's disk), and an arm marked done is skipped on a retry.
 """
 import argparse
 import hashlib
@@ -88,7 +93,7 @@ def prune_after_push(names):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("--plan", required=True, choices=("tracks15", "seed"))
+    p.add_argument("--plan", required=True, choices=("tracks15", "seed", "arms"))
     p.add_argument("--seeds", type=int, nargs="*", default=[])
     p.add_argument("--arms", nargs="*", default=["B", "C"])
     p.add_argument("--out", required=True)
@@ -98,6 +103,8 @@ def main(argv=None):
     if args.plan == "tracks15":
         return chain(["--plan", "tracks15"], DATA / "S", "p15-w7", out)
     data = track_n_data()
+    if args.plan == "arms":
+        return arms(args.seeds, args.arms, data, out)
     for seed in args.seeds:
         done = out / f"seed{seed}.done"
         if done.exists():
@@ -109,6 +116,22 @@ def main(argv=None):
         names = [f"n-s{seed}-{a}" for a in ("stable", *args.arms, *(["D"] if "C" in args.arms else []))]
         pruned = prune_after_push(names)
         done.write_text(json.dumps({"seed": seed, "runs": names, "pruned": pruned}) + "\n")
+    return 0
+
+
+def arms(seeds, names, data, out):
+    for seed in seeds:
+        for arm in names:
+            done = out / f"seed{seed}-{arm}.done"
+            if done.exists():
+                continue
+            code = chain(["--plan", "arms", "--seed", str(seed), "--peak_lr", PEAK_LR_N, "--arms", arm], data,
+                         f"p15-w6-s{seed}-{arm}", out)
+            if code:
+                return code
+            pruned = prune_after_push([f"n-s{seed}-{arm}"])
+            done.write_text(json.dumps({"seed": seed, "run": f"n-s{seed}-{arm}", "pruned": pruned}) + "\n")
+        prune_after_push([f"n-s{seed}-stable"])  # the parent pulled for the branches; the Hub keeps its copy
     return 0
 
 
