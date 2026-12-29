@@ -118,7 +118,7 @@ def ssh(ip, cmd, timeout=60, stdin=None):
 
 
 PROBE = r'''python3 - <<'PY'
-import json, os, subprocess
+import json, os, re, subprocess
 from pathlib import Path
 ps = subprocess.run(["ps", "-eo", "pid,args"], capture_output=True, text=True).stdout.splitlines()
 args = [l.strip().split(None, 1)[1] if len(l.strip().split(None, 1)) > 1 else "" for l in ps[1:]]
@@ -135,7 +135,7 @@ d = Path("dispatch"); slots = {}
 for jf in sorted(d.glob("slot*.job")) if d.exists() else []:
     k = jf.stem[4:]
     rc = d / f"slot{k}.rc"
-    alive = any(a.startswith(f"bash slot.sh {k} ") for a in args)
+    alive = any(re.match(rf"bash (\S*/)?slot(15)?\.sh {k}(\s|$)", a) for a in args)  # Phase 1.5: ~/slot15.sh k
     slots[k] = {"job": json.load(open(jf))["name"], "alive": alive, "rc": rc.read_text().split() if rc.exists() else None}
 chain = any("train.runpod_chain" in a for a in args)
 finished = {}
@@ -300,6 +300,15 @@ def main(argv=None):
         for vm, pr in probes.items():
             for k, s in pr["slots"].items():
                 name = s["job"]
+                if not s["alive"] and s["rc"] is None and state["running"].get(name) == [vm, k] \
+                        and time.time() - state.get("started_at", {}).get(name, 0) > 600:
+                    # the slot's process is gone with no result: the VM restarted under it (an eviction seen by an
+                    # earlier dispatcher, or a reboot). As for a deallocated worker: back to the queue, same VM.
+                    state["running"].pop(name)
+                    state["prefer"][name] = [vm, time.time()]
+                    state["attempts"][name] = max(0, state["attempts"].get(name, 1) - 1)
+                    log("slot died without a result (VM restarted): queued again", job=name, vm=vm, slot=k)
+                    continue
                 if s["alive"] or s["rc"] is None or state["running"].get(name) != [vm, k]:
                     continue
                 state["running"].pop(name)
@@ -369,6 +378,7 @@ def main(argv=None):
                 if start(w["ip"], k, job_def, w["gpu"]):
                     state["attempts"][pick] = state["attempts"].get(pick, 0) + 1
                     state["running"][pick] = [vm, k]
+                    state.setdefault("started_at", {})[pick] = time.time()
                     if pick in todo:
                         todo.remove(pick)
                     started.append([pick, vm, k])
