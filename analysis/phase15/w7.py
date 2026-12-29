@@ -139,10 +139,14 @@ def main(argv=None):
     else:
         ready = False
         table["rl"] = {a: [r.name for r in rs] for a, rs in seed0.items()}
-    m = W7 / "p15-w7-measure/measure/measure.json"
-    if m.exists():
-        d = json.loads(m.read_text())
-        table["measure"] = {k: d.get(k) for k in ("hessian_trace", "top_eigenvalue", "entropy_ece")}
+    mdir = W7 / "p15-w7-measure/measure"
+    if mdir.exists():  # one file per model (A.json ... D.json) and interp.json
+        table["measure"] = {}
+        for f in sorted(mdir.glob("*.json")):
+            d = json.loads(f.read_text())
+            if d.get("meta", {}).get("finished"):
+                table["measure"][f.stem] = {k: d.get(k) for k in ("hessian_trace", "top_eigenvalue", "entropy_ece",
+                                                                   "interpolation") if d.get(k)}
     (W7 / "w7_table.json").write_text(json.dumps(table, indent=1, default=str) + "\n")
     write_md(table)
     if args.log:

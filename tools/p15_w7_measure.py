@@ -9,7 +9,7 @@ Weights: s15-stable, s15-B, s15-C (ckpt.pt) and s15-D (merge folder) from the pu
 passk   = rl.calibrate report mode on the frozen main Track S config (configs/stage4/task_config_track_s.json, marker
           'Final answer:'): its GRPO eval problems, 64 samples each at T = 1.0, unbiased pass@k, plus greedy; as W6's
           pre-RL pass@k (tools/colab_prerl.py passk) for Track N.
-measure = analysis.measure.run on the four models at once with W6's settings (val_mix loss set, trace, eig, density with
+measure = analysis.measure.run on each model (then A, B, C for the interpolations) with W6's settings (val_mix loss set, trace, eig, density with
           64 task problems, entropy, spectra as per-matrix summaries) plus the default interpolations A:B and C:B, as
           Phase 1's Track S measure-s; Track S's marker and task config for the task-accuracy density condition.
 Each part is skipped when its output already exists (a restart after an eviction redoes only what is missing).
@@ -31,6 +31,13 @@ def run(cmd, log):
     with open(log, "a") as fh:
         return subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
                               env={**__import__("os").environ, "PYTHONPATH": str(ROOT)}).returncode
+
+
+def finished(path):
+    try:
+        return json.loads(Path(path).read_text())["meta"]["finished"] is True
+    except (FileNotFoundError, ValueError, KeyError):
+        return False
 
 
 def main(argv=None):
@@ -58,19 +65,23 @@ def main(argv=None):
         cmd = [sys.executable, "-m", "rl.calibrate", "--model", str(path), "--backend", "vllm", "--task-config",
                TASK_CONFIG, "--out", str(dest)] + (["--set", *args.set] if args.set else [])
         status[f"passk_{arm}"] = run(cmd, out / "passk.log")
-    measure = out / "measure" / "measure.json"
-    parts = ("hessian_trace", "top_eigenvalue", "density", "entropy_ece", "interpolation", "spectra")
-    if "measure" not in args.parts:
-        pass
-    elif measure.exists() and all(json.loads(measure.read_text()).get(k) for k in parts):
-        status["measure"] = "kept"
-    else:
-        measure.parent.mkdir(parents=True, exist_ok=True)
-        cmd = [sys.executable, "-m", "analysis.measure.run", "--models", *[f"{a}={p}" for a, p in paths.items()],
-               "--eval_dir", str(val_mix), "--out", str(measure), "--loss_sets", "val_mix",
-               "--no_spectra_values", "--density_task_problems", "64", "--density_task_config", TASK_CONFIG,
-               "--task_marker", "Final answer:", "--micro_batch", str(args.micro_batch)]
-        status["measure"] = run(cmd, out / "measure.log")
+    # One model per call, then the interpolations (A:B, C:B) in one call: an A100 eviction (four on 2026-12-29) loses
+    # at most the call in progress, as for Phase 1's Track S re-run. Each finished file (meta.finished) is kept.
+    common_args = ["--eval_dir", str(val_mix), "--loss_sets", "val_mix", "--no_spectra_values",
+                   "--density_task_problems", "64", "--density_task_config", TASK_CONFIG, "--task_marker", "Final answer:",
+                   "--micro_batch", str(args.micro_batch)]
+    calls = [(arm, [f"{arm}={paths[arm]}"], ["trace", "eig", "density", "entropy", "spectra"]) for arm in paths]
+    if all(a in paths for a in "ABC"):
+        calls.append(("interp", [f"{a}={paths[a]}" for a in "ABC"], ["interp"]))
+    for label, models, measures in (calls if "measure" in args.parts else ()):
+        dest = out / "measure" / f"{label}.json"
+        if finished(dest):
+            status[f"measure_{label}"] = "kept"
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        cmd = [sys.executable, "-m", "analysis.measure.run", "--models", *models, "--out", str(dest),
+               "--measures", *measures, *common_args]
+        status[f"measure_{label}"] = run(cmd, out / "measure.log")
     (out / "status.json").write_text(json.dumps(status, indent=1) + "\n")
     print(json.dumps(status), flush=True)
     return 0 if all(v in (0, "kept") for v in status.values()) else 1
