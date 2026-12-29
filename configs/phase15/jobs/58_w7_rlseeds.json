@@ -1,0 +1,62 @@
+[
+ {
+  "name": "rl-p15-w7-s-A-lr3e-5-rlseed1",
+  "wave": "w7",
+  "init": "hub:s15-stable",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_s.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300",
+   "seed=1"
+  ],
+  "keep_state": true
+ },
+ {
+  "name": "rl-p15-w7-s-A-lr3e-5-rlseed2",
+  "wave": "w7",
+  "init": "hub:s15-stable",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_s.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300",
+   "seed=2"
+  ],
+  "keep_state": true
+ },
+ {
+  "name": "rl-p15-w7-s-B-lr1e-5-rlseed1",
+  "wave": "w7",
+  "init": "hub:s15-B",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_s.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300",
+   "seed=1"
+  ],
+  "keep_state": true
+ },
+ {
+  "name": "rl-p15-w7-s-B-lr1e-5-rlseed2",
+  "wave": "w7",
+  "init": "hub:s15-B",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_s.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=1500",
+   "keep_every=300",
+   "seed=2"
+  ],
+  "keep_state": true
+ }
+]

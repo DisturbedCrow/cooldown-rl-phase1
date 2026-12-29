@@ -498,3 +498,12 @@ pre-RL pass@k of A_S, B_S, C_S, D_S on the frozen main Track S config (W6's proc
 the four models with W6's settings plus Phase 1's interpolations (A:B, C:B), Track S's marker and task config, and
 Track S's val_mix. (4) The laptop that runs the queue rebooted at about 18:07. Nothing on the VMs was lost; seed 4's
 start moved from about 17:00 to 18:19.
+
+**A24 (2026-12-29 18:51 IST; the human, answering A20's open question: "Restore them"; no W7 RL result read).**
+W7's RL-seed replicates are restored as the prompt designed them: RL seeds 1 and 2 for A_S (3e-5) and B_S (1e-5), on
+the main Track S config (A20), 1,500 steps with keep_every 300, R1 read post hoc as for the seed-0 runs
+(`configs/phase15/jobs/58_w7_rlseeds.json`). They run only on capacity no other job needs: B_S's two on one Kaggle
+T4 × 2 notebook, A_S seed 1 on a free Azure ML T4 node, and A_S seed 2 on Azure ML once W6 seed 5's lanes are
+submitted. A notebook still queued at 23:30 goes back to the Azure queue. With the replicates in, A20's noise rule uses
+Track S's own RL-seed sd: |X − B| > 2 × max(sd_A_S, sd_B_S) over RL seeds {0, 1, 2}, in place of Track N's 0.0032.
+The W7 table is written first with RL seed 0 and updated when the replicates end (about 03:00–05:00).
