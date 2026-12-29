@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "kind": "gcd",
+      "size": 2
+    },
+    {
+      "kind": "base",
+      "size": 4
+    }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "calibration": {
+    "rule": "PREREG A17: SFT on OOD; first two kinds in order, each at the smallest size with 256 distinct test problems (R4 kept no kind for RL; results/phase15/decisions.jsonl 'R4 (W4 OOD freeze)')",
+    "kinds_order": [
+      "gcd",
+      "base",
+      "mod",
+      "reverse",
+      "dedupe"
+    ],
+    "eval_questions_hash": 576410811103365334
+  }
+}

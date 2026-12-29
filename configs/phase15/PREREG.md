@@ -424,3 +424,17 @@ W6/W7 pretraining (W1 is measurement: nothing computed waits on it; W6 is the lo
 R5). W1 keeps every finished item and resumes unchanged. (3) R3 for D: with seeds 0 and 2 in (0.765, 0.741 vs 3e-5's
 mean 0.842), 1e-4 cannot win for any seed-1 value; downstream D arms (W6, W7) use 3e-5; the formal R3 runs when seed 1
 lands.
+
+**A17 (2026-12-29 06:17 IST; data seen: W4's R4 calibration of seed-0 A, C, B on all five OOD kinds; no W4 RL or SFT
+step run; methods review by a second model).** R4 discards all five kinds (A's pass@64 ≤ 0.06 at every size; pass@1 ≤
+0.008 everywhere; 50–70% of A's and B's samples reach 256 tokens without the marker). Sizes are already at the
+generator minimum, so the early-signal fallback cannot run. (1) W4 RL is not run. G5 is reported as **not evaluable at
+81M** (no GRPO reward signal: ≈ 1% of groups of 8 would hold a correct sample), not "undecided"; the Decision's
+CONDITIONAL clause does not apply, since more seeds cannot create signal. The OOD test moves to Phase 2, its prompt
+format (including any few-shot) pre-registered before calibration. (2) No post-hoc fallback (few-shot, smaller sizes,
+more tokens, lower bands) is run. (3) W4 SFT runs as planned (A, C, B × seeds 0–2 at each arm's R8 LR, queued when W2's
+R8 picks are in) on gcd + base, the first two kinds in order, each at the smallest size whose test split yields 256
+distinct problems (gcd 2, base 4; base at 2/3 digits has 13/129), config written by `tools/p15_w4_sft_config.py`
+(`configs/phase15/task_config_ood_sft.json`). (4) The calibration table (pass@64 with binomial CIs, chance baselines for
+the small-integer kinds, max_len_frac) is reported as exploratory, seed 0 only; C ≥ B > A there is described, not
+interpreted as plasticity. The four-way table's RL × OOD cell reads "not run (R4)".
