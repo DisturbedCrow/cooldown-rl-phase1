@@ -1,12 +1,21 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
 
-*Last updated: 2026-12-29 21:20 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-30 02:09 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase15/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md) (R1–R9 decision rules, gates G2–G6 verbatim, wave designs, amendments A1–A4, written before any Phase 1.5 GPU step). Decision log: `results/phase15/decisions.jsonl`.*
 
 **What Phase 1.5 answers.** The external review of Phase 1 left eight open points: equivalence needs a margin and more seeds; the dose effect may be all headroom; 300 RL steps is short (the B − A gap was still closing); no forgetting or SFT contrast; tasks are in-distribution; A's RL LR was at the grid edge; no hardware or RL-seed replicate; Track S had one seed, B_S at the ceiling and no C_S. Phase 1.5 runs every one of those, with the rules that decide run length, LR and task difficulty fixed in advance.
+
+**2026-12-30 02:09 IST — main results in: verdict NO-GO (G3); C and D equivalent to B on six seeds; RL forgets little.**
+- **Verdict (the pre-registered Decision): NO-GO** for scaling the original question, because G3 failed: at matched accuracy the cooled-down model does not forget more under SFT than the constant-LR one. Full write-up, every number from a script: [docs/PHASE15.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/PHASE15.md).
+- **R5 (six pretraining seeds, ±0.02 margin): both equivalent.** C − B at step 1,500 +0.0083, 90% CI [−0.0014, +0.0181]; D − B at step 300 −0.0044, [−0.0134, +0.0047].
+- **G2 FAIL by the rule, not in the anticipated direction.** Every arm forgets < 0.005 nats after RL (bound 0.02), but the arms differ by more than 2 × their tiny seed sd. B forgets least at its pick (RL LR 1e-5); at matched RL LR forgetting is mostly set by the LR (about 5.9× from 1e-5 to 3e-5).
+- **W5:** off-policy updates (k = 4) raise A's forgetting about 30× and B's about 10×, so the thesis' prediction does not hold.
+- **W7 (Track S, seed 0, at the 1,500 cap; R1 not saturated):** A_S 0.777, B_S 0.983, C_S 0.993, D_S 0.985 pass@1. The signs match Track N's (A_S − B_S much larger). RL-seed replicates end about 06:00–08:30.
+- **Phase 2 design** written ([docs/PHASE2_DESIGN.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/PHASE2_DESIGN.md)): it starts with a 360M pilot that re-tests G3 (about 70–110 A100-h); the full matrix is about 2,200–4,600 A100-h at Spot prices.
+- **Still running:** W6 seed 5 pre-RL measurements (about 03:00), W7 measurements (A100) and W7 RL-seed replicates (Azure ML).
 
 **2026-12-29 21:20 IST — W6 pretraining done (seeds 3–5); every GPU busy; last runs end about 01:10.**
 - **W6:** seed 5 pretrained and exported (19:16); seed 4's D RL done. RL running: seed 4 B, C (end about 23:20) and seed 5 B, C (about 00:55, 01:10), all on Azure T4s; Kaggle notebooks sat in the queue and were withdrawn before starting (A23, A25).
