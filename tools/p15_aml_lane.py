@@ -35,7 +35,8 @@ nvidia-smi --query-gpu=name,driver_version --format=csv
 sync_out() {
   rsync -a --exclude='init_hf/' --include='*/' --include='*.json' --include='*.jsonl' --include='*.csv' --include='*.log' --exclude='*' $W/rl/ "$OUT/rl/"
   for d in $W/rl/*/checkpoints/step_*; do
-    [ -d "$d" ] || continue; s=$(basename $d | sed 's/step_0*//'); [ -z "$s" ] && continue
+    [ -d "$d" ] || continue; s=$(basename $d | sed 's/step_0*//')
+    case "$s" in ''|*[!0-9]*) continue;; esac           # step_000500.tmp (being written): not a checkpoint yet
     if [ $((s % 300)) -eq 0 ] || [ -f "$(dirname $(dirname $d))/segment.json" ]; then
       rel=${d#$W/rl/}; [ -f "$OUT/rl/$rel/.synced" ] || { mkdir -p "$OUT/rl/$rel" && rsync -a "$d/" "$OUT/rl/$rel/" && touch "$OUT/rl/$rel/.synced"; }
     fi
