@@ -167,7 +167,11 @@ def write_md(t):
         L.append(f"| {a}_S | {f(r['pass1'])} | {f(r['pass8'])} | {f(r['pass64'])} |")
     L += ["", "## RL (A_S 3e-5, B_S 1e-5, C_S 3e-5, D_S 3e-5; cap 1,500)", ""]
     if "finals" in t:
-        L += [f"Saturation step (R1, post hoc): {t['saturation_step']}. Noise threshold: ±{f(t['noise_threshold'], '.4f')} "
+        r1 = t.get("r1_seedmean") or t.get("r1_seed0") or {}
+        last = (r1.get("decisions") or [{}])[-1].get("outcome", "")
+        read = (f"R1 (post hoc): {last} — the contrasts are read at the cap ({t['saturation_step']}) and reported as "
+                "not saturated" if "not saturated" in last else f"Saturation step (R1, post hoc): {t['saturation_step']}")
+        L += [f"{read}. Noise threshold: ±{f(t['noise_threshold'], '.4f')} "
               f"({t['noise_from']}).", "", "| arm | runs | pass@1 at 300 | pass@1 at saturation |", "| --- | --- | --- | --- |"]
         for a, r in t["finals"].items():
             L.append(f"| {a}_S | {len(r['runs'])} | {f(r['pass1_300'])} | {f(r['pass1_sat'])} |")

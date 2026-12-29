@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 01:01 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 01:47 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -278,7 +278,23 @@ Source: `results/phase15/w7/w7_table.json` (`python -m analysis.phase15.w7`). Ex
 
 ### RL (A_S 3e-5, B_S 1e-5, C_S 3e-5, D_S 3e-5; cap 1,500)
 
-RL runs not all in yet.
+R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are read at the cap (1500) and reported as not saturated. Noise threshold: ±0.0064 (Track N's 0.0032 (A20; replicates not all in)).
+
+| arm | runs | pass@1 at 300 | pass@1 at saturation |
+| --- | --- | --- | --- |
+| A_S | 1 | 0.737 | 0.777 |
+| B_S | 1 | 0.974 | 0.983 |
+| C_S | 1 | 0.976 | 0.993 |
+| D_S | 1 | 0.960 | 0.985 |
+
+| contrast | step | Track S | Track N | verdict |
+| --- | --- | --- | --- | --- |
+| A-B | 300 | -0.237 | -0.067 | same sign as Track N |
+| C-B | 300 | +0.002 | -0.026 | within noise |
+| D-B | 300 | -0.014 | -0.001 | same sign as Track N |
+| A-B | 1500 | -0.206 | -0.017 | same sign as Track N |
+| C-B | 1500 | +0.010 | +0.006 | same sign as Track N |
+| D-B | 1500 | +0.002 | — | within noise |
 
 ### SFT (R8 on B_S; A_S at the pick; 300 steps)
 

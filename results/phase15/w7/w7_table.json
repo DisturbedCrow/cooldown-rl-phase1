@@ -51,10 +51,101 @@
    "kl": 0.0033897390271574917
   }
  },
- "rl": {
-  "A": [],
-  "B": [],
-  "C": [],
-  "D": []
+ "r1_seed0": {
+  "step": 1500,
+  "decisions": [
+   {
+    "boundary": 300,
+    "outcome": "continue: another 300 steps"
+   },
+   {
+    "boundary": 600,
+    "outcome": "continue: another 300 steps"
+   },
+   {
+    "boundary": 900,
+    "outcome": "continue: another 300 steps"
+   },
+   {
+    "boundary": 1200,
+    "outcome": "continue: another 300 steps"
+   },
+   {
+    "boundary": 1500,
+    "outcome": "cap reached: not saturated at 1,500 steps"
+   }
+  ],
+  "final": true
+ },
+ "saturation_step": 1500,
+ "noise_threshold": 0.0064,
+ "noise_from": "Track N's 0.0032 (A20; replicates not all in)",
+ "signs": {
+  "A-B@300": {
+   "step": 300,
+   "track_s": -0.237060546875,
+   "track_n": -0.06722005208333333,
+   "verdict": "same sign as Track N"
+  },
+  "C-B@300": {
+   "step": 300,
+   "track_s": 0.001708984375,
+   "track_n": -0.025960286458333332,
+   "verdict": "within noise"
+  },
+  "D-B@300": {
+   "step": 300,
+   "track_s": -0.01416015625,
+   "track_n": -0.0013834635416666667,
+   "verdict": "same sign as Track N"
+  },
+  "A-B@saturation": {
+   "step": 1500,
+   "track_s": -0.2060546875,
+   "track_n": -0.01708984375,
+   "verdict": "same sign as Track N"
+  },
+  "C-B@saturation": {
+   "step": 1500,
+   "track_s": 0.009521484375,
+   "track_n": 0.006103515625,
+   "verdict": "same sign as Track N"
+  },
+  "D-B@saturation": {
+   "step": 1500,
+   "track_s": 0.002197265625,
+   "track_n": null,
+   "verdict": "within noise"
+  }
+ },
+ "finals": {
+  "A": {
+   "runs": [
+    "rl-p15-w7-s-A-lr3e-5"
+   ],
+   "pass1_300": 0.7373046875,
+   "pass1_sat": 0.777099609375
+  },
+  "B": {
+   "runs": [
+    "rl-p15-w7-s-B-lr1e-5"
+   ],
+   "pass1_300": 0.974365234375,
+   "pass1_sat": 0.983154296875
+  },
+  "C": {
+   "runs": [
+    "rl-p15-w7-s-C-lr3e-5"
+   ],
+   "pass1_300": 0.97607421875,
+   "pass1_sat": 0.99267578125
+  },
+  "D": {
+   "runs": [
+    "rl-p15-w7-s-D-lr3e-5"
+   ],
+   "pass1_300": 0.960205078125,
+   "pass1_sat": 0.9853515625
+  }
  }
 }
