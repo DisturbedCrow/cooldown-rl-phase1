@@ -756,5 +756,17 @@ class RestampAccumTest(unittest.TestCase):
             self.assertIsNone(RC.restamp_accum_step0(Path(tmp) / "c0", 64), "already 64: no-op")
 
 
+class W2G3Test(unittest.TestCase):
+    """G3's matched-accuracy forgetting (A3.9): linear interpolation where pass1 first reaches a*."""
+
+    def test_forget_at(self):
+        from analysis.phase15 import w2
+        rows = [{"step": 0, "pass1": 0.70, "loss_val_fwe": 3.00}, {"step": 25, "pass1": 0.74, "loss_val_fwe": 3.01},
+                {"step": 50, "pass1": 0.80, "loss_val_fwe": 3.04}]
+        self.assertAlmostEqual(w2.forget_at(rows, 0.77), 0.025)   # halfway between 25 and 50: 3.01 + 0.5*0.03 - 3.00
+        self.assertEqual(w2.forget_at(rows, 0.65), 0.0)           # starts above a*
+        self.assertIsNone(w2.forget_at(rows, 0.90))               # never reaches a*
+
+
 if __name__ == "__main__":
     unittest.main()
