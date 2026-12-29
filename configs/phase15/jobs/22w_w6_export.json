@@ -1,0 +1,15 @@
+[
+ {
+  "name": "p15-w6-export",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w6_export.py",
+  "args": [
+   "--seeds",
+   "3",
+   "4",
+   "5"
+  ]
+ }
+]
