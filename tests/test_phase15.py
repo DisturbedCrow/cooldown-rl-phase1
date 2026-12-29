@@ -768,5 +768,15 @@ class W2G3Test(unittest.TestCase):
         self.assertIsNone(w2.forget_at(rows, 0.90))               # never reaches a*
 
 
+class LaneSeedTest(unittest.TestCase):
+    """tools/colab_rl.py takes the weights dataset's seed from the init file, whatever the job name holds."""
+
+    def test_init_seed(self):
+        from tools import colab_rl
+        for name, init, seed in (("p15-w4-sft-n-s2-B-lr3e-5", "n-s2-B.pt", 2), ("rl-p15-w3c-n-s1-A-lr3e-5", "n-s1-stable.pt", 1),
+                                 ("rl-p15-w3b-n-s0-A-lr3e-5-rlseed2", "n-s0-stable.pt", 0), ("p15-w2x-n-s5-C-lr3e-4", "n-s5-C.pt", 5)):
+            self.assertEqual(colab_rl.init_seed({"name": name, "init": init}), seed)
+
+
 if __name__ == "__main__":
     unittest.main()

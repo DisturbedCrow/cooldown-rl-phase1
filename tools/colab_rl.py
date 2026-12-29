@@ -100,6 +100,13 @@ def val_fwe_dir(work):
     return fwe
 
 
+def init_seed(job):
+    """Pretraining seed of a Track N init, from its file name n-s<k>-<arm>.pt (a job name like p15-w4-sft-n-s0-B has
+    other "-s" pieces)."""
+    import re
+    return int(re.match(r"n-s(\d+)-", Path(job["init"]).name).group(1))
+
+
 def sft_command(job, weights, out, work, minutes):
     """The exact sft.sft call of tools/p15_sft_job.py (same recipe), with data fetched without credentials."""
     from tools import colab_prerl as fetch
@@ -165,8 +172,7 @@ def main(argv=None):
         if Path(job["init"]).exists():  # a local checkpoint (Track S RL on the A100: /workspace/runs/<run>/...)
             weights = Path(job["init"])
         else:
-            seed = int(name.split("-s")[1].split("-")[0])
-            weights = fetch.weights(seed, job["init"])
+            weights = fetch.weights(init_seed(job), job["init"])
         if job.get("kind") == "sft":  # Phase 1.5 W2/W4/W7 SFT on a free lane: sft.sft with W2's loss-set data
             cmd = sft_command(job, weights, out, args.work, round(left - 6, 1))
         else:
