@@ -92,7 +92,8 @@ compute: azureml:{COMPUTE}
     name = out.strip().splitlines()[-1]
     STATE.parent.mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    state[lane] = {"job": name, "sha": sha, "jobs": [j["name"] for j in jobs]}
+    state[lane] = {"job": name, "sha": sha,
+                   "jobs": [" ".join(a) for a in jobs["prerl"]] if isinstance(jobs, dict) else [j["name"] for j in jobs]}
     STATE.write_text(json.dumps(state, indent=1))
     print(lane, name)
     return name
