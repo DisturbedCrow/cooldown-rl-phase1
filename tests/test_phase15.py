@@ -845,11 +845,12 @@ class W7SFTDataTest(unittest.TestCase):
                                          "tasks_000.bin"])
         self.assertTrue(all(len(v) == 64 for v in files.values()))
         jobs = json.loads((root / "configs/phase15/jobs/56_w7_sft.json").read_text())
-        self.assertEqual(sorted(float(j["args"][j["args"].index("--lr") + 1]) for j in jobs), [1e-5, 3e-5, 1e-4])
+        sweep = [j for j in jobs if "-s-B-" in j["name"]]  # R8's B_S sweep; A_S is added at the pick (A22)
+        self.assertEqual(sorted(float(j["args"][j["args"].index("--lr") + 1]) for j in sweep)[:3], [1e-5, 3e-5, 1e-4])
         for j in jobs:
             a = j["args"]
             self.assertEqual(a[a.index("--track") + 1], "S")
-            self.assertEqual(a[a.index("--init") + 1], "hub:s15-B")
+            self.assertEqual(a[a.index("--init") + 1], "hub:s15-B" if "-s-B-" in j["name"] else "hub:s15-stable")
             self.assertTrue(a[a.index("--task_config") + 1].endswith("task_config_track_s.json"))
 
 

@@ -303,8 +303,12 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         if parent_log.exists() and parent_log.resolve() != (out / "train_log.csv").resolve():
             shutil.copy(parent_log, out / "train_log.csv")
     state["segments"] += 1
-    if parent is None:  # a fresh start: rows left by an earlier attempt that never checkpointed are not this run's
-        for name in ("train_log.csv", "eval.jsonl"):  # (Phase 1.5, 2026-12-29: they fooled the stability watch)
+    # A fresh start or a fresh branch: rows left by an earlier attempt that never checkpointed are not this run's
+    # (Phase 1.5, 2026-12-29: they fooled the stability watch). A branch's train_log.csv was just replaced by its
+    # parent's (above), so only its eval.jsonl is moved aside (seed 4's C, evicted before its first checkpoint).
+    stale = ("train_log.csv", "eval.jsonl") if parent is None else ("eval.jsonl",) if branched_from is not None else ()
+    if stale:
+        for name in stale:
             old = out / name
             if old.exists():
                 k = 1

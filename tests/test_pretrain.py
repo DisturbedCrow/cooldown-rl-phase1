@@ -107,6 +107,7 @@ class BranchTest(unittest.TestCase):
             self.assertEqual(float(c_log[-1].split(",")[2]), 1e-3)
             snaps = sorted(p.name for p in (root / "C/snapshots").iterdir())
             self.assertEqual(snaps, ["tokens_000000000640.pt", "tokens_000000000768.pt", "tokens_000000001024.pt"])
+
             with self.assertRaises(SystemExit):
                 pretrain.train({**stable_cfg, "total_tokens": 1024, "weight_decay": 0.0}, root / "bad",
                                init_from=[root / "stable"], device="cpu")
@@ -114,6 +115,27 @@ class BranchTest(unittest.TestCase):
             seg = pretrain.train({**stable_cfg, "total_tokens": 1024 + 128, "decay_start_tokens": 512},
                                  root / "B2", resume_from=[root / "B"], init_from=[root / "stable"], device="cpu")
             self.assertEqual((seg["resumed_from_step"], seg["step"], seg["branched_from"]), (8, 9, None))
+
+    def test_branch_restarted_before_its_first_checkpoint_drops_the_lost_attempts_evals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = write_data(root / "data")
+            evals = {"val_mix": str(data / "val_mix"), "val_fwe": str(data / "val_fwe")}
+            stable_cfg = tiny(total_tokens=4 * 128, data_dir=str(data / "train"), eval_dirs=evals,
+                              eval_every_tokens=256, eval_batches=2)
+            pretrain.train(stable_cfg, root / "stable", device="cpu")
+            (root / "C").mkdir()
+            (root / "C/eval.jsonl").write_text('{"step": 4, "tokens": 512, "lost": true}\n')  # evicted, no ckpt
+            cfg = {**stable_cfg, "total_tokens": 1024}
+            pretrain.train(cfg, root / "C", resume_from=[root / "C"], init_from=[root / "stable"], device="cpu")
+            self.assertTrue((root / "C/eval.discarded-1.jsonl").exists())
+            self.assertNotIn("lost", (root / "C/eval.jsonl").read_text())
+            stable_rows = len((root / "stable/train_log.csv").read_text().splitlines())
+            self.assertEqual(len((root / "C/train_log.csv").read_text().splitlines()), stable_rows + 4,
+                             "the branch log still holds its parent's rows")
+            pretrain.train({**cfg, "total_tokens": 1280}, root / "C", resume_from=[root / "C"],
+                           init_from=[root / "stable"], device="cpu")  # a resume of the branch keeps its evals
+            self.assertFalse((root / "C/eval.discarded-2.jsonl").exists())
 
     def test_final_eval_reads_the_whole_eval_set(self):
         with tempfile.TemporaryDirectory() as tmp:
