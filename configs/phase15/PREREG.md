@@ -507,3 +507,11 @@ T4 × 2 notebook, A_S seed 1 on a free Azure ML T4 node, and A_S seed 2 on Azure
 submitted. A notebook still queued at 23:30 goes back to the Azure queue. With the replicates in, A20's noise rule uses
 Track S's own RL-seed sd: |X − B| > 2 × max(sd_A_S, sd_B_S) over RL seeds {0, 1, 2}, in place of Track N's 0.0032.
 The W7 table is written first with RL seed 0 and updated when the replicates end (about 03:00–05:00).
+
+**A25 (2026-12-29 20:23 IST; scheduling only, no rule or analysis changed).** (1) W1's three A100 parts were unbalanced:
+part 1 had 16 items left with 4 trace items (about 70 min each), about 7 h, against about 4 h for parts 0 and 2. A
+fourth A100 job (`p15-w1-part3`) takes part 1's remaining items from the end. Part 1 is restarted after its current
+item with code that skips an item another W1 part has measured. Same plan, settings and GPU; G2 counts an item measured
+twice once (the first folder). (2) The Kaggle notebook for W7's B_S RL-seed replicates was still queued after 1 h 20
+min, so it was withdrawn before it started. Both runs went to Azure ML lanes (aml30, aml31), where runs resume after
+evictions. A24's "capacity no other job needs" still holds: they queue behind W6 seed 5's lanes.
