@@ -1,0 +1,32 @@
+[
+ {
+  "name": "p15-w1b-w6",
+  "wave": "w1b",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1b_plan.json",
+   "--part",
+   "0",
+   "--parts",
+   "1"
+  ]
+ },
+ {
+  "name": "p15-w1b-a27",
+  "wave": "w1b",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1b_plan_a27.json",
+   "--part",
+   "0",
+   "--parts",
+   "1"
+  ]
+ }
+]
