@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 00:56 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 00:57 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -217,6 +217,17 @@ Fit: logit(y) = 2.211 + 0.048 · logit(p̃). B − A +0.017, C − A +0.023, B �
 R2: 45 run-boundary checks, 0 collapsed.
 
 **G4 PASS: final pass@1 explained by pre-RL pass@64 for every arm (head-start reading stands)**
+
+## W4 — method × task set, B − C (gate G5)
+
+B − C differences paired by pretraining seed (mean ± sd over seeds 0–2). Forgetting = Δ val_fwe (nats); gain = in-distribution pass@1 change over the run. Source: `results/phase15/w4/w4_table.json` (`python -m analysis.phase15.w4`).
+
+| method | task set | B − C forgetting | B − C forgetting at matched accuracy | B − C gain or final pass@1 | source |
+| --- | --- | --- | --- | --- | --- |
+| RL | in-distribution | -0.0038 ± 0.0013 | — | final pass@1 +0.021 ± 0.019 | W1 at the RL picks (B 1e-5, C 3e-5), paired by seed |
+| SFT | in-distribution | +0.0000 ± 0.0004 (step 300) | -0.0009 ± 0.0002 | gain -0.350 ± 0.042 | G3 (W2 at the R8 picks) |
+| SFT | OOD (gcd 2 + base 4) | -0.0001 ± 0.0025 (step 300) | -0.0002 ± 0.0025 | gain +0.027 ± 0.022 | A18.3 (W4 SFT, exploratory) |
+| RL | OOD | not run | — | — | not run: R4 kept no OOD kind (A's pass@64 < 0.10 at every size; A17), so G5 is not evaluable at 81M |
 
 ## W5 — off-policy updates
 

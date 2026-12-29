@@ -18,6 +18,7 @@ BLOB = f"{REPO}/blob/master/"
 TABLES = [("W1 — forgetting, coverage and KL after RL (gate G2)", "W1.md"),
           ("W2 — the SFT contrast (gate G3)", "W2.md"),
           ("W3c — RL to saturation (gate G4)", "W3C.md"),
+          ("W4 — method × task set, B − C (gate G5)", "W4.md"),
           ("W5 — off-policy updates", "W5.md"),
           ("W6 — equivalence on six pretraining seeds (R5)", "R5.md"),
           ("Dose mediation", "MEDIATION.md"),
