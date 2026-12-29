@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 02:09 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 03:39 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -11,14 +11,21 @@ Updated: 2026-12-30 02:09 IST (times from the clock). Prompt: `claude-code-promp
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
 
-## Running now (2026-12-30 02:09 IST)
+## Running now (2026-12-30 03:39 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| crl-t4-01, crl-t4-02 | 2 × T4 | W6 seed 5 pre-RL measurements (A26; end about 03:00) |
-| crl-t4-03, crl-t4-04 | 2 × T4 | idle (W6 RL done); deallocated by the queue when nothing is left |
-| crl-a100-01 | A100 | W7 measurements, one model per call |
-| Azure ML t4-lp | 4 × T4 | W7 RL seeds 1–2 for A_S and B_S (A24; end about 06:00–08:30) |
+| crl-a100-01 | A100 | W7 measurements (model C, then D, then interpolation; end about 04:30–05:00); **A27** E-arm pretraining seeds 3 and 4 (E05 → E50, about 50 min a branch); seed 5 starts when W7's measurement ends (memory) |
+| crl-t4-01 | T4 | W6 seed 5 pre-RL measurements C, D (A26; end about 04:00), then A27 RL |
+| crl-t4-02, -03, -04 | 3 × T4 | **A27** RL at 300 steps: B@3e-5 seeds 3, 4; C@1e-5 seed 3 (C@1e-5 seed 4 next) |
+| Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 for A_S and B_S (A24; end about 06:00–08:30); **A27** B@3e-5, C@1e-5 seed 5 (aml36, aml37) |
+
+**A27 (03:15): W6's E arms for seeds 3–5 are restored** (your A4.4(b), dropped by A6.3 for time) on capacity nothing
+else needed: 12 branches (E05, E10, E25, E50 × seeds 3–5) on the A100, then pre-RL pass@64 and RL at 300 steps at both
+LRs (24 runs + B@3e-5 and C@1e-5 for seeds 3–5), so the dose mediation has the 36 points per LR the prompt asks for.
+`runs/watch/w6e_flow.py` releases each model's jobs when its branch is on the Hub (to a free Azure ML node when the
+VMs are busy). Estimate: A100 ≈ 3 h beyond W7 (≈ $3), RL ≈ 42 T4-h (≈ $6–8), pass@64 ≈ 2 T4-h (≈ $0.3): **≈ $10**;
+no cap (A6). Expected end ≈ 09:30–10:30. No gate reads it; the verdict cannot change with it.
 
 **Main results are in** (`docs/PHASE15.md`, built from the log): **verdict NO-GO** (G3 FAIL); G2 FAIL by the rule
 (RL forgets little, B least, at its lower pick LR); G4 PASS; G5 not evaluable; G6 PASS; **R5: C − B and D − B

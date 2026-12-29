@@ -7,4 +7,14 @@ Partial Spearman of final pass@1 (step 300) with the cooldown fraction, given pr
 | 3e-05 | 18 | +0.42 (p = 0.09) | -0.51 (p = 0.04) | -0.14 (p = 0.60) |
 | 1e-05 | 18 | +0.83 (p = 0.00) | -0.05 (p = 0.85) | +0.59 (p = 0.01) |
 
+## With W6's seeds 3–5 (A27: 6 doses × 6 seeds)
+
+Incomplete: the runs are still landing; this table is not the result until all 36 points per LR are in. Seeds 3–5: W6's RL runs on Azure T4s (`results/phase15/w6/`), pre-RL pass@64 from the same calibration script. Source: `results/phase15/mediation/mediation36.json`.
+
+| RL LR | n | ρ(dose, final) | partial ρ given pass@1 | partial ρ given pass@64 |
+| --- | --- | --- | --- | --- |
+| 3e-05 | 21 | +0.60 (p = 0.00) | -0.50 (p = 0.02) | — |
+| 1e-05 | 21 | +0.64 (p = 0.00) | +0.09 (p = 0.69) | +0.46 (p = 0.04) |
+
 Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is carried by where each model starts (mediated); a partial ρ that stays positive and small-p would mean dose matters beyond the head start.
+The 36 points are 6 per seed, so they are not independent draws: the p-values treat them as if they were (as the 18-point ones do).

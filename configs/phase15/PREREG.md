@@ -544,3 +544,7 @@ and the A100 at about 30% use (W7's measurement), A4.4(b) runs now:
    fraction, given step-0 pass@1, and given pre-RL pass@64), on 6 doses × 6 seeds = 36 points per LR, logged once
    as "Mediation 36 (A3.15/A27)" when all 30 runs are in. No gate reads it; the verdict does not change with it.
    Seeds 3–5's points come from Azure hardware, seeds 0–2's from Phase 1's (G6: hardware differences ≤ 0.003).
+   *Scheduling note (2026-12-30 03:39 IST; no rule changed).* Three trainers next to W7's measurement do not fit in
+   the A100's 80 GB (CUDA OOM at 03:36, before any training step of seed 5). Seeds 3 and 4 train now; seed 5's job
+   waits until W7's measurement has finished, then runs with the same settings. Its failed starts trained nothing
+   (no checkpoint was written).

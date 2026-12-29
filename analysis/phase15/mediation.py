@@ -1,13 +1,17 @@
 """Dose mediation (PREREG A5.15, A9.3; the reviewer's point 2, "report it as mediation") on Phase 1's 18 seed-level
 points: 6 dose conditions (C 0, E05, E10, E25, E50, B 1.0) x seeds 0-2, per RL LR (3e-5 and 1e-5).
 
-    python -m analysis.phase15.mediation [--log]
+    python -m analysis.phase15.mediation [--log] [--log36]
 
 Statistic: partial Spearman correlation of final pass@1 (step 300) with the cooldown fraction, given pre-RL pass@1
 (step-0 eval of the same run), and again given pre-RL pass@64 (results/stage3/passk-colab, 512 problems x 64 samples).
 Rank-transform, partial Pearson on the ranks, two-sided p from t with n - 3 df. The raw Spearman with dose is reported
 beside it. Inputs: results/stage4/wave2_table.json (Phase 1's per-seed finals and step-0 pass@1).
 Writes results/phase15/mediation/mediation.json and analysis/phase15/MEDIATION.md.
+
+A27 adds seeds 3-5 (W6, Azure T4s): the same 6 doses, RL 300 steps at both LRs, finals and step-0 pass@1 from
+results/phase15/w6/rl-p15-w6-n-s<k>-<arm>-lr<lr>/eval.jsonl, so 6 doses x 6 seeds = 36 points per LR (A3.15's
+design). The 36-point table is written as the runs land; --log36 logs it once, when all 36 points of both LRs are in.
 """
 import argparse
 import json
@@ -19,6 +23,7 @@ from analysis.phase15 import decide
 ROOT = Path(__file__).resolve().parents[2]
 E_FRACTION = {"C": 0.0, "E05": 0.05, "E10": 0.10, "E25": 0.25, "E50": 0.50, "B": 1.0}
 LRS = (3e-5, 1e-5)
+LR_NAME = {3e-5: "3e-5", 1e-5: "1e-5"}
 
 
 def ranks(xs):
@@ -97,12 +102,41 @@ def pass64(seed, arm):
     return sum(c["pass64"] * c["problems"] for c in cells) / n
 
 
+def w6_points(lr):
+    """Seeds 3-5 (A27): step-300 pass@1 and step-0 pass@1 of each W6 run at this LR, when its eval reached step 300."""
+    pts = []
+    for arm, dose in E_FRACTION.items():
+        for s in (3, 4, 5):
+            f = ROOT / f"results/phase15/w6/rl-p15-w6-n-s{s}-{arm}-lr{LR_NAME[lr]}/eval.jsonl"
+            if not f.exists():
+                continue
+            ev = {}
+            for line in f.read_text().splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    ev[r["step"]] = r["pass1"]
+            if 0 in ev and 300 in ev:
+                pts.append({"arm": arm, "seed": s, "dose": dose, "final": ev[300], "pre_pass1": ev[0],
+                            "pre_pass64": pass64(s, arm)})
+    return pts
+
+
+def stats(pts):
+    x, y = [q["dose"] for q in pts], [q["final"] for q in pts]
+    row = {"n": len(pts), "points": pts, "raw_spearman": raw(x, y),
+           "partial_given_pass1": partial(x, y, [q["pre_pass1"] for q in pts])}
+    if all(q["pre_pass64"] is not None for q in pts):
+        row["partial_given_pass64"] = partial(x, y, [q["pre_pass64"] for q in pts])
+    return row
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--log", action="store_true")
+    p.add_argument("--log36", action="store_true", help="log the 36-point result (A27); refused until it is complete")
     args = p.parse_args(argv)
     arms = json.loads((ROOT / "results/stage4/wave2_table.json").read_text())["arms"]
-    out = {}
+    out, out36 = {}, {}
     for lr in LRS:
         pts = []
         for arm, dose in E_FRACTION.items():
@@ -114,12 +148,8 @@ def main(argv=None):
                 if fin is not None and pre is not None:
                     pts.append({"arm": arm, "seed": int(s), "dose": dose, "final": fin, "pre_pass1": pre,
                                 "pre_pass64": pass64(int(s), arm)})
-        x, y = [q["dose"] for q in pts], [q["final"] for q in pts]
-        row = {"n": len(pts), "points": pts, "raw_spearman": raw(x, y),
-               "partial_given_pass1": partial(x, y, [q["pre_pass1"] for q in pts])}
-        if all(q["pre_pass64"] is not None for q in pts):
-            row["partial_given_pass64"] = partial(x, y, [q["pre_pass64"] for q in pts])
-        out[f"{lr:.0e}"] = row
+        out[f"{lr:.0e}"] = stats(pts)
+        out36[f"{lr:.0e}"] = stats(pts + w6_points(lr))
     dest = ROOT / "results/phase15/mediation"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "mediation.json").write_text(json.dumps(out, indent=1) + "\n")
@@ -131,14 +161,33 @@ def main(argv=None):
     for lr, r in out.items():
         L.append(f"| {lr} | {r['n']} | {fmt(r['raw_spearman'])} | {fmt(r['partial_given_pass1'])} | "
                  f"{fmt(r.get('partial_given_pass64'))} |")
+    complete = all(r["n"] == 36 and "partial_given_pass64" in r for r in out36.values())
+    (dest / "mediation36.json").write_text(json.dumps({"complete": complete, **out36}, indent=1) + "\n")
+    L += ["", "## With W6's seeds 3–5 (A27: 6 doses × 6 seeds)", "",
+          ("All 36 points per LR are in." if complete else
+           "Incomplete: the runs are still landing; this table is not the result until all 36 points per LR are in.") +
+          " Seeds 3–5: W6's RL runs on Azure T4s (`results/phase15/w6/`), pre-RL pass@64 from the same calibration "
+          "script. Source: `results/phase15/mediation/mediation36.json`.", "",
+          "| RL LR | n | ρ(dose, final) | partial ρ given pass@1 | partial ρ given pass@64 |", "| --- | --- | --- | --- | --- |"]
+    for lr, r in out36.items():
+        L.append(f"| {lr} | {r['n']} | {fmt(r['raw_spearman'])} | {fmt(r['partial_given_pass1'])} | "
+                 f"{fmt(r.get('partial_given_pass64'))} |")
     L += ["", "Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is carried by where each model "
-          "starts (mediated); a partial ρ that stays positive and small-p would mean dose matters beyond the head start."]
+          "starts (mediated); a partial ρ that stays positive and small-p would mean dose matters beyond the head start.",
+          "The 36 points are 6 per seed, so they are not independent draws: the p-values treat them as if they were "
+          "(as the 18-point ones do)."]
     (ROOT / "analysis/phase15/MEDIATION.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     if args.log:
         decide.log("Mediation (A5.15/A9.3)", {"points": "Phase 1, 6 doses x 3 seeds, per LR"},
                    {k: {q: v[q] for q in ("n", "raw_spearman", "partial_given_pass1", "partial_given_pass64") if q in v}
                     for k, v in out.items()}, ["results/stage4/wave2_table.json"])
+    if args.log36:
+        if not complete:
+            raise SystemExit("--log36: not all 36 points per LR are in yet")
+        decide.log("Mediation 36 (A3.15/A27)", {"points": "6 doses x 6 seeds (Phase 1 seeds 0-2, W6 seeds 3-5), per LR"},
+                   {k: {q: v[q] for q in ("n", "raw_spearman", "partial_given_pass1", "partial_given_pass64") if q in v}
+                    for k, v in out36.items()}, ["results/stage4/wave2_table.json", "results/phase15/w6"])
     return 0
 
 
