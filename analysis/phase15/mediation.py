@@ -121,12 +121,57 @@ def w6_points(lr):
     return pts
 
 
+def stratified(pts, draws=10000, seed=4242):
+    """A29.4: seed-stratified dose test. Residuals of final pass@1 on pre-RL pass@1 with seed fixed effects (OLS),
+    Spearman of dose with the residuals; p from permuting dose within each seed (``draws`` draws, two-sided). Also the
+    raw within-seed dose effect (final minus its seed mean). None when a seed has fewer than 3 points."""
+    import random
+    by = {}
+    for q in pts:
+        by.setdefault(q["seed"], []).append(q)
+    if not by or min(len(v) for v in by.values()) < 3:
+        return None
+    # OLS with seed intercepts: demean final and pre within seed, slope from the pooled demeaned values
+    dm = []
+    for v in by.values():
+        mf, mp = sum(q["final"] for q in v) / len(v), sum(q["pre_pass1"] for q in v) / len(v)
+        dm += [(q, q["final"] - mf, q["pre_pass1"] - mp) for q in v]
+    sxx = sum(x * x for _, _, x in dm)
+    b = sum(y * x for _, y, x in dm) / sxx if sxx > 0 else 0.0
+    order = [q for q, _, _ in dm]
+    resid = [y - b * x for _, y, x in dm]
+    raw = [y for _, y, _ in dm]
+    dose = [q["dose"] for q in order]
+
+    def rho(d, e):
+        return pearson(ranks(d), ranks(e))
+    obs_r, obs_raw = rho(dose, resid), rho(dose, raw)
+    groups = {}
+    for i, q in enumerate(order):
+        groups.setdefault(q["seed"], []).append(i)
+    rng = random.Random(seed)
+    hit_r = hit_raw = 0
+    for _ in range(draws):
+        d = dose[:]
+        for idx in groups.values():
+            vals = [dose[i] for i in idx]
+            rng.shuffle(vals)
+            for i, v in zip(idx, vals):
+                d[i] = v
+        hit_r += abs(rho(d, resid)) >= abs(obs_r) - 1e-12
+        hit_raw += abs(rho(d, raw)) >= abs(obs_raw) - 1e-12
+    return {"n": len(pts), "seeds": len(by), "slope_on_pre_pass1": b,
+            "rho_dose_resid": obs_r, "p_perm_resid": (hit_r + 1) / (draws + 1),
+            "rho_dose_within_seed": obs_raw, "p_perm_within_seed": (hit_raw + 1) / (draws + 1), "draws": draws}
+
+
 def stats(pts):
     x, y = [q["dose"] for q in pts], [q["final"] for q in pts]
     row = {"n": len(pts), "points": pts, "raw_spearman": raw(x, y),
            "partial_given_pass1": partial(x, y, [q["pre_pass1"] for q in pts])}
     if all(q["pre_pass64"] is not None for q in pts):
         row["partial_given_pass64"] = partial(x, y, [q["pre_pass64"] for q in pts])
+    row["stratified"] = stratified(pts)
     return row
 
 
@@ -172,6 +217,17 @@ def main(argv=None):
     for lr, r in out36.items():
         L.append(f"| {lr} | {r['n']} | {fmt(r['raw_spearman'])} | {fmt(r['partial_given_pass1'])} | "
                  f"{fmt(r.get('partial_given_pass64'))} |")
+    L += ["", "## Seed-stratified (A29.4: seed fixed effects, dose permuted within seed, 10,000 draws)", "",
+          "| points | RL LR | n | ρ(dose, final − seed mean) | p | ρ(dose, residual given pre-RL pass@1) | p |",
+          "| --- | --- | --- | --- | --- | --- | --- |"]
+    for label, res in (("Phase 1 (seeds 0–2)", out), ("with seeds 3–5" + ("" if complete else " (incomplete)"), out36)):
+        for lr, r in res.items():
+            st = r.get("stratified")
+            if st:
+                L.append(f"| {label} | {lr} | {st['n']} | {st['rho_dose_within_seed']:+.2f} | {st['p_perm_within_seed']:.4f} | "
+                         f"{st['rho_dose_resid']:+.2f} | {st['p_perm_resid']:.4f} |")
+    L += ["", "Pre-RL pass@64 is ≥ 0.98 for every dose ≥ 5% (a ceiling), so the 'given pass@64' columns cannot absorb a "
+          "dose effect; the stratified residual test (given pass@1) is the one to read (A29.4)."]
     L += ["", "Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is carried by where each model "
           "starts (mediated); a partial ρ that stays positive and small-p would mean dose matters beyond the head start.",
           "The 36 points are 6 per seed, so they are not independent draws: the p-values treat them as if they were "
