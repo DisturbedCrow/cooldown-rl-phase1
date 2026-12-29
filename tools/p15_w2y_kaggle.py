@@ -27,14 +27,22 @@ def lane_job(j):
 
 def main():
     from push_job import build_job, push
-    jobs = {j["name"]: j for j in json.loads((ROOT / "configs/phase15/jobs/60a_w2y_sft.json").read_text())}
-    lanes = [[lane_job(jobs[f"p15-w2y-n-s{s}-{arm}-lr{lr}"]) for lr in ("1e-4", "3e-4", "3e-5") for arm in ("B", "C")]
-             for s in (4, 5)]
-    slug = "cooldown-p15-w2y-sft"
+    if "--a29" in sys.argv:  # A29.3: SFT B, C at 2e-4 on seeds 0-2 (a second T4 x 2 kernel)
+        global PLAN
+        PLAN = ROOT / "runs/kaggle15/plan_w2x2.json"
+        jobs = {j["name"]: j for j in json.loads((ROOT / "configs/phase15/jobs/64_a29_extra.json").read_text())}
+        names = [f"p15-w2x-n-s{s}-{a}-lr2e-4" for s in (0, 1, 2) for a in ("B", "C")]
+        lanes = [[lane_job(jobs[n]) for n in names[:3]], [lane_job(jobs[n]) for n in names[3:]]]
+        slug = "cooldown-p15-w2x-sft-2e-4"
+    else:
+        jobs = {j["name"]: j for j in json.loads((ROOT / "configs/phase15/jobs/60a_w2y_sft.json").read_text())}
+        lanes = [[lane_job(jobs[f"p15-w2y-n-s{s}-{arm}-lr{lr}"]) for lr in ("1e-4", "3e-4", "3e-5") for arm in ("B", "C")]
+                 for s in (4, 5)]
+        slug = "cooldown-p15-w2y-sft"
     folder, kernel_id, item = build_job("first", slug, "tools.p15_two_lanes", ["--lanes", json.dumps(lanes)],
                                         pip=["vllm==0.35.0", "transformers==5.25.1"])
     push(folder, item)
-    plan = {"written": "A28.1 SFT seeds 4-5 on Kaggle", "kernels": [
+    plan = {"written": f"Phase 1.5 SFT on Kaggle ({slug})", "kernels": [
         {"account": "first", "user": item["username"], "slug": slug, "lanes": lanes,
          "jobs": [j for lane in lanes for j in lane]}]}
     PLAN.parent.mkdir(parents=True, exist_ok=True)

@@ -122,6 +122,24 @@ def hub_weights(run, work):
         return folder
 
 
+def wait_for_hub(run, minutes, poll=120):
+    """PREREG A27 lanes started before their branch ends: True once runs/<run>/segment.json on the public checkpoint
+    repo says finished (pushed in one commit with its ckpt.pt), False after ``minutes``."""
+    from huggingface_hub import hf_hub_download
+    deadline = time.monotonic() + minutes * 60
+    while True:
+        try:
+            seg = json.loads(Path(hf_hub_download(HUB, f"runs/{run}/segment.json", force_download=True)).read_text())
+            if seg.get("finished"):
+                return True
+        except Exception:  # not pushed yet
+            pass
+        if time.monotonic() > deadline:
+            return False
+        print(f"@@WAIT {run} not finished on the Hub yet", flush=True)
+        time.sleep(poll)
+
+
 def init_seed(job):
     """Pretraining seed of a Track N init, from its file name n-s<k>-<arm>.pt (a job name like p15-w4-sft-n-s0-B has
     other "-s" pieces)."""
@@ -194,6 +212,10 @@ def main(argv=None):
         if Path(job["init"]).exists():  # a local checkpoint (Track S RL on the A100: /workspace/runs/<run>/...)
             weights = Path(job["init"])
         elif job["init"].startswith("hub:"):  # Phase 1.5 W7: a run's final ckpt.pt from the public checkpoint repo
+            if job.get("wait_hub_minutes") and not wait_for_hub(job["init"][4:], job["wait_hub_minutes"]):
+                print(f"@@SKIP {name} its init {job['init']} is not finished on the Hub after "
+                      f"{job['wait_hub_minutes']} min", flush=True)
+                continue
             weights = hub_weights(job["init"][4:], args.work)
         else:
             weights = fetch.weights(init_seed(job), job["init"])
