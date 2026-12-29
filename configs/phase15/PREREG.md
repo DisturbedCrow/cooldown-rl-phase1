@@ -469,3 +469,13 @@ RL: A_S, B_S, C_S, D_S at A13.2's LRs (3e-5, 1e-5, 3e-5, 3e-5), RL seed 0, R1 wi
 if |X − B| > 2 × W3b's larger RL-seed sd (0.0032), else "within noise". The calibration is exploratory. Also R2 for
 W3c was applied after the runs (the watcher logged only R1): mechanical on the logs, no rescue triggered either way.
 **Needs the human's review** (STATUS): the main-config choice and the dropped RL seeds can be reversed.
+
+**A21 (2026-12-29 15:04 IST; data seen: none, an operations incident; no rule or analysis changed).** After the A100's
+spot reboot (about 14:05), W6 seed 4's chain resumed n-s4-stable from its step-4276 checkpoint. Its stability watch
+then crashed on a log row it read while the trainer was still writing it. The trainer was left running, and the
+requeued job started a second trainer on the same folder. Both ran from the same checkpoint for about 40 minutes.
+The extra one was stopped by SIGTERM (clean checkpoint at step 5237). The surviving trainer's own later checkpoints
+replace it, and the run continues along one trajectory. train_log.csv holds about two rows per step for steps
+4277–5237. The readers drop cut-off rows and take medians or final values, and the stability clauses are judged per
+row, so no number changes. Fix (abe0a0e, tested): the watch skips a cut-off row; a chain that dies stops its trainer;
+one trainer per run folder (a lock the next chain waits on).
