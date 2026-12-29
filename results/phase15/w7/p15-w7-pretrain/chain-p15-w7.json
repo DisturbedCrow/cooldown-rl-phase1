@@ -1,0 +1,25 @@
+{
+  "plan": "tracks15",
+  "phase": null,
+  "seed": 0,
+  "order": [
+    {
+      "job": "s15-stable",
+      "skipped": true
+    },
+    {
+      "job": "s15-B",
+      "skipped": true
+    },
+    {
+      "job": "s15-C",
+      "skipped": false
+    },
+    {
+      "job": "s15-D",
+      "skipped": false
+    }
+  ],
+  "status": "ok",
+  "pushes": 6
+}

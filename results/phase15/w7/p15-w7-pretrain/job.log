@@ -1,0 +1,42 @@
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-28T23:33:03Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-28T23:36:23Z] converted Track S checkpoint {"ok": true, "returncode": 0, "stderr": ""}
+[2026-12-28T23:36:36Z] re-stamped the step-0 converted checkpoint's data_id {"old": "49e67d573f505cadd476a50585657296e4e7ee792d9108a72660078f4f4cbd56", "new": "393e669ccc88a5fdd6fac3ad7009559a2a3df7499a4904599d061d9c276bbf15"}
+[2026-12-28T23:36:36Z] job start {"job": "s15-stable", "args": ["--resume_from", "/workspace/runs15/s15-stable"], "total_tokens": 52428800, "peak_lr": 0.003}
+[2026-12-28T23:37:21Z] job end {"job": "s15-stable", "returncode": 1, "failure": null, "segment": null}
+[2026-12-28T23:37:22Z] chain end {"status": "job_failed", "order": ["s15-stable"]}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-28T23:38:56Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-28T23:38:58Z] job start {"job": "s15-stable", "args": ["--resume_from", "/workspace/runs15/s15-stable"], "total_tokens": 52428800, "peak_lr": 0.003}
+[2026-12-28T23:39:12Z] job end {"job": "s15-stable", "returncode": 1, "failure": null, "segment": null}
+No files have been modified since last commit. Skipping to prevent empty commit.
+[2026-12-28T23:39:13Z] chain end {"status": "job_failed", "order": ["s15-stable"]}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-28T23:40:15Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-28T23:40:29Z] re-stamped the step-0 converted checkpoint's accum {"old": 16, "new": 64}
+[2026-12-28T23:40:29Z] job start {"job": "s15-stable", "args": ["--resume_from", "/workspace/runs15/s15-stable"], "total_tokens": 52428800, "peak_lr": 0.003}
+[2026-12-29T00:41:54Z] job end {"job": "s15-stable", "returncode": 0, "failure": null, "segment": {"step": 50, "tokens": 52428800, "finished": true, "nonfinite": 0, "seconds": 3655.746216757}}
+[2026-12-29T00:41:54Z] job start {"job": "s15-B", "args": ["--init_from", "/workspace/runs15/s15-stable"], "total_tokens": 552428800, "peak_lr": 0.003}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-29T01:49:17Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T01:49:38Z] job already finished, skipped {"job": "s15-stable"}
+[2026-12-29T01:49:38Z] job start {"job": "s15-B", "args": ["--resume_from", "/workspace/runs15/s15-B"], "total_tokens": 552428800, "peak_lr": 0.003}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-29T04:11:05Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T04:11:28Z] job already finished, skipped {"job": "s15-stable"}
+[2026-12-29T04:11:28Z] job start {"job": "s15-B", "args": ["--resume_from", "/workspace/runs15/s15-B"], "total_tokens": 552428800, "peak_lr": 0.003}
+[2026-12-29T05:22:20Z] job end {"job": "s15-B", "returncode": 0, "failure": null, "segment": {"step": 527, "tokens": 552599552, "finished": true, "nonfinite": 0, "seconds": 4219.62056326}}
+[2026-12-29T05:22:20Z] job start {"job": "s15-C", "args": ["--init_from", "/workspace/runs15/s15-stable"], "total_tokens": 552428800, "peak_lr": 0.003}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-29T06:20:25Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T06:20:57Z] job already finished, skipped {"job": "s15-stable"}
+[2026-12-29T06:20:57Z] job already finished, skipped {"job": "s15-B"}
+[2026-12-29T06:20:57Z] job start {"job": "s15-C", "args": ["--resume_from", "/workspace/runs15/s15-C"], "total_tokens": 552428800, "peak_lr": 0.003}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "tracks15", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w7", "--data_dir", "/workspace/data/data/S", "--runs", "/workspace/runs15"]}
+[2026-12-29T08:37:29Z] chain start {"plan": "tracks15", "phase": null, "seed": 0, "peak_lr": null, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T08:37:49Z] job already finished, skipped {"job": "s15-stable"}
+[2026-12-29T08:37:49Z] job already finished, skipped {"job": "s15-B"}
+[2026-12-29T08:37:49Z] job start {"job": "s15-C", "args": ["--resume_from", "/workspace/runs15/s15-C"], "total_tokens": 552428800, "peak_lr": 0.003}
+[2026-12-29T09:50:25Z] job end {"job": "s15-C", "returncode": 0, "failure": null, "segment": {"step": 527, "tokens": 552599552, "finished": true, "nonfinite": 0, "seconds": 4319.807896032}}
+[2026-12-29T09:55:26Z] merge D done {"eval": {"full": true, "val_mix": 2.300397817878485, "val_mix_tokens": 19978167, "val_mix_batches": 1221}, "seconds": 300.60265065600015}
+[2026-12-29T09:55:53Z] chain end {"status": "ok", "order": ["s15-stable", "s15-B", "s15-C", "s15-D"]}
