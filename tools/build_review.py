@@ -412,8 +412,14 @@ def main():
         include("analysis/STAGE3.md", "5b. Stage 3 — Track N arms, G1 gate, pre-RL measurements"),
         stage4, h4_section(rv), dynamics_section(rv), late_section(rv), measures_section(), passk_section(),
         include("analysis/STAGE3_S.md", "7. Track S — SmolLM2-135M (one seed)"),
-        part("09_tail.md"), runs_appendix(rv),
+        part("09_tail.md"),
+        include("docs/PHASE15.md", "13. Phase 1.5 — the follow-up (2026-12-29/30): gates, verdict, every table"),
+        include("docs/PHASE2_DESIGN.md", "14. Phase 2 design"),
+        runs_appendix(rv),
     ]
+    parts[0] += ("\n\n> **Phase 1.5** (2026-12-29/30, the follow-up the review asked for) is § 13 and the **Phase 2 design** "
+                 "§ 14. Both are generated from the Phase 1.5 decision log (`results/phase15/decisions.jsonl`) by "
+                 "`tools/build_phase15.py`; § 1–12 are Phase 1 as reviewed.")
     numbers = (ROOT / "docs/NUMBERS.md").read_text().replace("## Appendix: all numbers", "## Appendix B. Every number of Stages 2–3 (docs/NUMBERS.md, generated)", 1)
     numbers = re.sub(r"^### ", "**", numbers, flags=re.M)
     numbers = "\n".join(line + "**" if line.startswith("**N") and not line.endswith("**") else line for line in numbers.splitlines())
