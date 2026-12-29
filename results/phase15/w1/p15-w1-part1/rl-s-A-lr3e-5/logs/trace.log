@@ -1,0 +1,2 @@
+[measure 20:14:57] post: loaded /home/crl/prerl-d0/rl/rl-s-A-lr3e-5/checkpoints/step_000300 (134515008 params) losses {'val_mix': 2.4620703732629443, 'tasks': 0.050027022155909893}
+[measure 21:10:45] post val_mix: trace 1007.71 +- 18.1 (3349s)

@@ -1,0 +1,30 @@
+{
+ "name": "rl-n-s0-B-lr1e-5",
+ "host": "crl-a100-01",
+ "started": "2026-12-28T23:23:30+0000",
+ "steps": {
+  "loss": [
+   0,
+   "kept"
+  ],
+  "passk": [
+   0,
+   "kept"
+  ],
+  "trace": [
+   0,
+   3758.0
+  ]
+ },
+ "final": {
+  "source": "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a",
+  "path": "/home/crl/p15work/kaggle/rl-n-s0-B-lr1e-5/rl-n-s0-B-lr1e-5/checkpoints/step_000300",
+  "model_safetensors_sha256": "3f1b3692710b21671b2d22ff8f37370627c9f79e2771c5da6c825fa6af7677d2"
+ },
+ "init": {
+  "path": "/home/crl/prerl/weights/n-s0-B.pt",
+  "sha256": "06c1f1324dfe803888385141d76a69e1a512d2323bd8c5a1674ebc74060369df"
+ },
+ "finished": "2026-12-29T00:26:20+0000",
+ "ok": true
+}

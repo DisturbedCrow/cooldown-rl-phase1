@@ -1,0 +1,3 @@
+[measure 21:39:56] pre: loaded /workspace/runs/s-D-r2x (134515008 params) losses {'val_mix': 2.344712235943896, 'tasks': 0.002613685752443851}
+[measure 21:41:06] post: loaded /home/crl/prerl-d2/rl/rl-s-Dx-lr3e-5/checkpoints/step_000300 (134515008 params) losses {'val_mix': 2.3454718426641947, 'tasks': 0.0022289635740797404}
+[measure 21:41:06] wrote /home/crl/p15/p15-w1-part1/rl-s-Dx-lr3e-5/loss.json in 136s

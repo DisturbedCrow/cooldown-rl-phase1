@@ -1,0 +1,125 @@
+Terminated
+done rl-s-A-lr3e-5 {'loss': (0, 171.7), 'passk': (0, 390.1)}
+done rl-s-Cx-lr1e-5 {'loss': (0, 134.4), 'passk': (0, 386.8)}
+done rl-s-Dx-lr3e-5 {'loss': (0, 138.6), 'passk': (0, 386.9)}
+done rl-n-s0-E05-lr3e-5 {'loss': (0, 104.8), 'passk': (0, 268.6)}
+done rl-n-s1-E05-lr1e-5 {'loss': (0, 108.2), 'passk': (0, 263.1)}
+done rl-n-s2-E50-lr1e-5 {'loss': (0, 114.2), 'passk': (0, 257.0)}
+done rl-n-s2-F-lr3e-5 {'loss': (0, 128.7), 'passk': (0, 262.5)}
+done rl-x1-n-s1-C-lr1e-5 {'loss': (0, 106.2), 'passk': (0, 401.7)}
+done rl-x1-n-s2-C-lr1e-5 {'loss': (0, 93.7), 'passk': (0, 409.3)}
+No files matched allow_patterns=['runs/rl-kl-n-s1-B-lr1e-5/checkpoints/step_000300/*'].
+done rl-kl-n-s1-B-lr1e-5 {'loss': (0, 133.4), 'passk': (0, 331.5)}
+No files matched allow_patterns=['runs/rl-n-s0-A-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s0-A-lr1e-5 {'loss': (0, 149.7), 'passk': (0, 333.5)}
+No files matched allow_patterns=['runs/rl-n-s0-B-lr1e-5/checkpoints/step_000300/*'].
+skip rl-s-A-lr3e-5
+skip rl-s-Cx-lr1e-5
+skip rl-s-Dx-lr3e-5
+skip rl-n-s0-E05-lr3e-5
+skip rl-n-s1-E05-lr1e-5
+skip rl-n-s2-E50-lr1e-5
+skip rl-n-s2-F-lr3e-5
+skip rl-x1-n-s1-C-lr1e-5
+skip rl-x1-n-s2-C-lr1e-5
+skip rl-kl-n-s1-B-lr1e-5
+skip rl-n-s0-A-lr1e-5
+No files matched allow_patterns=['runs/rl-n-s0-B-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s0-B-lr1e-5 {'loss': (0, 'kept'), 'passk': (0, 'kept'), 'trace': (0, 3758.0)}
+No files matched allow_patterns=['runs/rl-n-s0-Bp-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s0-Bp-lr1e-5 {'loss': (0, 191.2), 'passk': (0, 423.0)}
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+Terminated
+skip rl-s-A-lr3e-5
+skip rl-s-Cx-lr1e-5
+skip rl-s-Dx-lr3e-5
+skip rl-n-s0-E05-lr3e-5
+skip rl-n-s1-E05-lr1e-5
+skip rl-n-s2-E50-lr1e-5
+skip rl-n-s2-F-lr3e-5
+skip rl-x1-n-s1-C-lr1e-5
+skip rl-x1-n-s2-C-lr1e-5
+skip rl-kl-n-s1-B-lr1e-5
+skip rl-n-s0-A-lr1e-5
+skip rl-n-s0-B-lr1e-5
+skip rl-n-s0-Bp-lr1e-5
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+done rl-n-s0-C-lr3e-5 {'loss': (0, 267.3), 'passk': (0, 361.4), 'trace': (0, 3236.9)}
+No files matched allow_patterns=['runs/rl-n-s0-E10-lr1e-5/checkpoints/step_000300/*'].
+skip rl-s-A-lr3e-5
+skip rl-s-Cx-lr1e-5
+skip rl-s-Dx-lr3e-5
+skip rl-n-s0-E05-lr3e-5
+skip rl-n-s1-E05-lr1e-5
+skip rl-n-s2-E50-lr1e-5
+skip rl-n-s2-F-lr3e-5
+skip rl-x1-n-s1-C-lr1e-5
+skip rl-x1-n-s2-C-lr1e-5
+skip rl-kl-n-s1-B-lr1e-5
+skip rl-n-s0-A-lr1e-5
+skip rl-n-s0-B-lr1e-5
+skip rl-n-s0-Bp-lr1e-5
+skip rl-n-s0-C-lr3e-5
+No files matched allow_patterns=['runs/rl-n-s0-E10-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s0-E10-lr1e-5 {'loss': (0, 163.8), 'passk': (0, 393.1)}
+No files matched allow_patterns=['runs/rl-n-s0-E50-lr1e-5/checkpoints/step_000300/*'].
+skip rl-s-A-lr3e-5
+skip rl-s-Cx-lr1e-5
+skip rl-s-Dx-lr3e-5
+skip rl-n-s0-E05-lr3e-5
+skip rl-n-s1-E05-lr1e-5
+skip rl-n-s2-E50-lr1e-5
+skip rl-n-s2-F-lr3e-5
+skip rl-x1-n-s1-C-lr1e-5
+skip rl-x1-n-s2-C-lr1e-5
+skip rl-kl-n-s1-B-lr1e-5
+skip rl-n-s0-A-lr1e-5
+skip rl-n-s0-B-lr1e-5
+skip rl-n-s0-Bp-lr1e-5
+skip rl-n-s0-C-lr3e-5
+skip rl-n-s0-E10-lr1e-5
+No files matched allow_patterns=['runs/rl-n-s0-E50-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s0-E50-lr1e-5 {'loss': (0, 'kept'), 'passk': (0, 505.5)}
+No files matched allow_patterns=['runs/rl-n-s1-A-lr3e-5/checkpoints/step_000300/*'].
+done rl-n-s1-A-lr3e-5 {'loss': (0, 196.5), 'passk': (0, 431.2), 'trace': (0, 4143.4)}
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+done rl-n-s1-B-lr3e-5 {'loss': (0, 123.7), 'passk': (0, 286.6)}
+No files matched allow_patterns=['runs/rl-n-s1-Bp-lr3e-5/checkpoints/step_000300/*'].
+done rl-n-s1-Bp-lr3e-5 {'loss': (0, 67.9), 'passk': (0, 276.5)}
+No files matched allow_patterns=['runs/rl-n-s1-D-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s1-D-lr1e-5 {'loss': (0, 93.6), 'passk': (0, 311.6)}
+No files matched allow_patterns=['runs/rl-n-s1-E10-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s1-E10-lr1e-5 {'loss': (0, 148.3), 'passk': (0, 359.4)}
+No files matched allow_patterns=['runs/rl-n-s1-E25-lr3e-5/checkpoints/step_000300/*'].
+skip rl-s-A-lr3e-5
+skip rl-s-Cx-lr1e-5
+skip rl-s-Dx-lr3e-5
+skip rl-n-s0-E05-lr3e-5
+skip rl-n-s1-E05-lr1e-5
+skip rl-n-s2-E50-lr1e-5
+skip rl-n-s2-F-lr3e-5
+skip rl-x1-n-s1-C-lr1e-5
+skip rl-x1-n-s2-C-lr1e-5
+skip rl-kl-n-s1-B-lr1e-5
+skip rl-n-s0-A-lr1e-5
+skip rl-n-s0-B-lr1e-5
+skip rl-n-s0-Bp-lr1e-5
+skip rl-n-s0-C-lr3e-5
+skip rl-n-s0-E10-lr1e-5
+skip rl-n-s0-E50-lr1e-5
+skip rl-n-s1-A-lr3e-5
+skip rl-n-s1-B-lr3e-5
+skip rl-n-s1-Bp-lr3e-5
+skip rl-n-s1-D-lr1e-5
+skip rl-n-s1-E10-lr1e-5
+No files matched allow_patterns=['runs/rl-n-s1-E25-lr3e-5/checkpoints/step_000300/*'].
+done rl-n-s1-E25-lr3e-5 {'loss': (0, 172.2), 'passk': (0, 452.5)}
+No files matched allow_patterns=['runs/rl-n-s2-A-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s2-A-lr1e-5 {'loss': (0, 193.8), 'passk': (0, 399.5)}
+No files matched allow_patterns=['runs/rl-n-s2-B-lr1e-5/checkpoints/step_000300/*'].
+done rl-n-s2-B-lr1e-5 {'loss': (0, 174.0), 'passk': (0, 407.4), 'trace': (0, 2926.0)}
+skip rl-n-s2-Bp-lr1e-5 (done in p15-w1-part3)
+skip rl-n-s2-C-lr3e-5 (done in p15-w1-part3)
+skip rl-n-s2-E05-lr1e-5 (done in p15-w1-part3)
+skip rl-n-s2-E25-lr3e-5 (done in p15-w1-part3)
+skip rl-x1-n-s0-C-lr1e-5 (done in p15-w1-part3)

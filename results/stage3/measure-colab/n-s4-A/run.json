@@ -1,0 +1,32 @@
+{
+ "kind": "measure",
+ "seed": 4,
+ "arm": "A",
+ "returncode": 0,
+ "seconds": 3823.41481423378,
+ "cmd": [
+  "-m",
+  "analysis.measure.run",
+  "--models",
+  "A=/tmp/prerl/weights/n-s4-stable.pt",
+  "--eval_dir",
+  "/tmp/prerl/data/N/val_mix",
+  "--out",
+  "/tmp/prerl/measure/n-s4-A.json",
+  "--loss_sets",
+  "val_mix",
+  "--measures",
+  "trace",
+  "eig",
+  "density",
+  "entropy",
+  "spectra",
+  "--no_spectra_values",
+  "--density_task_problems",
+  "64",
+  "--micro_batch",
+  "2"
+ ],
+ "log_tail": "[measure 13:20:16] A: loaded /tmp/prerl/weights/n-s4-stable.pt (81032320 params) losses {'val_mix': 3.374251003023}\n[measure 13:46:04] A val_mix: trace 954.453 +- 5.02 (1548s)\n[measure 14:11:49] A val_mix: lambda_max 6.8056 rel change 2.97e-05 (1545s)\n[measure 14:23:26] A val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 0.9] base pass@1 0.453125 (697s)\n[measure 14:23:37] A: entropy 0.0176 ECE 0.0008 (11s)\n[measure 14:23:42] A: spectra of 71 matrices\n[measure 14:23:42] wrote /tmp/prerl/measure/n-s4-A.json in 3820s\n",
+ "colab_account": "colab_aml34.txt"
+}

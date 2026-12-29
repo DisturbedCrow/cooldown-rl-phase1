@@ -1,0 +1,91 @@
+{
+ "model": "/home/crl/p15work/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/5ef94d794bfe24c8b711a669b061aae222d77bea/runs/rl-x1-n-s1-C-lr1e-5/checkpoints/step_000300",
+ "weights_sha256": "8bc5a633866d2abe",
+ "task_config": {
+  "version": 1,
+  "tasks": [
+   {
+    "kind": "mul",
+    "size": 5
+   },
+   {
+    "kind": "sort",
+    "size": 10
+   }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "extension": "X1 (configs/stage4/EXTENSIONS_PREREG.md): matched-headroom cells chosen on seed-0 B's calibration CSV, closest-to-constraints rule (no cell met both)",
+  "calibration": {
+   "source": [
+    "results/stage3/calib-n-s0/B/calibration.csv",
+    "results/stage3/calib-n-s0/A/calibration.csv"
+   ],
+   "rule": "per kind (mul, sort): B pass@1 in [0.10,0.40] and pass@32 in [0.60,0.90], A pass@8 >= 0.20; none met all -> minimum summed distance outside the ranges, then smaller size",
+   "chosen": {
+    "mul": {
+     "size": 5,
+     "distance": 0.157
+    },
+    "sort": {
+     "size": 10,
+     "distance": 0.247
+    }
+   }
+  }
+ },
+ "eval_questions_hash": 945210121614571371,
+ "samples": 64,
+ "max_new_tokens": 256,
+ "overall": {
+  "pass1": 0.557373046875,
+  "pass8": 0.8079676062606784,
+  "pass64": 0.935546875,
+  "pass1_greedy": 0.697265625,
+  "problems": 512
+ },
+ "by_task": {
+  "mul-5": {
+   "kind": "mul",
+   "size": 5,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.25579833984375,
+   "pass2": 0.38626534598214285,
+   "pass4": 0.5225838408576181,
+   "pass8": 0.6452815566303546,
+   "pass16": 0.7481674417367449,
+   "pass32": 0.8293286236967685,
+   "pass64": 0.88671875,
+   "pass1_greedy": 0.46875,
+   "response_len": 127.95465087890625,
+   "max_len_frac": 0.00836181640625,
+   "repetition_rate": 0.996337890625
+  },
+  "sort-10": {
+   "kind": "sort",
+   "size": 10,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.85894775390625,
+   "pass2": 0.9256979321676587,
+   "pass4": 0.9549999355696469,
+   "pass8": 0.9706536558910024,
+   "pass16": 0.977885426708664,
+   "pass32": 0.9813921305953854,
+   "pass64": 0.984375,
+   "pass1_greedy": 0.92578125,
+   "response_len": 245.8016357421875,
+   "max_len_frac": 0.3896484375,
+   "repetition_rate": 0.9993896484375
+  }
+ },
+ "kl": {
+  "kl_exact": 0.015866357562927053,
+  "kl_tokens": 47584,
+  "kl_prompts": 256,
+  "kl_method": "exact per-token KL(pi || pi_0) over the vocabulary along pi's greedy completions",
+  "ref": "/home/crl/prerl/weights/n-s1-C.pt",
+  "ref_sha256": "caf5853f9dcb6976"
+ }
+}
