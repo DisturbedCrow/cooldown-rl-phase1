@@ -572,3 +572,29 @@ logged (08:47) and the Decision's NO-GO is not re-decided by them; the report st
    seeds 0–2 this gives B − C Δ val_fwe at matched RL LR on 6 seeds (paired t, 95% CI, signs), same reading as (1).
 3. A script, `analysis/phase15/robust.py`, computes both from the logs (the A18 probe's numbers, computed inline
    on 2026-12-29, are recomputed by it on seeds 0–2 as a check).
+
+**A29 (2026-12-30 04:14 IST; an independent methods review by a second model, 04:20; data seen: seeds 0–2 only (W2,
+w2x, W1); no seeds 3–5 SFT or W1b result exists yet).** The review's points, adopted before seeds 3–5's data:
+(a) G3's matched-accuracy read favours B by construction (a* is C's own step-300 value, B crosses it about half-way);
+(b) at the same LR B moves less (‖Δθ‖ 3.1 vs 4.0 at 3e-5), so matched steps is not a matched move; (c) "mean > 2 sd"
+is an effect-size bar (d > 2) that more seeds cannot pass for a real d ≈ 1.5. So, for A28 and everything after it
+(all **exploratory**; G3 stays as logged; the Decision is not re-read):
+1. **Primary statistic** for "does B forget more than C under SFT": B − C Δ val_fwe at **matched update norm**: per
+   seed and LR, ‖Δθ‖* = min of the two arms' step-300 ‖Δθ‖; each arm's Δ val_fwe linear in ‖Δθ‖ on its 25-step eval
+   grid, read at ‖Δθ‖*. **Test:** per LR, paired one-sided t (H1: B − C > 0), df n − 1, **Holm** over the LRs
+   {3e-5, 1e-4, 3e-4} (n = 6 each once w2y is in); a joint test of all seed × LR pairs (one-sided sign test). Reading:
+   "B forgets more than C per unit move at LR x" iff Holm-adjusted p < 0.05 there. Reported beside it, unchanged:
+   matched steps (A28's reading), G3's matched accuracy, the 2-sd rule, Δ val_fwe / ‖Δθ‖², and the absolute post-SFT
+   val_fwe of B and C (B starts ≈ 0.165 nats below C). A seed whose step-300 pass1 is not above its step 0 by > 0.02
+   is flagged "LR too high" at that LR (A18's clause).
+2. **RL, matched move:** B − C Δ val_fwe at B's RL ‖Δθ‖ (C interpolated between its 1e-5 and 3e-5 finals' (‖Δθ‖, Δ
+   val_fwe)), from W1 (seeds 0–2) and W1b (seeds 3–5), same test at RL LR 3e-5.
+3. **Extra runs (exploratory):** RL B at 1e-4, seeds 0–2, 300 steps (Colab T4s; W3a ran C at 1e-4), then W1's
+   measurement of B@1e-4 and C@1e-4 finals; SFT B and C at 2e-4, seeds 0–2 (a large move where B still learns; Kaggle).
+4. **Mediation:** add a seed-stratified version (dose vs final pass@1 within each seed, given pre-RL pass@1;
+   within-seed permutation of dose, 10,000 draws), because pre-RL pass@64 is at its ceiling (≥ 0.98) for every dose ≥
+   5%, so conditioning on it cannot absorb dose, and the 6 points per seed are not independent.
+5. **Wording:** the report says "not shown by the pre-registered statistic" where it said "not reproduced", and states
+   the review's other caveats (G2 holds only at the picks; G4's slope means the arms converge; A18.3's OOD test cannot
+   detect an effect this size; R5's C − B bound 0.018 is close to the ±0.02 margin; W5 compares A at 3e-5 with B at
+   1e-5).
