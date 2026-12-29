@@ -100,6 +100,17 @@ def val_fwe_dir(work):
     return fwe
 
 
+def hub_weights(run, work):
+    """runs/<run>/ckpt.pt of the public checkpoint repo (e.g. W7's s15-B), as Phase 1's Track S RL used it."""
+    import shutil
+    from huggingface_hub import hf_hub_download
+    dest = Path(work) / "weights" / run / "ckpt.pt"
+    if not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(hf_hub_download(HUB, f"runs/{run}/ckpt.pt"), dest)
+    return dest
+
+
 def init_seed(job):
     """Pretraining seed of a Track N init, from its file name n-s<k>-<arm>.pt (a job name like p15-w4-sft-n-s0-B has
     other "-s" pieces)."""
@@ -171,6 +182,8 @@ def main(argv=None):
             continue
         if Path(job["init"]).exists():  # a local checkpoint (Track S RL on the A100: /workspace/runs/<run>/...)
             weights = Path(job["init"])
+        elif job["init"].startswith("hub:"):  # Phase 1.5 W7: a run's final ckpt.pt from the public checkpoint repo
+            weights = hub_weights(job["init"][4:], args.work)
         else:
             weights = fetch.weights(init_seed(job), job["init"])
         if job.get("kind") == "sft":  # Phase 1.5 W2/W4/W7 SFT on a free lane: sft.sft with W2's loss-set data

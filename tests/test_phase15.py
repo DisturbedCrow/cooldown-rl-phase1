@@ -778,5 +778,25 @@ class LaneSeedTest(unittest.TestCase):
             self.assertEqual(colab_rl.init_seed({"name": name, "init": init}), seed)
 
 
+class LaneHubInitTest(unittest.TestCase):
+    """tools/colab_rl.py: init "hub:<run>" downloads runs/<run>/ckpt.pt once into <work>/weights/<run>/."""
+
+    def test_hub_weights(self):
+        from unittest import mock
+        from tools import colab_rl
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "cached.pt"
+            src.write_bytes(b"ckpt")
+            calls = []
+            fake = lambda repo, f: calls.append((repo, f)) or str(src)
+            with mock.patch("huggingface_hub.hf_hub_download", fake):
+                p1 = colab_rl.hub_weights("s15-B", tmp)
+                p2 = colab_rl.hub_weights("s15-B", tmp)
+            self.assertEqual(p1, Path(tmp) / "weights/s15-B/ckpt.pt")
+            self.assertEqual(p1.read_bytes(), b"ckpt")
+            self.assertEqual(calls, [(colab_rl.HUB, "runs/s15-B/ckpt.pt")])  # second call: already there
+            self.assertEqual(p1, p2)
+
+
 if __name__ == "__main__":
     unittest.main()
