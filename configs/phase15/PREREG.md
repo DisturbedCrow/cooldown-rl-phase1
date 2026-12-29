@@ -552,3 +552,23 @@ and the A100 at about 30% use (W7's measurement), A4.4(b) runs now:
    was **A9.3** (A9, the human: "4 days is too much"; A9 also revoked A4.4(b) and A6.3, which was W4 on 6 seeds). A27
    restores A4.4(b) only; A9's other cuts stand. The added runs end within about 2 h of the runs already going (W7's
    replicates).
+
+**A28 (2026-12-30 04:07 IST; the human: "do other gpu runs that are necessary to be sure of the conclusion ... it may also
+be the case that the conclusion ... is wrong"; data seen: W2, w2x (A18 probe), W1 seeds 0–2; nothing of the runs
+below).** Two **exploratory** robustness checks of the claims the verdict leans on. Neither is a gate; G3 stays as
+logged (08:47) and the Decision's NO-GO is not re-decided by them; the report states their result beside it.
+1. **SFT on seeds 3–5 (wave `w2y`):** B and C × seeds 3–5 × SFT LR {3e-5, 1e-4, 3e-4}, 300 steps, W2/w2x's exact
+   recipe and code path (`tools/p15_sft_job.py`, `keep_every=0 keep_checkpoints=1`, Azure T4s): 18 runs. With W2 and
+   w2x this gives 6 seeds at each LR. Statistics per LR, on the 6 seeds (paired by seed): B − C Δ val_fwe (i) at
+   matched steps (300), (ii) at G3's matched accuracy (a* = min of B's and C's pass@1 at 300), (iii) at matched update
+   norm ‖Δθ‖ (linear on the eval grid, at the smaller of the two arms' step-300 norms); mean, sd, paired t (df 5),
+   95% CI, sign count; and the gain B − C. **Reading, fixed now:** at an LR, "B forgets more than C" iff the 95% CI of
+   (i) is above 0 on 6 seeds; "no difference shown" otherwise. If it holds at 1e-4 or 3e-4 but not at 3e-5, the report
+   says: the published direction (cooldown → more forgetting) appears at larger SFT moves at 81M; G3's NO-GO rests on
+   the R8-picked LR and on G3's matched-accuracy read.
+2. **RL forgetting at matched RL LR on seeds 3–5 (wave `w1b`):** W1's measurement (`tools/p15_w1.py`: paired
+   val_fwe / val_mix loss of π_0 vs the step-300 RL checkpoint, pass@64, KL) for B and C at RL LR 3e-5 and 1e-5 and D
+   at 3e-5, seeds 3–5 (15 items; the step-300 checkpoints of W6's and A27's runs), on the A100 as W1 was. With W1's
+   seeds 0–2 this gives B − C Δ val_fwe at matched RL LR on 6 seeds (paired t, 95% CI, signs), same reading as (1).
+3. A script, `analysis/phase15/robust.py`, computes both from the logs (the A18 probe's numbers, computed inline
+   on 2026-12-29, are recomputed by it on seeds 0–2 as a check).
