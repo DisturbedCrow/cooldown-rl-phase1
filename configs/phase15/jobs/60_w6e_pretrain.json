@@ -1,0 +1,56 @@
+[
+ {
+  "name": "p15-w6e-pretrain-s3",
+  "wave": "w6e",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_pretrain_job.py",
+  "args": [
+   "--plan",
+   "arms",
+   "--seeds",
+   "3",
+   "--arms",
+   "E05",
+   "E10",
+   "E25",
+   "E50"
+  ]
+ },
+ {
+  "name": "p15-w6e-pretrain-s4",
+  "wave": "w6e",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_pretrain_job.py",
+  "args": [
+   "--plan",
+   "arms",
+   "--seeds",
+   "4",
+   "--arms",
+   "E05",
+   "E10",
+   "E25",
+   "E50"
+  ]
+ },
+ {
+  "name": "p15-w6e-pretrain-s5",
+  "wave": "w6e",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_pretrain_job.py",
+  "args": [
+   "--plan",
+   "arms",
+   "--seeds",
+   "5",
+   "--arms",
+   "E05",
+   "E10",
+   "E25",
+   "E50"
+  ]
+ }
+]

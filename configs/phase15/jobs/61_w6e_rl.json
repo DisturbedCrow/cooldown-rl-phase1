@@ -1,0 +1,242 @@
+[
+ {
+  "name": "rl-p15-w6-n-s3-B-lr3e-5",
+  "wave": "w6",
+  "init": "n-s3-B.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-B-lr3e-5",
+  "wave": "w6",
+  "init": "n-s4-B.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-B-lr3e-5",
+  "wave": "w6",
+  "init": "n-s5-B.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-C-lr1e-5",
+  "wave": "w6",
+  "init": "n-s3-C.pt",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-C-lr1e-5",
+  "wave": "w6",
+  "init": "n-s4-C.pt",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-C-lr1e-5",
+  "wave": "w6",
+  "init": "n-s5-C.pt",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E05-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E05",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E05-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E05",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E05-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E05",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E05-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E05",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E05-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E05",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E05-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E05",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E10-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E10",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E10-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E10",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E10-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E10",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E10-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E10",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E10-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E10",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E10-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E10",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E25-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E25",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E25-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E25",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E25-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E25",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E25-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E25",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E25-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E25",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E25-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E25",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E50-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E50",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-E50-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s3-E50",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E50-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E50",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-E50-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s4-E50",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E50-lr3e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E50",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-E50-lr1e-5",
+  "wave": "w6",
+  "init": "hub:n-s5-E50",
+  "lr": 1e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ }
+]

@@ -1,0 +1,158 @@
+[
+ {
+  "name": "p15-w6-prerl-s3-E05",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s3:E05@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s4-E05",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s4:E05@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s5-E05",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:E05@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s3-E10",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s3:E10@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s4-E10",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s4:E10@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s5-E10",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:E10@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s3-E25",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s3:E25@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s4-E25",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s4:E25@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s5-E25",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:E25@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s3-E50",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s3:E50@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s4-E50",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s4:E50@hub",
+   "--parts",
+   "passk"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s5-E50",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:E50@hub",
+   "--parts",
+   "passk"
+  ]
+ }
+]
