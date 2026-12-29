@@ -168,7 +168,13 @@ def p15_prepare_worker(ip, sha):
 
 
 def p15_start(ip, k, job, gpu):
+    """Start a job in slot k; refused when it became done or held after the round's own checks (a Kaggle kernel's
+    results land and its holds lift between them: 08:28 on 2026-12-29 started three duplicates of finished W2 runs)."""
     import base64
+    held = AD.DIR / "held_jobs.json"
+    if p15_done_any(job["name"]) or (held.exists() and job["name"] in json.loads(held.read_text())):
+        AD.log("start skipped: the job is done or held since this round's checks", job=job["name"])
+        return False
     job = AD.for_gpu(job, gpu) if job.get("kind", "rl") == "rl" else {k2: v for k2, v in job.items() if k2 != "gpu"}
     job.setdefault("work", f"/home/crl/prerl-d{k}" if gpu == "A100" else "/home/crl/prerl")
     b64 = base64.b64encode(json.dumps(job).encode()).decode()
