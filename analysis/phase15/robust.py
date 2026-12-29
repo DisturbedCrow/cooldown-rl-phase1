@@ -1,0 +1,285 @@
+"""Phase 1.5 robustness checks of the forgetting claims (PREREG A28, A29; exploratory, no gate).
+
+    python -m analysis.phase15.robust [--log]
+
+SFT (W2 seeds 0-2 at 3e-5 and 1e-4; w2x seeds 0-2 at 2e-4 and 3e-4; w2y seeds 3-5 at 3e-5, 1e-4, 3e-4), B vs C,
+paired by seed, per LR:
+  * matched update norm (A29.1, primary): ||dtheta||* = min of the two arms' step-300 update_norm; each arm's
+    Delta val_fwe linear in update_norm on its 25-step eval grid (first crossing), read at ||dtheta||*;
+  * matched steps (300) (A28.1's reading), G3's matched accuracy (a* = min of the step-300 pass1; first crossing),
+    Delta val_fwe / ||dtheta||^2 at 300, absolute val_fwe at 300;
+  * flag "LR too high" when an arm's step-300 pass1 is not above its step 0 by > 0.02 (A18's clause).
+  Test: paired one-sided t (H1: B - C > 0), df n - 1; Holm over {3e-5, 1e-4, 3e-4} for the primary statistic; the
+  2-sd rule beside it; a one-sided sign test over every seed x LR pair.
+RL (W1 seeds 0-2, W1b seeds 3-5; A29.2): B - C Delta val_fwe at B's step-300 update_norm, C's Delta val_fwe linear in
+update_norm between its 1e-5 and 3e-5 finals (extrapolated linearly when B's norm is outside them, flagged); and at
+matched LR (A28.2). Also B@1e-4 (Colab post-measure) vs C@1e-4 (W1c) when present.
+Writes results/phase15/robust/robust.json and analysis/phase15/ROBUST.md.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+import statistics
+
+from analysis.phase15 import decide as D
+from analysis.phase15.mediation import t_two_sided_p
+
+ROOT = Path(__file__).resolve().parents[2]
+RES = ROOT / "results/phase15"
+SFT_DIRS = {"w2": "p15-w2-n-s{s}-{a}-lr{lr}", "w2x": "p15-w2x-n-s{s}-{a}-lr{lr}", "w2y": "p15-w2y-n-s{s}-{a}-lr{lr}"}
+SFT_LRS = ("3e-5", "1e-4", "2e-4", "3e-4")
+HOLM_LRS = ("3e-5", "1e-4", "3e-4")
+W2_LR_NAME = {"3e-5": "3e-05", "1e-4": "0.0001"}
+
+
+def sft_rows(seed, arm, lr):
+    """eval.jsonl rows of a finished 300-step SFT run, from whichever wave holds it (None if absent)."""
+    names = [f"p15-w2-n-s{seed}-{arm}-lr{lr}", f"p15-w2x-n-s{seed}-{arm}-lr{lr}", f"p15-w2y-n-s{seed}-{arm}-lr{lr}"]
+    if lr in W2_LR_NAME:
+        names.append(f"p15-w2-n-s{seed}-{arm}-lr{W2_LR_NAME[lr]}")
+    for wave in ("w2", "w2x", "w2y"):
+        for n in names:
+            d = RES / wave / n
+            ev = d / "run/eval.jsonl"
+            if ev.exists() and (d / "DONE").exists() and (d / "DONE").read_text().strip() == "0":
+                rows = D.read_jsonl(ev)
+                if rows and rows[-1]["step"] == 300:
+                    return rows, f"{wave}/{n}"
+    return None, None
+
+
+def interp_at(rows, key, target, value="loss_val_fwe"):
+    """Delta `value` where `key` first reaches `target` (linear between eval points); 0 if key(0) >= target."""
+    base = rows[0][value]
+    if rows[0][key] >= target:
+        return 0.0
+    for a, b in zip(rows, rows[1:]):
+        if b[key] >= target:
+            f = (target - a[key]) / (b[key] - a[key]) if b[key] != a[key] else 1.0
+            return a[value] + f * (b[value] - a[value]) - base
+    return None
+
+
+def paired(diffs):
+    xs = [d for d in diffs if d is not None]
+    n = len(xs)
+    if n < 2:
+        return {"n": n, "diffs": xs}
+    m, sd = statistics.mean(xs), statistics.stdev(xs)
+    se = sd / math.sqrt(n)
+    t = m / se if se > 0 else math.inf
+    p2 = t_two_sided_p(t, n - 1) if math.isfinite(t) else 0.0
+    p1 = p2 / 2 if t > 0 else 1 - p2 / 2
+    half = D.tq(D.T975, n - 1) * se
+    return {"n": n, "diffs": xs, "mean": m, "sd": sd, "t": t, "p_one_sided": p1, "ci95": [m - half, m + half],
+            "positive": sum(x > 0 for x in xs), "exceeds_2sd": m > 2 * sd}
+
+
+def holm(ps):
+    """Holm-adjusted p-values for a dict name -> p."""
+    order = sorted(ps, key=ps.get)
+    out, run = {}, 0.0
+    for i, k in enumerate(order):
+        run = max(run, min(1.0, (len(order) - i) * ps[k]))
+        out[k] = run
+    return out
+
+
+def binom_tail(k, n):
+    """P(X >= k), X ~ Bin(n, 1/2)."""
+    return sum(math.comb(n, j) for j in range(k, n + 1)) / 2 ** n
+
+
+def sft():
+    out = {}
+    for lr in SFT_LRS:
+        per = []
+        for s in range(6):
+            b, sb = sft_rows(s, "B", lr)
+            c, sc = sft_rows(s, "C", lr)
+            if b is None or c is None:
+                continue
+            nb, nc = b[-1]["update_norm"], c[-1]["update_norm"]
+            star = min(nb, nc)
+            a_star = min(b[-1]["pass1"], c[-1]["pass1"])
+            fb, fc = b[-1]["loss_val_fwe"] - b[0]["loss_val_fwe"], c[-1]["loss_val_fwe"] - c[0]["loss_val_fwe"]
+            row = {"seed": s, "sources": [sb, sc], "norm_B": nb, "norm_C": nc, "norm_star": star,
+                   "matched_norm": _sub(interp_at(b, "update_norm", star), interp_at(c, "update_norm", star)),
+                   "matched_steps": fb - fc, "a_star": a_star,
+                   "matched_acc": _sub(interp_at(b, "pass1", a_star), interp_at(c, "pass1", a_star)),
+                   "per_norm2_B": fb / nb ** 2, "per_norm2_C": fc / nc ** 2,
+                   "val_fwe_300_B": b[-1]["loss_val_fwe"], "val_fwe_300_C": c[-1]["loss_val_fwe"],
+                   "val_fwe_0_B": b[0]["loss_val_fwe"], "val_fwe_0_C": c[0]["loss_val_fwe"],
+                   "pass1_B": [b[0]["pass1"], b[-1]["pass1"]], "pass1_C": [c[0]["pass1"], c[-1]["pass1"]],
+                   "lr_too_high": [a for a, r in (("B", b), ("C", c)) if r[-1]["pass1"] - r[0]["pass1"] <= 0.02]}
+            per.append(row)
+        out[lr] = {"per_seed": per, **{k: paired([r[k] for r in per]) for k in ("matched_norm", "matched_steps", "matched_acc")},
+                   "ratio_per_norm2": paired([r["per_norm2_B"] / r["per_norm2_C"] - 1 for r in per if r["per_norm2_C"] > 0]),
+                   "seeds_0_2": paired([r["matched_norm"] for r in per if r["seed"] <= 2]),
+                   "seeds_3_5": paired([r["matched_norm"] for r in per if r["seed"] >= 3])}
+    ps = {lr: out[lr]["matched_norm"]["p_one_sided"] for lr in HOLM_LRS if "p_one_sided" in out[lr]["matched_norm"]}
+    adj = holm(ps)
+    for lr, p in adj.items():
+        out[lr]["matched_norm"]["p_holm"] = p
+        out[lr]["reading"] = ("B forgets more than C per unit move" if p < 0.05 else "no difference shown") + \
+            f" (n = {out[lr]['matched_norm']['n']})"
+    allp = [r["matched_norm"] for lr in SFT_LRS for r in out[lr]["per_seed"] if r["matched_norm"] is not None]
+    out["sign_test_all_pairs"] = {"positive": sum(x > 0 for x in allp), "n": len(allp),
+                                  "p_one_sided": binom_tail(sum(x > 0 for x in allp), len(allp)) if allp else None}
+    return out
+
+
+def _sub(a, b):
+    return None if a is None or b is None else a - b
+
+
+def rl_runs():
+    """name -> (d_val_fwe, step-300 update_norm) for Track N RL finals measured by W1 / W1b / W1c."""
+    meas = {}
+    t = RES / "w1/w1_table.json"
+    if t.exists():
+        for r in json.loads(t.read_text())["runs"]:
+            if r.get("d_val_fwe") is not None:
+                meas[r["run"]] = r["d_val_fwe"]
+    for f in list((RES / "w1b").glob("*/*/loss.json")) + list((RES / "w1c").glob("*/*/loss.json")):
+        d = json.loads(f.read_text())
+        dv = _loss_delta(d, "val_fwe")
+        if dv is not None:
+            meas[f.parent.name] = dv
+    for f in RES.glob("w3a/rl-p15-w3a-n-s*-B-lr1e-4/loss.json"):  # Colab post_measure (A29.3)
+        dv = _loss_delta(json.loads(f.read_text()), "val_fwe")
+        if dv is not None:
+            meas[f.parent.name] = dv
+    return meas
+
+
+def _loss_delta(d, key):
+    """post - pre of an analysis.measure loss.json (models 'pre' and 'post')."""
+    try:
+        m = d["models"] if "models" in d else d
+        return m["post"]["loss"][key] - m["pre"]["loss"][key]
+    except Exception:
+        return None
+
+
+def rl_norm(name):
+    for f in list(ROOT.glob(f"results/stage4/*/{name}/steps.jsonl")) + list(RES.glob(f"*/{name}/steps.jsonl")):
+        rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+        at = [r for r in rows if r.get("step") == 300 and "update_norm" in r]
+        if at:
+            return at[-1]["update_norm"]
+    return None
+
+
+def rl_name(seed, arm, lr):
+    lrs = {3e-5: "3e-5", 1e-5: "1e-5", 1e-4: "1e-4"}[lr]
+    if seed <= 2:
+        return f"rl-n-s{seed}-{arm}-lr{lrs}" if lr != 1e-4 else f"rl-p15-w3a-n-s{seed}-{arm}-lr1e-4"
+    return f"rl-p15-w6-n-s{seed}-{arm}-lr{lrs}"
+
+
+def rl():
+    meas = rl_runs()
+    out = {"matched_lr": {}, "matched_norm_3e-5": None}
+    for lr in (3e-5, 1e-5, 1e-4):
+        diffs, per = [], []
+        for s in range(6):
+            b, c = meas.get(rl_name(s, "B", lr)), meas.get(rl_name(s, "C", lr))
+            if b is None or c is None:
+                continue
+            per.append({"seed": s, "B": b, "C": c})
+            diffs.append(b - c)
+        out["matched_lr"][f"{lr:.0e}"] = {"per_seed": per, **paired(diffs)}
+    per = []
+    for s in range(6):
+        nb, fb = rl_norm(rl_name(s, "B", 3e-5)), meas.get(rl_name(s, "B", 3e-5))
+        pts = [(rl_norm(rl_name(s, "C", lr)), meas.get(rl_name(s, "C", lr))) for lr in (1e-5, 3e-5)]
+        if nb is None or fb is None or any(x is None or y is None for x, y in pts):
+            continue
+        (n1, f1), (n3, f3) = pts
+        fc = f1 + (nb - n1) / (n3 - n1) * (f3 - f1) if n3 != n1 else None
+        per.append({"seed": s, "norm_B": nb, "dfwe_B": fb, "C_points": pts, "dfwe_C_at_norm_B": fc,
+                    "extrapolated": not (min(n1, n3) <= nb <= max(n1, n3)), "diff": None if fc is None else fb - fc})
+    out["matched_norm_3e-5"] = {"per_seed": per, **paired([p["diff"] for p in per])}
+    return out
+
+
+def fmt(x, nd=4, sign=True):
+    return "—" if x is None else (f"{x:+.{nd}f}" if sign else f"{x:.{nd}f}")
+
+
+def stat_cell(st):
+    if st.get("n", 0) < 2:
+        return f"n = {st.get('n', 0)}"
+    extra = f", Holm p {st['p_holm']:.3f}" if "p_holm" in st else ""
+    return (f"{fmt(st['mean'])} ± {st['sd']:.4f} (n {st['n']}, {st['positive']}/{st['n']} > 0, one-sided p "
+            f"{st['p_one_sided']:.3f}{extra}; 95% CI [{fmt(st['ci95'][0])}, {fmt(st['ci95'][1])}]; 2-sd rule "
+            f"{'met' if st['exceeds_2sd'] else 'not met'})")
+
+
+def markdown(s, r):
+    L = ["# Robustness of the forgetting claims (PREREG A28, A29; exploratory)", "",
+         "Generated by `analysis/phase15/robust.py` (`results/phase15/robust/robust.json`); do not edit. B − C Δ val_fwe "
+         "(nats; > 0 = the cooled-down model forgets more), paired by pretraining seed. Not a gate: G3 stays as logged.", "",
+         "## SFT: B − C forgetting per LR", "",
+         "| SFT LR | matched update norm (A29.1, primary) | matched steps (A28.1) | G3's matched accuracy | reading |",
+         "| --- | --- | --- | --- | --- |"]
+    for lr in SFT_LRS:
+        x = s[lr]
+        L.append(f"| {lr} | {stat_cell(x['matched_norm'])} | {stat_cell(x['matched_steps'])} | "
+                 f"{stat_cell(x['matched_acc'])} | {x.get('reading', 'not in the Holm family (seeds 0–2 only)' if lr == '2e-4' else '—')} |")
+    st = s["sign_test_all_pairs"]
+    L += ["", f"Sign test over every seed × LR pair (matched update norm): {st['positive']}/{st['n']} positive, "
+          f"one-sided p = {st['p_one_sided']:.4f}." if st["n"] else "", "",
+          "**Per seed** (matched update norm; norms at step 300; B's and C's absolute val_fwe at step 0 → 300; LR-too-high flags):", "",
+          "| LR | seed | ‖Δθ‖ B / C | B − C at matched norm | at 300 steps | at matched acc. | val_fwe B (0 → 300) | val_fwe C (0 → 300) | pass1 B (0 → 300) | pass1 C (0 → 300) | flags |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for lr in SFT_LRS:
+        for p in s[lr]["per_seed"]:
+            L.append(f"| {lr} | {p['seed']} | {p['norm_B']:.2f} / {p['norm_C']:.2f} | {fmt(p['matched_norm'])} | "
+                     f"{fmt(p['matched_steps'])} | {fmt(p['matched_acc'])} | {p['val_fwe_0_B']:.3f} → {p['val_fwe_300_B']:.3f} | "
+                     f"{p['val_fwe_0_C']:.3f} → {p['val_fwe_300_C']:.3f} | {p['pass1_B'][0]:.3f} → {p['pass1_B'][1]:.3f} | "
+                     f"{p['pass1_C'][0]:.3f} → {p['pass1_C'][1]:.3f} | {', '.join(p['lr_too_high']) + ' LR too high' if p['lr_too_high'] else ''} |")
+    L += ["", "Forgetting per unit squared move (Δ val_fwe / ‖Δθ‖² at 300), B relative to C (B/C − 1):", ""]
+    for lr in SFT_LRS:
+        L.append(f"- {lr}: {stat_cell(s[lr]['ratio_per_norm2'])}")
+    L += ["", "Seeds 0–2 vs seeds 3–5 (matched update norm):", ""]
+    for lr in SFT_LRS:
+        L.append(f"- {lr}: seeds 0–2 {stat_cell(s[lr]['seeds_0_2'])}; seeds 3–5 {stat_cell(s[lr]['seeds_3_5'])}")
+    L += ["", "## RL: B − C forgetting (W1's measurement of the step-300 finals)", "",
+          "| comparison | B − C Δ val_fwe |", "| --- | --- |"]
+    for lr, x in r["matched_lr"].items():
+        L.append(f"| matched RL LR {lr} | {stat_cell(x)} |")
+    L.append(f"| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | {stat_cell(r['matched_norm_3e-5'])} |")
+    ext = [p["seed"] for p in r["matched_norm_3e-5"]["per_seed"] if p["extrapolated"]]
+    if ext:
+        L.append(f"\nMatched-norm RL rows extrapolated (B's norm outside C's two finals): seeds {ext}.")
+    return "\n".join(L) + "\n"
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--log", action="store_true")
+    a = p.parse_args(argv)
+    s, r = sft(), rl()
+    dest = RES / "robust"
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "robust.json").write_text(json.dumps({"sft": s, "rl": r}, indent=1) + "\n")
+    md = markdown(s, r)
+    (ROOT / "analysis/phase15/ROBUST.md").write_text(md)
+    print(md)
+    if a.log:
+        D.log("A28/A29 robustness of the forgetting claims (exploratory)", {"runs": "SFT w2, w2x, w2y; RL W1, W1b"},
+              {"sft": {lr: {k: s[lr][k] for k in ("matched_norm", "matched_steps", "matched_acc") if k in s[lr]}
+                       | {"reading": s[lr].get("reading")} for lr in SFT_LRS},
+               "sft_sign_test": s["sign_test_all_pairs"],
+               "rl": {"matched_lr": {k: {q: v[q] for q in v if q != "per_seed"} for k, v in r["matched_lr"].items()},
+                      "matched_norm_3e-5": {q: v for q, v in r["matched_norm_3e-5"].items() if q != "per_seed"}}},
+              ["results/phase15/w2", "results/phase15/w2x", "results/phase15/w2y", "results/phase15/w1", "results/phase15/w1b"])
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
