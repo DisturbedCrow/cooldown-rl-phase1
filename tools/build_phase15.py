@@ -22,7 +22,9 @@ TABLES = [("W1 — forgetting, coverage and KL after RL (gate G2)", "W1.md"),
           ("W5 — off-policy updates", "W5.md"),
           ("W6 — equivalence on six pretraining seeds (R5)", "R5.md"),
           ("Dose mediation", "MEDIATION.md"),
-          ("W7 — Track S at SmolLM2's batch", "W7.md")]
+          ("W7 — Track S at SmolLM2's batch", "W7.md"),
+          ("Robustness of the forgetting claims (A28–A29, exploratory)", "ROBUST.md"),
+          ("Same-direction forgetting probe (A30, exploratory)", "PROBE.md")]
 GATES = ("G2", "G3", "G4", "G5", "G6")
 RAW = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/"
 FIGS = [("SFT vs RL: forgetting against in-distribution accuracy (W1, W2)", "sft_vs_rl.svg"),
@@ -83,12 +85,15 @@ def reasons(rows):
     r = latest(rows, "G3")
     if r:
         m, st, gn = (r["result"][k] for k in ("forget_B_minus_C_matched", "forget_B_minus_C_steps300", "gain_B_minus_C"))
-        out.append(f"- **G3 ({'PASS' if r['result']['pass'] else 'FAIL'}).** At matched in-distribution accuracy the "
-                   f"cooled-down model B forgets no more than the constant-LR model C: B − C Δ val_fwe "
-                   f"{m['mean']:+.5f} nats (paired-seed sd {m['sd']:.5f}, n = {m['n']}; the gate needs B − C > 2 sd). "
-                   f"At matched steps {st['mean']:+.5f} ± {st['sd']:.5f}. B − C gain {gn['mean']:+.3f} "
-                   f"(95% CI {gn['ci95'][0]:+.3f} to {gn['ci95'][1]:+.3f}). The published SFT effect does not reproduce "
-                   f"at 81M: NO-GO for scaling the original question until the reason is found (the gate's text).")
+        out.append(f"- **G3 ({'PASS' if r['result']['pass'] else 'FAIL'}).** The pre-registered statistic does not "
+                   f"show extra forgetting for the cooled-down model B: at matched in-distribution accuracy B − C Δ "
+                   f"val_fwe {m['mean']:+.5f} nats (paired-seed sd {m['sd']:.5f}, n = {m['n']}; the gate needs B − C > "
+                   f"2 sd). At matched steps {st['mean']:+.5f} ± {st['sd']:.5f}. B − C gain {gn['mean']:+.3f} "
+                   f"(95% CI {gn['ci95'][0]:+.3f} to {gn['ci95'][1]:+.3f}). By the Decision this is NO-GO for scaling "
+                   f"the original question. **Caveat (A29, a methods review):** matched accuracy favours B by "
+                   f"construction (a* is C's own step-300 value; B starts near it and is read after few steps), and at "
+                   f"the same LR B moves less; the matched-update-norm read below does not agree with 'no excess "
+                   f"forgetting'.")
     w1 = ROOT / "results/phase15/w1/w1_table.json"
     g2 = latest(rows, "G2")
     if g2 and w1.exists():
@@ -108,18 +113,18 @@ def reasons(rows):
             return ", ".join(vals)
         out.append(f"- **G2 ({G['verdict']}).** Every arm's mean Δ val_fwe after RL at its pick is far below 0.02 "
                    f"nats ({arms}), but the arms differ by more than 2 × seed sd for {', '.join(beyond)}. B forgets "
-                   f"least, not most: its pick is the lowest RL LR (1e-5 against 3e-5). At matched RL LR the forgetting is "
-                   f"mostly set by the LR: at 3e-5 {at_lr('3e-05')}; at 1e-5 {at_lr('1e-05')} — about {lr_ratio:.1f}× "
-                   f"from 1e-5 to 3e-5, and up to {spread:.1f}× between arms at 3e-5, where {most} forgets most "
-                   f"(exploratory: G2 is read at the picks). This is not the gate's anticipated failure "
-                   f"(\"B forgets more\" at the picks): RL forgets little at this scale.")
+                   f"least **at the picks only**, because its pick is the lowest RL LR (1e-5 against 3e-5). At matched "
+                   f"RL LR: at 3e-5 {at_lr('3e-05')}; at 1e-5 {at_lr('1e-05')} — about {lr_ratio:.1f}× from 1e-5 to "
+                   f"3e-5, and up to {spread:.1f}× between arms at 3e-5, where {most} forgets most (exploratory: G2 is "
+                   f"read at the picks). RL forgets little at this scale in absolute terms.")
     r = latest(rows, "G4")
     if r:
         res = r["result"]
-        out.append(f"- **G4 (PASS).** RL saturates at the 1,500-step cap (R1). Final pass@1 is explained by pre-RL "
-                   f"pass@64 for every arm (fit slope {res['fit']['slope']:.3f}: the arms converge; residuals within "
-                   f"±1.5 seed sd). B − A {res['B_minus_A']:+.3f}, C − A {res['C_minus_A']:+.3f}, B − C "
-                   f"{res['B_minus_C']:+.3f} at saturation: the head-start reading stands.")
+        out.append(f"- **G4 (PASS).** RL runs to the 1,500-step cap (R1 said "continue" at every boundary before it). Every arm's final "
+                   f"pass@1 is within ±1.5 seed sd of the fit on pre-RL pass@64, but the fit slope is only "
+                   f"{res['fit']['slope']:.3f}: pre-RL pass@64 explains little; the finding is that the arms converge. "
+                   f"B − A {res['B_minus_A']:+.3f}, C − A {res['C_minus_A']:+.3f}, B − C {res['B_minus_C']:+.3f} at "
+                   f"the cap: the head start mostly closes.")
     r = latest(rows, "R7")
     if r:
         res = r["result"]
@@ -133,9 +138,62 @@ def reasons(rows):
             res = r[-1]["result"]
             out.append(f"- **{name} ({res['outcome']}).** On {res['n']} pretraining seeds at step {res['step']}: mean "
                        f"{res['mean']:+.4f}, 90% CI [{res['ci90'][0]:+.4f}, {res['ci90'][1]:+.4f}] against the ±"
-                       f"{res['margin']} margin (paired TOST, computed once).")
-    out.append("- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17); "
-               "the exploratory OOD SFT shows no excess forgetting for B either (A18.3).")
+                       f"{res['margin']} margin (paired TOST, computed once)."
+                       + (" The upper bound is close to the margin, and the margin is about the size of B − A at the "
+                          "cap (G4)." if name == "R5 (C-B)" else " Read at step 300, not at saturation (A9.1)."))
+    out.append("- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17). "
+               "The exploratory OOD SFT's B − C at matched accuracy (A18.3) has an sd as large as the in-distribution "
+               "effect, so it is no evidence either way (A29).")
+    out.append("- **W5 (caveat, A29).** The off-policy comparison runs A at RL LR 3e-5 and B at 1e-5, so part of A's "
+               "larger rise in forgetting under k = 4 may be the LR.")
+    return out
+
+
+def robust_reading():
+    """A28-A30 (exploratory) in the data's words: every number from results/phase15/robust/robust.json and
+    results/phase15/probe/probe.json (analysis/phase15/robust.py, analysis/phase15/probe.py)."""
+    f = ROOT / "results/phase15/robust/robust.json"
+    if not f.exists():
+        return []
+    rb = json.loads(f.read_text())
+    s, r = rb["sft"], rb["rl"]
+    cell = lambda st: (f"{st['mean']:+.4f} ± {st['sd']:.4f} nats, {st['positive']}/{st['n']} seeds > 0, one-sided p "
+                       f"{st['p_one_sided']:.3f}" + (f", Holm p {st['p_holm']:.3f}" if "p_holm" in st else "")
+                       if st.get("n", 0) >= 2 else "not enough seeds yet")
+    out = ["", "**After the robustness checks (exploratory: A28–A30; G3 and the Decision are not re-read):**", ""]
+    for lr in ("3e-5", "1e-4", "2e-4", "3e-4"):
+        x = s.get(lr)
+        if not x or x["matched_norm"].get("n", 0) < 2:
+            continue
+        flags = sum(1 for p in x["per_seed"] if p["lr_too_high"])
+        out.append(f"- **SFT at {lr}:** B − C Δ val_fwe at matched update norm {cell(x['matched_norm'])}; at 300 "
+                   f"steps {cell(x['matched_steps'])}; at G3's matched accuracy {cell(x['matched_acc'])}."
+                   + (f" Reading: {x['reading']}." if x.get("reading") else "")
+                   + (f" ({flags} seed(s) flagged 'LR too high'.)" if flags else ""))
+    st = s.get("sign_test_all_pairs", {})
+    if st.get("n"):
+        out.append(f"- **SFT, every seed × LR pair:** B − C > 0 at matched update norm in {st['positive']}/{st['n']} "
+                   f"(one-sided sign test p {st['p_one_sided']:.4f}).")
+    for lr, x in r.get("matched_lr", {}).items():
+        if x.get("n", 0) >= 2:
+            out.append(f"- **RL at matched RL LR {lr}:** B − C Δ val_fwe {cell(x)}.")
+    x = r.get("matched_norm_3e-5") or {}
+    if x.get("n", 0) >= 2:
+        out.append(f"- **RL at matched update norm (RL LR 3e-5):** B − C {cell(x)}.")
+    pf = ROOT / "results/phase15/probe/probe.json"
+    if pf.exists():
+        pr = json.loads(pf.read_text())
+        out.append(f"- **Same-direction probe (A30):** {pr['summary']}")
+    sft_hits = [lr for lr in ("3e-5", "1e-4", "3e-4") if s.get(lr, {}).get("reading", "").startswith("B forgets more")]
+    rows_all = [p for lr in ("3e-5", "1e-4", "2e-4", "3e-4") for p in s.get(lr, {}).get("per_seed", [])]
+    gap0 = sum(p["val_fwe_0_C"] - p["val_fwe_0_B"] for p in rows_all) / len(rows_all) if rows_all else None
+    gap300 = min((p["val_fwe_300_C"] - p["val_fwe_300_B"] for p in rows_all), default=None)
+    if sft_hits and gap0 is not None:
+        out.append(f"- **Net:** the NO-GO stands by the pre-registered Decision, but its stated reason ('no excess "
+                   f"forgetting') is not what the matched-update-norm read shows: per unit of parameter movement the "
+                   f"cooled-down model forgets more under SFT (Holm p < 0.05 at {', '.join(sft_hits)}). In absolute "
+                   f"terms the effect is small next to B's lower val_fwe: B starts {gap0:.3f} nats below C on average "
+                   f"and is still {gap300:.3f} nats or more below C after every SFT run.")
     return out
 
 
@@ -193,7 +251,7 @@ def main():
          "| gate | decided (IST) | outcome |", "| --- | --- | --- |"]
     for k in GATES:
         L.append(f"| {k} | {g[k]['time'] or '—'} | {g[k]['outcome']} |")
-    L += ["", "**Reasons, in the data's words:**", "", *reasons(rows)]
+    L += ["", "**Reasons, in the data's words:**", "", *reasons(rows), *robust_reading()]
     L += ["", "## Other decision rules (latest application of each)", "", "| rule | time (IST) | outcome |",
           "| --- | --- | --- |"]
     seen = {}

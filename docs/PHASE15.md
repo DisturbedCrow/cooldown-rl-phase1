@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 04:00 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 04:41 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -16,13 +16,25 @@
 
 **Reasons, in the data's words:**
 
-- **G3 (FAIL).** At matched in-distribution accuracy the cooled-down model B forgets no more than the constant-LR model C: B − C Δ val_fwe -0.00093 nats (paired-seed sd 0.00015, n = 3; the gate needs B − C > 2 sd). At matched steps +0.00003 ± 0.00035. B − C gain -0.350 (95% CI -0.453 to -0.246). The published SFT effect does not reproduce at 81M: NO-GO for scaling the original question until the reason is found (the gate's text).
-- **G2 (FAIL).** Every arm's mean Δ val_fwe after RL at its pick is far below 0.02 nats (A 0.0047 (sd 0.0007), B 0.0009 (sd 0.0001), C 0.0047 (sd 0.0013), D 0.0030 (sd 0.0006)), but the arms differ by more than 2 × seed sd for A-B, A-D, B-C, B-D. B forgets least, not most: its pick is the lowest RL LR (1e-5 against 3e-5). At matched RL LR the forgetting is mostly set by the LR: at 3e-5 A 0.0047, B 0.0065, C 0.0047, D 0.0030; at 1e-5 A 0.0010, B 0.0009, C 0.0009, D 0.0005 — about 5.9× from 1e-5 to 3e-5, and up to 2.1× between arms at 3e-5, where B forgets most (exploratory: G2 is read at the picks). This is not the gate's anticipated failure ("B forgets more" at the picks): RL forgets little at this scale.
-- **G4 (PASS).** RL saturates at the 1,500-step cap (R1). Final pass@1 is explained by pre-RL pass@64 for every arm (fit slope 0.048: the arms converge; residuals within ±1.5 seed sd). B − A +0.017, C − A +0.023, B − C -0.006 at saturation: the head-start reading stands.
+- **G3 (FAIL).** The pre-registered statistic does not show extra forgetting for the cooled-down model B: at matched in-distribution accuracy B − C Δ val_fwe -0.00093 nats (paired-seed sd 0.00015, n = 3; the gate needs B − C > 2 sd). At matched steps +0.00003 ± 0.00035. B − C gain -0.350 (95% CI -0.453 to -0.246). By the Decision this is NO-GO for scaling the original question. **Caveat (A29, a methods review):** matched accuracy favours B by construction (a* is C's own step-300 value; B starts near it and is read after few steps), and at the same LR B moves less; the matched-update-norm read below does not agree with 'no excess forgetting'.
+- **G2 (FAIL).** Every arm's mean Δ val_fwe after RL at its pick is far below 0.02 nats (A 0.0047 (sd 0.0007), B 0.0009 (sd 0.0001), C 0.0047 (sd 0.0013), D 0.0030 (sd 0.0006)), but the arms differ by more than 2 × seed sd for A-B, A-D, B-C, B-D. B forgets least **at the picks only**, because its pick is the lowest RL LR (1e-5 against 3e-5). At matched RL LR: at 3e-5 A 0.0047, B 0.0065, C 0.0047, D 0.0030; at 1e-5 A 0.0010, B 0.0009, C 0.0009, D 0.0005 — about 5.9× from 1e-5 to 3e-5, and up to 2.1× between arms at 3e-5, where B forgets most (exploratory: G2 is read at the picks). RL forgets little at this scale in absolute terms.
+- **G4 (PASS).** RL runs to the 1,500-step cap (R1: not saturated before it). Every arm's final pass@1 is within ±1.5 seed sd of the fit on pre-RL pass@64, but the fit slope is only 0.048: pre-RL pass@64 explains little; the finding is that the arms converge. B − A +0.017, C − A +0.023, B − C -0.006 at the cap: the head start mostly closes.
 - **G6 (PASS).** Hardware replicates differ by +0.001, -0.003 (limit 0.03); RL-seed sd A 0.0032, B 0.0028 (limit 0.02).
-- **R5 (C-B) (equivalent).** On 6 pretraining seeds at step 1500: mean +0.0083, 90% CI [-0.0014, +0.0181] against the ±0.02 margin (paired TOST, computed once).
-- **R5 (D-B) (equivalent).** On 6 pretraining seeds at step 300: mean -0.0044, 90% CI [-0.0134, +0.0047] against the ±0.02 margin (paired TOST, computed once).
-- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17); the exploratory OOD SFT shows no excess forgetting for B either (A18.3).
+- **R5 (C-B) (equivalent).** On 6 pretraining seeds at step 1500: mean +0.0083, 90% CI [-0.0014, +0.0181] against the ±0.02 margin (paired TOST, computed once). The upper bound is close to the margin, and the margin is about the size of B − A at the cap (G4).
+- **R5 (D-B) (equivalent).** On 6 pretraining seeds at step 300: mean -0.0044, 90% CI [-0.0134, +0.0047] against the ±0.02 margin (paired TOST, computed once). Read at step 300, not at saturation (A9.1).
+- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17). The exploratory OOD SFT's B − C at matched accuracy (A18.3) has an sd as large as the in-distribution effect, so it is no evidence either way (A29).
+- **W5 (caveat, A29).** The off-policy comparison runs A at RL LR 3e-5 and B at 1e-5, so part of A's larger rise in forgetting under k = 4 may be the LR.
+
+**After the robustness checks (exploratory: A28–A30; G3 and the Decision are not re-read):**
+
+- **SFT at 3e-5:** B − C Δ val_fwe at matched update norm +0.0008 ± 0.0002 nats, 3/3 seeds > 0, one-sided p 0.013, Holm p 0.026; at 300 steps +0.0000 ± 0.0004 nats, 1/3 seeds > 0, one-sided p 0.453; at G3's matched accuracy -0.0009 ± 0.0002 nats, 0/3 seeds > 0, one-sided p 0.995. Reading: B forgets more than C per unit move (n = 3).
+- **SFT at 1e-4:** B − C Δ val_fwe at matched update norm +0.0051 ± 0.0007 nats, 3/3 seeds > 0, one-sided p 0.003, Holm p 0.008; at 300 steps +0.0027 ± 0.0015 nats, 3/3 seeds > 0, one-sided p 0.043; at G3's matched accuracy +0.0002 ± 0.0022 nats, 2/3 seeds > 0, one-sided p 0.436. Reading: B forgets more than C per unit move (n = 3).
+- **SFT at 3e-4:** B − C Δ val_fwe at matched update norm +0.0161 ± 0.0074 nats, 3/3 seeds > 0, one-sided p 0.032, Holm p 0.032; at 300 steps +0.0202 ± 0.0146 nats, 3/3 seeds > 0, one-sided p 0.069; at G3's matched accuracy -0.0090 ± 0.0073 nats, 0/3 seeds > 0, one-sided p 0.918. Reading: B forgets more than C per unit move (n = 3). (2 seed(s) flagged 'LR too high'.)
+- **SFT, every seed × LR pair:** B − C > 0 at matched update norm in 9/9 (one-sided sign test p 0.0020).
+- **RL at matched RL LR 3e-05:** B − C Δ val_fwe +0.0018 ± 0.0010 nats, 3/3 seeds > 0, one-sided p 0.045.
+- **RL at matched RL LR 1e-05:** B − C Δ val_fwe +0.0000 ± 0.0005 nats, 2/3 seeds > 0, one-sided p 0.471.
+- **RL at matched update norm (RL LR 3e-5):** B − C +0.0026 ± 0.0007 nats, 3/3 seeds > 0, one-sided p 0.012.
+- **Net:** the NO-GO stands by the pre-registered Decision, but its stated reason ('no excess forgetting') is not what the matched-update-norm read shows: per unit of parameter movement the cooled-down model forgets more under SFT (Holm p < 0.05 at 3e-5, 1e-4, 3e-4). In absolute terms the effect is small next to B's lower val_fwe: B starts 0.166 nats below C on average and is still 0.133 nats or more below C after every SFT run.
 
 ## Other decision rules (latest application of each)
 
@@ -284,8 +296,17 @@ Incomplete: the runs are still landing; this table is not the result until all 3
 
 | RL LR | n | ρ(dose, final) | partial ρ given pass@1 | partial ρ given pass@64 |
 | --- | --- | --- | --- | --- |
-| 3e-05 | 21 | +0.60 (p = 0.00) | -0.50 (p = 0.02) | — |
+| 3e-05 | 21 | +0.60 (p = 0.00) | -0.50 (p = 0.02) | -0.10 (p = 0.66) |
 | 1e-05 | 21 | +0.64 (p = 0.00) | +0.09 (p = 0.69) | +0.46 (p = 0.04) |
+
+### Seed-stratified (A29.4: seed fixed effects, dose permuted within seed, 10,000 draws)
+
+| points | RL LR | n | ρ(dose, final − seed mean) | p | ρ(dose, residual given pre-RL pass@1) | p |
+| --- | --- | --- | --- | --- | --- | --- |
+| Phase 1 (seeds 0–2) | 3e-05 | 18 | +0.70 | 0.0038 | +0.05 | 0.8538 |
+| Phase 1 (seeds 0–2) | 1e-05 | 18 | +0.95 | 0.0001 | +0.40 | 0.1283 |
+
+Pre-RL pass@64 is ≥ 0.98 for every dose ≥ 5% (a ceiling), so the 'given pass@64' columns cannot absorb a dose effect; the stratified residual test (given pass@1) is the one to read (A29.4).
 
 Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is carried by where each model starts (mediated); a partial ρ that stays positive and small-p would mean dose matters beyond the head start.
 The 36 points are 6 per seed, so they are not independent draws: the p-values treat them as if they were (as the 18-point ones do).
@@ -331,6 +352,62 @@ R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are r
 | p15-w7-s-B-lr1e-4 | 0.856 → 0.969 | +0.0039 | +0.0029 | 0.0033 |
 | p15-w7-s-B-lr1e-5 | 0.856 → 0.976 | +0.0004 | +0.0003 | 0.0026 |
 | p15-w7-s-B-lr3e-5 | 0.856 → 0.977 | +0.0011 | +0.0008 | 0.0034 |
+
+## Robustness of the forgetting claims (A28–A29, exploratory)
+
+Generated by `analysis/phase15/robust.py` (`results/phase15/robust/robust.json`); do not edit. B − C Δ val_fwe (nats; > 0 = the cooled-down model forgets more), paired by pretraining seed. Not a gate: G3 stays as logged.
+
+### SFT: B − C forgetting per LR
+
+| SFT LR | matched update norm (A29.1, primary) | matched steps (A28.1) | G3's matched accuracy | reading |
+| --- | --- | --- | --- | --- |
+| 3e-5 | +0.0008 ± 0.0002 (n 3, 3/3 > 0, one-sided p 0.013, Holm p 0.026; 95% CI [+0.0002, +0.0014]; 2-sd rule met) | +0.0000 ± 0.0004 (n 3, 1/3 > 0, one-sided p 0.453; 95% CI [-0.0008, +0.0009]; 2-sd rule not met) | -0.0009 ± 0.0002 (n 3, 0/3 > 0, one-sided p 0.995; 95% CI [-0.0013, -0.0005]; 2-sd rule not met) | B forgets more than C per unit move (n = 3) |
+| 1e-4 | +0.0051 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.003, Holm p 0.008; 95% CI [+0.0035, +0.0068]; 2-sd rule met) | +0.0027 ± 0.0015 (n 3, 3/3 > 0, one-sided p 0.043; 95% CI [-0.0009, +0.0064]; 2-sd rule not met) | +0.0002 ± 0.0022 (n 3, 2/3 > 0, one-sided p 0.436; 95% CI [-0.0052, +0.0056]; 2-sd rule not met) | B forgets more than C per unit move (n = 3) |
+| 2e-4 | n = 0 | n = 0 | n = 0 | not in the Holm family (seeds 0–2 only) |
+| 3e-4 | +0.0161 ± 0.0074 (n 3, 3/3 > 0, one-sided p 0.032, Holm p 0.032; 95% CI [-0.0023, +0.0345]; 2-sd rule met) | +0.0202 ± 0.0146 (n 3, 3/3 > 0, one-sided p 0.069; 95% CI [-0.0159, +0.0564]; 2-sd rule not met) | -0.0090 ± 0.0073 (n 3, 0/3 > 0, one-sided p 0.918; 95% CI [-0.0271, +0.0090]; 2-sd rule not met) | B forgets more than C per unit move (n = 3) |
+
+Sign test over every seed × LR pair (matched update norm): 9/9 positive, one-sided p = 0.0020.
+
+**Per seed** (matched update norm; norms at step 300; B's and C's absolute val_fwe at step 0 → 300; LR-too-high flags):
+
+| LR | seed | ‖Δθ‖ B / C | B − C at matched norm | at 300 steps | at matched acc. | val_fwe B (0 → 300) | val_fwe C (0 → 300) | pass1 B (0 → 300) | pass1 C (0 → 300) | flags |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3e-5 | 0 | 3.01 / 3.85 | +0.0010 | +0.0004 | -0.0008 | 3.272 → 3.274 | 3.436 → 3.438 | 0.712 → 0.864 | 0.367 → 0.827 |  |
+| 3e-5 | 1 | 3.06 / 3.95 | +0.0006 | -0.0001 | -0.0011 | 3.267 → 3.269 | 3.436 → 3.438 | 0.765 → 0.857 | 0.360 → 0.843 |  |
+| 3e-5 | 2 | 3.34 / 4.18 | +0.0008 | -0.0003 | -0.0009 | 3.273 → 3.276 | 3.440 → 3.443 | 0.696 → 0.862 | 0.311 → 0.828 |  |
+| 1e-4 | 0 | 6.99 / 8.84 | +0.0050 | +0.0026 | +0.0024 | 3.272 → 3.282 | 3.436 → 3.443 | 0.712 → 0.828 | 0.367 → 0.812 |  |
+| 1e-4 | 1 | 7.22 / 8.43 | +0.0059 | +0.0042 | -0.0020 | 3.267 → 3.276 | 3.436 → 3.441 | 0.765 → 0.816 | 0.360 → 0.848 |  |
+| 1e-4 | 2 | 7.59 / 9.13 | +0.0046 | +0.0013 | +0.0003 | 3.273 → 3.284 | 3.440 → 3.450 | 0.696 → 0.797 | 0.311 → 0.832 |  |
+| 3e-4 | 0 | 18.42 / 21.13 | +0.0083 | +0.0047 | -0.0108 | 3.272 → 3.295 | 3.436 → 3.454 | 0.712 → 0.738 | 0.367 → 0.684 |  |
+| 3e-4 | 1 | 19.56 / 19.94 | +0.0231 | +0.0223 | -0.0152 | 3.267 → 3.306 | 3.436 → 3.452 | 0.765 → 0.769 | 0.360 → 0.761 | B LR too high |
+| 3e-4 | 2 | 24.74 / 22.08 | +0.0169 | +0.0336 | -0.0010 | 3.273 → 3.345 | 3.440 → 3.478 | 0.696 → 0.698 | 0.311 → 0.711 | B LR too high |
+
+Forgetting per unit squared move (Δ val_fwe / ‖Δθ‖² at 300), B relative to C (B/C − 1):
+
+- 3e-5: +0.6947 ± 0.3483 (n 3, 3/3 > 0, one-sided p 0.037; 95% CI [-0.1707, +1.5601]; 2-sd rule not met)
+- 1e-4: +1.1181 ± 0.4374 (n 3, 3/3 > 0, one-sided p 0.024; 95% CI [+0.0314, +2.2049]; 2-sd rule met)
+- 2e-4: n = 0
+- 3e-4: +0.8659 ± 0.4906 (n 3, 3/3 > 0, one-sided p 0.046; 95% CI [-0.3529, +2.0848]; 2-sd rule not met)
+
+Seeds 0–2 vs seeds 3–5 (matched update norm):
+
+- 3e-5: seeds 0–2 +0.0008 ± 0.0002 (n 3, 3/3 > 0, one-sided p 0.013; 95% CI [+0.0002, +0.0014]; 2-sd rule met); seeds 3–5 n = 0
+- 1e-4: seeds 0–2 +0.0051 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.003; 95% CI [+0.0035, +0.0068]; 2-sd rule met); seeds 3–5 n = 0
+- 2e-4: seeds 0–2 n = 0; seeds 3–5 n = 0
+- 3e-4: seeds 0–2 +0.0161 ± 0.0074 (n 3, 3/3 > 0, one-sided p 0.032; 95% CI [-0.0023, +0.0345]; 2-sd rule met); seeds 3–5 n = 0
+
+### RL: B − C forgetting (W1's measurement of the step-300 finals)
+
+| comparison | B − C Δ val_fwe |
+| --- | --- |
+| matched RL LR 3e-05 | +0.0018 ± 0.0010 (n 3, 3/3 > 0, one-sided p 0.045; 95% CI [-0.0007, +0.0043]; 2-sd rule not met) |
+| matched RL LR 1e-05 | +0.0000 ± 0.0005 (n 3, 2/3 > 0, one-sided p 0.471; 95% CI [-0.0012, +0.0012]; 2-sd rule not met) |
+| matched RL LR 1e-04 | n = 0 |
+| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0026 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.012; 95% CI [+0.0008, +0.0044]; 2-sd rule met) |
+
+## Same-direction forgetting probe (A30, exploratory)
+
+*Not written yet (its runs are still running).*
 
 ## Open decisions for the human (STATUS)
 
@@ -381,3 +458,6 @@ R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are r
 | A25 | 2026-12-29 20:23 IST; scheduling only, no rule or analysis c | (1) W1's three A100 parts were unbalanced: part 1 had 16 items left with 4 trace items (about 70 min each), about 7 h, against about 4 h for parts 0 and 2. |
 | A26 | 2026-12-29 23:06 IST; scheduling only; the human: "use all a | (1) W6 seed 5's pre-RL measurements move from Azure ML lane aml35 (still queued, about 5 T4-hours as one lane) to the two Azure T4 VMs that W6 seed 4's B and C free at about 23:20. |
 | A27 | 2026-12-30 03:15 IST; the human: "use all available gpus pro | A6.3 dropped W6's E arms for time and reported the dose mediation on Phase 1's 18 points; that entry stays in `decisions.jsonl` as logged. |
+| A28 | 2026-12-30 04:07 IST; the human: "do other gpu runs that are | Two exploratory robustness checks of the claims the verdict leans on. |
+| A29 | 2026-12-30 04:14 IST; an independent methods review by a sec | The review's points, adopted before seeds 3–5's data: (a) G3's matched-accuracy read favours B by construction (a* is C's own step-300 value, B crosses it about half-way); (b) at the same LR B moves l |
+| A30 | 2026-12-30 04:39 IST; the methods review's item 3; data seen | Exploratory mechanism probe, loss-only (`tools/p15_probe.py`, A100): seeds 0–2, the RL 3e-5 updates dB and dC (step-300 finals minus their inits). |
