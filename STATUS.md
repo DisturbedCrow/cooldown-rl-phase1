@@ -15,7 +15,7 @@ Updated: 2026-12-29 15:05 IST (times from the clock). Prompt: `claude-code-promp
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01, crl-t4-03 | 2 × T4 | W6 seed 3 RL: B 1e-5 and C 3e-5 to 1,500 (both at about step 650; end about 17:00) |
+| Azure VMs crl-t4-01, crl-t4-03 | 2 × T4 | W6 seed 3 RL: B 1e-5 and C 3e-5 to 1,500 (B at step 842, C at 860 at 15:05; end about 17:15) |
 | Azure VMs crl-t4-02, crl-t4-04 | 2 × T4 | idle until W7 C_S, D_S release (about 15:45; t4-04 was evicted at 14:50 and is being started again) |
 | Azure VM crl-a100-01 | A100 | W6 seed 4 pretraining (stable done about 15:15, then B, C, D merge, export about 16:30; seed 5 after, until about 19:00), W7 s15-C then s15-D merge, W6 export waiter. W1 paused (A16) |
 | Azure ML t4-lp | ≤ 6 × T4 | aml22/aml23: W7 RL A_S, B_S (end about 20:30–21:00); aml24/aml25: W5 seed 0 A, B (end about 16:00) |
