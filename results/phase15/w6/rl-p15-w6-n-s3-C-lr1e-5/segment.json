@@ -1,0 +1,16 @@
+{
+  "step": 300,
+  "skipped": 0,
+  "segments": 2,
+  "finished": true,
+  "resumed_from_step": 225,
+  "steps_this_segment": 75,
+  "seconds": 1148.771551158,
+  "ckpt_seconds": [
+    15.56720175800001,
+    15.59470288,
+    15.842071730000043
+  ],
+  "backend": "vllm",
+  "device": "cuda"
+}
