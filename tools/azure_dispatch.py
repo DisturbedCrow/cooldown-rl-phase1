@@ -36,6 +36,7 @@ RESULT_DIRS = ("sweep", "wave2", "colab", "x1", "kl", "azure")
 A100_VLLM_MEM = 0.06  # x 80 GB = the 4.6 GB a T4 lane's vLLM gets (0.30 x 15 GB); a non-identity key in rl/grpo.py
 MAX_ATTEMPTS = 3
 PREFER_MINUTES = 20  # a job that failed or was evicted waits this long for its own VM (its checkpoints are there)
+WAIT_FOR_DOWN_VM = False  # Phase 1.5 sets True: within PREFER_MINUTES the job waits even while its VM is restarting
 
 
 def log(msg, **f):
@@ -335,7 +336,7 @@ def main(argv=None):
                     and not (pr["slots"].get(str(k)) or {}).get("alive")]
             for k in free:
                 ok = [n for n in todo if jobs[n].get("gpu") in (None, w["gpu"])
-                      and (prefer.get(n) in (None, vm) or prefer.get(n) not in up)]
+                      and (prefer.get(n) in (None, vm) or (not WAIT_FOR_DOWN_VM and prefer.get(n) not in up))]
                 pick = next((n for n in ok if prefer.get(n) == vm), None)
                 if pick is None and w["gpu"] == "A100":
                     pick = next((n for n in ok if jobs[n].get("gpu") == "A100"), None)

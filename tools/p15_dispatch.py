@@ -193,6 +193,8 @@ class NoHub:
 
 
 def install():
+    AD.WAIT_FOR_DOWN_VM = True  # an evicted run waits for its own VM (its checkpoints): moving restarts it from step 0
+    AD.PREFER_MINUTES = 30
     AD.all_jobs = p15_jobs
     AD.done_in_repo = p15_done_any
     AD.fetch_finished = p15_fetch_any
