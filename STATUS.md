@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-29 15:05 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -11,23 +11,28 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
    precedent it was stopped. Provisionally W7 RL/SFT run on the **main Track S config** with **RL seed 0 only** (4 RL
    runs instead of 8). Alternatives: no W7 RL ("not run (R4)", as W4), or add RL seeds 1–2 back.
 
-## Running now (12:20 IST)
+## Running now (15:05 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01..04 | 4 × T4 | W6 seed 3 RL: B 1e-5 and C 3e-5 (to 1,500), D 3e-5 (300); W5 seed 2 B |
-| Azure VM crl-a100-01 | A100 | W6 seed 4 pretraining (resumed after A19's fix; seed 5 next), W7 s15-C (then s15-D merge), W6 export waiter. W1 paused (A16) |
-| Azure ML t4-lp | ≤ 6 × T4 | aml14/aml15: W6 seed 3 pre-RL pass@64 + Stage 3 measurements; aml22/aml23: W7 RL A_S, B_S (main Track S config) |
-| Colab p15d (the human's) | T4 | W5 seed 0 |
+| Azure VMs crl-t4-01, crl-t4-03 | 2 × T4 | W6 seed 3 RL: B 1e-5 and C 3e-5 to 1,500 (both at about step 650; end about 17:00) |
+| Azure VMs crl-t4-02, crl-t4-04 | 2 × T4 | idle until W7 C_S, D_S release (about 15:45; t4-04 was evicted at 14:50 and is being started again) |
+| Azure VM crl-a100-01 | A100 | W6 seed 4 pretraining (stable done about 15:15, then B, C, D merge, export about 16:30; seed 5 after, until about 19:00), W7 s15-C then s15-D merge, W6 export waiter. W1 paused (A16) |
+| Azure ML t4-lp | ≤ 6 × T4 | aml22/aml23: W7 RL A_S, B_S (end about 20:30–21:00); aml24/aml25: W5 seed 0 A, B (end about 16:00) |
+| Kaggle (vivekgupta008) | T4 × 2 per seed | W6 seeds 4, 5 RL, one notebook per seed (lane 0: B; lane 1: D then C), pushed when the seed's weights are exported; Azure ML is the fallback |
 
-Queued: W6 seeds 4, 5 RL (Azure ML lanes, submitted when each seed's weights are exported); W7 C_S, D_S RL (released
-when s15-C/D are on the Hub); after pretraining on the A100: W1 (resume), W7 measurements and SFT A_S/B_S, W6 seeds
-4–5 measurements.
+The A100 was rebooted by Azure at about 14:05. Seed 4 resumed from step 4276, but a chain bug left two trainers on the
+same run for about 40 minutes. The extra one was stopped and the bug fixed (A21, abe0a0e). Both Colab accounts I may
+use are at their usage limits, so W5 seed 0 moved to Azure ML.
+
+Queued: W7 C_S, D_S RL (released when s15-C/D are on the Hub); W6 seeds 4–5 pre-RL measurements (Azure ML, at
+export); after pretraining on the A100: W1 (resume), W7 measurements and SFT A_S/B_S.
 
 ## Done
 
 W0, W2 (36 + 3), W3a (edge checks), W3b (replicates), **W3c Set 1** (9 runs to 1,500), W4 calibration + W4 SFT (9),
-w2x probe (6), W5 seeds 1–2 partly (s1 A/B, s2 A), W6 seed 3 pretraining + export, W7 s15-stable, s15-B, calibration.
+w2x probe (6), W5 seeds 1–2 (s1 A/B, s2 A/B), W6 seed 3 pretraining + export + pre-RL measurements (pass@64 B 0.99,
+D 0.98, C 0.90, A 0.72: same pattern as seeds 0–2), W6 seed 3 D RL (300), W7 s15-stable, s15-B, calibration.
 
 ## Decisions so far (results/phase15/decisions.jsonl)
 
