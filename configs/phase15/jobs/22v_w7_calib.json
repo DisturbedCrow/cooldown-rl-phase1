@@ -1,0 +1,36 @@
+[
+ {
+  "name": "p15-w7-calib-s-A",
+  "wave": "w7",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_calib_job.py",
+  "args": [
+   "--init",
+   "/workspace/runs15/s15-stable",
+   "--grid",
+   "{\"add\": [1, 2, 3, 4, 5, 6, 7, 8], \"sub\": [1, 2, 3, 4, 5, 6, 7, 8], \"sort\": [2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+   "--marker",
+   "Final answer:",
+   "--set",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ },
+ {
+  "name": "p15-w7-calib-s-B",
+  "wave": "w7",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_calib_job.py",
+  "args": [
+   "--init",
+   "/workspace/runs15/s15-B",
+   "--grid",
+   "{\"add\": [1, 2, 3, 4, 5, 6, 7, 8], \"sub\": [1, 2, 3, 4, 5, 6, 7, 8], \"sort\": [2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+   "--marker",
+   "Final answer:",
+   "--set",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ }
+]
