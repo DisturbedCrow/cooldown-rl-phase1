@@ -1,0 +1,92 @@
+{
+ "seeds": {
+  "0": {
+   "points": {
+    "A_k1": {
+     "run": "results/stage4/sweep/rl-n-s0-A-lr3e-5",
+     "loss": null,
+     "pass1_300": 0.7861328125,
+     "d_val_fwe": null
+    },
+    "A_k4": {
+     "run": "results/phase15/w5/rl-p15-w5-n-s0-A-lr3e-5-k4",
+     "loss": "results/phase15/w5/rl-p15-w5-n-s0-A-lr3e-5-k4/loss.json",
+     "pass1_300": 0.806884765625,
+     "d_val_fwe": 0.14769480305333316
+    },
+    "B_k1": {
+     "run": "results/stage4/sweep/rl-n-s0-B-lr1e-5",
+     "loss": null,
+     "pass1_300": 0.849365234375,
+     "d_val_fwe": null
+    },
+    "B_k4": {
+     "run": "results/phase15/w5/rl-p15-w5-n-s0-B-lr1e-5-k4",
+     "loss": "results/phase15/w5/rl-p15-w5-n-s0-B-lr1e-5-k4/loss.json",
+     "pass1_300": 0.85693359375,
+     "d_val_fwe": 0.010669603841861441
+    }
+   },
+   "complete": false
+  },
+  "1": {
+   "points": {
+    "A_k1": {
+     "run": "results/stage4/sweep/rl-n-s1-A-lr3e-5",
+     "loss": null,
+     "pass1_300": 0.7998046875,
+     "d_val_fwe": null
+    },
+    "A_k4": {
+     "run": "results/phase15/w5/rl-p15-w5-n-s1-A-lr3e-5-k4",
+     "loss": "results/phase15/w5/rl-p15-w5-n-s1-A-lr3e-5-k4/loss.json",
+     "pass1_300": 0.822998046875,
+     "d_val_fwe": 0.1601755528156361
+    },
+    "B_k1": {
+     "run": "results/stage4/sweep/rl-n-s1-B-lr1e-5",
+     "loss": null,
+     "pass1_300": 0.853759765625,
+     "d_val_fwe": null
+    },
+    "B_k4": {
+     "run": "results/phase15/w5/rl-p15-w5-n-s1-B-lr1e-5-k4",
+     "loss": "results/phase15/w5/rl-p15-w5-n-s1-B-lr1e-5-k4/loss.json",
+     "pass1_300": 0.868408203125,
+     "d_val_fwe": 0.016071737220443083
+    }
+   },
+   "complete": false
+  },
+  "2": {
+   "points": {
+    "A_k1": {
+     "run": "results/stage4/sweep/rl-n-s2-A-lr3e-5",
+     "loss": null,
+     "pass1_300": 0.741943359375,
+     "d_val_fwe": null
+    },
+    "A_k4": {
+     "run": "results/phase15/w5/rl-p15-w5-n-s2-A-lr3e-5-k4",
+     "loss": "results/phase15/w5/rl-p15-w5-n-s2-A-lr3e-5-k4/loss.json",
+     "pass1_300": 0.749267578125,
+     "d_val_fwe": 0.1356952849953985
+    },
+    "B_k1": {
+     "run": "results/stage4/sweep/rl-n-s2-B-lr1e-5",
+     "loss": null,
+     "pass1_300": 0.826904296875,
+     "d_val_fwe": null
+    },
+    "B_k4": {
+     "run": "results/phase15/w5/rl-p15-w5-n-s2-B-lr1e-5-k4",
+     "loss": "results/phase15/w5/rl-p15-w5-n-s2-B-lr1e-5-k4/loss.json",
+     "pass1_300": 0.856201171875,
+     "d_val_fwe": 0.013908328432025385
+    }
+   },
+   "complete": false
+  }
+ },
+ "outcome": "incomplete: s0, s1, s2"
+}
