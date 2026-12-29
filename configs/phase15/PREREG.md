@@ -515,3 +515,11 @@ item with code that skips an item another W1 part has measured. Same plan, setti
 twice once (the first folder). (2) The Kaggle notebook for W7's B_S RL-seed replicates was still queued after 1 h 20
 min, so it was withdrawn before it started. Both runs went to Azure ML lanes (aml30, aml31), where runs resume after
 evictions. A24's "capacity no other job needs" still holds: they queue behind W6 seed 5's lanes.
+
+**A26 (2026-12-29 23:06 IST; scheduling only; the human: "use all available gpus properly with max parallelization").**
+(1) W6 seed 5's pre-RL measurements move from Azure ML lane aml35 (still queued, about 5 T4-hours as one lane) to the
+two Azure T4 VMs that W6 seed 4's B and C free at about 23:20. They are split in two (A+B, C+D;
+`configs/phase15/jobs/59_w6_prerl_s5.json`), with the same tool and settings (`tools/colab_prerl.py` passk + measure
+with micro-batch 2, through `tools/p15_prerl_job.py`). aml35 is cancelled before it starts. (2) While W1 (gate G2)
+runs its last Hessian-trace items, the W7 measurement process on the A100 is paused (SIGSTOP) and resumed when no W1
+part is left. No result depends on the order.

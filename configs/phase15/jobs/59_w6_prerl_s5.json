@@ -1,0 +1,26 @@
+[
+ {
+  "name": "p15-w6-prerl-s5-AB",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:A",
+   "s5:B"
+  ]
+ },
+ {
+  "name": "p15-w6-prerl-s5-CD",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:C",
+   "s5:D"
+  ]
+ }
+]
