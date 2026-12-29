@@ -412,3 +412,15 @@ run on one Kaggle account (2 kernels × 2 T4, `configs/phase15/kaggle_plan_w2.js
 `tools/colab_rl.py` → the same `sft.sft` call and data as `tools/p15_sft_job.py`; T4 is also the RL runs' GPU), so
 the A100 goes from W1 and W4's calibration to W7 and W6 pretraining. Runs a kernel does not finish, or a kernel still
 queued at 06:30 IST, return to the A100 queue unchanged. GPU recorded per run.
+
+**A16 (2026-12-29 06:11 IST; scheduling only, no analysis change).** (1) W7: the converted SmolLM2 checkpoint at step 0
+carries Phase 1's accum (16); it is re-stamped to the job's 64 (SmolLM2's real batch, A5) exactly as Phase 1 re-stamps
+its data_id: only at step 0, which has trained on none of our batches (`restamp_accum_step0`, tested). (2) The A100
+time-shares one GPU between processes, and vLLM decode is latency-bound: with six jobs, D@1e-4 seed 1 ran at 124 s/step
+(≈5 s alone) and W6 pretraining at 35k tokens/s (Phase 1: 169k). So D@1e-4 seed 1 moves to a T4 (same GPU as seeds 0, 2
+and Phase 1's D@3e-5), W6's three seeds run one after another (a finished seed's large files leave the VM only once the
+Hub holds them with the same sha256; Track N data checked against Phase 1's data_id), and W1's three parts pause behind
+W6/W7 pretraining (W1 is measurement: nothing computed waits on it; W6 is the longest chain, pretraining → RL on T4s →
+R5). W1 keeps every finished item and resumes unchanged. (3) R3 for D: with seeds 0 and 2 in (0.765, 0.741 vs 3e-5's
+mean 0.842), 1e-4 cannot win for any seed-1 value; downstream D arms (W6, W7) use 3e-5; the formal R3 runs when seed 1
+lands.
