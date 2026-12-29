@@ -28,7 +28,7 @@ Updated: 2026-12-30 03:39 IST (times from the clock). Prompt: `claude-code-promp
 | crl-a100-01 | A100 | W7 measurements (model C, then D, then interpolation; end about 04:30–05:00); **A27** E-arm pretraining seeds 3 and 4 (E05 → E50, about 50 min a branch); seed 5 starts when W7's measurement ends (memory) |
 | crl-t4-01 | T4 | W6 seed 5 pre-RL measurements C, D (A26; end about 04:00), then A27 RL |
 | crl-t4-02, -03, -04 | 3 × T4 | **A27** RL at 300 steps: B@3e-5 seeds 3, 4; C@1e-5 seed 3 (C@1e-5 seed 4 next) |
-| Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 for A_S and B_S (A24; end about 06:00–08:30); **A27** B@3e-5, C@1e-5 seed 5 (aml36, aml37) |
+| Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 for A_S and B_S (A24; at step ≈ 560 at 04:05, ≈ 18.7 s/step: end about 09:40–10:00); **A27** B@3e-5, C@1e-5 seed 5 (aml36, aml37) |
 
 **A27 (03:15): W6's E arms for seeds 3–5 are restored** (your A4.4(b), dropped by A9.3 for time) on capacity nothing
 else needed: 12 branches (E05, E10, E25, E50 × seeds 3–5) on the A100, then pre-RL pass@64 and RL at 300 steps at both
@@ -43,6 +43,21 @@ equivalent at ±0.02 on six seeds**; W5 prediction does not hold. `docs/PHASE2_D
 
 **A24 (your answer):** W7's RL seeds 1–2 for A_S and B_S are restored, on capacity no other job needs. The main runs end
 about 01:00 (W6 seed 5's B and C); the W7 replicates about 03:00–05:00, and the W7 table is updated then.
+
+## Deliverables (prompt §6)
+
+- [x] `configs/phase15/PREREG.md`: R1–R9, G2–G6, wave designs, dated before any GPU step; amendments A1–A27 dated.
+- [x] W0: tests (191; the 2 errors of a stale stub in `tests/test_post_stage.py` fixed 2026-12-30); GPU smoke = Phase 1's first rows (A3.18).
+- [x] `results/phase15/decisions.jsonl` (26 rule applications with inputs and outcomes).
+- [x] W1 tables + figures; **G2 FAIL**.
+- [x] W2 SFT (36 + R8 extras), SFT-vs-RL figure; **G3 FAIL** → NO-GO.
+- [x] W3a (R3), W3b + **G6 PASS**, W3c curves + saturation table, **G4 PASS**.
+- [x] W4: R4 froze no OOD config (all five kinds discarded, A17), so W4 RL "not run"; SFT OOD done; four-way table; **G5 not evaluable**.
+- [x] W5 (k = 4, A9.5): prediction does not hold.
+- [ ] W6: six-seed table + **R5 TOST (both equivalent)** done; **mediation on 36 points: A27 running** (18-point result logged).
+- [ ] W7: seed 0 table at SmolLM2's batch with C_S, D_S done (harder set failed R4's check, A20 → main config); RL seeds 1–2 running (end ≈ 09:40–10:00); measurements on the A100.
+- [ ] `docs/PHASE15.md` ✓, dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓; final Notion mirror after the last runs.
+- [ ] Spend ledger ✓ (`analysis/phase15/SPEND.md`); all VMs deallocated (at the end); Hub has every checkpoint: inventory ✓ (`analysis/phase15/HUB.md`), copy of the Azure ML ones waits for your decision (item 2 above).
 
 ## Done
 
