@@ -548,3 +548,7 @@ and the A100 at about 30% use (W7's measurement), A4.4(b) runs now:
    the A100's 80 GB (CUDA OOM at 03:36, before any training step of seed 5). Seeds 3 and 4 train now; seed 5's job
    waits until W7's measurement has finished, then runs with the same settings. Its failed starts trained nothing
    (no checkpoint was written).
+   *Correction (2026-12-30 04:00 IST; no content changed).* A27 names A6.3 as the amendment that dropped W6's E arms; it
+   was **A9.3** (A9, the human: "4 days is too much"; A9 also revoked A4.4(b) and A6.3, which was W4 on 6 seeds). A27
+   restores A4.4(b) only; A9's other cuts stand. The added runs end within about 2 h of the runs already going (W7's
+   replicates).

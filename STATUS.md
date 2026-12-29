@@ -30,7 +30,7 @@ Updated: 2026-12-30 03:39 IST (times from the clock). Prompt: `claude-code-promp
 | crl-t4-02, -03, -04 | 3 × T4 | **A27** RL at 300 steps: B@3e-5 seeds 3, 4; C@1e-5 seed 3 (C@1e-5 seed 4 next) |
 | Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 for A_S and B_S (A24; end about 06:00–08:30); **A27** B@3e-5, C@1e-5 seed 5 (aml36, aml37) |
 
-**A27 (03:15): W6's E arms for seeds 3–5 are restored** (your A4.4(b), dropped by A6.3 for time) on capacity nothing
+**A27 (03:15): W6's E arms for seeds 3–5 are restored** (your A4.4(b), dropped by A9.3 for time) on capacity nothing
 else needed: 12 branches (E05, E10, E25, E50 × seeds 3–5) on the A100, then pre-RL pass@64 and RL at 300 steps at both
 LRs (24 runs + B@3e-5 and C@1e-5 for seeds 3–5), so the dose mediation has the 36 points per LR the prompt asks for.
 `runs/watch/w6e_flow.py` releases each model's jobs when its branch is on the Hub (to a free Azure ML node when the

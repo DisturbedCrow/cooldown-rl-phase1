@@ -164,9 +164,11 @@ def include(path):
 def amendments():
     text = (ROOT / "configs/phase15/PREREG.md").read_text()
     out = []
-    for m in re.finditer(r"^\*\*(A\d+) \(([^)]*)\)\.?\*\*\.?\s*(.*)$", text, flags=re.M):
-        first = re.split(r"(?<=\.)\s", m.group(3).strip(), maxsplit=1)[0]
-        out.append((m.group(1), m.group(2), first))
+    # a header may span lines and hold parentheses ("A4.4(b)"); it ends at the first ")" followed by "." or "*"
+    for m in re.finditer(r"^\*\*(A\d+) \(((?:(?!\n\*\*A\d).)+?)\)(?=[.*])", text, flags=re.M | re.S):
+        rest = " ".join(text[m.end():m.end() + 600].split()).lstrip(".* ")
+        first = re.split(r"(?<=\.)\s", rest, maxsplit=1)[0].replace("**", "")
+        out.append((m.group(1), " ".join(m.group(2).split()), first))
     return out
 
 

@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 03:58 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 04:00 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -354,27 +354,30 @@ R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are r
 
 | # | dated | first sentence |
 | --- | --- | --- |
-| A1 | 2026-12-29 00:35 IST, before any W3c step; decided by the hu | The prompt's R1 extends each run from |
+| A1 | 2026-12-29 00:35 IST, before any W3c step; decided by the hu | The prompt's R1 extends each run from its step-300 checkpoint with its optimizer state. |
 | A2 | 2026-12-29 00:35 IST | The human (2026-12-29, ≈ 00:25): "do runs in parallel using full azure capacity". |
+| A3 | 2026-12-29 00:47 IST, committed 00:48 `05a4654`; an independ | These replace or complete the text above; where they conflict, A3 wins. |
 | A4 | 2026-12-29 00:50 IST, committed `48132dd`; the human's decis | 1. |
 | A5 | 2026-12-29 01:20 IST, before any W2, W4-RL, W6 or W7 step; d | 1. |
 | A6 | 2026-12-29 01:30 IST; the human: "there is no issue of cost, | 1. |
-| A7 | 2026-12-29 01:42 IST; human: "too much time ... use free ava | The 300-step side runs move to one Kaggle account (`vivekgupta008`, 2 kernels × 2 T4, |
-| A8 | 2026-12-29 01:43 IST; human: "also can use runpod with the b | W6 seed 3's |
-| A10 | 2026-12-29 01:56 IST; human: run the queued Kaggle T4 runs o | RunPod had no T4-class GPU in stock (every A4000–4090/L4/L40 unavailable; only A100/H100 at ≥ $2.09/h, |
-| A11 | 2026-12-29 01:58 IST; human: "use colab t4" | Two Colab T4 lanes (the human's own account and Abhinav |
-| A12 | 2026-12-29 02:05 IST | W5's six k = 4 runs (`configs/phase15/jobs/40_w5.json`) first go to a Colab T4 lane |
+| A7 | 2026-12-29 01:42 IST; human: "too much time ... use free ava | The 300-step side runs move to one Kaggle account (`vivekgupta008`, 2 kernels × 2 T4, `configs/phase15/kaggle_plan.json`) so the 4 Azure T4s go straight to W3c: W3a's C and D at 1e-4 (their 3e-5 compa |
+| A8 | 2026-12-29 01:43 IST; human: "also can use runpod with the b | W6 seed 3's pretraining (stable 0.8B → B, C, E05, E10, E25, E50, D = merge of C's snapshots; `train.runpod_chain --plan seed --seed 3 --peak_lr 0.002`) runs on one RunPod RTX 4090, the GPU type of see |
+| A9 | 2026-12-29 01:46 IST; human: "be sure you are not running co | The scope is cut to what the gates G2–G6 and the reviewer's points need; A4.4(b) and A6.3 are revoked. 1. |
+| A10 | 2026-12-29 01:56 IST; human: run the queued Kaggle T4 runs o | RunPod had no T4-class GPU in stock (every A4000–4090/L4/L40 unavailable; only A100/H100 at ≥ $2.09/h, ≈ 2 h for the $4.45 left), so the 9 side runs go one by one to the Azure A100, the GPU type RunPo |
+| A11 | 2026-12-29 01:58 IST; human: "use colab t4" | Two Colab T4 lanes (the human's own account and Abhinav Raj's, the collaborator approved for this project in Phase 1; one lane each) take 6 of the side runs, on the GPU type of their Phase 1 originals |
+| A12 | 2026-12-29 02:05 IST | W5's six k = 4 runs (`configs/phase15/jobs/40_w5.json`) first go to a Colab T4 lane run by the human (`p15d`); a run's forgetting is measured on the lane right after it ends, with W1's settings (paire |
 | A13 | 2026-12-29 02:06 IST; dependency audit, no new data seen | 1. |
-| A14 | 2026-12-29 02:41 IST; free Azure ML low-priority quota, 24 v | Six lanes on an Azure ML |
-| A15 | 2026-12-29 04:49 IST; the human: "use all available GPUs pro | W2's 36 SFT runs |
-| A16 | 2026-12-29 06:11 IST; scheduling only, no analysis change | (1) W7: the converted SmolLM2 checkpoint at step 0 |
-| A17 | 2026-12-29 06:17 IST; data seen: W4's R4 calibration of seed | R4 discards all five kinds (A's pass@64 ≤ 0.06 at every size; pass@1 ≤ |
+| A14 | 2026-12-29 02:41 IST; free Azure ML low-priority quota, 24 v | Six lanes on an Azure ML low-priority cluster of Standard_NC4as_T4_v3 nodes (the GPU of the Azure T4 VMs; driver 550 with CUDA 13 forward compatibility from the official nvidia/cuda:13.0.0 image, prob |
+| A15 | 2026-12-29 04:49 IST; the human: "use all available GPUs pro | W2's 36 SFT runs run on one Kaggle account (2 kernels × 2 T4, `configs/phase15/kaggle_plan_w2.json`; `tools/p15_two_lanes.py` → `tools/colab_rl.py` → the same `sft.sft` call and data as `tools/p15_sft |
+| A16 | 2026-12-29 06:11 IST; scheduling only, no analysis change | (1) W7: the converted SmolLM2 checkpoint at step 0 carries Phase 1's accum (16); it is re-stamped to the job's 64 (SmolLM2's real batch, A5) exactly as Phase 1 re-stamps its data_id: only at step 0, w |
+| A17 | 2026-12-29 06:17 IST; data seen: W4's R4 calibration of seed | R4 discards all five kinds (A's pass@64 ≤ 0.06 at every size; pass@1 ≤ 0.008 everywhere; 50–70% of A's and B's samples reach 256 tokens without the marker). |
 | A18 | 2026-12-29 08:51 IST; data seen: W2's 36 runs and G3; W1's R | G3 fails (logged 08:47); the Decision's NO-GO for scaling stands and nothing below can change it. |
-| A19 | 2026-12-29 11:58 IST; engineering fault, no analysis change | W6 seed 4's stable run was stopped by stability |
-| A20 | 2026-12-29 12:19 IST; data seen: W7's R4 calibration of A_S, | R4 picks add 1, sub 1, sort 2, all with B_S pass@1 > 0.70: A3.16's check fails; as in X1, the harder |
-| A21 | 2026-12-29 15:04 IST; data seen: none, an operations inciden | After the A100's |
+| A19 | 2026-12-29 11:58 IST; engineering fault, no analysis change | W6 seed 4's stable run was stopped by stability clause 2 at step 62 ("loss 6.52 > 1.5 × running min 4.01"). |
+| A20 | 2026-12-29 12:19 IST; data seen: W7's R4 calibration of A_S, | R4 picks add 1, sub 1, sort 2, all with B_S pass@1 > 0.70: A3.16's check fails; as in X1, the harder set is stopped, not substituted. |
+| A21 | 2026-12-29 15:04 IST; data seen: none, an operations inciden | After the A100's spot reboot (about 14:05), W6 seed 4's chain resumed n-s4-stable from its step-4276 checkpoint. |
 | A22 | 2026-12-29 15:10 IST; data seen: none from W7 SFT; W7 RL A_S | W7's SFT forgetting sets. |
-| A23 | 2026-12-29 18:22 IST; scheduling and W7 step 2 only; no rule | (1) W6 seed 4's RL notebook |
-| A24 | 2026-12-29 18:51 IST; the human, answering A20's open questi | W7's RL-seed replicates are restored as the prompt designed them: RL seeds 1 and 2 for A_S (3e-5) and B_S (1e-5), on |
-| A25 | 2026-12-29 20:23 IST; scheduling only, no rule or analysis c | (1) W1's three A100 parts were unbalanced: |
-| A26 | 2026-12-29 23:06 IST; scheduling only; the human: "use all a | (1) W6 seed 5's pre-RL measurements move from Azure ML lane aml35 (still queued, about 5 T4-hours as one lane) to the |
+| A23 | 2026-12-29 18:22 IST; scheduling and W7 step 2 only; no rule | (1) W6 seed 4's RL notebook waited in Kaggle's queue while three Azure T4 VMs were idle, so it was withdrawn before it started. |
+| A24 | 2026-12-29 18:51 IST; the human, answering A20's open questi | W7's RL-seed replicates are restored as the prompt designed them: RL seeds 1 and 2 for A_S (3e-5) and B_S (1e-5), on the main Track S config (A20), 1,500 steps with keep_every 300, R1 read post hoc as |
+| A25 | 2026-12-29 20:23 IST; scheduling only, no rule or analysis c | (1) W1's three A100 parts were unbalanced: part 1 had 16 items left with 4 trace items (about 70 min each), about 7 h, against about 4 h for parts 0 and 2. |
+| A26 | 2026-12-29 23:06 IST; scheduling only; the human: "use all a | (1) W6 seed 5's pre-RL measurements move from Azure ML lane aml35 (still queued, about 5 T4-hours as one lane) to the two Azure T4 VMs that W6 seed 4's B and C free at about 23:20. |
+| A27 | 2026-12-30 03:15 IST; the human: "use all available gpus pro | A6.3 dropped W6's E arms for time and reported the dose mediation on Phase 1's 18 points; that entry stays in `decisions.jsonl` as logged. |
