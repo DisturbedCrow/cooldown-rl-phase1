@@ -438,3 +438,15 @@ distinct problems (gcd 2, base 4; base at 2/3 digits has 13/129), config written
 (`configs/phase15/task_config_ood_sft.json`). (4) The calibration table (pass@64 with binomial CIs, chance baselines for
 the small-integer kinds, max_len_frac) is reported as exploratory, seed 0 only; C ≥ B > A there is described, not
 interpreted as plasticity. The four-way table's RL × OOD cell reads "not run (R4)".
+
+**A18 (2026-12-29 08:51 IST; data seen: W2's 36 runs and G3; W1's RL KL, partial; methods review by a second model).**
+G3 fails (logged 08:47); the Decision's NO-GO for scaling stands and nothing below can change it. The reading is "no
+excess forgetting", not "cooldown protects": at matched accuracy B's forgetting is read earlier because B starts near
+a* (0.71 vs C's 0.35); at matched steps B − C = +0.00003 ± 0.00035. The gate's named check is done: SFT's KL ≈ RL's at
+the picks (B 0.0025 vs 0.001–0.002; A 0.022 vs 0.017–0.023), so SFT here is not the larger off-policy move the premise
+assumes. Reason-finding, all **exploratory**: (1) SFT B and C × seeds 0–2 at 3e-4, 300 steps (6 T4 runs, wave
+`w2x`, after A's R8 3e-4 runs); (2) analysis only: RL ‖Δθ‖ at the picks from W1's checkpoints (CPU), the SFT-vs-RL
+KL/‖Δθ‖ table, B − C Δ val_fwe at matched steps per LR and at matched ‖Δθ‖ (interpolated on the 25-step grid); (3) G3's
+statistics on W4's OOD SFT runs. Reading, fixed now: "needs larger moves" iff at 3e-4 the matched-step B − C > 2 ×
+paired-seed sd and exceeds its 1e-4 value; if B's or C's 3e-4 pass1 ends below its step 0, "undetermined (LR too
+high)"; otherwise "not reproduced at 81M up to the largest ‖Δθ‖ reached". No other wave changes.

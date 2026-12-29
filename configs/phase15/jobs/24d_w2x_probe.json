@@ -1,0 +1,134 @@
+[
+ {
+  "name": "p15-w2x-n-s0-B-lr3e-4",
+  "wave": "w2x",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2x-n-s0-B-lr3e-4",
+   "--init",
+   "n-s0-B.pt",
+   "--seed",
+   "0",
+   "--lr",
+   "3e-4",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--set",
+   "keep_every=0",
+   "keep_checkpoints=1"
+  ]
+ },
+ {
+  "name": "p15-w2x-n-s1-B-lr3e-4",
+  "wave": "w2x",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2x-n-s1-B-lr3e-4",
+   "--init",
+   "n-s1-B.pt",
+   "--seed",
+   "1",
+   "--lr",
+   "3e-4",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--set",
+   "keep_every=0",
+   "keep_checkpoints=1"
+  ]
+ },
+ {
+  "name": "p15-w2x-n-s2-B-lr3e-4",
+  "wave": "w2x",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2x-n-s2-B-lr3e-4",
+   "--init",
+   "n-s2-B.pt",
+   "--seed",
+   "2",
+   "--lr",
+   "3e-4",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--set",
+   "keep_every=0",
+   "keep_checkpoints=1"
+  ]
+ },
+ {
+  "name": "p15-w2x-n-s0-C-lr3e-4",
+  "wave": "w2x",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2x-n-s0-C-lr3e-4",
+   "--init",
+   "n-s0-C.pt",
+   "--seed",
+   "0",
+   "--lr",
+   "3e-4",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--set",
+   "keep_every=0",
+   "keep_checkpoints=1"
+  ]
+ },
+ {
+  "name": "p15-w2x-n-s1-C-lr3e-4",
+  "wave": "w2x",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2x-n-s1-C-lr3e-4",
+   "--init",
+   "n-s1-C.pt",
+   "--seed",
+   "1",
+   "--lr",
+   "3e-4",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--set",
+   "keep_every=0",
+   "keep_checkpoints=1"
+  ]
+ },
+ {
+  "name": "p15-w2x-n-s2-C-lr3e-4",
+  "wave": "w2x",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_sft_job.py",
+  "args": [
+   "--name",
+   "p15-w2x-n-s2-C-lr3e-4",
+   "--init",
+   "n-s2-C.pt",
+   "--seed",
+   "2",
+   "--lr",
+   "3e-4",
+   "--task_config",
+   "configs/stage4/task_config_track_n.json",
+   "--set",
+   "keep_every=0",
+   "keep_checkpoints=1"
+  ]
+ }
+]
