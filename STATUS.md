@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-29 18:26 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-29 18:52 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -8,25 +8,23 @@ Updated: 2026-12-29 18:26 IST (times from the clock). Prompt: `claude-code-promp
 ## Needs your decision (made provisionally overnight; reversible)
 
 1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
-   precedent it was stopped. Provisionally W7 RL/SFT run on the **main Track S config** with **RL seed 0 only** (4 RL
-   runs instead of 8). Alternatives: no W7 RL ("not run (R4)", as W4), or add RL seeds 1–2 back.
+   precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
+   Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
 
-## Running now (18:26 IST)
+## Running now (18:52 IST): every GPU busy
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01, 02, 04 | 3 × T4 | W6 seed 4 RL: B 1e-5 and C 3e-5 to 1,500 (end about 23:20), D 3e-5 300 steps (end about 19:20); started 18:19 |
-| Azure VM crl-t4-03 | T4 | free until seed 5's release (about 19:20) |
-| Azure VM crl-a100-01 | A100 | W6 seed 5 branches B, C, then D merge and export (about 19:20); then W1 (resume) and W7 measurements (released by a watcher) |
-| Azure ML t4-lp | 6 × T4 | aml22/23: W7 RL A_S, B_S (end about 20:30–21:00); aml26/27: W7 RL C_S, D_S (end about 00:00); aml34: W6 seed 4 pre-RL measurements |
-| Kaggle | — | not in use: seed 4's notebook waited in the queue while 3 VMs were idle, so it was withdrawn (A23) |
+| crl-t4-01, crl-t4-02 | 2 × T4 | W6 seed 4 RL B 1e-5, C 3e-5 to 1,500 (end about 23:20) |
+| crl-t4-03 | T4 | W7 pre-RL pass@k of A_S–D_S (about 1 h), then W6 seed 5 B or C |
+| crl-t4-04 | T4 | W6 seed 4 D 300 steps (end about 19:20), then W6 seed 5 B or C |
+| crl-a100-01 | A100 | W6 seed 5 C, then D merge, export (about 19:30; third eviction at 18:33); then W1 (3 parts) + W7 measurements |
+| Azure ML t4-lp | 6 × T4 | W7 RL A_S, B_S, C_S, D_S (RL seed 0); W6 seed 4 pre-RL measurements; W7 A_S RL seed 1 (A24) |
+| Azure ML queue | — | W6 seed 5 D and pre-RL measurements (at export), then W7 A_S RL seed 2 (A24) |
+| Kaggle (vivekgupta008) | T4 × 2 | W7 B_S RL seeds 1 and 2 (A24; queued; back to the Azure queue if still queued at 23:30) |
 
-At seed 5's export: B and C go to the VM queue (t4-03, t4-04), D to Azure ML lane aml21, and the pre-RL measurements
-to aml35. Overall end estimate: about 00:30 (W6 seed 5's B and C, then W7 C_S/D_S), then W8.
-
-Since 14:05: two A100 evictions (14:05, 16:13) and two t4-03 evictions, all recovered from checkpoints. Fixes: one
-trainer per run, NUL-padded logs, a lost attempt's eval rows, and a dead slot being requeued (A21, A23). The laptop
-rebooted at about 18:07; the queue and watchers were restarted at 18:09.
+**A24 (your answer):** W7's RL seeds 1–2 for A_S and B_S are restored, on capacity no other job needs. The main runs end
+about 01:00 (W6 seed 5's B and C); the W7 replicates about 03:00–05:00, and the W7 table is updated then.
 
 ## Done
 
