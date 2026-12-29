@@ -28,6 +28,7 @@ clause; 5 pushes failed three times in a row.
 """
 import argparse
 import csv
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -322,7 +323,9 @@ def certain_failure(log_path, warmup_tokens, total_tokens):
     if not Path(log_path).exists():
         return None
     with Path(log_path).open() as f:
-        rows = list(csv.DictReader(f))
+        # Drop a row read while the trainer was still writing it (Phase 1.5, 2026-12-29: one crashed this watch).
+        rows = [r for r in csv.DictReader(f)
+                if not any(r.get(k) in (None, "") for k in ("step", "tokens", "loss", "nonfinite"))]
     if not rows:
         return None
     tokens_per_step = float(rows[0]["tokens"]) / float(rows[0]["step"])
@@ -341,10 +344,29 @@ def certain_failure(log_path, warmup_tokens, total_tokens):
     return None
 
 
+def wait_for_other_trainer(out, poll_seconds):
+    """Seconds spent waiting while another process holds out/train.lock (a trainer left by an earlier chain)."""
+    lock = Path(out) / "train.lock"
+    started = time.monotonic()
+    while lock.exists():
+        with lock.open("a") as fh:
+            try:
+                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                time.sleep(max(poll_seconds, 1))
+                continue
+            fcntl.flock(fh, fcntl.LOCK_UN)
+        break
+    return time.monotonic() - started
+
+
 def run_job(job, ctx, watch_stability=False):
     cfg, extra = prepare(job, ctx.runs, ctx.data_dir, ctx.store)
     out = Path(ctx.runs) / job["name"]
     out.mkdir(parents=True, exist_ok=True)
+    waited = wait_for_other_trainer(out, ctx.poll_seconds)
+    if waited:
+        log("waited for an earlier trainer of this folder to exit", job=job["name"], seconds=round(waited))
     if already_done(out, cfg):
         log("job already finished, skipped", job=job["name"])
         ctx.order.append({"job": job["name"], "skipped": True})
@@ -362,19 +384,30 @@ def run_job(job, ctx, watch_stability=False):
     proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=stdout,
                             stderr=subprocess.STDOUT)
     failure = None
-    while proc.poll() is None:
-        time.sleep(ctx.poll_seconds)
-        if ctx.pusher and ctx.pusher.fatal:
-            failure = "push_failed"
-            proc.send_signal(signal.SIGTERM)
-            break
-        if watch_stability:
-            reason = certain_failure(out / "train_log.csv", cfg["warmup_tokens"], cfg["total_tokens"])
-            if reason:
-                failure = f"stable_failed: {reason}"
-                log("STABILITY CLAUSE FAILED: STOPPING THE STABLE RUN", job=job["name"], reason=reason)
+    try:
+        while proc.poll() is None:
+            time.sleep(ctx.poll_seconds)
+            if ctx.pusher and ctx.pusher.fatal:
+                failure = "push_failed"
                 proc.send_signal(signal.SIGTERM)
                 break
+            if watch_stability:
+                reason = certain_failure(out / "train_log.csv", cfg["warmup_tokens"], cfg["total_tokens"])
+                if reason:
+                    failure = f"stable_failed: {reason}"
+                    log("STABILITY CLAUSE FAILED: STOPPING THE STABLE RUN", job=job["name"], reason=reason)
+                    proc.send_signal(signal.SIGTERM)
+                    break
+    except BaseException:
+        # Never leave the trainer running without its chain: a restarted chain would start a second one on the same
+        # folder (Phase 1.5, 2026-12-29: n-s4-stable ran twice for 40 minutes). SIGTERM checkpoints it cleanly.
+        if proc.poll() is None:
+            proc.send_signal(signal.SIGTERM)
+            try:
+                proc.wait(timeout=600)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+        raise
     code = proc.wait()
     stdout.close()
     if ctx.pusher and not ctx.pusher.push_now():

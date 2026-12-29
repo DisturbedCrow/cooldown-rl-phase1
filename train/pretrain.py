@@ -7,6 +7,7 @@ kernel's checkpoint continues the same stream.
 """
 import argparse
 import csv
+import fcntl
 import json
 import math
 import os
@@ -249,6 +250,12 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
     started = time.monotonic()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    # One trainer per folder: held until this process exits (train/runpod_chain.py waits on it; Phase 1.5, 2026-12-29).
+    lock_file = (out / "train.lock").open("a")
+    try:
+        fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"Another trainer is already writing {out}")
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     use_amp = device.startswith("cuda")
     torch.manual_seed(cfg["seed"])
@@ -405,6 +412,7 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
                "seconds": time.monotonic() - started, "device": device,
                "stopped_by_signal": stop["signal"]}
     (out / "segment.json").write_text(json.dumps(summary, indent=2) + "\n")
+    lock_file.close()
     return summary
 
 

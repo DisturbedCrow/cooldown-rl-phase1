@@ -112,6 +112,38 @@ class CertainFailureTest(unittest.TestCase):
             self.write(p, [10.0, 8.0, 7.0, 6.0, 5.9], nonfinite_last=2)
             self.assertIn("clause 1", runpod_chain.certain_failure(p, 2000, 100_000))
 
+    def test_row_cut_off_mid_write_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "log.csv"
+            self.write(p, [10.0, 8.0, 7.0, 6.0])
+            with p.open("a") as fh:
+                fh.write("5,5000,0.0")  # the trainer had written only part of this row
+            self.assertIsNone(runpod_chain.certain_failure(p, 2000, 100_000))
+
+
+class OneTrainerPerFolderTest(unittest.TestCase):
+    def test_chain_waits_for_a_trainer_left_running(self):
+        import fcntl
+        import threading
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertLess(runpod_chain.wait_for_other_trainer(tmp, 0), 0.5, "no lock file: no wait")
+            held = (Path(tmp) / "train.lock").open("a")
+            fcntl.flock(held, fcntl.LOCK_EX)
+            threading.Timer(1.5, held.close).start()  # the old trainer exits 1.5 s later
+            self.assertGreaterEqual(runpod_chain.wait_for_other_trainer(tmp, 0.1), 1.0)
+            self.assertLess(runpod_chain.wait_for_other_trainer(tmp, 0.1), 0.5, "released lock: no wait")
+
+    def test_trainer_refuses_a_held_folder(self):
+        import fcntl
+        from train import pretrain
+        with tempfile.TemporaryDirectory() as tmp:
+            held = (Path(tmp) / "train.lock").open("a")
+            fcntl.flock(held, fcntl.LOCK_EX)
+            with self.assertRaises(SystemExit) as caught:
+                pretrain.train({"seed": 0}, tmp)
+            self.assertIn("Another trainer", str(caught.exception))
+            held.close()
+
 
 if __name__ == "__main__":
     unittest.main()
