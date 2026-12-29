@@ -13,7 +13,7 @@
   "init": "n-s1-D.pt",
   "lr": 0.0001,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "A100"
+  "gpu": "T4"
  },
  {
   "name": "rl-p15-w3a-n-s2-D-lr1e-4",
