@@ -180,6 +180,17 @@ class FreshStartLogTest(unittest.TestCase):
             self.assertEqual(len((out / "train_log.csv").read_text().splitlines()), 4)
             self.assertFalse((out / "train_log.discarded-2.csv").exists())
 
+    def test_nul_padding_from_an_unclean_shutdown_is_removed_on_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "run"
+            pretrain.train(tiny(), out, max_steps_this_segment=2, device="cpu")
+            with (out / "train_log.csv").open("ab") as fh:
+                fh.write(b"\x00" * 40)  # the eviction's zero-filled tail; the resumed run appends after it
+            pretrain.train(tiny(), out, resume_from=[out], max_steps_this_segment=1, device="cpu")
+            raw = (out / "train_log.csv").read_bytes()
+            self.assertNotIn(b"\x00", raw)
+            self.assertEqual([r.split(",")[0] for r in raw.decode().splitlines()[1:]], ["1", "2", "3"])
+
 
 if __name__ == "__main__":
     unittest.main()

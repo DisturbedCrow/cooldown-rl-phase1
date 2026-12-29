@@ -311,6 +311,10 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
                 while (out / f"{old.stem}.discarded-{k}{old.suffix}").exists():
                     k += 1
                 old.rename(out / f"{old.stem}.discarded-{k}{old.suffix}")
+    for name in ("train_log.csv", "eval.jsonl"):  # an unclean shutdown can leave NUL padding where the last rows were
+        log = out / name  # (Phase 1.5, 2026-12-29: the A100's 14:05 eviction; the next row was appended after it)
+        if log.exists() and b"\x00" in (raw := log.read_bytes()):
+            log.write_bytes(raw.replace(b"\x00", b""))
     # The compiled module shares parameters with ``model``; checkpoints and eval use ``model``.
     forward = torch.compile(model) if cfg.get("compile") and use_amp else model
     (out / "config.json").write_text(json.dumps({**cfg, "branched_from": branched_from}, indent=2) + "\n")
