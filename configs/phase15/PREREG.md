@@ -598,3 +598,7 @@ is an effect-size bar (d > 2) that more seeds cannot pass for a real d ≈ 1.5. 
    the review's other caveats (G2 holds only at the picks; G4's slope means the arms converge; A18.3's OOD test cannot
    detect an effect this size; R5's C − B bound 0.018 is close to the ±0.02 margin; W5 compares A at 3e-5 with B at
    1e-5).
+   *Scheduling note (2026-12-30 04:35 IST; no rule changed).* To end A27 by about 11:00, W7's measurement (Track S
+   Hessian/entropy; models A_S and B_S done, C_S in progress, D_S and the interpolation left) is stopped to free the
+   A100 for seed 5's E-arm pretraining; its finished per-model files are kept and it resumes, same settings, when the
+   A100 has room. No result depends on the order.
