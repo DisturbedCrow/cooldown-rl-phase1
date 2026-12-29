@@ -101,14 +101,25 @@ def val_fwe_dir(work):
 
 
 def hub_weights(run, work):
-    """runs/<run>/ckpt.pt of the public checkpoint repo (e.g. W7's s15-B), as Phase 1's Track S RL used it."""
+    """runs/<run>/ckpt.pt of the public checkpoint repo (e.g. W7's s15-B), as Phase 1's Track S RL used it; a merge
+    run (s15-D: model.safetensors, no ckpt.pt) comes as its folder, as Phase 1's Dx run was given."""
     import shutil
-    from huggingface_hub import hf_hub_download
-    dest = Path(work) / "weights" / run / "ckpt.pt"
-    if not dest.exists():
-        dest.parent.mkdir(parents=True, exist_ok=True)
+    from huggingface_hub import hf_hub_download, snapshot_download
+    from huggingface_hub.errors import EntryNotFoundError
+    folder = Path(work) / "weights" / run
+    dest = folder / "ckpt.pt"
+    if dest.exists() or (folder / "model.safetensors").exists():
+        return dest if dest.exists() else folder
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
         shutil.copyfile(hf_hub_download(HUB, f"runs/{run}/ckpt.pt"), dest)
-    return dest
+        return dest
+    except EntryNotFoundError:
+        got = Path(snapshot_download(HUB, allow_patterns=[f"runs/{run}/*"], ignore_patterns=[f"runs/{run}/snapshots/*"]))
+        for f in (got / "runs" / run).iterdir():
+            if f.is_file():
+                shutil.copyfile(f, folder / f.name)
+        return folder
 
 
 def init_seed(job):

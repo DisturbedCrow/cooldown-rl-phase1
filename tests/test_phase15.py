@@ -796,6 +796,18 @@ class LaneHubInitTest(unittest.TestCase):
             self.assertEqual(p1.read_bytes(), b"ckpt")
             self.assertEqual(calls, [(colab_rl.HUB, "runs/s15-B/ckpt.pt")])  # second call: already there
             self.assertEqual(p1, p2)
+            from huggingface_hub.errors import EntryNotFoundError
+            snap = Path(tmp) / "snap"
+            (snap / "runs/s15-D").mkdir(parents=True)
+            (snap / "runs/s15-D/model.safetensors").write_bytes(b"w")
+            (snap / "runs/s15-D/config.json").write_text("{}")
+            def missing(repo, f):
+                raise EntryNotFoundError("no ckpt.pt")
+            with mock.patch("huggingface_hub.hf_hub_download", missing), \
+                    mock.patch("huggingface_hub.snapshot_download", lambda repo, **k: str(snap)):
+                d = colab_rl.hub_weights("s15-D", tmp)
+            self.assertEqual(d, Path(tmp) / "weights/s15-D")
+            self.assertEqual(sorted(f.name for f in d.iterdir()), ["config.json", "model.safetensors"])
 
 
 class R4W7Test(unittest.TestCase):
