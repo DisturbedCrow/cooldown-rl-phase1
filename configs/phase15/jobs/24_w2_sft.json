@@ -707,7 +707,7 @@
   "name": "p15-w2-n-s2-A-lr1e-4",
   "wave": "w2",
   "kind": "cmd",
-  "gpu": "A100",
+  "gpu": "T4",
   "script": "tools/p15_sft_job.py",
   "args": [
    "--name",
@@ -721,15 +721,15 @@
    "--task_config",
    "configs/stage4/task_config_track_n.json",
    "--set",
-   "vllm_gpu_memory_utilization=0.08",
-   "keep_every=100"
+   "keep_every=0",
+   "keep_checkpoints=1"
   ]
  },
  {
   "name": "p15-w2-n-s2-B-lr1e-4",
   "wave": "w2",
   "kind": "cmd",
-  "gpu": "A100",
+  "gpu": "T4",
   "script": "tools/p15_sft_job.py",
   "args": [
    "--name",
@@ -743,15 +743,15 @@
    "--task_config",
    "configs/stage4/task_config_track_n.json",
    "--set",
-   "vllm_gpu_memory_utilization=0.08",
-   "keep_every=100"
+   "keep_every=0",
+   "keep_checkpoints=1"
   ]
  },
  {
   "name": "p15-w2-n-s2-C-lr1e-4",
   "wave": "w2",
   "kind": "cmd",
-  "gpu": "A100",
+  "gpu": "T4",
   "script": "tools/p15_sft_job.py",
   "args": [
    "--name",
@@ -765,15 +765,15 @@
    "--task_config",
    "configs/stage4/task_config_track_n.json",
    "--set",
-   "vllm_gpu_memory_utilization=0.08",
-   "keep_every=100"
+   "keep_every=0",
+   "keep_checkpoints=1"
   ]
  },
  {
   "name": "p15-w2-n-s2-D-lr1e-4",
   "wave": "w2",
   "kind": "cmd",
-  "gpu": "A100",
+  "gpu": "T4",
   "script": "tools/p15_sft_job.py",
   "args": [
    "--name",
@@ -787,8 +787,8 @@
    "--task_config",
    "configs/stage4/task_config_track_n.json",
    "--set",
-   "vllm_gpu_memory_utilization=0.08",
-   "keep_every=100"
+   "keep_every=0",
+   "keep_checkpoints=1"
   ]
  }
 ]

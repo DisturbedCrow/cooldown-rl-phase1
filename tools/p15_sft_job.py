@@ -45,6 +45,11 @@ def main(argv=None):
     if not (data / "val_mix").exists():
         fetch.WORK = Path.home() / "p15data"
         fetch.valmix()
+    if not sorted((data / "val_fwe").glob("*.bin")):  # a VM without it (an Azure T4): the public Hub copy
+        import shutil
+        from huggingface_hub import hf_hub_download
+        (data / "val_fwe").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(hf_hub_download(HUB, "data/N/val_fwe/fineweb_edu_000.bin"), data / "val_fwe/fineweb_edu_000.bin")
     fwe = sorted((data / "val_fwe").glob("*.bin"))
     if [sha256(f) for f in fwe] != [VAL_FWE_SHA]:
         raise SystemExit(f"{data / 'val_fwe'}: missing or not the Stage 1 shard")
