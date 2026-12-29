@@ -1,0 +1,16 @@
+[
+ {
+  "name": "p15-w1-part3",
+  "wave": "w1",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1_plan.json",
+   "--only",
+   "rl-n-s0-E10-lr1e-5,rl-n-s0-E50-lr1e-5,rl-n-s1-A-lr3e-5,rl-n-s1-B-lr3e-5,rl-n-s1-Bp-lr3e-5,rl-n-s1-D-lr1e-5,rl-n-s1-E10-lr1e-5,rl-n-s1-E25-lr3e-5,rl-n-s2-A-lr1e-5,rl-n-s2-B-lr1e-5,rl-n-s2-Bp-lr1e-5,rl-n-s2-C-lr3e-5,rl-n-s2-E05-lr1e-5,rl-n-s2-E25-lr3e-5,rl-x1-n-s0-C-lr1e-5",
+   "--reverse"
+  ]
+ }
+]
