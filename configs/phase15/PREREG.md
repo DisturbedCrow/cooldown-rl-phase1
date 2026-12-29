@@ -609,3 +609,10 @@ minus their inits). Moves: B + t·dC and C + t·dB (t ∈ {0.5, 1, 2}), each alo
 C + r (one Gaussian direction per seed, norm (|dB| + |dC|)/2). val_fwe on W1's tokens. **Reading, fixed now:** per t,
 R = ΔL(B + t·dC) / ΔL(C + t·dB) and R_r = ΔL(B + r) / ΔL(C + r); "B is more fragile along task directions" iff R ≥ 1.5
 on every seed at t = 1 and t = 2; "no difference" iff 0.67 < R < 1.5 on every seed; otherwise "mixed".
+
+**A31 (2026-12-30 04:56 IST; the methods review: W5 compares A at RL LR 3e-5 with B at 1e-5; data seen: W5 as logged; no
+run below exists).** **Exploratory:** RL B at 3e-5 with k = 4 updates per batch, seeds 0–2, 300 steps, W5's recipe
+(`updates_per_batch=4`, W1's loss measurement on the lane), Kaggle and Colab T4s. With W5's A at 3e-5 (k = 4) and
+Phase 1's A and B at 3e-5 (k = 1, W1's losses) this gives the k = 1 → k = 4 rise in forgetting of A and B **at the same
+RL LR**. Reading (A5.5's, at matched LR): "the thesis' prediction holds at matched LR" iff on all 3 seeds B's Δ val_fwe
+rises from k = 1 to k = 4 by more than A's does. W5 as logged is unchanged.
