@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 02:09 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 03:58 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -267,7 +267,7 @@ pass@1 on the 512 held-out problems (8 samples each); pre-RL pass@64 from `resul
 | 2 | 0.988 | 0.844 | 0.977 | 0.823 | 0.837 | 0.904 | 0.916 |
 | 3 | 0.992 | 0.900 | 0.980 | 0.802 | 0.798 | 0.894 | 0.920 |
 | 4 | 0.990 | 0.846 | 0.986 | 0.798 | 0.796 | 0.894 | 0.903 |
-| 5 | — | — | — | 0.824 | 0.808 | 0.900 | 0.896 |
+| 5 | 0.840 | 0.814 | 0.828 | 0.824 | 0.808 | 0.900 | 0.896 |
 
 ## Dose mediation
 
@@ -278,7 +278,17 @@ Partial Spearman of final pass@1 (step 300) with the cooldown fraction, given pr
 | 3e-05 | 18 | +0.42 (p = 0.09) | -0.51 (p = 0.04) | -0.14 (p = 0.60) |
 | 1e-05 | 18 | +0.83 (p = 0.00) | -0.05 (p = 0.85) | +0.59 (p = 0.01) |
 
+### With W6's seeds 3–5 (A27: 6 doses × 6 seeds)
+
+Incomplete: the runs are still landing; this table is not the result until all 36 points per LR are in. Seeds 3–5: W6's RL runs on Azure T4s (`results/phase15/w6/`), pre-RL pass@64 from the same calibration script. Source: `results/phase15/mediation/mediation36.json`.
+
+| RL LR | n | ρ(dose, final) | partial ρ given pass@1 | partial ρ given pass@64 |
+| --- | --- | --- | --- | --- |
+| 3e-05 | 21 | +0.60 (p = 0.00) | -0.50 (p = 0.02) | — |
+| 1e-05 | 21 | +0.64 (p = 0.00) | +0.09 (p = 0.69) | +0.46 (p = 0.04) |
+
 Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is carried by where each model starts (mediated); a partial ρ that stays positive and small-p would mean dose matters beyond the head start.
+The 36 points are 6 per seed, so they are not independent draws: the p-values treat them as if they were (as the 18-point ones do).
 
 ## W7 — Track S at SmolLM2's batch
 
@@ -329,6 +339,16 @@ R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are r
 1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
+2. **Checkpoints not on the Hub (W8 "Hub has every checkpoint"; `analysis/phase15/HUB.md`).** 16 RL runs that ran on
+   Azure ML lanes (W3a 2, W3c 5, W5 4, W6 seed 5's D, W7 seed 0's A_S–D_S) have their 300-step and final checkpoints
+   only in the Azure ML workspace blob store; W7's replicates and A27's Azure ML runs will join them. Not kept anywhere
+   by design: 35 W2 SFT runs on Kaggle (A15, `drop_checkpoints`: small disk), 9 SFT runs on Azure ML lanes, 5 RL runs
+   on Colab runtimes; their logged curves are the result. Options for the 16+ recoverable ones (≈ 1 GB per Track N
+   checkpoint, ≈ 1.6 GB per Track S one; ≈ 70 GB now): (a) a short-lived read-only SAS for the blob container, handed
+   to the A100, which copies blob → Hub inside Azure (fast; creates a time-limited access token, so it waits for your
+   yes); (b) copy through this laptop with the existing `az` login (no new credential; slow, uses the home link for
+   hours); (c) leave them in the blob store and record its paths. Nothing is lost meanwhile; the copy is done last,
+   after every lane has ended.
 
 ## Amendments (configs/phase15/PREREG.md)
 
