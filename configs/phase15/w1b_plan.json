@@ -1,6 +1,6 @@
 {
  "written": "2026-12-30 PREREG A28.2: W1's measurement of W6/A27 step-300 RL checkpoints, seeds 3-5 (W6's runs, on the Hub now)",
- "n_items": 9,
+ "n_items": 8,
  "lost_weights": [],
  "items": [
   {
@@ -95,20 +95,6 @@
    "arm": "C",
    "lr": 3e-05,
    "init": "n-s5-C.pt",
-   "task_config": "configs/stage4/task_config_track_n.json",
-   "final_sources": [
-    "hub"
-   ],
-   "trace": false
-  },
-  {
-   "name": "rl-p15-w6-n-s5-D-lr3e-5",
-   "track": "N",
-   "set": "w6",
-   "seed": 5,
-   "arm": "D",
-   "lr": 3e-05,
-   "init": "n-s5-D.pt",
    "task_config": "configs/stage4/task_config_track_n.json",
    "final_sources": [
     "hub"
