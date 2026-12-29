@@ -1,6 +1,6 @@
 """W7 step 2 (PREREG A5, A22): Track S measurements and pre-RL pass@k of A_S, B_S, C_S, D_S, run ON a GPU VM.
 
-    python tools/p15_w7_measure.py --out ~/p15/p15-w7-measure [--micro_batch 2] [--set KEY=VALUE ...]
+    python tools/p15_w7_measure.py --out ~/p15/p15-w7-measure [--parts passk measure] [--micro_batch 2] [--set ...]
 
 Weights: s15-stable, s15-B, s15-C (ckpt.pt) and s15-D (merge folder) from the public checkpoint repo
 (tools/colab_rl.hub_weights). val_mix: Track S's 4 shards, sha256-checked against the committed manifest
@@ -39,6 +39,8 @@ def main(argv=None):
     p.add_argument("--micro_batch", type=int, default=2, help="measure: rows per forward/HVP piece (memory only)")
     p.add_argument("--set", nargs="*", default=[], help="passk: engineering values for rl.calibrate (vLLM memory)")
     p.add_argument("--arms", nargs="*", default=list(RUNS))
+    p.add_argument("--parts", nargs="*", default=["passk", "measure"], choices=["passk", "measure"],
+                   help="passk (vLLM, light: a T4) and/or measure (HVPs on the 135M model: the A100)")
     args = p.parse_args(argv)
     out = Path(args.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
@@ -48,7 +50,7 @@ def main(argv=None):
     paths = {arm: hub_weights(RUNS[arm], work) for arm in args.arms}
     val_mix, _ = track_s_data(Path.home() / "p15data/data/S")
     status = {}
-    for arm, path in paths.items():
+    for arm, path in (paths.items() if "passk" in args.parts else ()):
         dest = out / "passk" / arm
         if (dest / "calibration.json").exists():
             status[f"passk_{arm}"] = "kept"
@@ -58,7 +60,9 @@ def main(argv=None):
         status[f"passk_{arm}"] = run(cmd, out / "passk.log")
     measure = out / "measure" / "measure.json"
     parts = ("hessian_trace", "top_eigenvalue", "density", "entropy_ece", "interpolation", "spectra")
-    if measure.exists() and all(json.loads(measure.read_text()).get(k) for k in parts):
+    if "measure" not in args.parts:
+        pass
+    elif measure.exists() and all(json.loads(measure.read_text()).get(k) for k in parts):
         status["measure"] = "kept"
     else:
         measure.parent.mkdir(parents=True, exist_ok=True)

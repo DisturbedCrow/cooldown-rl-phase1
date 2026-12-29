@@ -1,13 +1,26 @@
 [
  {
+  "name": "p15-w7-passk",
+  "wave": "w7",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w7_measure.py",
+  "args": [
+   "--parts",
+   "passk"
+  ]
+ },
+ {
   "name": "p15-w7-measure",
   "wave": "w7",
   "kind": "cmd",
   "gpu": "A100",
   "script": "tools/p15_w7_measure.py",
   "args": [
-   "--set",
-   "vllm_gpu_memory_utilization=0.08"
+   "--parts",
+   "measure",
+   "--micro_batch",
+   "2"
   ]
  }
 ]
