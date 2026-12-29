@@ -1,12 +1,21 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
 
-*Last updated: 2026-12-29 18:27 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-29 21:20 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase15/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md) (R1–R9 decision rules, gates G2–G6 verbatim, wave designs, amendments A1–A4, written before any Phase 1.5 GPU step). Decision log: `results/phase15/decisions.jsonl`.*
 
 **What Phase 1.5 answers.** The external review of Phase 1 left eight open points: equivalence needs a margin and more seeds; the dose effect may be all headroom; 300 RL steps is short (the B − A gap was still closing); no forgetting or SFT contrast; tasks are in-distribution; A's RL LR was at the grid edge; no hardware or RL-seed replicate; Track S had one seed, B_S at the ceiling and no C_S. Phase 1.5 runs every one of those, with the rules that decide run length, LR and task difficulty fixed in advance.
+
+**2026-12-29 21:20 IST — W6 pretraining done (seeds 3–5); every GPU busy; last runs end about 01:10.**
+- **W6:** seed 5 pretrained and exported (19:16); seed 4's D RL done. RL running: seed 4 B, C (end about 23:20) and seed 5 B, C (about 00:55, 01:10), all on Azure T4s; Kaggle notebooks sat in the queue and were withdrawn before starting (A23, A25).
+- **W7 pre-RL pass@1 / pass@64 (main Track S config):** A_S 0.068 / 0.785, B_S 0.853 / 0.992, C_S 0.849 / 0.982, D_S 0.768 / 0.975. At the real batch, C_S starts almost level with B_S.
+- **W7 RL (seed 0, Azure ML):** at about step 1,100 A_S 0.775; B_S 0.989 near step 1,500; C_S 0.981 and D_S 0.975 at about step 900.
+- **W7 RL-seed replicates restored (A24, your answer):** RL seeds 1–2 for A_S and B_S, on spare Azure ML capacity (end about 05:30–09:00).
+- **Mediation (Phase 1's 18 points):** at RL LR 1e-5 the dose effect (ρ +0.83) disappears given pre-RL pass@1 (partial ρ −0.05, p 0.85) but not given pass@64 (+0.59, p 0.01); at 3e-5 ρ +0.42 → −0.51 (p 0.04) given pass@1.
+- **R5 (6-seed TOST):** script ready; 4 seeds in (no interim verdict, by the rule).
+- **Incidents:** A100 evicted again at 18:33 and 20:45 (4 today), t4-04 at 19:15, t4-03 at 20:34; all resumed from checkpoints. W7's measurements now run one model per call, so an eviction loses at most one model. W1 rebalanced with a fourth A100 part (A25).
 
 **2026-12-29 18:27 IST — gates G3, G4, G6 decided; W3c, W4, W5 done; W6 seed 3 and W7 SFT done; W6 seeds 4–5 and W7 RL running.**
 - **G6 PASS (R7):** replicates agree. Hardware differences +0.001 / −0.003. RL-seed sd: A 0.0032, B 0.0028.
