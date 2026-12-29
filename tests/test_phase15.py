@@ -798,5 +798,31 @@ class LaneHubInitTest(unittest.TestCase):
             self.assertEqual(p1, p2)
 
 
+class R4W7Test(unittest.TestCase):
+    """W7 (A3.16): R4 with B's pass@1 capped at 0.70; the calibration's marker is kept in the frozen config."""
+
+    def test_cap_and_marker(self):
+        from rl import calibrate as C
+        def cell(kind, size, a64, b64, b1):
+            return {"kind": kind, "size": size, "problems": 32, "pass64": b64, "pass1": b1, "max_len_frac": 0.0}, \
+                   {"kind": kind, "size": size, "problems": 32, "pass64": a64, "pass1": 0.01, "max_len_frac": 0.0}
+        b, a = zip(*[cell("add", 5, 0.5, 0.45, 0.80), cell("add", 7, 0.3, 0.40, 0.30), cell("sub", 4, 0.2, 0.50, 0.75)])
+        sel, dec = C.r4_choose(list(a), list(b), ["add", "sub"], take=2, b_pass1_max=0.70)
+        self.assertEqual(sel, [{"kind": "add", "size": 7}])   # add 5 dropped (B pass@1 0.80); add 7 kept
+        self.assertTrue(dec["sub"]["discarded"])              # sub: B's pass@1 > 0.70 at every size
+        sel0, _ = C.r4_choose(list(a), list(b), ["add"], take=1)
+        self.assertEqual(sel0, [{"kind": "add", "size": 5}])  # without the cap: nearest B pass@64 0.45
+        with tempfile.TemporaryDirectory() as tmp:
+            for arm, cells in (("A", a), ("B", b)):
+                Path(tmp, arm).mkdir()
+                Path(tmp, arm, "calibration.json").write_text(json.dumps(
+                    {"model": arm, "split": "val", "samples_per_problem": 64, "problems_per_cell": 32,
+                     "marker": "Final answer:", "cells": list(cells)}))
+            frozen, _ = C.freeze_r4({"A": f"{tmp}/A", "B": f"{tmp}/B"}, f"{tmp}/out.json", ["add", "sub"], take=3,
+                                    b_pass1_max=0.70, min_take=1)
+            self.assertEqual(frozen["marker"], "Final answer:")
+            self.assertEqual(frozen["tasks"], [{"kind": "add", "size": 7}])
+
+
 if __name__ == "__main__":
     unittest.main()

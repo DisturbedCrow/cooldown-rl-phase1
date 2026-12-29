@@ -175,7 +175,7 @@ R4_LOW_BAND = (0.30, 0.50)     # the optional both-low-coverage config
 R4_MAX_LEN_FRAC = 0.10
 
 
-def r4_choose(cells_a, cells_b, kinds, take=2, band=R4_B_BAND):
+def r4_choose(cells_a, cells_b, kinds, take=2, band=R4_B_BAND, b_pass1_max=None):
     """PREREG R4 (+ A3.13): per kind, the cell for the frozen OOD config from seed-0 A's and B's sweeps.
 
     Returns (selected entries for the first ``take`` kinds not discarded, per-kind decisions with the numbers)."""
@@ -185,7 +185,14 @@ def r4_choose(cells_a, cells_b, kinds, take=2, band=R4_B_BAND):
     for kind in kinds:
         sizes = sorted(s for k, s in a if k == kind and (k, s) in b)
         rows = [{"size": s, "A_pass64": a[(kind, s)]["pass64"], "B_pass64": b[(kind, s)]["pass64"],
-                 "B_max_len_frac": b[(kind, s)].get("max_len_frac")} for s in sizes]
+                 "B_pass1": b[(kind, s)].get("pass1"), "B_max_len_frac": b[(kind, s)].get("max_len_frac")} for s in sizes]
+        if b_pass1_max is not None:  # W7 (A3.16): a cell where B's pass@1 > the cap gives no headroom
+            capped = [r for r in rows if r["B_pass1"] > b_pass1_max]
+            rows = [r for r in rows if r["B_pass1"] <= b_pass1_max]
+            if not rows:
+                decisions[kind] = {"size": None, "discarded": True, "rows": capped,
+                                   "reason": f"B's pass@1 > {b_pass1_max} at every size"}
+                continue
         if not rows or all(r["A_pass64"] < R4_A_DISCARD for r in rows):
             decisions[kind] = {"size": None, "discarded": True, "rows": rows,
                                "reason": f"A's pass@64 < {R4_A_DISCARD} at every size: too hard for 81M models"}
@@ -211,18 +218,21 @@ def r4_choose(cells_a, cells_b, kinds, take=2, band=R4_B_BAND):
     return selected, decisions
 
 
-def freeze_r4(arm_dirs, out, kinds, take=2, low_out=None):
+def freeze_r4(arm_dirs, out, kinds, take=2, low_out=None, b_pass1_max=None, min_take=None):
     """Write the frozen OOD task config (and, if every chosen kind has a cell in R4_LOW_BAND, the low-coverage one)."""
     cells = {arm: json.loads((Path(d) / "calibration.json").read_text()) for arm, d in arm_dirs.items()}
-    selected, decisions = r4_choose(cells["A"]["cells"], cells["B"]["cells"], kinds, take)
-    if len(selected) < take:
+    selected, decisions = r4_choose(cells["A"]["cells"], cells["B"]["cells"], kinds, take, b_pass1_max=b_pass1_max)
+    if len(selected) < (take if min_take is None else min_take):
         raise SystemExit(f"R4 kept {len(selected)} kinds of {take}: {decisions}")
     max_new = max(decisions[e["kind"]]["max_new_tokens"] for e in selected)
     sources = {arm: {"dir": str(d), "model": c["model"], "split": c["split"], "samples": c["samples_per_problem"],
                      "problems_per_cell": c["problems_per_cell"]} for (arm, d), c in zip(arm_dirs.items(), cells.values())}
-    frozen = {"version": P.TASK_CONFIG_VERSION, "tasks": selected, "few_shot": 0, "few_shot_seed": 0,
+    marker = cells["A"].get("marker")
+    frozen = {"version": P.TASK_CONFIG_VERSION, "tasks": selected,
+              **({"marker": marker} if marker and marker != gen.DEFAULT_MARKER else {}), "few_shot": 0, "few_shot_seed": 0,
               **({"max_new_tokens": max_new} if max_new != 256 else {}),
-              "calibration": {"rule": "PREREG R4 + A3.13 (first two kinds in order not discarded)", "kinds_order": kinds,
+              "calibration": {"rule": "PREREG R4 + A3.13 (first two kinds in order not discarded)" if b_pass1_max is None
+                              else f"PREREG R4 + A3.16 (B pass@1 <= {b_pass1_max}; kinds in order not discarded)", "kinds_order": kinds,
                               "decisions": decisions, "sources": sources,
                               "C_cells": [{k: v for k, v in c.items() if k != "correct"} for c in cells.get("C", {}).get("cells", [])
                                           if c["kind"] in kinds]}}
@@ -257,8 +267,11 @@ def main(argv=None):
         q.add_argument("--low-out")
         q.add_argument("--kinds", nargs="+", default=list(gen.OOD_KINDS))
         q.add_argument("--take", type=int, default=2)
+        q.add_argument("--min_take", type=int, help="fewer kinds than --take are kept if at least this many qualify")
+        q.add_argument("--b_pass1_max", type=float, help="W7 (A3.16): drop cells where B's pass@1 exceeds this")
         a = q.parse_args(argv)
-        frozen, low = freeze_r4(dict(x.split("=", 1) for x in a.arms), a.out, a.kinds, a.take, a.low_out)
+        frozen, low = freeze_r4(dict(x.split("=", 1) for x in a.arms), a.out, a.kinds, a.take, a.low_out,
+                                b_pass1_max=a.b_pass1_max, min_take=a.min_take)
         print(json.dumps({"tasks": frozen["tasks"], "low": low and low["tasks"]}))
         return
     p.add_argument("--model", required=True, help="checkpoint: Track N ckpt/run folder/snapshot, HF dir or hub id")
