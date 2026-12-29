@@ -120,7 +120,7 @@ def reasons(rows):
     r = latest(rows, "G4")
     if r:
         res = r["result"]
-        out.append(f"- **G4 (PASS).** RL runs to the 1,500-step cap (R1 said "continue" at every boundary before it). Every arm's final "
+        out.append(f"- **G4 (PASS).** RL runs to the 1,500-step cap (R1 said 'continue' at every boundary before it). Every arm's final "
                    f"pass@1 is within ±1.5 seed sd of the fit on pre-RL pass@64, but the fit slope is only "
                    f"{res['fit']['slope']:.3f}: pre-RL pass@64 explains little; the finding is that the arms converge. "
                    f"B − A {res['B_minus_A']:+.3f}, C − A {res['C_minus_A']:+.3f}, B − C {res['B_minus_C']:+.3f} at "
