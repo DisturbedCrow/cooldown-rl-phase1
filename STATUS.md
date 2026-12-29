@@ -10,6 +10,16 @@ Updated: 2026-12-30 03:39 IST (times from the clock). Prompt: `claude-code-promp
 1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
+2. **Checkpoints not on the Hub (W8 "Hub has every checkpoint"; `analysis/phase15/HUB.md`).** 16 RL runs that ran on
+   Azure ML lanes (W3a 2, W3c 5, W5 4, W6 seed 5's D, W7 seed 0's A_S–D_S) have their 300-step and final checkpoints
+   only in the Azure ML workspace blob store; W7's replicates and A27's Azure ML runs will join them. Not kept anywhere
+   by design: 35 W2 SFT runs on Kaggle (A15, `drop_checkpoints`: small disk), 9 SFT runs on Azure ML lanes, 5 RL runs
+   on Colab runtimes; their logged curves are the result. Options for the 16+ recoverable ones (≈ 1 GB per Track N
+   checkpoint, ≈ 1.6 GB per Track S one; ≈ 70 GB now): (a) a short-lived read-only SAS for the blob container, handed
+   to the A100, which copies blob → Hub inside Azure (fast; creates a time-limited access token, so it waits for your
+   yes); (b) copy through this laptop with the existing `az` login (no new credential; slow, uses the home link for
+   hours); (c) leave them in the blob store and record its paths. Nothing is lost meanwhile; the copy is done last,
+   after every lane has ended.
 
 ## Running now (2026-12-30 03:39 IST)
 

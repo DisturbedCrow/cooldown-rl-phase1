@@ -1,0 +1,32 @@
+{
+ "kind": "measure",
+ "seed": 5,
+ "arm": "C",
+ "returncode": 0,
+ "seconds": 3890.75297498703,
+ "cmd": [
+  "-m",
+  "analysis.measure.run",
+  "--models",
+  "C=/home/crl/prerl-vm/p15-w6-prerl-s5-CD/weights/n-s5-C.pt",
+  "--eval_dir",
+  "/home/crl/prerl-vm/p15-w6-prerl-s5-CD/data/N/val_mix",
+  "--out",
+  "/home/crl/prerl-vm/p15-w6-prerl-s5-CD/measure/n-s5-C.json",
+  "--loss_sets",
+  "val_mix",
+  "--measures",
+  "trace",
+  "eig",
+  "density",
+  "entropy",
+  "spectra",
+  "--no_spectra_values",
+  "--density_task_problems",
+  "64",
+  "--micro_batch",
+  "2"
+ ],
+ "log_tail": "[measure 20:06:08] C: loaded /home/crl/prerl-vm/p15-w6-prerl-s5-CD/weights/n-s5-C.pt (81032320 params) losses {'val_mix': 3.3411509084095585}\n[measure 20:32:21] C val_mix: trace 980.88 +- 4.69 (1573s)\n[measure 20:58:25] C val_mix: lambda_max 6.15753 rel change 0.0011 (1564s)\n[measure 21:10:22] C val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.359375 (717s)\n[measure 21:10:34] C: entropy 0.0175 ECE 0.0010 (12s)\n[measure 21:10:38] C: spectra of 71 matrices\n[measure 21:10:38] wrote /home/crl/prerl-vm/p15-w6-prerl-s5-CD/measure/n-s5-C.json in 3888s\n",
+ "colab_account": "colab_vm_p15-w6-prerl-s5-CD.txt"
+}
