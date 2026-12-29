@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 00:52 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 00:53 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -39,6 +39,7 @@
 | A18.3 G3 statistics on W4 OOD SFT (exploratory) | 2026-12-29 11:46 | no excess forgetting for B on OOD either (B - C -0.0002 +- 0.0025 at matched accuracy) at moves of KL ~2, |dtheta| ~10; B's gain +0.027 +- 0.022 |
 | R2 (W3c set 1, all boundaries; applied after the runs, A20) | 2026-12-29 12:20 | no collapse: no rescue |
 | Mediation (A5.15/A9.3) | 2026-12-29 19:39 | LR 3e-05: dose rho +0.42 (p 0.09), given pass@1 -0.51 (p 0.04), given pass@64 -0.14 (p 0.60); LR 1e-05: dose rho +0.83 (p 0.00), given pass@1 -0.05 (p 0.85), gi |
+| W5 (A5.5) | 2026-12-30 00:53 | prediction does not hold (fails on seed(s) 0, 1, 2) |
 
 ## W1 — forgetting, coverage and KL after RL (gate G2)
 
@@ -208,11 +209,11 @@ Rule (A5.5): the prediction holds iff on all 3 seeds B's Δ val_fwe rises from k
 
 | seed | A pass@1 k1 → k4 | B pass@1 k1 → k4 | B − A k1 → k4 | A Δ val_fwe k1 → k4 | B Δ val_fwe k1 → k4 | holds |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0.786 → 0.807 | 0.849 → 0.857 | — → — | — → +0.1477 | — → +0.0107 | — |
-| 1 | 0.800 → 0.823 | 0.854 → 0.868 | — → — | — → +0.1602 | — → +0.0161 | — |
-| 2 | 0.742 → 0.749 | 0.827 → 0.856 | — → — | — → +0.1357 | — → +0.0139 | — |
+| 0 | 0.786 → 0.807 | 0.849 → 0.857 | +0.063 → +0.050 | +0.0045 → +0.1477 | +0.0010 → +0.0107 | False |
+| 1 | 0.800 → 0.823 | 0.854 → 0.868 | +0.054 → +0.045 | +0.0041 → +0.1602 | +0.0009 → +0.0161 | False |
+| 2 | 0.742 → 0.749 | 0.827 → 0.856 | +0.085 → +0.107 | +0.0055 → +0.1357 | +0.0009 → +0.0139 | False |
 
-**Outcome:** incomplete: s0, s1, s2
+**Outcome:** prediction does not hold (fails on seed(s) 0, 1, 2)
 
 ## W6 — equivalence on six pretraining seeds (R5)
 
