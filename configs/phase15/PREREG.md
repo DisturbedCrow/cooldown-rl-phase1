@@ -602,3 +602,10 @@ is an effect-size bar (d > 2) that more seeds cannot pass for a real d ≈ 1.5. 
    Hessian/entropy; models A_S and B_S done, C_S in progress, D_S and the interpolation left) is stopped to free the
    A100 for seed 5's E-arm pretraining; its finished per-model files are kept and it resumes, same settings, when the
    A100 has room. No result depends on the order.
+
+**A30 (2026-12-30 04:39 IST; the methods review's item 3; data seen: as A29; no probe result exists).** **Exploratory**
+mechanism probe, loss-only (`tools/p15_probe.py`, A100): seeds 0–2, the RL 3e-5 updates dB and dC (step-300 finals
+minus their inits). Moves: B + t·dC and C + t·dB (t ∈ {0.5, 1, 2}), each along its own update (t ∈ {1, 2}), and B + r,
+C + r (one Gaussian direction per seed, norm (|dB| + |dC|)/2). val_fwe on W1's tokens. **Reading, fixed now:** per t,
+R = ΔL(B + t·dC) / ΔL(C + t·dB) and R_r = ΔL(B + r) / ΔL(C + r); "B is more fragile along task directions" iff R ≥ 1.5
+on every seed at t = 1 and t = 2; "no difference" iff 0.67 < R < 1.5 on every seed; otherwise "mixed".
