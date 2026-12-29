@@ -1,0 +1,120 @@
+"""W3c Set 1 (main tasks): R2 at every boundary and gate G4 (PREREG R2, G4; operational definition A3.10).
+
+    python -m analysis.phase15.w3c [--log]
+
+Reads results/phase15/w3c/<run>/ (eval.jsonl, steps.jsonl) and the pre-RL pass@64 of each run's model
+(results/stage3/passk-colab/n-s<k>-<arm>/calibration.json: the 512 eval problems x 64 samples, frozen config), and
+writes results/phase15/w3c/w3c_table.json and analysis/phase15/W3C.md.
+- **R2** per run at every boundary 300..1,500: collapsed iff mean entropy (steps S-24..S) < 0.005 and pass1(S) <
+  pre-RL pass@64 - 0.10 and mean zero_adv_group_frac > 0.80.
+- **G4** at the saturation step S* (R1's stop, else the 1,500 cap): p~ = (k + 0.5) / 513, k = pass@64 x 512; OLS fit
+  logit(y) = a + b logit(p~) over the set's 9 (arm, seed) points; r = y - expit(fit); arm residual = mean of its
+  seeds' r; within iff |arm residual| <= 1.5 x the arm's seed sd of y. Pass iff every arm is within and B - A at S*
+  is within +-0.03 or the B-A pair is reported as not saturated (R1). Fail iff |B - A| > 0.03 and A outside the
+  band; otherwise undetermined.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import statistics
+
+from analysis.phase15 import decide as D
+
+ROOT = Path(__file__).resolve().parents[2]
+SET = "w3c-set1"
+ARMS = {"A": "stable", "B": "B", "C": "C"}
+
+
+def prerl_pass64(seed, arm):
+    c = json.loads((ROOT / f"results/stage3/passk-colab/n-s{seed}-{arm}/calibration.json").read_text())["cells"]
+    n = sum(x["problems"] for x in c)
+    return sum(x["pass64"] * x["problems"] for x in c) / n, n
+
+
+def logit(p):
+    return math.log(p / (1 - p))
+
+
+def expit(x):
+    return 1 / (1 + math.exp(-x))
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--log", action="store_true")
+    a = p.parse_args(argv)
+    spec = json.loads((ROOT / "configs/phase15/r1_sets.json").read_text())[SET]
+    r1 = [json.loads(l) for l in (ROOT / "results/phase15/decisions.jsonl").read_text().splitlines()
+          if '"rule": "R1"' in l and f'"set": "{SET}"' in l]
+    stops = [x["inputs"]["boundary"] for x in r1 if x["result"].get("saturated")]
+    s_star = min(stops) if stops else D.CAP
+    last = max((x["inputs"]["boundary"] for x in r1), default=None)
+    r1_last = next((x for x in r1 if x["inputs"]["boundary"] == last), None)
+    runs, r2 = {}, []
+    for arm, names in spec["arms"].items():
+        for name in names:
+            seed = int(name.split("-n-s")[1][0])
+            run = ROOT / "results/phase15/w3c" / name
+            p64, n = prerl_pass64(seed, arm)
+            runs[name] = {"arm": arm, "seed": seed, "pass64": p64, "n": n, "y": D.curve(run).get(s_star)}
+            for b in D.BOUNDARIES if hasattr(D, "BOUNDARIES") else range(300, D.CAP + 1, 300):
+                if b <= s_star:
+                    r2.append(D.r2(run, b, p64))
+    collapsed = [x for x in r2 if x["collapsed"]]
+    # G4
+    pts = list(runs.values())
+    xs = [logit((v["pass64"] * v["n"] + 0.5) / (v["n"] + 1)) for v in pts]
+    ys = [logit(v["y"]) for v in pts]
+    slope, _, _ = D.ols(xs, ys)
+    icpt = statistics.fmean(ys) - slope * statistics.fmean(xs)
+    for v, x in zip(pts, xs):
+        v["fit"] = expit(icpt + slope * x)
+        v["residual"] = v["y"] - v["fit"]
+    arms = {}
+    for arm in spec["arms"]:
+        vs = [v for v in pts if v["arm"] == arm]
+        res = statistics.fmean(v["residual"] for v in vs)
+        sd = statistics.stdev(v["y"] for v in vs)
+        arms[arm] = {"y_mean": statistics.fmean(v["y"] for v in vs), "y_sd": sd, "residual": res,
+                     "band": 1.5 * sd, "within": abs(res) <= 1.5 * sd,
+                     "pass64_mean": statistics.fmean(v["pass64"] for v in vs)}
+    b_minus_a = arms["B"]["y_mean"] - arms["A"]["y_mean"]
+    ba_settled = (r1_last or {}).get("result", {}).get("pairs", {}).get("B-A", {}).get("settled")
+    ba_ok = abs(b_minus_a) <= 0.03 or not (r1_last or {}).get("result", {}).get("saturated", False)
+    if all(x["within"] for x in arms.values()) and ba_ok:
+        outcome = "G4 PASS: final pass@1 explained by pre-RL pass@64 for every arm (head-start reading stands)"
+    elif abs(b_minus_a) > 0.03 and not arms["A"]["within"]:
+        outcome = "G4 FAIL: persistent B - A gap with A's residual outside the band (cooldown helps beyond coverage)"
+    else:
+        outcome = "G4 undetermined"
+    g4 = {"saturation_step": s_star, "saturated": bool(stops), "fit": {"intercept": icpt, "slope": slope},
+          "arms": arms, "B_minus_A": b_minus_a, "B_minus_A_settled_at_last_R1": ba_settled,
+          "C_minus_A": arms["C"]["y_mean"] - arms["A"]["y_mean"], "B_minus_C": arms["B"]["y_mean"] - arms["C"]["y_mean"],
+          "outcome": outcome}
+    out = {"runs": runs, "r2_collapsed": collapsed, "r2_checked": len(r2), "g4": g4}
+    (ROOT / "results/phase15/w3c/w3c_table.json").write_text(json.dumps(out, indent=1) + "\n")
+    lines = ["# W3c Set 1 — R2 and G4 (generated by `analysis/phase15/w3c.py`; do not edit)", "",
+             f"Saturation step S* = {s_star} ({'R1 stop' if stops else 'cap: R1 never saturated'}).", "",
+             "| arm | pre-RL pass@64 | pass@1 at S* (mean ± sd) | residual | band (1.5 sd) | within |",
+             "|---|---|---|---|---|---|"]
+    for arm, x in arms.items():
+        lines.append(f"| {arm} | {x['pass64_mean']:.3f} | {x['y_mean']:.3f} ± {x['y_sd']:.3f} | {x['residual']:+.4f} | "
+                     f"{x['band']:.4f} | {x['within']} |")
+    lines += ["", f"Fit: logit(y) = {icpt:.3f} + {slope:.3f} · logit(p̃). B − A {b_minus_a:+.3f}, C − A "
+              f"{g4['C_minus_A']:+.3f}, B − C {g4['B_minus_C']:+.3f} at S*.", "",
+              f"R2: {len(r2)} run-boundary checks, {len(collapsed)} collapsed.", "", f"**{outcome}**", ""]
+    (ROOT / "analysis/phase15/W3C.md").write_text("\n".join(lines))
+    if a.log:
+        D.log("R2 (W3c set 1, all boundaries; applied after the runs, A20)", {"runs": list(runs)},
+              {"checked": len(r2), "collapsed": collapsed,
+               "outcome": "no collapse: no rescue" if not collapsed else f"{len(collapsed)} collapsed run-boundaries"},
+              list(runs))
+        D.log("G4", {"set": SET, "saturation_step": s_star}, g4, list(runs))
+    print(json.dumps({"S*": s_star, "arms": {k: {kk: round(vv, 4) if isinstance(vv, float) else vv
+                                                 for kk, vv in v.items()} for k, v in arms.items()},
+                      "B-A": round(b_minus_a, 4), "R2_collapsed": len(collapsed), "G4": outcome}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
