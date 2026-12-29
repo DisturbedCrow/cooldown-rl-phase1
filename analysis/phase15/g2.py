@@ -31,10 +31,11 @@ def load(path):
 
 
 def rows(w1):
-    out = []
+    out, seen = [], set()
     for item in sorted(Path(w1).glob("p15-w1-part*/rl-*")):
-        if not (item / "w1.json").exists():
-            continue
+        if not (item / "w1.json").exists() or item.name in seen:
+            continue  # an item two parts both measured (a helper part meeting another) counts once: the first folder
+        seen.add(item.name)
         m = NAME.match(item.name)
         track = "S" if item.name.startswith("rl-s-") else "N"
         rec = {"run": item.name, "track": track}

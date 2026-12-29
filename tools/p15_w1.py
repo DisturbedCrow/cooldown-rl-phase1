@@ -115,6 +115,8 @@ def main(argv=None):
     p.add_argument("--vllm_mem", default="0.08", help="vLLM share of the GPU (the A100 is shared with RL slots)")
     p.add_argument("--micro_batch", default="4")
     p.add_argument("--only", help="comma-separated item names (a smoke run on a few items)")
+    p.add_argument("--reverse", action="store_true",
+                   help="process the items from the last (a helper that meets another part in the middle)")
     args = p.parse_args(argv)
     plan = json.loads(Path(args.plan).read_text())
     if not Path(args.valmix_n).exists():
@@ -129,6 +131,8 @@ def main(argv=None):
     if args.only:
         wanted = args.only.split(",")
         items = [it for it in plan["items"] if it["name"] in wanted]
+    if args.reverse:
+        items = items[::-1]
     out = Path(args.out).expanduser()
     work = Path.home() / "p15work"
     out.mkdir(parents=True, exist_ok=True)
@@ -137,6 +141,11 @@ def main(argv=None):
         mine = out / item["name"]
         if (mine / "w1.json").exists():
             print("skip", item["name"], flush=True)
+            continue
+        # Phase 1.5, 2026-12-29: another W1 job on this VM (a helper part) may have measured it already
+        done_elsewhere = [d for d in out.parent.glob(f"p15-w1-part*/{item['name']}/w1.json") if d.parent != mine]
+        if done_elsewhere:
+            print("skip", item["name"], "(done in", done_elsewhere[0].parent.parent.name + ")", flush=True)
             continue
         logs = mine / "logs"
         logs.mkdir(parents=True, exist_ok=True)
