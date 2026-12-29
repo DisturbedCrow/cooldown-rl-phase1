@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 04:42 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 04:51 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -35,6 +35,8 @@
 - **RL at matched RL LR 1e-05:** B − C Δ val_fwe +0.0000 ± 0.0005 nats, 2/3 seeds > 0, one-sided p 0.471.
 - **RL at matched update norm (RL LR 3e-5):** B − C +0.0026 ± 0.0007 nats, 3/3 seeds > 0, one-sided p 0.012.
 - **Net:** the NO-GO stands by the pre-registered Decision, but its stated reason ('no excess forgetting') is not what the matched-update-norm read shows: per unit of parameter movement the cooled-down model forgets more under SFT (Holm p < 0.05 at 3e-5, 1e-4, 3e-4). In absolute terms the effect is small next to B's lower val_fwe: B starts 0.166 nats below C on average and is still 0.133 nats or more below C after every SFT run.
+
+*For a reviewer: [docs/phase15/FOR_REVIEWERS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/phase15/FOR_REVIEWERS.md) says where every number comes from, what each claim rests on and its known weaknesses.*
 
 ## Other decision rules (latest application of each)
 

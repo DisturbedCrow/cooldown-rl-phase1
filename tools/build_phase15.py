@@ -252,6 +252,8 @@ def main():
     for k in GATES:
         L.append(f"| {k} | {g[k]['time'] or '—'} | {g[k]['outcome']} |")
     L += ["", "**Reasons, in the data's words:**", "", *reasons(rows), *robust_reading()]
+    L += ["", f"*For a reviewer: [docs/phase15/FOR_REVIEWERS.md]({BLOB}docs/phase15/FOR_REVIEWERS.md) says where every "
+          "number comes from, what each claim rests on and its known weaknesses.*"]
     L += ["", "## Other decision rules (latest application of each)", "", "| rule | time (IST) | outcome |",
           "| --- | --- | --- |"]
     seen = {}
