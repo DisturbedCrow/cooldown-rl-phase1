@@ -1,0 +1,91 @@
+{
+ "written": "2026-12-30 PREREG A28.2: W1's measurement of W6/A27 step-300 RL checkpoints, seeds 3-5 (A27's B@3e-5, C@1e-5)",
+ "n_items": 6,
+ "lost_weights": [],
+ "items": [
+  {
+   "name": "rl-p15-w6-n-s3-B-lr3e-5",
+   "track": "N",
+   "set": "w6",
+   "seed": 3,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s3-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w6-n-s3-C-lr1e-5",
+   "track": "N",
+   "set": "w6",
+   "seed": 3,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s3-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w6-n-s4-B-lr3e-5",
+   "track": "N",
+   "set": "w6",
+   "seed": 4,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s4-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w6-n-s4-C-lr1e-5",
+   "track": "N",
+   "set": "w6",
+   "seed": 4,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s4-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w6-n-s5-B-lr3e-5",
+   "track": "N",
+   "set": "w6",
+   "seed": 5,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s5-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w6-n-s5-C-lr1e-5",
+   "track": "N",
+   "set": "w6",
+   "seed": 5,
+   "arm": "C",
+   "lr": 1e-05,
+   "init": "n-s5-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  }
+ ]
+}
