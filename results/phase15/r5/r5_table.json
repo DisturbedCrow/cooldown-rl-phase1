@@ -4,71 +4,87 @@
    0,
    1,
    2,
-   3
+   3,
+   4,
+   5
   ],
   "runs_x": [
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s0-C-lr3e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s1-C-lr3e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s2-C-lr3e-5",
-   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-C-lr3e-5"
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-C-lr3e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s4-C-lr3e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s5-C-lr3e-5"
   ],
   "runs_b": [
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s0-B-lr1e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s1-B-lr1e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s2-B-lr1e-5",
-   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-B-lr1e-5"
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-B-lr1e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s4-B-lr1e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s5-B-lr1e-5"
   ],
   "step": 1500,
   "per_seed": [
    -0.006103515625,
    0.012451171875,
    0.011962890625,
-   0.0263671875
+   0.0263671875,
+   0.009033203125,
+   -0.003662109375
   ],
-  "n": 4,
-  "mean": 0.01116943359375,
-  "sd": 0.013311635581832348,
+  "n": 6,
+  "mean": 0.008341471354166666,
+  "sd": 0.011900864258270938,
   "ci90": [
-   -0.00449170566827576,
-   0.02683057285577576
+   -0.001448421235123759,
+   0.01813136394345709
   ],
   "margin": 0.02,
-  "outcome": "underpowered at n = 4 (no verdict; R5 is read once at n = 6)"
+  "outcome": "equivalent"
  },
  "D-B": {
   "seeds": [
    0,
    1,
    2,
-   3
+   3,
+   4,
+   5
   ],
   "runs_x": [
    "/home/vivek/Desktop/cooldown-rl-phase1/results/stage4/wave2/rl-n-s0-D-lr3e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/stage4/wave2/rl-n-s1-D-lr3e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/stage4/wave2/rl-n-s2-D-lr3e-5",
-   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-D-lr3e-5"
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-D-lr3e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s4-D-lr3e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s5-D-lr3e-5"
   ],
   "runs_b": [
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s0-B-lr1e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s1-B-lr1e-5",
    "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w3c/rl-p15-w3c-n-s2-B-lr1e-5",
-   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-B-lr1e-5"
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s3-B-lr1e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s4-B-lr1e-5",
+   "/home/vivek/Desktop/cooldown-rl-phase1/results/phase15/w6/rl-p15-w6-n-s5-B-lr1e-5"
   ],
   "step": 300,
   "per_seed": [
    -0.016357421875,
    -0.0009765625,
    0.01318359375,
-   -0.004150390625
+   -0.004150390625,
+   -0.001708984375,
+   -0.01611328125
   ],
-  "n": 4,
-  "mean": -0.0020751953125,
-  "sd": 0.012142570689907112,
+  "n": 6,
+  "mean": -0.004353841145833333,
+  "sd": 0.011030636202095956,
   "ci90": [
-   -0.01636092972917572,
-   0.01221053910417572
+   -0.013427866465885795,
+   0.00472018417421913
   ],
   "margin": 0.02,
-  "outcome": "underpowered at n = 4 (no verdict; R5 is read once at n = 6)"
+  "outcome": "equivalent"
  }
 }

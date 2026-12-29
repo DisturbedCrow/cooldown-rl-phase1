@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 01:47 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 02:08 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -40,6 +40,8 @@
 | R2 (W3c set 1, all boundaries; applied after the runs, A20) | 2026-12-29 12:20 | no collapse: no rescue |
 | Mediation (A5.15/A9.3) | 2026-12-29 19:39 | LR 3e-05: dose rho +0.42 (p 0.09), given pass@1 -0.51 (p 0.04), given pass@64 -0.14 (p 0.60); LR 1e-05: dose rho +0.83 (p 0.00), given pass@1 -0.05 (p 0.85), gi |
 | W5 (A5.5) | 2026-12-30 00:53 | prediction does not hold (fails on seed(s) 0, 1, 2) |
+| R5 (C-B) | 2026-12-30 02:08 | equivalent |
+| R5 (D-B) | 2026-12-30 02:08 | equivalent |
 
 ## Figures (`python3 -m analysis.phase15.figures`)
 
@@ -249,8 +251,21 @@ Seeds 0–2 pair W3c's B (Azure T4) with Phase 1's D (wave 2) for D − B: two p
 
 | contrast | step | n | per-seed differences | mean | sd | 90% CI | outcome |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C-B | 1500 | 4 | s0 -0.006, s1 +0.012, s2 +0.012, s3 +0.026 | +0.0112 | 0.0133 | [-0.0045, +0.0268] | underpowered at n = 4 (no verdict; R5 is read once at n = 6) |
-| D-B | 300 | 4 | s0 -0.016, s1 -0.001, s2 +0.013, s3 -0.004 | -0.0021 | 0.0121 | [-0.0164, +0.0122] | underpowered at n = 4 (no verdict; R5 is read once at n = 6) |
+| C-B | 1500 | 6 | s0 -0.006, s1 +0.012, s2 +0.012, s3 +0.026, s4 +0.009, s5 -0.004 | +0.0083 | 0.0119 | [-0.0014, +0.0181] | equivalent |
+| D-B | 300 | 6 | s0 -0.016, s1 -0.001, s2 +0.013, s3 -0.004, s4 -0.002, s5 -0.016 | -0.0044 | 0.0110 | [-0.0134, +0.0047] | equivalent |
+
+### The six-seed table
+
+pass@1 on the 512 held-out problems (8 samples each); pre-RL pass@64 from `results/stage3/passk-colab` (512 problems × 64 samples). Seeds 0–2: W3c (B, C) and Phase 1 wave 2 (D); seeds 3–5: W6.
+
+| seed | pre-RL pass@64 B | C | D | B at 300 | D at 300 | B at 1500 | C at 1500 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.992 | 0.893 | 0.979 | 0.851 | 0.835 | 0.913 | 0.907 |
+| 1 | 0.998 | 0.932 | 0.994 | 0.855 | 0.854 | 0.929 | 0.941 |
+| 2 | 0.988 | 0.844 | 0.977 | 0.823 | 0.837 | 0.904 | 0.916 |
+| 3 | 0.992 | 0.900 | 0.980 | 0.802 | 0.798 | 0.894 | 0.920 |
+| 4 | 0.990 | 0.846 | 0.986 | 0.798 | 0.796 | 0.894 | 0.903 |
+| 5 | — | — | — | 0.824 | 0.808 | 0.900 | 0.896 |
 
 ## Dose mediation
 

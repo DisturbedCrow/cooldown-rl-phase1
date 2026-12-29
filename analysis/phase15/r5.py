@@ -78,6 +78,27 @@ def main(argv=None):
         sd = f"{r['sd']:.4f}" if r["n"] > 1 else "—"
         ci = f"[{r['ci90'][0]:+.4f}, {r['ci90'][1]:+.4f}]" if r["n"] > 1 else "—"
         lines.append(f"| {name} | {r['step']} | {r['n']} | {per} | {r['mean']:+.4f} | {sd} | {ci} | {r['outcome']} |")
+    lines += ["", "## The six-seed table", "",
+              f"pass@1 on the 512 held-out problems (8 samples each); pre-RL pass@64 from `results/stage3/passk-colab` "
+              f"(512 problems × 64 samples). Seeds 0–2: W3c (B, C) and Phase 1 wave 2 (D); seeds 3–5: W6.", "",
+              f"| seed | pre-RL pass@64 B | C | D | B at 300 | D at 300 | B at {sat} | C at {sat} |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for sd in SEEDS:
+        def c(arm, step):
+            try:
+                return decide.curve(run_dir(sd, arm)).get(step)
+            except FileNotFoundError:
+                return None
+        def p64(arm):
+            f = RES / f"stage3/passk-colab/n-s{sd}-{arm}/calibration.json"
+            if not f.exists():
+                return None
+            cells = [x for x in json.loads(f.read_text())["cells"] if x.get("problems")]
+            n = sum(x["problems"] for x in cells)
+            return sum(x["pass64"] * x["problems"] for x in cells) / n
+        g = lambda v: f"{v:.3f}" if v is not None else "—"
+        lines.append(f"| {sd} | {g(p64('B'))} | {g(p64('C'))} | {g(p64('D'))} | {g(c('B', 300))} | {g(c('D', 300))} "
+                     f"| {g(c('B', sat))} | {g(c('C', sat))} |")
     (ROOT / "analysis/phase15/R5.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     if args.log:
