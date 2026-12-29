@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-29 23:08 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 01:01 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -11,17 +11,21 @@ Updated: 2026-12-29 23:08 IST (times from the clock). Prompt: `claude-code-promp
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
 
-## Running now (23:08 IST): every GPU busy
+## Running now (2026-12-30 01:01 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| crl-t4-01, crl-t4-02 | 2 × T4 | W6 seed 4 RL B, C to 1,500 (end about 23:20); then W6 seed 5 pre-RL measurements, A+B and C+D (A26; end about 02:00) |
-| crl-t4-03, crl-t4-04 | 2 × T4 | W6 seed 5 RL B, C to 1,500 (both evicted once and resumed; end about 01:00–01:20) |
-| crl-a100-01 | A100 | W1: 73 of 86 done, the rest by about 00:45; W7 measurements paused until W1 ends (A26), then about 2–3 h |
-| Azure ML t4-lp | 6 × T4 | W7 RL A_S (seed 0, near its end), C_S, D_S; W7 A_S RL seed 1; W6 seed 4 pre-RL measurements; W6 seed 5 D |
-| Azure ML queue | — | W7 A_S RL seed 2, B_S RL seeds 1, 2 (A24) |
+| crl-t4-01, crl-t4-02 | 2 × T4 | W6 seed 5 pre-RL measurements, C+D and A+B (A26; end about 03:00) |
+| crl-t4-03, crl-t4-04 | 2 × T4 | W6 seed 5 RL B, C to 1,500 (end about 01:30, 01:50) |
+| crl-a100-01 | A100 | W7 measurements, one model per call (released 00:34 when W1 ended) |
+| Azure ML t4-lp | 6 × T4 | W7 RL C_S (seed 0, near its end); W7 RL seeds 1–2 for A_S and B_S (A24; end about 06:00–08:30) |
 
-Main results (G2, R5, W6 table) about 01:30. W7 table once its replicates end (about 07:00–08:30).
+**Decided since 21:20:** W1 complete (86 of 86). **G2 FAIL** by the rule: every arm forgets < 0.005 nats, far under
+0.02, but the arms differ by more than 2 × their tiny seed sd; B forgets least at its pick, and at matched RL LR the
+forgetting is mostly set by the LR. **W5:** the prediction does not hold (A's forgetting rises far more than B's
+with off-policy updates). The verdict is unchanged: **NO-GO** (G3). `docs/PHASE15.md` (built from the log) and
+`docs/PHASE2_DESIGN.md` (gated on a 360M G3 pilot) are written; R5, the W6 table and the W7 table are added when
+their runs end.
 
 **A24 (your answer):** W7's RL seeds 1–2 for A_S and B_S are restored, on capacity no other job needs. The main runs end
 about 01:00 (W6 seed 5's B and C); the W7 replicates about 03:00–05:00, and the W7 table is updated then.
