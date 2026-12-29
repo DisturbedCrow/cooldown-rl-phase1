@@ -1,0 +1,32 @@
+{
+ "kind": "measure",
+ "seed": 3,
+ "arm": "C",
+ "returncode": 0,
+ "seconds": 3826.2669727802277,
+ "cmd": [
+  "-m",
+  "analysis.measure.run",
+  "--models",
+  "C=/tmp/prerl/weights/n-s3-C.pt",
+  "--eval_dir",
+  "/tmp/prerl/data/N/val_mix",
+  "--out",
+  "/tmp/prerl/measure/n-s3-C.json",
+  "--loss_sets",
+  "val_mix",
+  "--measures",
+  "trace",
+  "eig",
+  "density",
+  "entropy",
+  "spectra",
+  "--no_spectra_values",
+  "--density_task_problems",
+  "64",
+  "--micro_batch",
+  "2"
+ ],
+ "log_tail": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n[measure 06:25:29] C: loaded /tmp/prerl/weights/n-s3-C.pt (81032320 params) losses {'val_mix': 3.3411837080939657}\n[measure 06:50:49] C val_mix: trace 1075.51 +- 5.96 (1520s)\n[measure 07:16:27] C val_mix: lambda_max 9.43276 rel change 2.62e-08 (1538s)\n[measure 07:28:43] C val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.609375 (736s)\n[measure 07:28:54] C: entropy 0.0194 ECE 0.0019 (11s)\n[measure 07:28:58] C: spectra of 71 matrices\n[measure 07:28:58] wrote /tmp/prerl/measure/n-s3-C.json in 3823s\n",
+ "colab_account": "colab_aml15.txt"
+}
