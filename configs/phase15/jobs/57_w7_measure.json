@@ -1,0 +1,13 @@
+[
+ {
+  "name": "p15-w7-measure",
+  "wave": "w7",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w7_measure.py",
+  "args": [
+   "--set",
+   "vllm_gpu_memory_utilization=0.08"
+  ]
+ }
+]

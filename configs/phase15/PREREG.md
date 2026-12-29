@@ -488,3 +488,13 @@ Both shards are sha256-checked against the committed `results/stage1/S-manifest-
 public checkpoint repo (`data/S/val_mix/`) so T4s can read them. R8 as written: B_S at {1e-5, 3e-5, 1e-4}, 300 steps,
 RL seed 0, pick = best pass1 at step 300 (3e-4 added once if 1e-4 wins). A_S runs at B_S's pick. The SFT-vs-RL contrast
 uses W7's RL runs (A20). Exploratory, like the rest of W7 after A20.
+
+**A23 (2026-12-29 18:22 IST; scheduling and W7 step 2 only; no rule or analysis changed).** (1) W6 seed 4's RL notebook
+waited in Kaggle's queue while three Azure T4 VMs were idle, so it was withdrawn before it started. B, C and D then ran
+on those VMs (started 18:19), as seed 3's did. Seed 5 does the same: B and C on the VM queue, D (300 steps) on an
+Azure ML T4 lane. All are the same jobs on the same T4 GPU type. (2) W7 C_S and D_S RL run on Azure ML T4 lanes, like
+A_S and B_S (no VM was free at their release). (3) W7 step 2 (`tools/p15_w7_measure.py`, A100, after W6 pretraining):
+pre-RL pass@k of A_S, B_S, C_S, D_S on the frozen main Track S config (W6's procedure). Also analysis.measure.run on
+the four models with W6's settings plus Phase 1's interpolations (A:B, C:B), Track S's marker and task config, and
+Track S's val_mix. (4) The laptop that runs the queue rebooted at about 18:07. Nothing on the VMs was lost; seed 4's
+start moved from about 17:00 to 18:19.
