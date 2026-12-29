@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 03:39 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 04:50 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -21,14 +21,22 @@ Updated: 2026-12-30 03:39 IST (times from the clock). Prompt: `claude-code-promp
    hours); (c) leave them in the blob store and record its paths. Nothing is lost meanwhile; the copy is done last,
    after every lane has ended.
 
-## Running now (2026-12-30 03:39 IST)
+## Running now (2026-12-30 04:50 IST) — every GPU busy
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| crl-a100-01 | A100 | W7 measurements (model C, then D, then interpolation; end about 04:30–05:00); **A27** E-arm pretraining seeds 3 and 4 (E05 → E50, about 50 min a branch); seed 5 starts when W7's measurement ends (memory) |
-| crl-t4-01 | T4 | W6 seed 5 pre-RL measurements C, D (A26; end about 04:00), then A27 RL |
-| crl-t4-02, -03, -04 | 3 × T4 | **A27** RL at 300 steps: B@3e-5 seeds 3, 4; C@1e-5 seed 3 (C@1e-5 seed 4 next) |
-| Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 for A_S and B_S (A24; at step ≈ 560 at 04:05, ≈ 18.7 s/step: end about 09:40–10:00); **A27** B@3e-5, C@1e-5 seed 5 (aml36, aml37) |
+| crl-a100-01 | A100 | A27 E-arm pretraining, seeds 3, 4 (E10 → E50, ≈ 64 min a branch, end ≈ 08:00) and seed 5 (E05 → E50, end ≈ 09:00); W1b (A28.2: W1's measurement of seeds 3–5 RL finals); the A30 probe. W7's measurement paused (scheduling note under A27) |
+| crl-t4-01 … -04 | 4 × T4 | A28 SFT of seed 3 (B, C × 1e-4, 3e-4, 3e-5), then A27 RL (E arms) |
+| Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 (end ≈ 09:40–10:00); A27 B@3e-5, C@1e-5 seed 5; then A27 E-arm RL |
+| Kaggle (one account) | 2 × (T4 × 2) | A28 SFT seeds 4, 5 (12 runs); A29.3 SFT B, C @ 2e-4 seeds 0–2 (6 runs) |
+| Colab (your account + Abhinav's) | 2 × T4 | A29.3 RL B @ 1e-4, seeds 0–2 (with W1's loss measurement on the lane) |
+
+**A28–A30 (exploratory robustness checks, written before their data):** a methods review by a second model (04:20)
+found that G3's matched-accuracy read favours B by construction and that at matched **update norm** B forgets more
+than C on every seed and LR (seeds 0–2; `analysis/phase15/ROBUST.md`, generated). A29 fixed the test before seeds
+3–5's data: paired one-sided t at matched update norm, Holm over the SFT LRs. A28 adds seeds 3–5 (SFT and RL
+forgetting), A29.3 adds RL B@1e-4 and SFT at 2e-4, A30 a same-direction probe. The NO-GO stands by the Decision; the
+report now says its stated reason ("no excess forgetting") is not what the matched-move read shows.
 
 **A27 (03:15): W6's E arms for seeds 3–5 are restored** (your A4.4(b), dropped by A9.3 for time) on capacity nothing
 else needed: 12 branches (E05, E10, E25, E50 × seeds 3–5) on the A100, then pre-RL pass@64 and RL at 300 steps at both
