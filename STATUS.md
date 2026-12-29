@@ -11,20 +11,28 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
    precedent it was stopped. Provisionally W7 RL/SFT run on the **main Track S config** with **RL seed 0 only** (4 RL
    runs instead of 8). Alternatives: no W7 RL ("not run (R4)", as W4), or add RL seeds 1–2 back.
 
-## Running now (10:48 IST)
+## Running now (12:20 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01..04 | 4 × T4 | W5 seed 2 A and B (k = 4); two idle until W6 seed 3's RL is released (~11:15) |
-| Azure VM crl-a100-01 | A100 | W6 seed 3 (stable + B done; C running, then D merge; seeds 4, 5 next), W7 (s15-stable + s15-B done; s15-C next), W6 export waiter. W1 paused (A16) |
-| Azure ML t4-lp | 6 × T4 | W3c C s0/s1/s2 (to 1,500); aml11/aml12: exploratory w2x probe (B, C at 3e-4); aml13: W4 SFT B s0, C s0, B s1 |
+| Azure VMs crl-t4-01..04 | 4 × T4 | W6 seed 3 RL: B 1e-5 and C 3e-5 (to 1,500), D 3e-5 (300); W5 seed 2 B |
+| Azure VM crl-a100-01 | A100 | W6 seed 4 pretraining (resumed after A19's fix; seed 5 next), W7 s15-C (then s15-D merge), W6 export waiter. W1 paused (A16) |
+| Azure ML t4-lp | ≤ 6 × T4 | aml14/aml15: W6 seed 3 pre-RL pass@64 + Stage 3 measurements; aml22/aml23: W7 RL A_S, B_S (main Track S config) |
 | Colab p15d (the human's) | T4 | W5 seed 0 |
 
-Queued (held until seed S's weights are exported): W6 RL seeds 3–5 × B 1e-5, C 3e-5 (1,500 steps), D 3e-5 (300 steps).
-W2 (36 + 3 R8 extras) and W3a (all edge checks) are complete; W4 SFT 6 of 9 done.
+Queued: W6 seeds 4, 5 RL (Azure ML lanes, submitted when each seed's weights are exported); W7 C_S, D_S RL (released
+when s15-C/D are on the Hub); after pretraining on the A100: W1 (resume), W7 measurements and SFT A_S/B_S, W6 seeds
+4–5 measurements.
+
+## Done
+
+W0, W2 (36 + 3), W3a (edge checks), W3b (replicates), **W3c Set 1** (9 runs to 1,500), W4 calibration + W4 SFT (9),
+w2x probe (6), W5 seeds 1–2 partly (s1 A/B, s2 A), W6 seed 3 pretraining + export, W7 s15-stable, s15-B, calibration.
 
 ## Decisions so far (results/phase15/decisions.jsonl)
 
+- **G4 PASS (12:21):** W3c Set 1 saturates at the 1,500 cap (R1); residuals within 1.5 seed sd for A, B, C (fit slope ≈ 0.05: the arms converge to 0.90–0.92); B − A +0.017, C − A +0.023, B − C −0.006. R2: no collapse.
+- **A18 probe (exploratory):** B, C at 3e-4: B − C forgetting +0.020 ± 0.015 (< 2 sd); positive on every seed at 1e-4 and 3e-4 → "not reproduced at 81M up to the largest ‖Δθ‖". W4 OOD SFT: B − C forgetting ≈ 0.
 - **G3 FAIL (08:47; A18):** at matched in-distribution accuracy B's forgetting is not above C's (−0.0009 nats, sd
   0.00015; at matched steps +0.00003 ± 0.00035); B − C gain −0.35. **NO-GO for scaling the original question** per the
   Decision. Reading: no excess forgetting (not "cooldown protects"). SFT's KL ≈ RL's at the picks, so SFT is not a
