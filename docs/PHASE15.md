@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 02:08 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 02:09 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -20,6 +20,8 @@
 - **G2 (FAIL).** Every arm's mean Δ val_fwe after RL at its pick is far below 0.02 nats (A 0.0047 (sd 0.0007), B 0.0009 (sd 0.0001), C 0.0047 (sd 0.0013), D 0.0030 (sd 0.0006)), but the arms differ by more than 2 × seed sd for A-B, A-D, B-C, B-D. B forgets least, not most: its pick is the lowest RL LR (1e-5 against 3e-5). At matched RL LR the forgetting is mostly set by the LR: at 3e-5 A 0.0047, B 0.0065, C 0.0047, D 0.0030; at 1e-5 A 0.0010, B 0.0009, C 0.0009, D 0.0005 — about 5.9× from 1e-5 to 3e-5, and up to 2.1× between arms at 3e-5, where B forgets most (exploratory: G2 is read at the picks). This is not the gate's anticipated failure ("B forgets more" at the picks): RL forgets little at this scale.
 - **G4 (PASS).** RL saturates at the 1,500-step cap (R1). Final pass@1 is explained by pre-RL pass@64 for every arm (fit slope 0.048: the arms converge; residuals within ±1.5 seed sd). B − A +0.017, C − A +0.023, B − C -0.006 at saturation: the head-start reading stands.
 - **G6 (PASS).** Hardware replicates differ by +0.001, -0.003 (limit 0.03); RL-seed sd A 0.0032, B 0.0028 (limit 0.02).
+- **R5 (C-B) (equivalent).** On 6 pretraining seeds at step 1500: mean +0.0083, 90% CI [-0.0014, +0.0181] against the ±0.02 margin (paired TOST, computed once).
+- **R5 (D-B) (equivalent).** On 6 pretraining seeds at step 300: mean -0.0044, 90% CI [-0.0134, +0.0047] against the ±0.02 margin (paired TOST, computed once).
 - **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17); the exploratory OOD SFT shows no excess forgetting for B either (A18.3).
 
 ## Other decision rules (latest application of each)

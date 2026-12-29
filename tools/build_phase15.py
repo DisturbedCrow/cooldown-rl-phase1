@@ -127,6 +127,13 @@ def reasons(rows):
         sd = ", ".join(f"{a} {v['sd']:.4f}" for a, v in res["rl_seed"].items())
         out.append(f"- **G6 ({'FAIL' if res['fail'] else 'PASS'}).** Hardware replicates differ by {hw} (limit 0.03); "
                    f"RL-seed sd {sd} (limit 0.02).")
+    for name in ("R5 (C-B)", "R5 (D-B)"):
+        r = [x for x in rows if x["rule"] == name]
+        if r:
+            res = r[-1]["result"]
+            out.append(f"- **{name} ({res['outcome']}).** On {res['n']} pretraining seeds at step {res['step']}: mean "
+                       f"{res['mean']:+.4f}, 90% CI [{res['ci90'][0]:+.4f}, {res['ci90'][1]:+.4f}] against the ±"
+                       f"{res['margin']} margin (paired TOST, computed once).")
     out.append("- **G5 (not evaluable).** R4 found no OOD task size with A's pass@64 ≥ 0.10, so no OOD RL ran (A17); "
                "the exploratory OOD SFT shows no excess forgetting for B either (A18.3).")
     return out
