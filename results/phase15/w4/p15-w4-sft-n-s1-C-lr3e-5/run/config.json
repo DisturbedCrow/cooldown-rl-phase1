@@ -1,0 +1,218 @@
+{
+  "init": "/home/crl/prerl/weights/n-s1-C.pt",
+  "revision": null,
+  "task_config": {
+    "version": 1,
+    "tasks": [
+      {
+        "kind": "gcd",
+        "size": 2
+      },
+      {
+        "kind": "base",
+        "size": 4
+      }
+    ],
+    "few_shot": 0,
+    "few_shot_seed": 0,
+    "calibration": {
+      "rule": "PREREG A17: SFT on OOD; first two kinds in order, each at the smallest size with 256 distinct test problems (R4 kept no kind for RL; results/phase15/decisions.jsonl 'R4 (W4 OOD freeze)')",
+      "kinds_order": [
+        "gcd",
+        "base",
+        "mod",
+        "reverse",
+        "dedupe"
+      ],
+      "eval_questions_hash": 576410811103365334
+    }
+  },
+  "seed": 0,
+  "lr": 3e-05,
+  "steps": 300,
+  "examples_per_step": 64,
+  "lr_schedule": "constant",
+  "warmup_steps": 0,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "max_new_tokens": 256,
+  "eval_every": 25,
+  "eval_problems": 512,
+  "eval_samples": 8,
+  "eval_temperature": 1.0,
+  "eval_seed": 0,
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "few_shot_sep": "\n\n",
+  "kl_prompts": 256,
+  "loss_batches": 8,
+  "loss_batch_size": 16,
+  "loss_seq": 1024,
+  "task_examples": 512,
+  "val_mix_dir": "/home/crl/p15data/data/N/val_mix",
+  "val_fwe_dir": "/home/crl/p15data/data/N/val_fwe",
+  "backend": "vllm",
+  "micro_batch": 16,
+  "gen_batch": 128,
+  "max_model_len": 1024,
+  "vllm_gpu_memory_utilization": 0.3,
+  "vllm_enforce_eager": true,
+  "ckpt_every": 25,
+  "ckpt_minutes": 15.0,
+  "keep_checkpoints": 1,
+  "keep_every": 0,
+  "label": "",
+  "run": {
+    "recipe": "SFT on gold scratchpads of rl_batch(seed, step); mean solution-token CE; R8",
+    "init_sha256": "caf5853f9dcb6976",
+    "eval_questions_hash": 576410811103365334,
+    "loss_sets": {
+      "val_mix": {
+        "name": "val_mix",
+        "n_batches": 8,
+        "rows": 128,
+        "n_input_tokens": 131072,
+        "n_targets": 130944,
+        "tokens_sha256": "a4cdb67e4483de4d2c2102cd6843c34191c695d1fd90162d41c77bb6c892f21d",
+        "source": "/home/crl/p15data/data/N/val_mix",
+        "seed": 4242,
+        "seq": 1024,
+        "batch_size": 16
+      },
+      "val_fwe": {
+        "name": "val_fwe",
+        "n_batches": 8,
+        "rows": 128,
+        "n_input_tokens": 131072,
+        "n_targets": 130944,
+        "tokens_sha256": "0de8323a043ccce92084dd58802cc70b7b8617cae3d01e78c0d665f7ac5a8e73",
+        "source": "/home/crl/p15data/data/N/val_fwe",
+        "seed": 4242,
+        "seq": 1024,
+        "batch_size": 16
+      },
+      "tasks": {
+        "name": "tasks",
+        "n_batches": 32,
+        "rows": 512,
+        "n_input_tokens": 49392,
+        "n_targets": 36209,
+        "tokens_sha256": "c282214b5ece11cad6454eccd0018f4ce4b75e827bb3b1c0782ac127587c17ad",
+        "source": "tasks.gen test split",
+        "batch_size": 16,
+        "split": "test",
+        "task_seed": 0,
+        "marker": "####",
+        "kinds": [
+          "add",
+          "sub",
+          "mul",
+          "sort",
+          "max",
+          "min",
+          "count"
+        ],
+        "sizes": {
+          "add": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sub": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "mul": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "sort": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "max": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "min": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "count": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "max_len": 1024,
+        "tokenizer": "HuggingFaceTB/SmolLM2-135M",
+        "skipped_too_long": 0,
+        "boundary_fallbacks": 0,
+        "n_examples": 512
+      }
+    },
+    "device": "cuda",
+    "versions": {
+      "python": "3.12.16",
+      "torch": "2.14.0+cu130",
+      "transformers": "5.25.1",
+      "code_sha": "735a88b672964ca99e788689c5392fd5a0589752",
+      "vllm": "0.35.0"
+    },
+    "resumed_from_step": null
+  }
+}

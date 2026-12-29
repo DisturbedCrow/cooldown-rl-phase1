@@ -67,6 +67,7 @@ def r8(table):
                  for lr in LRS if all((arm, lr, s) in table for s in range(3))}
         best = max(means, key=means.get)
         note = ("1e-4 wins: 3e-4 is added once" if best == 1e-4 and 3e-4 not in means else
+                "upper edge (3e-4 wins after the one extension; nothing more added)" if best == 3e-4 else
                 "lower edge (1e-5 wins; nothing added)" if best == 1e-5 else "interior")
         picks[arm] = {"lr": best, "seed_mean_pass1_300": means, "note": note}
     return picks
@@ -155,6 +156,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--w2", default=str(ROOT / "results/phase15/w2"))
     p.add_argument("--log", action="store_true")
+    p.add_argument("--log_r8", help="log only R8, under this label (e.g. an update after R8's extra runs)")
     a = p.parse_args(argv)
     table = runs(a.w2)
     picks = r8(table)
@@ -165,6 +167,8 @@ def main(argv=None):
                                                     for k, v in picks.items()}, "g3": g}
     Path(a.w2, "w2_table.json").write_text(json.dumps(out, indent=1) + "\n")
     (ROOT / "analysis/phase15/W2.md").write_text(markdown(rows, picks, g))
+    if a.log_r8:
+        D.log(f"R8 ({a.log_r8})", {"w2": a.w2, "runs": len(table)}, out["r8"], [])
     if a.log:
         names = [f"p15-w2-n-s{s}-{arm}-lr{lr:.0e}".replace("e-0", "e-") for (arm, lr, s) in table]
         D.log("R8", {"w2": a.w2, "runs": len(table)}, out["r8"], names)
