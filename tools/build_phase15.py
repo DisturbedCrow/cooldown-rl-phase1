@@ -23,6 +23,10 @@ TABLES = [("W1 — forgetting, coverage and KL after RL (gate G2)", "W1.md"),
           ("Dose mediation", "MEDIATION.md"),
           ("W7 — Track S at SmolLM2's batch", "W7.md")]
 GATES = ("G2", "G3", "G4", "G5", "G6")
+RAW = "https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/"
+FIGS = [("SFT vs RL: forgetting against in-distribution accuracy (W1, W2)", "sft_vs_rl.svg"),
+        ("RL forgetting by arm and RL LR (W1)", "w1_forgetting_by_lr.svg"),
+        ("RL to saturation (W3c)", "w3c_saturation.svg")]
 
 
 def decisions():
@@ -191,6 +195,11 @@ def main():
     for key, r in seen.items():
         out = r.get("outcome") or summary(r)
         L.append(f"| {key} | {r['time'][:16].replace('T', ' ')} | {str(out)[:160]} |")
+    figs = [(t, f) for t, f in FIGS if (ROOT / "analysis/phase15/fig" / f).exists()]
+    if figs:
+        L += ["", "## Figures (`python3 -m analysis.phase15.figures`)", ""]
+        for t, f in figs:
+            L += [f"**{t}**", "", f"![{t}]({RAW}analysis/phase15/fig/{f})", ""]
     for title, f in TABLES:
         L += ["", f"## {title}", ""]
         L.append(include(f) if (ROOT / "analysis/phase15" / f).exists() else "*Not written yet (its runs are still running).*")

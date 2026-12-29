@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='380' viewBox='0 0 820 380'>
+<rect width='820' height='380' fill='#ffffff'/>
+<text x='24.0' y='30.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='16' fill='#191919' text-anchor='start' font-weight='600'>W3c: RL to saturation (pass@1, seed means of 3)</text>
+<text x='24.0' y='50.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>A at RL LR 3e-5, B 1e-5, C 3e-5; G4 PASS: final pass@1 explained by pre-RL pass@64</text>
+<line x1='70' y1='320.0' x2='710' y2='320.0' stroke='#e6e6e6' stroke-width='1'/>
+<text x='64.0' y='324.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0.00</text>
+<line x1='70' y1='260.0' x2='710' y2='260.0' stroke='#e6e6e6' stroke-width='1'/>
+<text x='64.0' y='264.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0.25</text>
+<line x1='70' y1='200.0' x2='710' y2='200.0' stroke='#e6e6e6' stroke-width='1'/>
+<text x='64.0' y='204.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0.50</text>
+<line x1='70' y1='140.0' x2='710' y2='140.0' stroke='#e6e6e6' stroke-width='1'/>
+<text x='64.0' y='144.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0.75</text>
+<line x1='70' y1='80.0' x2='710' y2='80.0' stroke='#e6e6e6' stroke-width='1'/>
+<text x='64.0' y='84.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>1.00</text>
+<line x1='198.0' y1='80' x2='198.0' y2='320' stroke='#e6e6e6' stroke-dasharray='3 3'/>
+<text x='198.0' y='336.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>300</text>
+<line x1='326.0' y1='80' x2='326.0' y2='320' stroke='#e6e6e6' stroke-dasharray='3 3'/>
+<text x='326.0' y='336.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>600</text>
+<line x1='454.0' y1='80' x2='454.0' y2='320' stroke='#e6e6e6' stroke-dasharray='3 3'/>
+<text x='454.0' y='336.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>900</text>
+<line x1='582.0' y1='80' x2='582.0' y2='320' stroke='#e6e6e6' stroke-dasharray='3 3'/>
+<text x='582.0' y='336.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>1200</text>
+<line x1='710.0' y1='80' x2='710.0' y2='320' stroke='#e6e6e6' stroke-dasharray='3 3'/>
+<text x='710.0' y='336.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>1500</text>
+<text x='70.0' y='336.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='middle' font-weight='normal'>0</text>
+<path d='M70.0,269.1 L80.7,183.8 L91.3,166.2 L102.0,157.9 L112.7,153.7 L123.3,149.4 L134.0,147.5 L144.7,141.7 L155.3,139.3 L166.0,139.2 L176.7,139.4 L187.3,134.6 L198.0,134.8 L208.7,133.0 L219.3,129.7 L230.0,129.8 L240.7,128.0 L251.3,127.3 L262.0,126.6 L272.7,124.8 L283.3,124.0 L294.0,127.4 L304.7,122.1 L315.3,119.8 L326.0,123.1 L336.7,120.8 L347.3,120.7 L358.0,117.8 L368.7,115.9 L379.3,115.4 L390.0,117.6 L400.7,114.7 L411.3,114.5 L422.0,114.2 L432.7,115.6 L443.3,113.9 L454.0,113.1 L464.7,113.4 L475.3,113.0 L486.0,112.1 L496.7,114.5 L507.3,111.0 L518.0,112.4 L528.7,109.2 L539.3,109.0 L550.0,110.3 L560.7,105.8 L571.3,107.7 L582.0,106.6 L592.7,106.3 L603.3,105.3 L614.0,105.4 L624.7,107.3 L635.3,106.1 L646.0,103.1 L656.7,105.7 L667.3,105.3 L678.0,104.8 L688.7,103.3 L699.3,103.9 L710.0,104.5' fill='none' stroke='#257de0' stroke-width='2'/>
+<path d='M70.0,146.2 L80.7,133.9 L91.3,130.4 L102.0,128.0 L112.7,125.9 L123.3,125.4 L134.0,123.1 L144.7,120.7 L155.3,120.0 L166.0,119.3 L176.7,119.3 L187.3,117.1 L198.0,117.6 L208.7,117.1 L219.3,116.0 L230.0,115.9 L240.7,115.2 L251.3,114.9 L262.0,113.4 L272.7,112.4 L283.3,113.9 L294.0,113.2 L304.7,110.4 L315.3,111.3 L326.0,111.7 L336.7,110.7 L347.3,110.4 L358.0,109.8 L368.7,109.1 L379.3,108.8 L390.0,108.7 L400.7,107.9 L411.3,108.0 L422.0,106.1 L432.7,106.6 L443.3,105.8 L454.0,105.9 L464.7,106.2 L475.3,106.1 L486.0,105.8 L496.7,106.0 L507.3,105.2 L518.0,105.3 L528.7,102.2 L539.3,103.2 L550.0,103.3 L560.7,103.5 L571.3,102.8 L582.0,101.9 L592.7,101.5 L603.3,101.7 L614.0,102.3 L624.7,101.3 L635.3,101.5 L646.0,100.7 L656.7,100.5 L667.3,99.4 L678.0,99.1 L688.7,99.5 L699.3,99.8 L710.0,100.4' fill='none' stroke='#f47230' stroke-width='2'/>
+<path d='M70.0,237.0 L80.7,162.2 L91.3,150.5 L102.0,143.4 L112.7,139.0 L123.3,134.4 L134.0,133.6 L144.7,131.3 L155.3,128.1 L166.0,125.3 L176.7,124.6 L187.3,123.4 L198.0,123.9 L208.7,119.8 L219.3,120.2 L230.0,122.1 L240.7,118.3 L251.3,118.2 L262.0,116.8 L272.7,115.6 L283.3,118.4 L294.0,115.6 L304.7,114.3 L315.3,110.4 L326.0,114.2 L336.7,111.2 L347.3,112.1 L358.0,108.7 L368.7,110.2 L379.3,108.4 L390.0,109.6 L400.7,107.8 L411.3,105.9 L422.0,105.2 L432.7,108.2 L443.3,104.8 L454.0,104.7 L464.7,105.0 L475.3,106.0 L486.0,106.4 L496.7,106.0 L507.3,106.6 L518.0,106.0 L528.7,103.0 L539.3,104.9 L550.0,106.7 L560.7,103.2 L571.3,100.7 L582.0,101.2 L592.7,101.0 L603.3,103.8 L614.0,101.6 L624.7,100.8 L635.3,99.5 L646.0,100.6 L656.7,101.3 L667.3,100.4 L678.0,100.3 L688.7,100.8 L699.3,97.9 L710.0,98.9' fill='none' stroke='#00b894' stroke-width='2'/>
+<circle cx='710.0' cy='98.9' r='4' fill='#00b894' stroke='#ffffff' stroke-width='2'/>
+<text x='720.0' y='102.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>C 0.921</text>
+<circle cx='710.0' cy='100.4' r='4' fill='#f47230' stroke='#ffffff' stroke-width='2'/>
+<text x='720.0' y='116.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>B 0.915</text>
+<circle cx='710.0' cy='104.5' r='4' fill='#257de0' stroke='#ffffff' stroke-width='2'/>
+<text x='720.0' y='130.9' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>A 0.898</text>
+<text x='390.0' y='356.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='middle' font-weight='normal'>RL step (R1 boundaries dashed; saturated at the 1,500 cap)</text>
+<line x1='490' y1='66' x2='506' y2='66' stroke='#257de0' stroke-width='2'/>
+<text x='512.0' y='70.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>A (3e-5)</text>
+<line x1='580' y1='66' x2='596' y2='66' stroke='#f47230' stroke-width='2'/>
+<text x='602.0' y='70.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>B (1e-5)</text>
+<line x1='670' y1='66' x2='686' y2='66' stroke='#00b894' stroke-width='2'/>
+<text x='692.0' y='70.0' font-family='Inter, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='start' font-weight='normal'>C (3e-5)</text>
+</svg>
