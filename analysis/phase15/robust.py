@@ -158,9 +158,8 @@ def rl_runs():
 def _loss_delta(d, key):
     """post - pre of an analysis.measure loss.json (models 'pre' and 'post')."""
     try:
-        m = d["models"] if "models" in d else d
-        return m["post"]["loss"][key] - m["pre"]["loss"][key]
-    except Exception:
+        return d["models"]["post"]["losses"][key] - d["models"]["pre"]["losses"][key]
+    except (KeyError, TypeError):
         return None
 
 

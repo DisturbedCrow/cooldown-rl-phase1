@@ -1,6 +1,6 @@
 {
- "written": "2026-12-30 PREREG A28.2: W1's measurement of W6/A27 step-300 RL checkpoints, seeds 3-5 (A27's B@3e-5, C@1e-5; finals copied to the Hub first where a lane kept them elsewhere)",
- "n_items": 7,
+ "written": "2026-12-30 PREREG A28.2: W1's measurement of W6/A27 step-300 RL checkpoints, seeds 3-5 (A27's B@3e-5, C@1e-5; finals copied to the Hub first where a lane kept them elsewhere); plus W3a's C@1e-4 seeds 0-2 (A29.3: against B@1e-4)",
+ "n_items": 10,
  "lost_weights": [],
  "items": [
   {
@@ -95,6 +95,48 @@
    "arm": "D",
    "lr": 3e-05,
    "init": "n-s5-D.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w3a-n-s0-C-lr1e-4",
+   "track": "N",
+   "set": "w3a",
+   "seed": 0,
+   "arm": "C",
+   "lr": 0.0001,
+   "init": "n-s0-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w3a-n-s1-C-lr1e-4",
+   "track": "N",
+   "set": "w3a",
+   "seed": 1,
+   "arm": "C",
+   "lr": 0.0001,
+   "init": "n-s1-C.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  },
+  {
+   "name": "rl-p15-w3a-n-s2-C-lr1e-4",
+   "track": "N",
+   "set": "w3a",
+   "seed": 2,
+   "arm": "C",
+   "lr": 0.0001,
+   "init": "n-s2-C.pt",
    "task_config": "configs/stage4/task_config_track_n.json",
    "final_sources": [
     "hub"
