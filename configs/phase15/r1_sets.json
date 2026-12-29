@@ -37,14 +37,10 @@
   "wave": "w7",
   "arms": {
    "A": [
-    "rl-p15-w7-s-A-lr3e-5",
-    "rl-p15-w7-s-A-lr3e-5-rlseed1",
-    "rl-p15-w7-s-A-lr3e-5-rlseed2"
+    "rl-p15-w7-s-A-lr3e-5"
    ],
    "B": [
-    "rl-p15-w7-s-B-lr1e-5",
-    "rl-p15-w7-s-B-lr1e-5-rlseed1",
-    "rl-p15-w7-s-B-lr1e-5-rlseed2"
+    "rl-p15-w7-s-B-lr1e-5"
    ],
    "C": [
     "rl-p15-w7-s-C-lr3e-5"
@@ -67,6 +63,6 @@
     "D"
    ]
   ],
-  "note": "W7 (A5, A9.6, A13.2): one pretraining seed; A_S and B_S averaged over RL seeds 0-2; R1 with stopping, cap 1,500"
+  "note": "W7 (A20): main Track S config, RL seed 0 per arm, R1 with stopping, cap 1,500"
  }
 }

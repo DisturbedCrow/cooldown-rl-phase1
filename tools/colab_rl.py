@@ -200,7 +200,8 @@ def main(argv=None):
         if job.get("kind") == "sft":  # Phase 1.5 W2/W4/W7 SFT on a free lane: sft.sft with W2's loss-set data
             cmd = sft_command(job, weights, out, args.work, round(left - 6, 1))
         else:
-            cmd = pair_job.command({**job, "init": str(weights)}, ROOT / args.task_config, "vllm", out, round(left - 6, 1))
+            task_config = ROOT / job.get("task_config", args.task_config)  # a job's own config wins (W7: Track S)
+            cmd = pair_job.command({**job, "init": str(weights)}, task_config, "vllm", out, round(left - 6, 1))
         log = out / f"{name}.log"
         t = time.time()
         print(json.dumps({"job": name, "cmd": cmd[1:]}), flush=True)

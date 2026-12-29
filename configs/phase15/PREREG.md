@@ -459,3 +459,13 @@ new run's step-62 warm-up loss with the old attempt's step-533 minimum. Not an i
 loss is ≤ 1.04 × its running minimum. Fix: a fresh start moves an earlier attempt's `train_log.csv`/`eval.jsonl` aside
 (`*.discarded-<k>`, tested); seed 4's folder was split the same way by hand (lost attempt → `*.discarded-1`) and the
 run resumes from its own step-63 checkpoint. The clauses are unchanged and are evaluated on the run's own rows.
+
+**A20 (2026-12-29 12:19 IST; data seen: W7's R4 calibration of A_S, B_S; no W7 RL or SFT step run; methods review by a
+second model).** R4 picks add 1, sub 1, sort 2, all with B_S pass@1 > 0.70: A3.16's check fails; as in X1, the harder
+set is stopped, not substituted. Sort 6 (cap applied before choosing) is rejected: B_S 0.69 / 1.00 is X1's ceiling
+regime and matches main sort 7. **Post-hoc:** W7 RL and SFT use the frozen main Track S config (add 3, sub 2, sort 7);
+RL: A_S, B_S, C_S, D_S at A13.2's LRs (3e-5, 1e-5, 3e-5, 3e-5), RL seed 0, R1 with stopping (cap 1,500); RL seeds
+1–2 dropped (A_S vs B_S start ≈ 0.6–0.8 apart; G6's RL-seed sd < 0.004). Signs (step 300 and saturation) count only
+if |X − B| > 2 × W3b's larger RL-seed sd (0.0032), else "within noise". The calibration is exploratory. Also R2 for
+W3c was applied after the runs (the watcher logged only R1): mechanical on the logs, no rescue triggered either way.
+**Needs the human's review** (STATUS): the main-config choice and the dropped RL seeds can be reversed.

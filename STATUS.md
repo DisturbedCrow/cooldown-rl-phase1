@@ -5,6 +5,12 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
 
+## Needs your decision (made provisionally overnight; reversible)
+
+1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
+   precedent it was stopped. Provisionally W7 RL/SFT run on the **main Track S config** with **RL seed 0 only** (4 RL
+   runs instead of 8). Alternatives: no W7 RL ("not run (R4)", as W4), or add RL seeds 1–2 back.
+
 ## Running now (10:48 IST)
 
 | Where | GPU | Jobs |
