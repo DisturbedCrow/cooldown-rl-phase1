@@ -5,17 +5,17 @@ Updated: 2026-12-29 01:10 IST (times from the clock). Prompt: `claude-code-promp
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
 
-## Running now (09:02 IST)
+## Running now (10:48 IST)
 
 | Where | GPU | Jobs |
 | --- | --- | --- |
-| Azure VMs crl-t4-01..04 | 4 × T4 | D@1e-4 seed 1 (last edge check), W2 R8 extra A@3e-4 seed 0, W5 seed 2 A and B. W3c B 0–2 and A 0 finished (1,500) |
-| Azure VM crl-a100-01 | A100 | W6 pretraining seed 3 (then 4, 5), W7 Track S (s15-B), W6 export waiter. W1 paused (A16) |
-| Azure ML t4-lp | 6 × T4 | W3c A s1/s2, C s0/s1/s2 (A s2's sync died at 05:18: its result arrives at its end); aml10: W4 SFT B/C |
-| Kaggle | — | W2 complete (36 runs, both kernels) |
+| Azure VMs crl-t4-01..04 | 4 × T4 | W5 seed 2 A and B (k = 4); two idle until W6 seed 3's RL is released (~11:15) |
+| Azure VM crl-a100-01 | A100 | W6 seed 3 (stable + B done; C running, then D merge; seeds 4, 5 next), W7 (s15-stable + s15-B done; s15-C next), W6 export waiter. W1 paused (A16) |
+| Azure ML t4-lp | 6 × T4 | W3c C s0/s1/s2 (to 1,500); aml11/aml12: exploratory w2x probe (B, C at 3e-4); aml13: W4 SFT B s0, C s0, B s1 |
 | Colab p15d (the human's) | T4 | W5 seed 0 |
 
-T4 queue next: W2 R8 extras A@3e-4 seeds 1–2 → W4 SFT (C s1, B s2, C s2) → exploratory w2x probe (B, C at 3e-4).
+Queued (held until seed S's weights are exported): W6 RL seeds 3–5 × B 1e-5, C 3e-5 (1,500 steps), D 3e-5 (300 steps).
+W2 (36 + 3 R8 extras) and W3a (all edge checks) are complete; W4 SFT 6 of 9 done.
 
 ## Decisions so far (results/phase15/decisions.jsonl)
 
@@ -23,11 +23,11 @@ T4 queue next: W2 R8 extras A@3e-4 seeds 1–2 → W4 SFT (C s1, B s2, C s2) →
   0.00015; at matched steps +0.00003 ± 0.00035); B − C gain −0.35. **NO-GO for scaling the original question** per the
   Decision. Reading: no excess forgetting (not "cooldown protects"). SFT's KL ≈ RL's at the picks, so SFT is not a
   larger move here; exploratory probe at 3e-4 queued (reading fixed in A18).
-- **R8:** A 1e-4 (top of grid → A@3e-4 × 3 added), B, C, D 3e-5 (interior). Table: `analysis/phase15/W2.md`.
+- **R8 (final, 10:05):** A 1e-4 (3e-4 tried: 0.681 < 0.802), B, C, D 3e-5; all interior. Table: `analysis/phase15/W2.md`.
 - **G6 PASS (R7):** hardware +0.001 / −0.003; RL-seed sd 0.0032 (A), 0.0028 (B).
-- **R3:** A, C keep 3e-5 (formal); D: 1e-4 cannot win (formal when seed 1 lands, minutes away).
+- **R3 (all formal):** A, C, D keep 3e-5 (1e-4 means 0.686 / 0.632 / 0.763 vs 0.776 / 0.821 / 0.842).
 - **R4 / W4 (A17):** all five OOD kinds discarded; W4 RL not run; **G5 not evaluable at 81M**; W4 SFT on gcd 2 + base 4.
-- **R1 (W3c set 1):** step 300 "continue" (A +0.069, B +0.035 over 200 steps); 600/900 wait for A s2's result (~09:30).
+- **R1 (W3c set 1):** "continue" at 300, 600, 900, 1,200 (at 1,200 A +0.025, B +0.013, C +0.025 per 200 steps; gaps B−A +0.020, B−C −0.003, C−A +0.023): Set 1 runs to the 1,500 cap, so W6's B and C RL run 1,500 steps.
 - **A100 scheduling (A16)**; queue race fixed (a job is re-checked for DONE/holds right before it starts).
 
 ## W0 (code, tests, pre-registration)
