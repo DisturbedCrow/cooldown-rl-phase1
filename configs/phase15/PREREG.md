@@ -479,3 +479,12 @@ replace it, and the run continues along one trajectory. train_log.csv holds abou
 4277–5237. The readers drop cut-off rows and take medians or final values, and the stability clauses are judged per
 row, so no number changes. Fix (abe0a0e, tested): the watch skips a cut-off row; a chain that dies stops its trainer;
 one trainer per run folder (a lock the next chain waits on).
+
+**A22 (2026-12-29 15:10 IST; data seen: none from W7 SFT; W7 RL A_S/B_S partway, not read).** W7's SFT forgetting sets.
+Track S has no separate val_fwe split (Phase 1 measured Track S on val_mix only). W7 SFT reports loss on Track S's
+full val_mix (4 shards: FineWeb-Edu dedup, Cosmopedia v2, FineMath 4+, tasks). Its val_fwe analogue is the
+FineWeb-Edu shard alone (`smollm_fwe_dedup_000.bin`), because Track N's val_fwe is its web text without the task data.
+Both shards are sha256-checked against the committed `results/stage1/S-manifest-final.json`. They are copied to the
+public checkpoint repo (`data/S/val_mix/`) so T4s can read them. R8 as written: B_S at {1e-5, 3e-5, 1e-4}, 300 steps,
+RL seed 0, pick = best pass1 at step 300 (3e-4 added once if 1e-4 wins). A_S runs at B_S's pick. The SFT-vs-RL contrast
+uses W7's RL runs (A20). Exploratory, like the rest of W7 after A20.
