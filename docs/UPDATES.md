@@ -1,12 +1,37 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
 
-*Last updated: 2026-12-28 16:30 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-29 18:27 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase15/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md) (R1–R9 decision rules, gates G2–G6 verbatim, wave designs, amendments A1–A4, written before any Phase 1.5 GPU step). Decision log: `results/phase15/decisions.jsonl`.*
 
 **What Phase 1.5 answers.** The external review of Phase 1 left eight open points: equivalence needs a margin and more seeds; the dose effect may be all headroom; 300 RL steps is short (the B − A gap was still closing); no forgetting or SFT contrast; tasks are in-distribution; A's RL LR was at the grid edge; no hardware or RL-seed replicate; Track S had one seed, B_S at the ceiling and no C_S. Phase 1.5 runs every one of those, with the rules that decide run length, LR and task difficulty fixed in advance.
+
+**2026-12-29 18:27 IST — gates G3, G4, G6 decided; W3c, W4, W5 done; W6 seed 3 and W7 SFT done; W6 seeds 4–5 and W7 RL running.**
+- **G6 PASS (R7):** replicates agree. Hardware differences +0.001 / −0.003. RL-seed sd: A 0.0032, B 0.0028.
+- **R3 (LR edge):** A, C and D keep RL LR 3e-5. 1e-4 is worse on the seed mean for all three (A 0.686 vs 0.776,
+  C 0.632 vs 0.821, D 0.763 vs 0.842).
+- **R8 (SFT LR):** A 1e-4 (3e-4 tried: 0.681 < 0.802); B, C and D 3e-5. All are interior picks.
+- **G3 FAIL (08:47) → NO-GO for scaling the original question.** At matched in-distribution accuracy, the cooled-down
+  model (B) forgets no more than the constant-LR model (C): B − C −0.0009 nats, sd 0.00015 (at matched steps
+  +0.00003 ± 0.00035). The reading is "no excess forgetting", not "cooldown protects". An exploratory probe at SFT LR
+  3e-4 gave B − C +0.020 ± 0.015 (< 2 sd), so the effect is not reproduced at 81M up to the largest ‖Δθ‖ reached (A18).
+- **W3c (RL to saturation, 9 runs to 1,500 steps):** R1 saturated at the 1,500 cap. Finals: A 0.898 ± 0.016,
+  B 0.915 ± 0.013, C 0.921 ± 0.018. R2: no entropy collapse (45 checks). **G4 PASS (12:21):** final pass@1 is explained
+  by pre-RL pass@64 for every arm (fit slope 0.048: the arms converge), so the head-start reading stands.
+- **W4 (OOD):** R4 discarded all 5 OOD kinds (no RL on OOD; G5 not evaluable at 81M). W4 SFT on gcd 2 + base 4:
+  B − C forgetting −0.0002 ± 0.0025 (exploratory).
+- **W5 (off-policy, k = 4, seeds 0–2):** A 0.807 / 0.823 / 0.749 and B 0.857 / 0.868 / 0.856 at step 300.
+- **W6 (seeds 3–5 for the 6-seed TOST):** seed 3 complete. Pre-RL pass@64 B 0.99, D 0.98, C 0.90, A 0.72 (the pattern
+  of seeds 0–2). RL at 1,500: B 0.894, C 0.920. Seed 4 RL started 18:19 on Azure T4s; seed 5 is pretraining.
+- **W7 (Track S at SmolLM2's real batch):** s15-stable, B, C and the D merge are trained (C_S did not diverge at the
+  1M-token batch). R4's harder Track S set failed its B_S ≤ 0.70 check, so W7 uses the main Track S config with RL
+  seed 0 (A20, **needs your review**). SFT: B_S sweep 1e-5 0.976, 3e-5 0.977, 1e-4 0.969 → pick 3e-5. A_S at 3e-5:
+  pass@1 0.067 → 0.875, val_mix +0.005 nats (B_S +0.001). RL for all four arms runs on Azure ML (end about 00:00).
+- **Incidents:** two A100 evictions (14:05, 16:13), two t4-03 evictions, and a laptop reboot (18:07). All runs were
+  recovered from checkpoints. Four queue and trainer bugs were found and fixed with tests (A21, A23).
+- **End estimate:** about 00:30 for the last runs (W6 seed 5's B and C, W7 C_S and D_S), then the W8 analysis and write-up.
 
 **2026-12-29 01:15 IST — W0 nearly green; first waves running on Azure** (all Spot: 4 × T4, 1 × A100 80 GB).
 - **Running:** W3a (A at RL LR 1e-4, 3 seeds: is 3e-5 A's best?), W3b (two RL-seed and two hardware replicates), the W1 smoke (forgetting + pass@64 + KL on existing RL finals), the OOD leak scan.
