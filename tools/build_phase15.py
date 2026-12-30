@@ -168,7 +168,8 @@ def robust_reading():
         flags = sum(1 for p in x["per_seed"] if p["lr_too_high"])
         out.append(f"- **SFT at {lr}:** B − C Δ val_fwe at matched update norm {cell(x['matched_norm'])}; at 300 "
                    f"steps {cell(x['matched_steps'])}; at G3's matched accuracy {cell(x['matched_acc'])}."
-                   + (f" Reading: {x['reading']}." if x.get("reading") else "")
+                   + (f" Reading (A29): {x['reading']}." if x.get("reading") else "")
+                   + (f" Reading (A28): {x['reading_a28']}." if x.get("reading_a28") and x['reading_a28'] != "—" else "")
                    + (f" ({flags} seed(s) flagged 'LR too high'.)" if flags else ""))
     st = s.get("sign_test_all_pairs", {})
     if st.get("n"):
@@ -184,6 +185,8 @@ def robust_reading():
     if pf.exists():
         pr = json.loads(pf.read_text())
         out.append(f"- **Same-direction probe (A30):** {pr['summary']}")
+    if s.get("a28_statement"):
+        out.append(f"- **A28.1's fixed statement applies:** {s['a28_statement']}")
     sft_hits = [lr for lr in ("3e-5", "1e-4", "3e-4") if s.get(lr, {}).get("reading", "").startswith("B forgets more")]
     rows_all = [p for lr in ("3e-5", "1e-4", "2e-4", "3e-4") for p in s.get(lr, {}).get("per_seed", [])]
     gap0 = sum(p["val_fwe_0_C"] - p["val_fwe_0_B"] for p in rows_all) / len(rows_all) if rows_all else None
