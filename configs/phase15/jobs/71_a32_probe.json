@@ -1,0 +1,15 @@
+[
+ {
+  "name": "p15-probe-rl3e-5-s345",
+  "wave": "probe",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_probe.py",
+  "args": [
+   "--seeds",
+   "3",
+   "4",
+   "5"
+  ]
+ }
+]
