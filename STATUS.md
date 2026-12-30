@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 16:05 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 18:44 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -10,15 +10,17 @@ Updated: 2026-12-30 16:05 IST (times from the clock). Prompt: `claude-code-promp
 1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
-2. **Checkpoints not on the Hub (W8): DECIDED — you said yes (16:10) to a short-lived read-only SAS.** 33 RL runs that
-   ran on Azure ML lanes had their checkpoints only in the workspace blob store (116 folders, 48.3 GB without
-   `trainer_state.pt`). A container SAS (read only, HTTPS only, expires 22:10 IST) was written straight into a file on
-   crl-t4-01 (same region as the blob store; never printed or committed); `tools/p15_blob_to_hub_vm.py` copies each run
-   to `runs/<run>/checkpoints/` on the Hub (sizes checked, one commit per run) from the manifest of
-   `tools/p15_blob_manifest.py`. First pass started 16:13 (≈ 80 MB/s); A33.1's six lanes follow when they finish
-   (`runs/watch/blob2hub_a33.sh`), then the SAS file is deleted on the VM. `HUB.md` is regenerated in the final rebuild.
+2. **Checkpoints not on the Hub (W8): DONE (you said yes, 16:10, to a short-lived read-only SAS).** The RL runs that
+   ran on Azure ML lanes had their checkpoints only in the workspace blob store. A container SAS (read only, HTTPS only,
+   expires 22:10 IST) was written straight into a file on crl-t4-01 (same region; never printed or committed) and
+   `tools/p15_blob_to_hub_vm.py` copied each run to `runs/<run>/checkpoints/` on the Hub (sizes checked, one commit per
+   run) from the manifest of `tools/p15_blob_manifest.py` (without `trainer_state.pt`). First pass 16:13–16:23: 33 runs,
+   116 folders, 48.3 GB, 0 failures; a rebuilt manifest then found 0 folders missing. Second pass (A33.1's six lanes)
+   18:00–18:02: 6 runs, 12 folders, 3.9 GB, 0 failures. **The SAS file was deleted on the VM at 18:02.** `HUB.md`
+   (rebuilt 18:41) lists no run whose checkpoints are only in the blob store; the runs not on the Hub are the ones
+   whose checkpoints were never kept (Kaggle `drop_checkpoints`, Colab, 9 Azure ML SFT lanes).
 
-## Where the conclusion stands (16:05 IST, A32 complete) — read this first
+## Where the conclusion stands (18:44 IST, A32 and A33 complete) — read this first
 
 - **Verdict: NO-GO** by the pre-registered Decision (G3 failed at 08:47 on 2026-12-29). Unchanged.
 - **But its stated reason is not supported.** A methods review (a second model, 04:20) showed G3's matched-accuracy read
@@ -30,8 +32,15 @@ Updated: 2026-12-30 16:05 IST (times from the clock). Prompt: `claude-code-promp
   G3's 3e-5), so A28's fixed text applies.
 - **RL** (W1's measurement, 6 seeds): B − C at matched RL LR 3e-5 +0.0022 ± 0.0010 (6/6); at matched update norm
   (interpolated) +0.0029 ± 0.0007 (6/6); **at a directly matched move (A32.2, C at 2.6e-5, norms B 3.68–4.04 /
-  C 3.79–4.10) +0.0030 ± 0.0005 (6/6, p < 0.001)**; at RL LR 1e-5 +0.0001 ± 0.0004 (no difference); at 1e-4
-  +0.0065 ± 0.0159 (3 seeds, inconclusive; one C seed gained no RL accuracy).
+  C 3.79–4.10) +0.0030 ± 0.0005 (6/6, p < 0.001)**.
+  - **Small move (A33.1):** at matched RL LR 1e-5 there is no difference (+0.0001 ± 0.0004, p 0.201), but there C
+    moves more than B (‖Δθ‖ C 1.98–2.10 vs B 1.53–1.64). With C at 7e-6, so the moves match (B 1.53–1.64 / C 1.56–1.68), **B − C
+    = +0.0005 ± 0.0003 (6/6, one-sided p 0.002, 2-sd rule met)**; C read at B's norm gives the same +0.0005 (6/6,
+    p 0.002; extrapolated slightly on 5 seeds).
+  - **Large move (A33.2, now 6 seeds):** matched RL LR 1e-4 +0.0099 ± 0.0111 (5/6, p 0.040, 2-sd rule not met);
+    C at B's norm (between its 3e-5 and 1e-4 finals) **+0.0123 ± 0.0113 (5/6, p 0.023)**; without seed 1, where C
+    gained no RL accuracy (A18's clause), +0.0158 ± 0.0084 (5/5, p 0.007). Noisy, same direction.
+  - So at every RL move size tried (‖Δθ‖ ≈ 1.6, 4, 11) B forgets more than C once the move is matched, as under SFT.
 - **Second model family (A32.1, Track S = SmolLM2-135M, one pretraining seed, 3 SFT seeds):** B_S − C_S at matched
   norm: 1e-5 −0.0000 ± 0.0001 (no difference); 3e-5 +0.0004 ± 0.0000 (3/3, Holm p 0.005: B_S forgets more);
   1e-4 +0.0004 ± 0.0003 (3/3, Holm p 0.132: no difference shown; val_mix +0.0013, p 0.008). Same direction,
@@ -51,28 +60,26 @@ Updated: 2026-12-30 16:05 IST (times from the clock). Prompt: `claude-code-promp
 - Everything: `docs/PHASE15.md` (generated), `analysis/phase15/ROBUST.md`, `PROBE.md`, `MEDIATION.md`; for a reviewer:
   `docs/phase15/FOR_REVIEWERS.md`.
 
-## Still running (16:05 IST) — A33 (your "use all available gpus"): does the RL result hold at other move sizes?
+## Finished (18:41 IST) — A33 (your "use all available gpus"): does the RL result hold at other move sizes?
 
-A32.2 tested RL at one move size. A33 (pre-registered 15:41, before any of its runs) adds a smaller and a larger one.
+Pre-registered 15:41, before any of its runs; exploratory, no gate. A33.1 (C at RL LR 7e-6, seeds 0–5, with W1's
+measurement) ran on six Azure ML nodes (the quota's 24 cores); all six lanes were Completed by 17:50. A33.2 (B and C at RL LR 1e-4,
+seeds 3–5) ran on crl-t4-01 … -04, and their six measurements ran on the T4s as each final reached the Hub; the last two
+finished at 18:33. `runs/watch/finish_a33.py` rebuilt every table and doc, logged the A32/A33 entry (18:41), committed
+(`826223d`), stopped the queue and deallocated all five VMs (18:42; checked: all "VM deallocated").
+Kaggle (weekly 30 GPU-h used) and Colab (both accounts at their usage limits at 15:45) had no GPU to give.
+Events today: the A100's disk filled (five A32.1 runs failed 3 times; moved to the T4s, PREREG note 14:36); the laptop
+rebooted at 15:33 (watchers restarted; the VMs kept running); the A100 regained Spot capacity by itself ≈ 17:26 with
+nothing queued for it and was deallocated by hand at 17:50.
 
-| Where | What | Expected end |
-| --- | --- | --- |
-| Azure ML (6 nodes, the quota's 24 cores) | A33.1: C at RL LR 7e-6 (its move matched to B at 1e-5), seeds 0–5, with W1's measurement on the lane | ≈ 17:20 |
-| crl-t4-01 … -04 | A33.2: B and C at RL LR 1e-4, seeds 3–4 (4 runs, started 15:42–15:47); then seeds 3–5's measurements | ≈ 17:30 |
-| crl-t4 (first two free) | A33.2: B and C at RL LR 1e-4, seed 5 (queued), then its measurement | ≈ 18:45 |
-| A100 | none: Spot capacity gone since 14:22 (OverconstrainedZonalAllocationRequest) | — |
-| Kaggle | none: weekly GPU quota (30 h) used up | — |
-| Colab | none: re-tried 15:45, both your account and Abhinav's still "Cannot connect to GPU backend" (usage limits) | — |
-
-`runs/watch/finish_a33.py` waits for all twelve A33 measurements, rebuilds every table and doc, logs A32/A33, commits,
-stops the queue and deallocates all five VMs. Events today: the A100's disk filled (five A32.1 runs failed 3 times;
-moved to the T4s, PREREG note 14:36); the laptop rebooted at 15:33 (watchers restarted; the VMs kept running).
+**Spend:** `analysis/phase15/SPEND.md` (18:36): ≈ **$81.29** of attributed GPU time for all of Phase 1.5 (36.4 A100-h,
+135.8 T4 VM-h, 179.6 T4 Azure ML-h). Job time only: idle VM time, disks and storage are not in it.
 
 ## Deliverables (prompt §6)
 
-- [x] `configs/phase15/PREREG.md`: R1–R9, G2–G6, wave designs, dated before any GPU step; amendments A1–A33 dated.
+- [x] `configs/phase15/PREREG.md`: R1–R9, G2–G6, wave designs, dated before any GPU step; amendments A1–A33 dated (A33 at 15:41, before its runs).
 - [x] W0: tests (191; the 2 errors of a stale stub in `tests/test_post_stage.py` fixed 2026-12-30); GPU smoke = Phase 1's first rows (A3.18).
-- [x] `results/phase15/decisions.jsonl` (34 entries: rule applications and exploratory logs, with inputs and outcomes).
+- [x] `results/phase15/decisions.jsonl` (36 entries: rule applications and exploratory logs, with inputs and outcomes).
 - [x] W1 tables + figures; **G2 FAIL**.
 - [x] W2 SFT (36 + R8 extras), SFT-vs-RL figure; **G3 FAIL** → NO-GO.
 - [x] W3a (R3), W3b + **G6 PASS**, W3c curves + saturation table, **G4 PASS**.
@@ -80,8 +87,8 @@ moved to the T4s, PREREG note 14:36); the laptop rebooted at 15:33 (watchers res
 - [x] W5 (k = 4, A9.5): prediction does not hold.
 - [x] W6: six-seed table, **R5 TOST (both equivalent)**, **mediation on 36 points** (A27; raw and seed-stratified, logged).
 - [x] W7: table at SmolLM2's batch with C_S, D_S and RL seeds 1–2 for A_S, B_S (logged; harder set failed R4's check, A20 → main config); measurements finished 12:04; A32.1 adds Track S SFT B_S vs C_S on 3 SFT seeds.
-- [x] `docs/PHASE15.md` ✓ (reasons reworded after the review, A29.5; robustness section), dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓, reviewer guide ✓, Notion ✓ (rebuilt again when the last runs land).
-- [ ] Spend ledger ✓ (`analysis/phase15/SPEND.md`); all VMs deallocated (`runs/watch/finish.sh`, after W7's measurement); Hub has every checkpoint: inventory ✓ (`analysis/phase15/HUB.md`), copy of the Azure ML ones waits for your decision (item 2 above).
+- [x] `docs/PHASE15.md` ✓ (reasons reworded after the review, A29.5; robustness section), dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓, reviewer guide ✓, Notion ✓ (A33 entry 18:44).
+- [x] Spend ledger ✓ (`analysis/phase15/SPEND.md`, ≈ $81.29); all VMs deallocated ✓ (18:42); Hub has every kept checkpoint ✓ (`analysis/phase15/HUB.md`; the Azure ML ones copied with the SAS, item 2 above).
 
 ## Done
 
