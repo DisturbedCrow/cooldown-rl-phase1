@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 04:50 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 10:24 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -10,47 +10,42 @@ Updated: 2026-12-30 04:50 IST (times from the clock). Prompt: `claude-code-promp
 1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
-2. **Checkpoints not on the Hub (W8 "Hub has every checkpoint"; `analysis/phase15/HUB.md`).** 16 RL runs that ran on
-   Azure ML lanes (W3a 2, W3c 5, W5 4, W6 seed 5's D, W7 seed 0's A_S–D_S) have their 300-step and final checkpoints
-   only in the Azure ML workspace blob store; W7's replicates and A27's Azure ML runs will join them. Not kept anywhere
-   by design: 35 W2 SFT runs on Kaggle (A15, `drop_checkpoints`: small disk), 9 SFT runs on Azure ML lanes, 5 RL runs
-   on Colab runtimes; their logged curves are the result. Options for the 16+ recoverable ones (≈ 1 GB per Track N
-   checkpoint, ≈ 1.6 GB per Track S one; ≈ 70 GB now): (a) a short-lived read-only SAS for the blob container, handed
-   to the A100, which copies blob → Hub inside Azure (fast; creates a time-limited access token, so it waits for your
-   yes); (b) copy through this laptop with the existing `az` login (no new credential; slow, uses the home link for
-   hours); (c) leave them in the blob store and record its paths. Nothing is lost meanwhile; the copy is done last,
-   after every lane has ended.
+2. **Checkpoints not on the Hub (W8; `analysis/phase15/HUB.md`, generated).** 21 RL runs that ran on Azure ML lanes have
+   their 300-step and final checkpoints only in the Azure ML workspace blob store (recoverable). Not kept by design:
+   Kaggle lanes (`drop_checkpoints`, small disk), SFT on Azure ML lanes, Colab runtimes; their logged curves are the
+   result. Copying through this laptop runs at ≈ 0.45 MB/s (measured), so the full copy needs either (a) a short-lived
+   read-only SAS handed to the A100 (fast; creates a time-limited credential: your yes), or (c) leave them in the blob
+   store. Four checkpoints the new measurements needed were copied through the laptop (`tools/p15_blob_to_hub.py`).
 
-## Running now (2026-12-30 04:50 IST) — every GPU busy
+## Where the conclusion stands (10:24 IST) — read this first
 
-| Where | GPU | Jobs |
+- **Verdict: NO-GO** by the pre-registered Decision (G3 failed at 08:47 on 2026-12-29). Unchanged.
+- **But its stated reason is not supported.** A methods review (a second model, 04:20) showed G3's matched-accuracy read
+  favours the cooled-down model by construction. Pre-registered before the new data (A28–A31), on **6 pretraining
+  seeds**: at **matched update norm** the cooled-down model B forgets more than the constant-LR model C under SFT at
+  every LR — 3e-5 +0.0011 ± 0.0005 (6/6 seeds), Holm p 0.002; 1e-4 +0.0054 ± 0.0007 (6/6 seeds),
+  Holm p < 0.001; 3e-4 +0.0176 ± 0.0050 (6/6 seeds), Holm p < 0.001 nats
+  (21/21 seed × LR pairs positive). A28's matched-steps reading holds at 1e-4 and 3e-4
+  (not at G3's 3e-5), so A28's fixed text applies: *The published direction (cooldown → more forgetting) appears at larger SFT moves at 81M; G3's NO-GO rests on the R8-picked LR and on G3's matched-accuracy read (A28.1's fixed text).*
+- **RL** (W1's measurement, 6 seeds): B − C at matched RL LR 3e-5 +0.0022 ± 0.0010 (6/6 seeds); at matched update
+  norm +0.0029 ± 0.0007 (6/6 seeds); at RL LR 1e-5 +0.0001 ± 0.0004 (5/6 seeds) (no difference).
+- **Probe (A30):** mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72.
+- **W5 at matched RL LR (A31):** the thesis' prediction does not hold at matched LR.
+- **Size:** small next to B's lower val_fwe (B stays below C after every SFT run; ROBUST.md per-seed table).
+- Everything: `docs/PHASE15.md` (generated), `analysis/phase15/ROBUST.md`, `PROBE.md`, `MEDIATION.md`; for a reviewer:
+  `docs/phase15/FOR_REVIEWERS.md`.
+
+## Still running (10:24 IST) — late because of Spot evictions (the A100 was evicted 4 times this morning)
+
+| Where | What | Expected end |
 | --- | --- | --- |
-| crl-a100-01 | A100 | A27 E-arm pretraining, seeds 3, 4 (E10 → E50, ≈ 64 min a branch, end ≈ 08:00) and seed 5 (E05 → E50, end ≈ 09:00); W1b (A28.2: W1's measurement of seeds 3–5 RL finals); the A30 probe. W7's measurement paused (scheduling note under A27) |
-| crl-t4-01 … -04 | 4 × T4 | A28 SFT of seed 3 (B, C × 1e-4, 3e-4, 3e-5), then A27 RL (E arms) |
-| Azure ML t4-lp | 6 × T4 | W7 RL seeds 1–2 (end ≈ 09:40–10:00); A27 B@3e-5, C@1e-5 seed 5; then A27 E-arm RL |
-| Kaggle (one account) | 2 × (T4 × 2) | A28 SFT seeds 4, 5 (12 runs); A29.3 SFT B, C @ 2e-4 seeds 0–2 (6 runs) |
-| Colab (your account + Abhinav's) | 2 × T4 | A29.3 RL B @ 1e-4, seeds 0–2 (with W1's loss measurement on the lane) |
+| crl-a100-01 | A27 RL seed 5 E50 (both LRs); W7's measurement (C_S, D_S, interpolation) | ≈ 11:15–11:20; ≈ 12:00 |
+| Azure ML | W7 replicates A_S RL-seed 1, B_S RL-seed 2 (preempted, resumed from step 1,200); A27 RL s3-E50 3e-5, s5-E25 3e-5, s4-E50 1e-5 | ≈ 11:25 / 11:50; ≈ 11:00–11:30 |
+| crl-t4-03 | A27 RL s5-E25 1e-5 | ≈ 10:40 |
+| Kaggle | A27 RL tail (s3/s4 E50) | ≈ 10:50 |
 
-**A28–A30 (exploratory robustness checks, written before their data):** a methods review by a second model (04:20)
-found that G3's matched-accuracy read favours B by construction and that at matched **update norm** B forgets more
-than C on every seed and LR (seeds 0–2; `analysis/phase15/ROBUST.md`, generated). A29 fixed the test before seeds
-3–5's data: paired one-sided t at matched update norm, Holm over the SFT LRs. A28 adds seeds 3–5 (SFT and RL
-forgetting), A29.3 adds RL B@1e-4 and SFT at 2e-4, A30 a same-direction probe. The NO-GO stands by the Decision; the
-report now says its stated reason ("no excess forgetting") is not what the matched-move read shows.
-
-**A27 (03:15): W6's E arms for seeds 3–5 are restored** (your A4.4(b), dropped by A9.3 for time) on capacity nothing
-else needed: 12 branches (E05, E10, E25, E50 × seeds 3–5) on the A100, then pre-RL pass@64 and RL at 300 steps at both
-LRs (24 runs + B@3e-5 and C@1e-5 for seeds 3–5), so the dose mediation has the 36 points per LR the prompt asks for.
-`runs/watch/w6e_flow.py` releases each model's jobs when its branch is on the Hub (to a free Azure ML node when the
-VMs are busy). Estimate: A100 ≈ 3 h beyond W7 (≈ $3), RL ≈ 42 T4-h (≈ $6–8), pass@64 ≈ 2 T4-h (≈ $0.3): **≈ $10**;
-no cap (A6). Expected end ≈ 09:30–10:30. No gate reads it; the verdict cannot change with it.
-
-**Main results are in** (`docs/PHASE15.md`, built from the log): **verdict NO-GO** (G3 FAIL); G2 FAIL by the rule
-(RL forgets little, B least, at its lower pick LR); G4 PASS; G5 not evaluable; G6 PASS; **R5: C − B and D − B
-equivalent at ±0.02 on six seeds**; W5 prediction does not hold. `docs/PHASE2_DESIGN.md` is written.
-
-**A24 (your answer):** W7's RL seeds 1–2 for A_S and B_S are restored, on capacity no other job needs. The main runs end
-about 01:00 (W6 seed 5's B and C); the W7 replicates about 03:00–05:00, and the W7 table is updated then.
+When they land: `bash runs/watch/final_build.sh` (every table and doc from the logs), then
+`python -m analysis.phase15.mediation --log36` (all 36 points) and `python -m analysis.phase15.w7 --log` (all replicates).
 
 ## Deliverables (prompt §6)
 
@@ -62,9 +57,9 @@ about 01:00 (W6 seed 5's B and C); the W7 replicates about 03:00–05:00, and th
 - [x] W3a (R3), W3b + **G6 PASS**, W3c curves + saturation table, **G4 PASS**.
 - [x] W4: R4 froze no OOD config (all five kinds discarded, A17), so W4 RL "not run"; SFT OOD done; four-way table; **G5 not evaluable**.
 - [x] W5 (k = 4, A9.5): prediction does not hold.
-- [ ] W6: six-seed table + **R5 TOST (both equivalent)** done; **mediation on 36 points: A27 running** (18-point result logged).
-- [ ] W7: seed 0 table at SmolLM2's batch with C_S, D_S done (harder set failed R4's check, A20 → main config); RL seeds 1–2 running (end ≈ 09:40–10:00); measurements on the A100.
-- [ ] `docs/PHASE15.md` ✓, dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓; final Notion mirror after the last runs.
+- [ ] W6: six-seed table + **R5 TOST (both equivalent)** done; **mediation on 36 points: A27, last runs land ≈ 11:00–11:30** (18-point and seed-stratified results in MEDIATION.md).
+- [ ] W7: seed 0 table at SmolLM2's batch with C_S, D_S done (harder set failed R4's check, A20 → main config); RL seeds 1–2: 2 of 4 in, 2 preempted (end ≈ 11:25–11:50); measurements resumed (≈ 12:00).
+- [x] `docs/PHASE15.md` ✓ (reasons reworded after the review, A29.5; robustness section), dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓, reviewer guide ✓, Notion ✓ (rebuilt again when the last runs land).
 - [ ] Spend ledger ✓ (`analysis/phase15/SPEND.md`); all VMs deallocated (at the end); Hub has every checkpoint: inventory ✓ (`analysis/phase15/HUB.md`), copy of the Azure ML ones waits for your decision (item 2 above).
 
 ## Done
