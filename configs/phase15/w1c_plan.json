@@ -1,0 +1,21 @@
+{
+ "written": "A31: W1's measurement of the W5 B@3e-5 k=4 run that ran on an Azure VM (rl_pod has no on-lane loss)",
+ "n_items": 1,
+ "lost_weights": [],
+ "items": [
+  {
+   "name": "rl-p15-w5-n-s2-B-lr3e-5-k4",
+   "track": "N",
+   "set": "w5",
+   "seed": 2,
+   "arm": "B",
+   "lr": 3e-05,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "trace": false
+  }
+ ]
+}
