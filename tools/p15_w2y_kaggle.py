@@ -28,7 +28,14 @@ def lane_job(j):
 def main():
     global PLAN
     from push_job import build_job, push
-    if "--a31" in sys.argv:  # A31: RL B@3e-5 k = 4, seeds 0 and 1 (one per GPU); seed 2 runs on Colab
+    if "--a27k" in sys.argv:  # A27 tail on the free Kaggle slot: each lane waits for its branch on the Hub
+        PLAN = ROOT / "runs/kaggle15/plan_a27k.json"
+        jobs = {j["name"]: {**{k: v for k, v in j.items() if k not in ("gpu", "wave")}, "wait_hub_minutes": 300}
+                for j in json.loads((ROOT / "configs/phase15/jobs/61_w6e_rl.json").read_text())}
+        lanes = [[jobs["rl-p15-w6-n-s4-E25-lr3e-5"], jobs["rl-p15-w6-n-s4-E50-lr3e-5"]],
+                 [jobs["rl-p15-w6-n-s3-E25-lr1e-5"], jobs["rl-p15-w6-n-s3-E50-lr1e-5"]]]
+        slug = "cooldown-p15-w6e-tail"
+    elif "--a31" in sys.argv:  # A31: RL B@3e-5 k = 4, seeds 0 and 1 (one per GPU); seed 2 runs on Colab
         PLAN = ROOT / "runs/kaggle15/plan_w5b.json"
         jobs = {j["name"]: {k: v for k, v in j.items() if k not in ("gpu", "wave")}
                 for j in json.loads((ROOT / "configs/phase15/jobs/66_a31_w5b.json").read_text())}
