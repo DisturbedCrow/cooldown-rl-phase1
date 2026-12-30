@@ -1,0 +1,128 @@
+{
+  "step": 300,
+  "skipped": 0,
+  "segments": 1,
+  "config": {
+    "init": "/home/crl/prerl/weights/n-s3-B.pt",
+    "revision": null,
+    "task_config": {
+      "version": 1,
+      "tasks": [
+        {
+          "kind": "mul",
+          "size": 3
+        },
+        {
+          "kind": "sort",
+          "size": 8
+        }
+      ],
+      "few_shot": 0,
+      "few_shot_seed": 0,
+      "calibration": {
+        "mode": "sweep",
+        "model": "/workspace/runs/n-s0-stable/ckpt.pt",
+        "revision": null,
+        "backend": "hf",
+        "split": "val",
+        "samples_per_problem": 32,
+        "problems_per_cell": 16,
+        "temperature": 1.0,
+        "max_new_tokens": 256,
+        "few_shot": 0,
+        "few_shot_seed": 0,
+        "seed": 0,
+        "band": {
+          "pass1": [
+            0.1,
+            0.4
+          ],
+          "pass32": [
+            0.6,
+            0.9
+          ]
+        },
+        "target_pass1": 0.25,
+        "code_sha": "91da04effa04646ba50fe6f438d12a0719816ad7",
+        "decisions": {
+          "add": {
+            "size": null,
+            "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+          },
+          "sub": {
+            "size": null,
+            "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+          },
+          "mul": {
+            "size": 3,
+            "in_band": [
+              3,
+              4
+            ]
+          },
+          "sort": {
+            "size": 8,
+            "in_band": [
+              6,
+              7,
+              8
+            ]
+          },
+          "max": {
+            "size": null,
+            "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+          },
+          "min": {
+            "size": null,
+            "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+          },
+          "count": {
+            "size": null,
+            "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+          }
+        },
+        "rule": "per kind: pass@1 in band and pass@32 in band; nearest pass@1 0.25, then smaller size"
+      }
+    },
+    "seed": 0,
+    "lr": 0.0002,
+    "steps": 300,
+    "examples_per_step": 64,
+    "lr_schedule": "constant",
+    "warmup_steps": 0,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "max_new_tokens": 256,
+    "eval_every": 25,
+    "eval_problems": 512,
+    "eval_samples": 8,
+    "eval_temperature": 1.0,
+    "eval_seed": 0,
+    "few_shot": 0,
+    "few_shot_seed": 0,
+    "few_shot_sep": "\n\n",
+    "kl_prompts": 256,
+    "loss_batches": 8,
+    "loss_batch_size": 16,
+    "loss_seq": 1024,
+    "task_examples": 512,
+    "val_mix_dir": "/home/crl/p15data/data/N/val_mix",
+    "val_fwe_dir": "/home/crl/p15data/data/N/val_fwe",
+    "backend": "vllm",
+    "micro_batch": 16,
+    "gen_batch": 128,
+    "max_model_len": 1024,
+    "vllm_gpu_memory_utilization": 0.3,
+    "vllm_enforce_eager": true,
+    "ckpt_every": 25,
+    "ckpt_minutes": 15.0,
+    "keep_checkpoints": 1,
+    "keep_every": 0,
+    "label": ""
+  }
+}
