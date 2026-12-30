@@ -13,8 +13,8 @@ Incomplete: the runs are still landing; this table is not the result until all 3
 
 | RL LR | n | ρ(dose, final) | partial ρ given pass@1 | partial ρ given pass@64 |
 | --- | --- | --- | --- | --- |
-| 3e-05 | 21 | +0.60 (p = 0.00) | -0.50 (p = 0.02) | -0.10 (p = 0.66) |
-| 1e-05 | 21 | +0.64 (p = 0.00) | +0.09 (p = 0.69) | +0.46 (p = 0.04) |
+| 3e-05 | 31 | +0.39 (p = 0.03) | -0.61 (p = 0.00) | — |
+| 1e-05 | 30 | +0.77 (p = 0.00) | +0.01 (p = 0.95) | — |
 
 ## Seed-stratified (A29.4: seed fixed effects, dose permuted within seed, 10,000 draws)
 
@@ -22,6 +22,8 @@ Incomplete: the runs are still landing; this table is not the result until all 3
 | --- | --- | --- | --- | --- | --- | --- |
 | Phase 1 (seeds 0–2) | 3e-05 | 18 | +0.70 | 0.0038 | +0.05 | 0.8538 |
 | Phase 1 (seeds 0–2) | 1e-05 | 18 | +0.95 | 0.0001 | +0.40 | 0.1283 |
+| with seeds 3–5 (incomplete) | 3e-05 | 31 | +0.71 | 0.0001 | +0.06 | 0.7766 |
+| with seeds 3–5 (incomplete) | 1e-05 | 30 | +0.96 | 0.0001 | +0.33 | 0.1200 |
 
 Pre-RL pass@64 is ≥ 0.98 for every dose ≥ 5% (a ceiling), so the 'given pass@64' columns cannot absorb a dose effect; the stratified residual test (given pass@1) is the one to read (A29.4).
 
