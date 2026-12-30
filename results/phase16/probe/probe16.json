@@ -1,0 +1,14 @@
+{
+ "seeds": [],
+ "rows": [],
+ "random": [],
+ "tests": [],
+ "readings": {
+  "sft3e-5|t=1": "no data",
+  "sft3e-5|t=2": "no data",
+  "sft1e-4|t=1": "no data",
+  "sft1e-4|t=2": "no data",
+  "rl3e-5|t=1": "no data",
+  "rl3e-5|t=2": "no data"
+ }
+}
