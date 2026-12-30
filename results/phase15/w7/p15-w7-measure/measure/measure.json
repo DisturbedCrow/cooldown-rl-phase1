@@ -1,0 +1,267 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "A=/home/crl/prerl/weights/s15-stable/ckpt.pt",
+   "B=/home/crl/prerl/weights/s15-B/ckpt.pt",
+   "C=/home/crl/prerl/weights/s15-C/ckpt.pt",
+   "D=/home/crl/prerl/weights/s15-D",
+   "--eval_dir",
+   "/home/crl/p15data/data/S/val_mix",
+   "--out",
+   "/home/crl/p15/p15-w7-measure/measure/measure.json",
+   "--loss_sets",
+   "val_mix",
+   "--no_spectra_values",
+   "--density_task_problems",
+   "64",
+   "--density_task_config",
+   "configs/stage4/task_config_track_s.json",
+   "--task_marker",
+   "Final answer:",
+   "--micro_batch",
+   "2"
+  ],
+  "code_sha": "9713b756ed0be43059b36c449a2179e110d1ec21",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.16",
+  "started": "2026-12-29T15:19:02+0000",
+  "seconds": 48.819049115,
+  "peak_mem_gb": 1.360046592,
+  "finished": false
+ },
+ "settings": {
+  "models": [
+   "A=/home/crl/prerl/weights/s15-stable/ckpt.pt",
+   "B=/home/crl/prerl/weights/s15-B/ckpt.pt",
+   "C=/home/crl/prerl/weights/s15-C/ckpt.pt",
+   "D=/home/crl/prerl/weights/s15-D"
+  ],
+  "eval_dir": "/home/crl/p15data/data/S/val_mix",
+  "out": "/home/crl/p15/p15-w7-measure/measure/measure.json",
+  "measures": [
+   "trace",
+   "eig",
+   "density",
+   "entropy",
+   "interp",
+   "spectra"
+  ],
+  "loss_sets": [
+   "val_mix"
+  ],
+  "fwe_dir": null,
+  "batches": 8,
+  "batch_size": 16,
+  "seq": null,
+  "val_seed": 4242,
+  "micro_batch": 2,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 64,
+  "density_task_config": "configs/stage4/task_config_track_s.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "Final answer:",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": true,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "A": {
+   "path": "/home/crl/prerl/weights/s15-stable/ckpt.pt",
+   "local_path": "/home/crl/prerl/weights/s15-stable/ckpt.pt",
+   "config": {
+    "shape": "smollm2_135m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 0,
+    "micro_batch": 16,
+    "accum": 64,
+    "peak_lr": 0.003,
+    "warmup_tokens": 52428800,
+    "total_tokens": 52428800,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/S/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/S/val_mix"
+    },
+    "eval_every_tokens": 25000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "393e669ccc88a5fdd6fac3ad7009559a2a3df7499a4904599d061d9c276bbf15"
+   },
+   "n_params": 134515008,
+   "weights_sha256": "bc9cdcffcbb79be9819e763b96d0a5a51db4fc62238e626708d02e98b169ceee",
+   "weights_norm": 4013.410097507876,
+   "losses": {
+    "val_mix": 2.4213564864351604
+   },
+   "load_seconds": 40.545616267
+  }
+ },
+ "loss_sets": {
+  "val_mix": {
+   "name": "val_mix",
+   "n_batches": 8,
+   "rows": 128,
+   "n_input_tokens": 131072,
+   "n_targets": 130944,
+   "tokens_sha256": "c2a145fc8ff4d4ca8b52a9aede4c9e6f4cb4ebd593dc8fbc5c309ff9f35b2196",
+   "source": "/home/crl/p15data/data/S/val_mix",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": {
+  "name": "entropy",
+  "n_batches": 125,
+  "rows": 2000,
+  "n_input_tokens": 185664,
+  "n_targets": 141140,
+  "tokens_sha256": "a88c34ac236dfe6314cd52e4a6a9f91d691a7931988bed39ec9e4b1b6f1710c0",
+  "source": "tasks.gen test split",
+  "batch_size": 16,
+  "split": "test",
+  "task_seed": 0,
+  "marker": "Final answer:",
+  "kinds": [
+   "add",
+   "sub",
+   "mul",
+   "sort",
+   "max",
+   "min",
+   "count"
+  ],
+  "sizes": {
+   "add": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "sub": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "mul": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "sort": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "max": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "min": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "count": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "max_len": 1024,
+  "tokenizer": "HuggingFaceTB/SmolLM2-135M@93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "skipped_too_long": 0,
+  "boundary_fallbacks": 0,
+  "n_examples": 2000
+ },
+ "hessian_trace": {},
+ "top_eigenvalue": {},
+ "density": {},
+ "entropy_ece": {},
+ "interpolation": {},
+ "spectra": {}
+}

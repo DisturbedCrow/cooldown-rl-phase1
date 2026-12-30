@@ -1,0 +1,49 @@
+[measure 13:51:39] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 14:44:05] A val_mix: trace 1048.26 +- 18.9 (3145s)
+[measure 15:19:51] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 15:37:11] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 17:26:20] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 19:05:51] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 19:20:10] A val_mix: trace 1048.26 +- 18.9 (859s)
+[measure 19:34:22] A val_mix: lambda_max 117.135 rel change 1.45e-07 (852s)
+[measure 19:44:41] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 19:58:53] A val_mix: trace 1048.26 +- 18.9 (852s)
+[measure 20:12:55] A val_mix: lambda_max 117.135 rel change 1.45e-07 (842s)
+[measure 20:25:44] A val_mix: density [1.0, 1.0, 1.0] both [1.0, 0.8, 0.6] base pass@1 0.0625 (769s)
+[measure 20:25:50] A: entropy 0.0899 ECE 0.0038 (6s)
+[measure 20:25:57] A: spectra of 211 matrices
+[measure 20:25:57] wrote /home/crl/p15/p15-w7-measure/measure/A.json in 2505s
+[measure 20:26:24] B: loaded /home/crl/prerl/weights/s15-B/ckpt.pt (134515008 params) losses {'val_mix': 2.3694592864632256}
+[measure 20:40:35] B val_mix: trace 1166.64 +- 18.2 (851s)
+[measure 20:54:37] B val_mix: lambda_max 110.826 rel change 2.24e-07 (842s)
+[measure 21:04:24] B val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.953125 (587s)
+[measure 21:04:29] B: entropy 0.0075 ECE 0.0009 (6s)
+[measure 21:04:36] B: spectra of 211 matrices
+[measure 21:04:36] wrote /home/crl/p15/p15-w7-measure/measure/B.json in 2311s
+[measure 21:04:58] C: loaded /home/crl/prerl/weights/s15-C/ckpt.pt (134515008 params) losses {'val_mix': 2.413406899714167}
+[measure 21:19:11] C val_mix: trace 1074.73 +- 17 (854s)
+[measure 21:33:15] C val_mix: lambda_max 112.747 rel change 4.87e-10 (844s)
+[measure 21:52:40] C: loaded /home/crl/prerl/weights/s15-C/ckpt.pt (134515008 params) losses {'val_mix': 2.413406899714167}
+[measure 22:09:03] C val_mix: trace 1074.73 +- 17 (984s)
+[measure 23:01:12] C val_mix: lambda_max 112.747 rel change 4.87e-10 (3129s)
+[measure 03:54:50] C: loaded /home/crl/prerl/weights/s15-C/ckpt.pt (134515008 params) losses {'val_mix': 2.413406899714167}
+[measure 04:24:31] C: loaded /home/crl/prerl/weights/s15-C/ckpt.pt (134515008 params) losses {'val_mix': 2.413406899714167}
+[measure 04:52:25] C val_mix: trace 1074.73 +- 17 (1674s)
+[measure 05:19:22] C val_mix: lambda_max 112.747 rel change 4.87e-10 (1617s)
+[measure 05:37:47] C val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.953125 (1105s)
+[measure 05:37:59] C: entropy 0.0079 ECE 0.0007 (12s)
+[measure 05:47:27] C: spectra of 211 matrices
+[measure 05:47:28] wrote /home/crl/p15/p15-w7-measure/measure/C.json in 5014s
+[measure 05:47:54] D: loaded /home/crl/prerl/weights/s15-D (134515008 params) losses {'val_mix': 2.367048509659306}
+[measure 06:06:29] D val_mix: trace 989.611 +- 17.1 (1115s)
+[measure 06:20:55] D val_mix: lambda_max 114.183 rel change 1.36e-10 (866s)
+[measure 06:30:43] D val_mix: density [1.0, 1.0, 1.0] both [1.0, 1.0, 1.0] base pass@1 0.9375 (588s)
+[measure 06:30:48] D: entropy 0.0130 ECE 0.0018 (6s)
+[measure 06:30:55] D: spectra of 211 matrices
+[measure 06:30:55] wrote /home/crl/p15/p15-w7-measure/measure/D.json in 2604s
+[measure 06:31:15] A: loaded /home/crl/prerl/weights/s15-stable/ckpt.pt (134515008 params) losses {'val_mix': 2.4213564864351604}
+[measure 06:31:31] B: loaded /home/crl/prerl/weights/s15-B/ckpt.pt (134515008 params) losses {'val_mix': 2.3694592864632256}
+[measure 06:31:39] C: loaded /home/crl/prerl/weights/s15-C/ckpt.pt (134515008 params) losses {'val_mix': 2.413406899714167}
+[measure 06:32:34] A->B: distance 348.822, barriers {'val_mix': 0.0}
+[measure 06:33:28] C->B: distance 309.755, barriers {'val_mix': 0.0}
+[measure 06:33:28] wrote /home/crl/p15/p15-w7-measure/measure/interp.json in 151s

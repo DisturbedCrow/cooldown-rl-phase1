@@ -193,9 +193,9 @@
   "jobs": [
    "rl-p15-w7-s-A-lr3e-5-rlseed1"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-29 13:24:50",
-  "end": null
+  "end": "2026-12-30 05:54:34"
  },
  "aml21": {
   "job": "nifty_island_p10hxyhwmp",
@@ -239,9 +239,9 @@
   "jobs": [
    "rl-p15-w7-s-B-lr1e-5-rlseed2"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-29 18:02:07",
-  "end": null
+  "end": "2026-12-30 06:26:06"
  },
  "aml36": {
   "job": "goofy_hat_zpd244c6rd",
@@ -329,26 +329,26 @@
   "jobs": [
    "rl-p15-w6-n-s3-E50-lr3e-5"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 03:55:48",
-  "end": null
+  "end": "2026-12-30 05:16:28"
  },
  "aml46": {
   "job": "affable_drop_65k40wfhmt",
   "jobs": [
    "rl-p15-w6-n-s5-E25-lr3e-5"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 04:07:32",
-  "end": null
+  "end": "2026-12-30 05:31:09"
  },
  "aml47": {
   "job": "brave_pin_92s2yfr91b",
   "jobs": [
    "rl-p15-w6-n-s4-E50-lr1e-5"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 04:28:09",
-  "end": null
+  "end": "2026-12-30 05:51:20"
  }
 }
