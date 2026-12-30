@@ -670,3 +670,7 @@ gate, nothing re-decided. Kaggle (weekly quota used up) and Colab (usage limits 
    share 0.5 because the GPU is not shared). Statistics: matched-LR B − C at 1e-4 (6 seeds), and B − C at B's step-300
    norm with C linear in norm between its 3e-5 and 1e-4 finals; paired one-sided t each. A18's clause applies: seeds
    where an arm gained no RL accuracy are flagged and the statistic is also given without them. Reading as A29's RL rows.
+   *Engineering note (2026-12-30 15:45 IST, before any A33 result): A33.2's measurement runs as six one-item jobs
+   `p15-w1c-a33-p0`…`p5` (`--part k --parts 6` of the same plan), each released when its final is on the Hub, so
+   the six measurements do not wait for each other. Colab was tried at 15:45 for seed 5 (both accounts: "Cannot connect to
+   GPU backend", usage limits): seed 5 stays on the VMs.*

@@ -102,7 +102,7 @@
   "post_measure": true
  },
  {
-  "name": "p15-w1c-a33",
+  "name": "p15-w1c-a33-p0",
   "wave": "w1c",
   "kind": "cmd",
   "gpu": "T4",
@@ -113,7 +113,92 @@
    "--part",
    "0",
    "--parts",
+   "6",
+   "--vllm_mem",
+   "0.5"
+  ]
+ },
+ {
+  "name": "p15-w1c-a33-p1",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan_a33.json",
+   "--part",
    "1",
+   "--parts",
+   "6",
+   "--vllm_mem",
+   "0.5"
+  ]
+ },
+ {
+  "name": "p15-w1c-a33-p2",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan_a33.json",
+   "--part",
+   "2",
+   "--parts",
+   "6",
+   "--vllm_mem",
+   "0.5"
+  ]
+ },
+ {
+  "name": "p15-w1c-a33-p3",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan_a33.json",
+   "--part",
+   "3",
+   "--parts",
+   "6",
+   "--vllm_mem",
+   "0.5"
+  ]
+ },
+ {
+  "name": "p15-w1c-a33-p4",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan_a33.json",
+   "--part",
+   "4",
+   "--parts",
+   "6",
+   "--vllm_mem",
+   "0.5"
+  ]
+ },
+ {
+  "name": "p15-w1c-a33-p5",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan_a33.json",
+   "--part",
+   "5",
+   "--parts",
+   "6",
    "--vllm_mem",
    "0.5"
   ]
