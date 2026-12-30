@@ -15,6 +15,7 @@ SRC = ROOT / "results/phase15/probe/p15-probe-rl3e-5"
 
 
 def main():
+    import sys
     rows = []
     for f in sorted(SRC.glob("probe-s*.json")):
         d = json.loads(f.read_text())
@@ -62,6 +63,11 @@ def main():
     M += ["", f"**Reading:** {summ}"]
     (ROOT / "analysis/phase15/PROBE.md").write_text("\n".join(M) + "\n")
     print("\n".join(M))
+    if "--log" in sys.argv:
+        from analysis.phase15 import decide
+        decide.log("A30 same-direction probe (exploratory)", {"runs": "RL 3e-5 finals of B, C x seeds 0-2"},
+                   {"reading": reading, "summary": summ, "R": {r["seed"]: {t: r[f"cross_{t}"]["R"] for t in ("0.5", "1", "2")}
+                                                              for r in rows}}, ["results/phase15/probe"])
     return 0
 
 

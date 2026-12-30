@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 08:51 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 09:19 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -34,7 +34,7 @@
 - **SFT, every seed × LR pair:** B − C > 0 at matched update norm in 21/21 (one-sided sign test p 0.0000).
 - **RL at matched RL LR 3e-05:** B − C Δ val_fwe +0.0022 ± 0.0010 nats, 6/6 seeds > 0, one-sided p 0.001.
 - **RL at matched RL LR 1e-05:** B − C Δ val_fwe +0.0001 ± 0.0004 nats, 5/6 seeds > 0, one-sided p 0.201.
-- **RL at matched RL LR 1e-04:** B − C Δ val_fwe -0.0022 ± 0.0072 nats, 1/2 seeds > 0, one-sided p 0.627.
+- **RL at matched RL LR 1e-04:** B − C Δ val_fwe +0.0065 ± 0.0159 nats, 2/3 seeds > 0, one-sided p 0.275.
 - **RL at matched update norm (RL LR 3e-5):** B − C +0.0029 ± 0.0007 nats, 6/6 seeds > 0, one-sided p < 0.001.
 - **W5 at matched RL LR 3e-5 (A31):** k = 1 → k = 4 rise in Δ val_fwe, A +0.143, +0.156, +0.130; B +0.157, +0.153, +0.206 nats (seeds 0, 1, 2). Reading: the thesis' prediction does not hold at matched LR.
 - **Same-direction probe (A30):** mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72.
@@ -63,6 +63,8 @@
 | W5 (A5.5) | 2026-12-30 00:53 | prediction does not hold (fails on seed(s) 0, 1, 2) |
 | R5 (C-B) | 2026-12-30 02:08 | equivalent |
 | R5 (D-B) | 2026-12-30 02:08 | equivalent |
+| A30 same-direction probe (exploratory) | 2026-12-30 09:19 | {"reading": "mixed", "summary": "mixed (A30's reading, 3 seeds): R = \u0394L(B + t\u00b7dC) / \u0394L(C + t\u00b7dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1. |
+| A28/A29 robustness of the forgetting claims (exploratory) | 2026-12-30 09:19 | {"sft": {"3e-5": {"matched_norm": {"n": 6, "diffs": [0.00103044199812663, 0.0005777035376022255, 0.0007783376361105709, 0.0013133424741211819, 0.000705249994853 |
 
 ## Figures (`python3 -m analysis.phase15.figures`)
 
@@ -425,7 +427,7 @@ Seeds 0–2 vs seeds 3–5 (matched update norm):
 | --- | --- |
 | matched RL LR 3e-05 | +0.0022 ± 0.0010 (n 6, 6/6 > 0, one-sided p 0.001; 95% CI [+0.0012, +0.0033]; 2-sd rule met) |
 | matched RL LR 1e-05 | +0.0001 ± 0.0004 (n 6, 5/6 > 0, one-sided p 0.201; 95% CI [-0.0002, +0.0005]; 2-sd rule not met) |
-| matched RL LR 1e-04 | -0.0022 ± 0.0072 (n 2, 1/2 > 0, one-sided p 0.627; 95% CI [-0.0671, +0.0628]; 2-sd rule not met); no RL gain: seed 1 C |
+| matched RL LR 1e-04 | +0.0065 ± 0.0159 (n 3, 2/3 > 0, one-sided p 0.275; 95% CI [-0.0329, +0.0459]; 2-sd rule not met); no RL gain: seed 1 C |
 | matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0029 ± 0.0007 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.0021, +0.0036]; 2-sd rule met) |
 
 ### W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5
