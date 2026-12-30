@@ -1,0 +1,43 @@
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E05", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E05", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-29T22:03:35Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T22:04:01Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E05", "seconds": 0}
+[2026-12-29T22:04:01Z] job start {"job": "n-s3-E05", "args": ["--init_from", "/workspace/runs15/n-s3-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-29T22:05:39Z] job end {"job": "n-s3-E05", "returncode": 1, "failure": null, "segment": null}
+[2026-12-29T22:05:41Z] chain end {"status": "job_failed", "order": ["n-s3-E05"]}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E05", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E05", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-29T22:06:11Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T22:06:15Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E05", "seconds": 0}
+[2026-12-29T22:06:15Z] job start {"job": "n-s3-E05", "args": ["--init_from", "/workspace/runs15/n-s3-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-29T23:19:54Z] job end {"job": "n-s3-E05", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 4388.471631799}}
+[2026-12-29T23:19:55Z] chain end {"status": "ok", "order": ["n-s3-E05"]}
+No files have been modified since last commit. Skipping to prevent empty commit.
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E10", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E10", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-29T23:19:59Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T23:19:59Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E10", "seconds": 0}
+[2026-12-29T23:19:59Z] job start {"job": "n-s3-E10", "args": ["--init_from", "/workspace/runs15/n-s3-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E10", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E10", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-29T23:57:27Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-29T23:57:27Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E10", "seconds": 0}
+[2026-12-29T23:57:27Z] job start {"job": "n-s3-E10", "args": ["--resume_from", "/workspace/runs15/n-s3-E10"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-30T01:05:58Z] job end {"job": "n-s3-E10", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 4068.520592361}}
+[2026-12-30T01:05:59Z] chain end {"status": "ok", "order": ["n-s3-E10"]}
+No files have been modified since last commit. Skipping to prevent empty commit.
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E25", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E25", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-30T01:06:03Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-30T01:06:03Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E25", "seconds": 0}
+[2026-12-30T01:06:03Z] job start {"job": "n-s3-E25", "args": ["--init_from", "/workspace/runs15/n-s3-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E25", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E25", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-30T02:09:29Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-30T02:09:29Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E25", "seconds": 0}
+[2026-12-30T02:09:29Z] job start {"job": "n-s3-E25", "args": ["--resume_from", "/workspace/runs15/n-s3-E25"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-30T02:40:42Z] job end {"job": "n-s3-E25", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 1835.562281594}}
+[2026-12-30T02:40:44Z] chain end {"status": "ok", "order": ["n-s3-E25"]}
+No files have been modified since last commit. Skipping to prevent empty commit.
+{"cmd": ["/home/crl/venv-pt/bin/python", "-m", "train.runpod_chain", "--plan", "arms", "--seed", "3", "--peak_lr", "0.002", "--arms", "E50", "--hub_repo", "vivek008g/cooldown-rl-phase1-ckpts", "--pod_tag", "p15-w6-s3-E50", "--data_dir", "/workspace/data/data/N", "--runs", "/workspace/runs15"]}
+[2026-12-30T02:40:47Z] chain start {"plan": "arms", "phase": null, "seed": 3, "peak_lr": 0.002, "hub": "vivek008g/cooldown-rl-phase1-ckpts", "rehearsal": false}
+[2026-12-30T02:40:47Z] waited for an earlier trainer of this folder to exit {"job": "n-s3-E50", "seconds": 0}
+[2026-12-30T02:40:47Z] job start {"job": "n-s3-E50", "args": ["--init_from", "/workspace/runs15/n-s3-stable"], "total_tokens": 1000000000, "peak_lr": 0.002}
+[2026-12-30T03:51:36Z] job end {"job": "n-s3-E50", "returncode": 0, "failure": null, "segment": {"step": 7630, "tokens": 1000079360, "finished": true, "nonfinite": 0, "seconds": 4220.048217269}}
+[2026-12-30T03:51:37Z] chain end {"status": "ok", "order": ["n-s3-E50"]}
+No files have been modified since last commit. Skipping to prevent empty commit.
+No files have been modified since last commit. Skipping to prevent empty commit.
