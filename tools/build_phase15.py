@@ -205,6 +205,16 @@ def robust_reading():
     md = r.get("matched_direct") or {}
     if md.get("n", 0) >= 2:
         out.append(f"- **RL at a directly matched move (A32.2: C at RL LR 2.6e-5 vs B at 3e-5):** B − C {cell(md)}. Reading: {md['reading']}.")
+    sm = r.get("small_move") or {}
+    if sm.get("n", 0) >= 2:
+        out.append(f"- **RL at a matched small move (A33.1: C at RL LR 7e-6 vs B at 1e-5):** B − C {cell(sm)}"
+                   + (f"; C at B's norm (between its 7e-6 and 1e-5 finals) {cell(sm['interp'])}" if sm["interp"].get("n", 0) >= 2 else "")
+                   + f". Reading: {sm['reading']}.")
+    m4 = r.get("matched_norm_1e-4") or {}
+    if m4.get("n", 0) >= 2:
+        wo = m4["without_no_gain_seeds"]
+        out.append(f"- **RL at a large move (A33.2: B at RL LR 1e-4, C at B's norm between its 3e-5 and 1e-4 finals):** "
+                   f"B − C {cell(m4)}" + (f"; without seeds where an arm gained no RL accuracy {cell(wo)}" if wo.get("n", 0) >= 2 else "") + ".")
     for lr, v in (s.get("track_s") or {}).items():
         if v["fwe"].get("n", 0) >= 2:
             out.append(f"- **Track S (SmolLM2-135M; A32.1), SFT at {lr}:** B_S − C_S at matched update norm {cell(v['fwe'])} "
