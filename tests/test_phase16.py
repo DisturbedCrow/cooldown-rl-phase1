@@ -209,3 +209,44 @@ class CurvToolTest(unittest.TestCase):
             final = PC.pair(type("T", (), {"spec": "x"})(), "rl", rec, lambda: None)
         self.assertEqual(final["batch"], 64)
         self.assertNotIn("n128", rec["c_rl"])
+
+
+class QuantTest(unittest.TestCase):
+    """R13's quantiser: the identity matrix round-trips exactly; the grid, the per-row scale and the tied head."""
+
+    def test_identity_is_exact_and_values_lie_on_the_int4_grid(self):
+        from analysis.phase16 import quant
+        eye = torch.eye(16)
+        w_hat, q, scale = quant.quantize_weight(eye)
+        self.assertEqual(w_hat.dtype, torch.float16)
+        self.assertTrue(torch.equal(w_hat.float(), eye))
+        self.assertTrue(torch.equal(q, (7 * eye).to(torch.int8)))
+        w = torch.randn(8, 32, generator=torch.Generator().manual_seed(0))
+        w[3] = 0.0
+        w_hat, q, scale = quant.quantize_weight(w)
+        self.assertLessEqual(int(q.abs().max()), 7)
+        self.assertEqual(float(scale[3]), 1.0)
+        for r in (0, 5):
+            self.assertAlmostEqual(float(scale[r]), float(w[r].abs().max()) / 7, places=6)
+            self.assertEqual(int(q[r].abs().max()), 7)
+        self.assertTrue(torch.allclose(w_hat.float(), (q.float() * scale[:, None]).half().float()))
+        self.assertLessEqual(float((w_hat.float() - w).abs().max()), float(scale.max()) / 2 + 1e-3)
+
+    def test_model_copy_quantises_linears_keeps_tied_head_and_norms(self):
+        from analysis.phase16 import quant
+        from rl.policy import load_policy
+        with tempfile.TemporaryDirectory() as tmp:
+            model, _, _, _ = load_policy(tiny_init(Path(tmp) / "i"), tokenizer=StubCharTokenizer())
+            mq, rep = quant.quantized_copy(model)
+            mb = quant.fp16_copy(model)
+            self.assertTrue(quant.tied_head(model))
+            self.assertEqual(rep["skipped_tied_head"], ["lm_head"])
+            self.assertTrue(rep["quantized"] and all("proj" in n for n in rep["quantized"]))
+            qs, bs = dict(mq.named_parameters()), dict(mb.named_parameters())
+            for n, p in model.named_parameters():
+                self.assertEqual(qs[n].dtype, torch.float16)
+                if n.endswith("proj.weight"):
+                    rows = qs[n].float() / (p.detach().float().abs().amax(1, keepdim=True) / 7)
+                    self.assertLess(float((rows - rows.round()).abs().max()), 2e-2)
+                else:  # embeddings and norms: plain fp16
+                    self.assertTrue(torch.equal(qs[n], bs[n]))

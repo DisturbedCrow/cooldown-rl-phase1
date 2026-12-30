@@ -1,0 +1,434 @@
+{
+ "items": [
+  {
+   "run": "p16-sft-n-s0-B-lr1e-4",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-B-lr3e-5",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-C-lr1e-4",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-C-lr3e-5",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-D-lr1e-4",
+   "theta0": "n-s0-D.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-D-lr3e-5",
+   "theta0": "n-s0-D.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-A-lr1e-4",
+   "theta0": "n-s0-stable.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s0-A-lr3e-5",
+   "theta0": "n-s0-stable.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-B-lr1e-4",
+   "theta0": "n-s1-B.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-B-lr3e-5",
+   "theta0": "n-s1-B.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-C-lr1e-4",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-C-lr3e-5",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-D-lr1e-4",
+   "theta0": "n-s1-D.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-D-lr3e-5",
+   "theta0": "n-s1-D.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-A-lr1e-4",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s1-A-lr3e-5",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-B-lr1e-4",
+   "theta0": "n-s2-B.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-B-lr3e-5",
+   "theta0": "n-s2-B.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-C-lr1e-4",
+   "theta0": "n-s2-C.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-C-lr3e-5",
+   "theta0": "n-s2-C.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-D-lr1e-4",
+   "theta0": "n-s2-D.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-D-lr3e-5",
+   "theta0": "n-s2-D.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s2-A-lr3e-5",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s3-D-lr1e-4",
+   "theta0": "n-s3-D.pt",
+   "seed": 3,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s3-D-lr3e-5",
+   "theta0": "n-s3-D.pt",
+   "seed": 3,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s3-A-lr1e-4",
+   "theta0": "n-s3-stable.pt",
+   "seed": 3,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s3-A-lr3e-5",
+   "theta0": "n-s3-stable.pt",
+   "seed": 3,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-B-lr1e-4",
+   "theta0": "n-s4-B.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-B-lr3e-5",
+   "theta0": "n-s4-B.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-C-lr1e-4",
+   "theta0": "n-s4-C.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-C-lr3e-5",
+   "theta0": "n-s4-C.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-D-lr1e-4",
+   "theta0": "n-s4-D.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-D-lr3e-5",
+   "theta0": "n-s4-D.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-A-lr1e-4",
+   "theta0": "n-s4-stable.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s4-A-lr3e-5",
+   "theta0": "n-s4-stable.pt",
+   "seed": 4,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-B-lr1e-4",
+   "theta0": "n-s5-B.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-B-lr3e-5",
+   "theta0": "n-s5-B.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-C-lr1e-4",
+   "theta0": "n-s5-C.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-C-lr3e-5",
+   "theta0": "n-s5-C.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-D-lr1e-4",
+   "theta0": "n-s5-D.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-D-lr3e-5",
+   "theta0": "n-s5-D.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-A-lr1e-4",
+   "theta0": "n-s5-stable.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  },
+  {
+   "run": "p16-sft-n-s5-A-lr3e-5",
+   "theta0": "n-s5-stable.pt",
+   "seed": 5,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "hub-config"
+  }
+ ]
+}

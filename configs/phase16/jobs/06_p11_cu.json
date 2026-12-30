@@ -1,0 +1,153 @@
+[
+ {
+  "name": "p16-cu-existing0",
+  "wave": "cu",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "cu",
+   "--plan",
+   "configs/phase16/cu_plan_existing0.json"
+  ]
+ },
+ {
+  "name": "p16-cu-existing1",
+  "wave": "cu",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "cu",
+   "--plan",
+   "configs/phase16/cu_plan_existing1.json"
+  ]
+ },
+ {
+  "name": "p16-cu-existing2",
+  "wave": "cu",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "cu",
+   "--plan",
+   "configs/phase16/cu_plan_existing2.json"
+  ]
+ },
+ {
+  "name": "p16-cu-p10",
+  "wave": "cu",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke",
+   "p16-sft-n-s0-A-lr3e-5",
+   "p16-sft-n-s0-A-lr1e-4",
+   "p16-sft-n-s0-B-lr3e-5",
+   "p16-sft-n-s0-B-lr1e-4",
+   "p16-sft-n-s0-C-lr3e-5",
+   "p16-sft-n-s0-C-lr1e-4",
+   "p16-sft-n-s0-D-lr3e-5",
+   "p16-sft-n-s0-D-lr1e-4",
+   "p16-sft-n-s1-A-lr3e-5",
+   "p16-sft-n-s1-A-lr1e-4",
+   "p16-sft-n-s1-B-lr3e-5",
+   "p16-sft-n-s1-B-lr1e-4",
+   "p16-sft-n-s1-C-lr3e-5",
+   "p16-sft-n-s1-C-lr1e-4",
+   "p16-sft-n-s1-D-lr3e-5",
+   "p16-sft-n-s1-D-lr1e-4",
+   "p16-sft-n-s2-A-lr3e-5",
+   "p16-sft-n-s2-B-lr3e-5",
+   "p16-sft-n-s2-B-lr1e-4",
+   "p16-sft-n-s2-C-lr3e-5",
+   "p16-sft-n-s2-C-lr1e-4",
+   "p16-sft-n-s2-D-lr3e-5",
+   "p16-sft-n-s2-D-lr1e-4",
+   "p16-sft-n-s4-B-lr3e-5",
+   "p16-sft-n-s4-B-lr1e-4",
+   "p16-sft-n-s4-C-lr3e-5",
+   "p16-sft-n-s4-C-lr1e-4",
+   "p16-sft-n-s5-B-lr3e-5",
+   "p16-sft-n-s5-B-lr1e-4",
+   "p16-sft-n-s5-C-lr3e-5",
+   "p16-sft-n-s5-C-lr1e-4",
+   "p16-sft-n-s3-D-lr3e-5",
+   "p16-sft-n-s3-D-lr1e-4",
+   "p16-sft-n-s3-A-lr3e-5",
+   "p16-sft-n-s3-A-lr1e-4",
+   "p16-sft-n-s4-D-lr3e-5",
+   "p16-sft-n-s4-D-lr1e-4",
+   "p16-sft-n-s4-A-lr3e-5",
+   "p16-sft-n-s4-A-lr1e-4",
+   "p16-sft-n-s5-D-lr3e-5",
+   "p16-sft-n-s5-D-lr1e-4",
+   "p16-sft-n-s5-A-lr3e-5",
+   "p16-sft-n-s5-A-lr1e-4"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "cu",
+   "--plan",
+   "configs/phase16/cu_plan_p10.json"
+  ]
+ },
+ {
+  "name": "p16-cu-p12",
+  "wave": "cu",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke",
+   "rl-p16-k-n-s0-A-lr3e-5-k2",
+   "rl-p16-k-n-s0-B-lr3e-5-k2",
+   "rl-p16-k-n-s1-A-lr3e-5-k2",
+   "rl-p16-k-n-s1-B-lr3e-5-k2",
+   "rl-p16-k-n-s2-A-lr3e-5-k2",
+   "rl-p16-k-n-s2-B-lr3e-5-k2",
+   "rl-p16-k-n-s0-A-lr3e-5-k8",
+   "rl-p16-k-n-s0-B-lr3e-5-k8",
+   "rl-p16-k-n-s1-A-lr3e-5-k8",
+   "rl-p16-k-n-s1-B-lr3e-5-k8",
+   "rl-p16-k-n-s2-A-lr3e-5-k8",
+   "rl-p16-k-n-s2-B-lr3e-5-k8",
+   "rl-p16-k-n-s0-A-lr3e-5-k4-negzero",
+   "rl-p16-k-n-s0-B-lr3e-5-k4-negzero",
+   "rl-p16-k-n-s1-A-lr3e-5-k4-negzero",
+   "rl-p16-k-n-s1-B-lr3e-5-k4-negzero",
+   "rl-p16-k-n-s2-A-lr3e-5-k4-negzero",
+   "rl-p16-k-n-s2-B-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "cu",
+   "--plan",
+   "configs/phase16/cu_plan_p12.json"
+  ]
+ }
+]

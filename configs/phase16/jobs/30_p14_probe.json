@@ -1,0 +1,90 @@
+[
+ {
+  "name": "p16-probe-s01",
+  "wave": "probe",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "p16-sft-n-s0-A-lr1e-4",
+   "p16-sft-n-s0-A-lr3e-5",
+   "p16-sft-n-s0-B-lr1e-4",
+   "p16-sft-n-s0-B-lr3e-5",
+   "p16-sft-n-s0-C-lr1e-4",
+   "p16-sft-n-s0-C-lr3e-5",
+   "p16-sft-n-s0-D-lr1e-4",
+   "p16-sft-n-s0-D-lr3e-5",
+   "p16-sft-n-s1-A-lr1e-4",
+   "p16-sft-n-s1-A-lr3e-5",
+   "p16-sft-n-s1-B-lr1e-4",
+   "p16-sft-n-s1-B-lr3e-5",
+   "p16-sft-n-s1-C-lr1e-4",
+   "p16-sft-n-s1-C-lr3e-5",
+   "p16-sft-n-s1-D-lr1e-4",
+   "p16-sft-n-s1-D-lr3e-5"
+  ],
+  "script": "tools/p16_probe.py",
+  "args": [
+   "--plan",
+   "configs/phase16/probe_plan.json",
+   "--seeds",
+   "0",
+   "1"
+  ]
+ },
+ {
+  "name": "p16-probe-s23",
+  "wave": "probe",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "p16-sft-n-s2-A-lr3e-5",
+   "p16-sft-n-s2-B-lr1e-4",
+   "p16-sft-n-s2-B-lr3e-5",
+   "p16-sft-n-s2-C-lr1e-4",
+   "p16-sft-n-s2-C-lr3e-5",
+   "p16-sft-n-s2-D-lr1e-4",
+   "p16-sft-n-s2-D-lr3e-5",
+   "p16-sft-n-s3-D-lr1e-4",
+   "p16-sft-n-s3-D-lr3e-5"
+  ],
+  "script": "tools/p16_probe.py",
+  "args": [
+   "--plan",
+   "configs/phase16/probe_plan.json",
+   "--seeds",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "name": "p16-probe-s45",
+  "wave": "probe",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "p16-sft-n-s4-B-lr1e-4",
+   "p16-sft-n-s4-B-lr3e-5",
+   "p16-sft-n-s4-C-lr1e-4",
+   "p16-sft-n-s4-C-lr3e-5",
+   "p16-sft-n-s4-D-lr1e-4",
+   "p16-sft-n-s4-D-lr3e-5",
+   "p16-sft-n-s5-B-lr1e-4",
+   "p16-sft-n-s5-B-lr3e-5",
+   "p16-sft-n-s5-C-lr1e-4",
+   "p16-sft-n-s5-C-lr3e-5",
+   "p16-sft-n-s5-D-lr1e-4",
+   "p16-sft-n-s5-D-lr3e-5"
+  ],
+  "script": "tools/p16_probe.py",
+  "args": [
+   "--plan",
+   "configs/phase16/probe_plan.json",
+   "--seeds",
+   "4",
+   "5"
+  ]
+ }
+]

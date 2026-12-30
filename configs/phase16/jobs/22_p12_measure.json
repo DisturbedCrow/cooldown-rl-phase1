@@ -1,0 +1,320 @@
+[
+ {
+  "name": "p16-fm-16-k-n-s0-A-lr3e-5-k2",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-A-lr3e-5-k2"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s0-A-lr3e-5-k2"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s0-B-lr3e-5-k2",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-B-lr3e-5-k2"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s0-B-lr3e-5-k2"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-A-lr3e-5-k2",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-A-lr3e-5-k2"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s1-A-lr3e-5-k2"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-B-lr3e-5-k2",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-B-lr3e-5-k2"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s1-B-lr3e-5-k2"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-A-lr3e-5-k2",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-A-lr3e-5-k2"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s2-A-lr3e-5-k2"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-B-lr3e-5-k2",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-B-lr3e-5-k2"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s2-B-lr3e-5-k2"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s0-A-lr3e-5-k8",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-A-lr3e-5-k8"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s0-A-lr3e-5-k8"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s0-B-lr3e-5-k8",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-B-lr3e-5-k8"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s0-B-lr3e-5-k8"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-A-lr3e-5-k8",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-A-lr3e-5-k8"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s1-A-lr3e-5-k8"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-B-lr3e-5-k8",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-B-lr3e-5-k8"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s1-B-lr3e-5-k8"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-A-lr3e-5-k8",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-A-lr3e-5-k8"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s2-A-lr3e-5-k8"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-B-lr3e-5-k8",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-B-lr3e-5-k8"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s2-B-lr3e-5-k8"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s0-A-lr3e-5-k4-negzero",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-A-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s0-B-lr3e-5-k4-negzero",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-B-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s0-B-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-A-lr3e-5-k4-negzero",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-A-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s1-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-B-lr3e-5-k4-negzero",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-B-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s1-B-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-A-lr3e-5-k4-negzero",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-A-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s2-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-B-lr3e-5-k4-negzero",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-B-lr3e-5-k4-negzero"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k.json",
+   "--only",
+   "rl-p16-k-n-s2-B-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "p16-fm-w5",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_w5.json"
+  ]
+ }
+]

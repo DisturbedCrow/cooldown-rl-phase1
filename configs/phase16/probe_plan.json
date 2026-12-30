@@ -1,0 +1,583 @@
+{
+ "seeds": {
+  "0": {
+   "arms": [
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "theta0": {
+    "B": "n-s0-B.pt",
+    "C": "n-s0-C.pt",
+    "D": "n-s0-D.pt",
+    "A": "n-s0-stable.pt"
+   },
+   "runs": {
+    "sft3e-5": {
+     "B": {
+      "name": "p16-sft-n-s0-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s0-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s0-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "A": {
+      "name": "p16-sft-n-s0-A-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "sft1e-4": {
+     "B": {
+      "name": "p16-sft-n-s0-B-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s0-C-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s0-D-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "A": {
+      "name": "p16-sft-n-s0-A-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "rl3e-5": {
+     "B": {
+      "name": "rl-n-s0-B-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+      ],
+      "init_sha256": "71ca7473e20ca82e"
+     },
+     "C": {
+      "name": "rl-n-s0-C-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-qe"
+      ],
+      "init_sha256": "b3583891bd8275a7"
+     },
+     "D": {
+      "name": "rl-n-s0-D-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivek00889/cooldown-phase1-s4-qe"
+      ],
+      "init_sha256": "9913154b01062642"
+     },
+     "A": {
+      "name": "rl-n-s0-A-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+      ],
+      "init_sha256": "4340026998db3e2f"
+     }
+    }
+   }
+  },
+  "1": {
+   "arms": [
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "theta0": {
+    "B": "n-s1-B.pt",
+    "C": "n-s1-C.pt",
+    "D": "n-s1-D.pt",
+    "A": "n-s1-stable.pt"
+   },
+   "runs": {
+    "sft3e-5": {
+     "B": {
+      "name": "p16-sft-n-s1-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s1-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s1-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "A": {
+      "name": "p16-sft-n-s1-A-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "sft1e-4": {
+     "B": {
+      "name": "p16-sft-n-s1-B-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s1-C-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s1-D-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "A": {
+      "name": "p16-sft-n-s1-A-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "rl3e-5": {
+     "B": {
+      "name": "rl-n-s1-B-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+      ],
+      "init_sha256": "ef1f492e47a4be5d"
+     },
+     "C": {
+      "name": "rl-n-s1-C-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-qe"
+      ],
+      "init_sha256": "caf5853f9dcb6976"
+     },
+     "D": {
+      "name": "rl-n-s1-D-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-qc"
+      ],
+      "init_sha256": "0e897b3f225f78c8"
+     },
+     "A": {
+      "name": "rl-n-s1-A-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+      ],
+      "init_sha256": "d4853deb810faa99"
+     }
+    }
+   }
+  },
+  "2": {
+   "arms": [
+    "B",
+    "C",
+    "D",
+    "A"
+   ],
+   "theta0": {
+    "B": "n-s2-B.pt",
+    "C": "n-s2-C.pt",
+    "D": "n-s2-D.pt",
+    "A": "n-s2-stable.pt"
+   },
+   "runs": {
+    "sft3e-5": {
+     "B": {
+      "name": "p16-sft-n-s2-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s2-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s2-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "A": {
+      "name": "p16-sft-n-s2-A-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "sft1e-4": {
+     "B": {
+      "name": "p16-sft-n-s2-B-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s2-C-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s2-D-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "A": {
+      "name": "p15-w2-n-s2-A-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "a6b0736e7a1d214f"
+     }
+    },
+    "rl3e-5": {
+     "B": {
+      "name": "rl-n-s2-B-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+      ],
+      "init_sha256": "64bf39b0d0a08873"
+     },
+     "C": {
+      "name": "rl-n-s2-C-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:gvivek008/cooldown-phase1-s4-qe"
+      ],
+      "init_sha256": "c0027ead0ddaa76f"
+     },
+     "D": {
+      "name": "rl-n-s2-D-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-qc"
+      ],
+      "init_sha256": "326432a441f82ed4"
+     },
+     "A": {
+      "name": "rl-n-s2-A-lr3e-5",
+      "final_sources": [
+       "hub",
+       "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+      ],
+      "init_sha256": "a6b0736e7a1d214f"
+     }
+    }
+   }
+  },
+  "3": {
+   "arms": [
+    "B",
+    "C",
+    "D"
+   ],
+   "theta0": {
+    "B": "n-s3-B.pt",
+    "C": "n-s3-C.pt",
+    "D": "n-s3-D.pt"
+   },
+   "runs": {
+    "sft3e-5": {
+     "B": {
+      "name": "p15-w2y-n-s3-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "7202c7cc3daa45ba"
+     },
+     "C": {
+      "name": "p15-w2y-n-s3-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "82d2295bb8928031"
+     },
+     "D": {
+      "name": "p16-sft-n-s3-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "sft1e-4": {
+     "B": {
+      "name": "p15-w2y-n-s3-B-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "7202c7cc3daa45ba"
+     },
+     "C": {
+      "name": "p15-w2y-n-s3-C-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "82d2295bb8928031"
+     },
+     "D": {
+      "name": "p16-sft-n-s3-D-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "rl3e-5": {
+     "B": {
+      "name": "rl-p15-w6-n-s3-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "7202c7cc3daa45ba"
+     },
+     "C": {
+      "name": "rl-p15-w6-n-s3-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "82d2295bb8928031"
+     },
+     "D": {
+      "name": "rl-p15-w6-n-s3-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "7ca122ad140480ef"
+     }
+    }
+   }
+  },
+  "4": {
+   "arms": [
+    "B",
+    "C",
+    "D"
+   ],
+   "theta0": {
+    "B": "n-s4-B.pt",
+    "C": "n-s4-C.pt",
+    "D": "n-s4-D.pt"
+   },
+   "runs": {
+    "sft3e-5": {
+     "B": {
+      "name": "p16-sft-n-s4-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s4-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s4-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "sft1e-4": {
+     "B": {
+      "name": "p16-sft-n-s4-B-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s4-C-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s4-D-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "rl3e-5": {
+     "B": {
+      "name": "rl-p15-w6-n-s4-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "8aca365ed72224b7"
+     },
+     "C": {
+      "name": "rl-p15-w6-n-s4-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "44e7c5089d7b9a17"
+     },
+     "D": {
+      "name": "rl-p15-w6-n-s4-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "b43019132c6d55ce"
+     }
+    }
+   }
+  },
+  "5": {
+   "arms": [
+    "B",
+    "C",
+    "D"
+   ],
+   "theta0": {
+    "B": "n-s5-B.pt",
+    "C": "n-s5-C.pt",
+    "D": "n-s5-D.pt"
+   },
+   "runs": {
+    "sft3e-5": {
+     "B": {
+      "name": "p16-sft-n-s5-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s5-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s5-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "sft1e-4": {
+     "B": {
+      "name": "p16-sft-n-s5-B-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "C": {
+      "name": "p16-sft-n-s5-C-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     },
+     "D": {
+      "name": "p16-sft-n-s5-D-lr1e-4",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "hub-config"
+     }
+    },
+    "rl3e-5": {
+     "B": {
+      "name": "rl-p15-w6-n-s5-B-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "47f1c25f276ffa3b"
+     },
+     "C": {
+      "name": "rl-p15-w6-n-s5-C-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "16a8bccedc9d32f1"
+     },
+     "D": {
+      "name": "rl-p15-w6-n-s5-D-lr3e-5",
+      "final_sources": [
+       "hub"
+      ],
+      "init_sha256": "cf4acd208e5fca0a"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,444 @@
+{
+ "items": [
+  {
+   "run": "p15-w2x-n-s0-C-lr1e-4-sftseed1",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "b3583891bd8275a7"
+  },
+  {
+   "run": "rl-n-s0-C-lr1e-5",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qe"
+   ],
+   "init_sha256": "b3583891bd8275a7"
+  },
+  {
+   "run": "rl-n-s0-C-lr3e-5",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qe"
+   ],
+   "init_sha256": "b3583891bd8275a7"
+  },
+  {
+   "run": "rl-p15-w3a-n-s0-C-lr1e-4",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "b3583891bd8275a7"
+  },
+  {
+   "run": "rl-p15-w6m-n-s0-C-lr2.6e-5",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "b3583891bd8275a7"
+  },
+  {
+   "run": "rl-p15-w6m-n-s0-C-lr7e-6",
+   "theta0": "n-s0-C.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "b3583891bd8275a7"
+  },
+  {
+   "run": "p15-w2x-n-s1-C-lr1e-4-sftseed1",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  },
+  {
+   "run": "rl-n-s1-C-lr1e-5",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qe"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  },
+  {
+   "run": "rl-n-s1-C-lr3e-5",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qe"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  },
+  {
+   "run": "rl-p15-w3a-n-s1-C-lr1e-4",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  },
+  {
+   "run": "rl-p15-w6m-n-s1-C-lr2.6e-5",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  },
+  {
+   "run": "rl-p15-w6m-n-s1-C-lr7e-6",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  },
+  {
+   "run": "p15-w2-n-s2-A-lr1e-4",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "a6b0736e7a1d214f"
+  },
+  {
+   "run": "p15-w2-n-s2-A-lr3e-4",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "a6b0736e7a1d214f"
+  },
+  {
+   "run": "rl-n-s2-A-lr1e-5",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "init_sha256": "a6b0736e7a1d214f"
+  },
+  {
+   "run": "rl-n-s2-A-lr3e-5",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "init_sha256": "a6b0736e7a1d214f"
+  },
+  {
+   "run": "rl-n-s2-A-lr3e-6",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "init_sha256": "a6b0736e7a1d214f"
+  },
+  {
+   "run": "rl-p15-w5-n-s2-A-lr3e-5-k4",
+   "theta0": "n-s2-stable.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "a6b0736e7a1d214f"
+  },
+  {
+   "run": "p15-w2x-n-s0-B-lr1e-4-sftseed1",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "71ca7473e20ca82e"
+  },
+  {
+   "run": "rl-n-s0-B-lr1e-5",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "init_sha256": "71ca7473e20ca82e"
+  },
+  {
+   "run": "rl-n-s0-B-lr3e-5",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "init_sha256": "71ca7473e20ca82e"
+  },
+  {
+   "run": "rl-n-s0-B-lr3e-6",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "init_sha256": "71ca7473e20ca82e"
+  },
+  {
+   "run": "rl-p15-w5-n-s0-B-lr1e-5-k4",
+   "theta0": "n-s0-B.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "71ca7473e20ca82e"
+  },
+  {
+   "run": "p15-w2-n-s1-A-lr3e-4",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "sft",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "d4853deb810faa99"
+  },
+  {
+   "run": "rl-n-s1-A-lr1e-5",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "init_sha256": "d4853deb810faa99"
+  },
+  {
+   "run": "rl-n-s1-A-lr3e-5",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b"
+   ],
+   "init_sha256": "d4853deb810faa99"
+  },
+  {
+   "run": "rl-n-s1-A-lr3e-6",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-sweep-w1a"
+   ],
+   "init_sha256": "d4853deb810faa99"
+  },
+  {
+   "run": "rl-p15-w5-n-s1-A-lr3e-5-k4",
+   "theta0": "n-s1-stable.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "d4853deb810faa99"
+  },
+  {
+   "run": "rl-n-s0-D-lr1e-5",
+   "theta0": "n-s0-D.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qc"
+   ],
+   "init_sha256": "9913154b01062642"
+  },
+  {
+   "run": "rl-n-s0-D-lr3e-5",
+   "theta0": "n-s0-D.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivek00889/cooldown-phase1-s4-qe"
+   ],
+   "init_sha256": "9913154b01062642"
+  },
+  {
+   "run": "rl-n-s0-E25-lr1e-5",
+   "theta0": "n-s0-E25.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "12647e555c4d65bd"
+  },
+  {
+   "run": "rl-n-s0-E25-lr3e-5",
+   "theta0": "n-s0-E25.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "12647e555c4d65bd"
+  },
+  {
+   "run": "rl-n-s1-D-lr1e-5",
+   "theta0": "n-s1-D.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:gvivek008/cooldown-phase1-s4-qc"
+   ],
+   "init_sha256": "0e897b3f225f78c8"
+  },
+  {
+   "run": "rl-n-s1-D-lr3e-5",
+   "theta0": "n-s1-D.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qc"
+   ],
+   "init_sha256": "0e897b3f225f78c8"
+  },
+  {
+   "run": "rl-n-s1-E25-lr1e-5",
+   "theta0": "n-s1-E25.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "e477b856400b203c"
+  },
+  {
+   "run": "rl-n-s1-E25-lr3e-5",
+   "theta0": "n-s1-E25.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qd"
+   ],
+   "init_sha256": "e477b856400b203c"
+  },
+  {
+   "run": "rl-n-s2-D-lr1e-5",
+   "theta0": "n-s2-D.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekkkkgg/cooldown-phase1-s4-qc"
+   ],
+   "init_sha256": "326432a441f82ed4"
+  },
+  {
+   "run": "rl-n-s2-D-lr3e-5",
+   "theta0": "n-s2-D.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub",
+    "kaggle:vivekgupta008/cooldown-phase1-s4-qc"
+   ],
+   "init_sha256": "326432a441f82ed4"
+  },
+  {
+   "run": "rl-n-s2-E25-lr1e-5",
+   "theta0": "n-s2-E25.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "75f011f13ca73d73"
+  },
+  {
+   "run": "rl-n-s2-E25-lr3e-5",
+   "theta0": "n-s2-E25.pt",
+   "seed": 2,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "75f011f13ca73d73"
+  },
+  {
+   "run": "rl-n-s0-F-lr1e-5",
+   "theta0": "n-s0-F.pt",
+   "seed": 0,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "ad6964efb1602daa"
+  },
+  {
+   "run": "rl-p15-w6-n-s3-D-lr3e-5",
+   "theta0": "n-s3-D.pt",
+   "seed": 3,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "7ca122ad140480ef"
+  }
+ ]
+}

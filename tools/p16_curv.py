@@ -279,7 +279,7 @@ def cu_main(args):
     status = 0
     for (spec, seed), items in groups.items():
         todo = [it for it in items if not (out / f"cu-{it['run']}.json").exists()
-                or not json.loads((out / f"cu-{it['run']}.json").read_text()).get("ok")]
+                or json.loads((out / f"cu-{it['run']}.json").read_text()).get("error")]
         if not todo:
             continue
         t0 = Theta0(spec, seed, args.micro)
@@ -289,6 +289,10 @@ def cu_main(args):
             rec = {"run": it["run"], "theta0": spec, "seed": seed, "alg": it["alg"], "theta0_sha": t0.sha,
                    "host": os.uname().nodename}
             try:
+                if it.get("init_sha256") == "hub-config":
+                    from huggingface_hub import hf_hub_download
+                    it = {**it, "init_sha256": json.loads(Path(hf_hub_download(
+                        HUB, f"runs/{it['run']}/config.json", force_download=True)).read_text())["run"]["init_sha256"]}
                 if it.get("init_sha256") and it["init_sha256"] != t0.sha:
                     raise RuntimeError(f"run init_sha256 {it['init_sha256']} != theta0 {t0.sha}")
                 rec["config_init_sha256"] = it.get("init_sha256")
@@ -296,8 +300,11 @@ def cu_main(args):
                 logs.mkdir(parents=True, exist_ok=True)
                 folder, src, downloaded = W.fetch_final({"name": it["run"], "final_sources": it["final_sources"]},
                                                         work, logs)
-                if folder is None:
-                    raise RuntimeError(f"final not found: {src}")
+                if folder is None:  # recorded and reported (the run's weights were not kept), not a job failure
+                    rec.update({"ok": False, "missing": src})
+                    write(dest, rec)
+                    log(f"{it['run']}: final not found")
+                    continue
                 rec["final_source"] = src
                 rec["final_safetensors_sha256"] = sha256_file(folder / "model.safetensors")
                 m1, _ = load_model(folder, device="cpu", dtype=torch.float32)
@@ -318,9 +325,8 @@ def cu_main(args):
                             f.unlink()
                             if target != f:
                                 target.unlink(missing_ok=True)
-            except Exception as exc:
+            except Exception as exc:  # recorded per item (an init_sha256 mismatch included); the job goes on
                 rec.update({"ok": False, "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
-                status = 1
             write(dest, rec)
             log(f"{it['run']}: c(u) {rec.get('c_u')} norm {rec.get('norm')} ok {rec['ok']}")
             torch.cuda.empty_cache()

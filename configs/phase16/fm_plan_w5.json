@@ -1,0 +1,95 @@
+{
+ "items": [
+  {
+   "name": "rl-p15-w5-n-s0-A-lr3e-5-k4",
+   "track": "N",
+   "seed": 0,
+   "init": "n-s0-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "4340026998db3e2f",
+   "l512": true
+  },
+  {
+   "name": "rl-p15-w5-n-s0-B-lr1e-5-k4",
+   "track": "N",
+   "seed": 0,
+   "init": "n-s0-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "71ca7473e20ca82e",
+   "l512": true
+  },
+  {
+   "name": "rl-p15-w5-n-s1-A-lr3e-5-k4",
+   "track": "N",
+   "seed": 1,
+   "init": "n-s1-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "d4853deb810faa99",
+   "l512": true
+  },
+  {
+   "name": "rl-p15-w5-n-s1-B-lr1e-5-k4",
+   "track": "N",
+   "seed": 1,
+   "init": "n-s1-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "ef1f492e47a4be5d",
+   "l512": true
+  },
+  {
+   "name": "rl-p15-w5-n-s2-A-lr3e-5-k4",
+   "track": "N",
+   "seed": 2,
+   "init": "n-s2-stable.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "a6b0736e7a1d214f",
+   "l512": true
+  },
+  {
+   "name": "rl-p15-w5-n-s2-B-lr1e-5-k4",
+   "track": "N",
+   "seed": 2,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "64bf39b0d0a08873",
+   "l512": true
+  },
+  {
+   "name": "rl-p15-w5-n-s2-B-lr3e-5-k4",
+   "track": "N",
+   "seed": 2,
+   "init": "n-s2-B.pt",
+   "task_config": "configs/stage4/task_config_track_n.json",
+   "final_sources": [
+    "hub"
+   ],
+   "step": 300,
+   "init_sha256": "64bf39b0d0a08873",
+   "l512": true
+  }
+ ]
+}

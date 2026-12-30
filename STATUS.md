@@ -1,3 +1,35 @@
+# Phase 1.6 status
+
+Updated: 2026-12-31 04:47 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
+(jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
+
+## Needs human decision
+
+1. **Part 3 runs without a step-300 optimizer state (PREREG P3.0).** No X1 run and no D run at RL LR 3e-5 has its
+   step-300 `trainer_state.pt` on the Hub (Phase 1 pruned it; the W6 D copies did not include it), so they cannot
+   "resume" with the same optimizer state. Default (pre-registered, Phase 1.5's A1/A4 precedent): re-run each from
+   step 0 with the same config to 1,500 (X1 9 runs ≈ 100 T4-h ≈ $17; D 6 runs ≈ 40 T4-h ≈ $7). Option: resume the
+   step-300 weights with a fresh AdamW state (≈ 20 % cheaper; a different procedure, labelled). These runs are last in
+   the Part 3 queue, so nothing waits on the answer yet.
+2. **More lanes (optional).** Azure ML's low-priority T4 cluster (6 nodes, separate quota) writes to blob storage, not
+   the Hub; it can take Part 3 runs only with a blob → Hub copy (a short-lived read-only SAS, as in Phase 1.5 W8). Colab
+   (your account and Abhinav's) can push finals only if an `HF_TOKEN` is put in Colab's Secrets panel. Kaggle: one
+   account (`first`), weekly quota back on 2027-01-02 05:30 IST.
+
+## Part 1 estimate (R9, before its first GPU step; cap $60 Azure)
+
+P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; P1.2 18 T4 runs ≈ 45 T4-h + ≈ 1 A100-h of
+measurements; P1.3–P1.5 ≈ 4 A100-h → **≈ 14 A100-h ($13.6) + 45 T4-h ($7.9) ≈ $21.5** (plus ≤ $7 if R11 adds k = 16).
+Phase 1.6 spent before Part 1: $0.
+
+## Running (04:50)
+
+- A100 (`crl-a100-01`, 6 slots): booting; then P1.0 SFT re-runs and P1.1 (GPU smoke first).
+- T4 `crl-t4-01`: P1.2's 10-step GPU smoke (k = 4, negative advantages zeroed); the 18 P1.2 runs start after it.
+
+---
+
 # Phase 1.5 status
 
 Updated: 2026-12-30 18:44 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
