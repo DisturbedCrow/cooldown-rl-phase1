@@ -34,6 +34,10 @@ HOLM_LRS = ("3e-5", "1e-4", "3e-4")
 W2_LR_NAME = {"3e-5": "3e-05", "1e-4": "0.0001"}
 
 
+def pv(p):
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
 def sft_rows(seed, arm, lr):
     """eval.jsonl rows of a finished 300-step SFT run, from whichever wave holds it (None if absent)."""
     names = [f"p15-w2-n-s{seed}-{arm}-lr{lr}", f"p15-w2x-n-s{seed}-{arm}-lr{lr}", f"p15-w2y-n-s{seed}-{arm}-lr{lr}"]
@@ -251,9 +255,9 @@ def fmt(x, nd=4, sign=True):
 def stat_cell(st):
     if st.get("n", 0) < 2:
         return f"n = {st.get('n', 0)}"
-    extra = f", Holm p {st['p_holm']:.3f}" if "p_holm" in st else ""
+    extra = f", Holm p {pv(st['p_holm'])}" if "p_holm" in st else ""
     return (f"{fmt(st['mean'])} ± {st['sd']:.4f} (n {st['n']}, {st['positive']}/{st['n']} > 0, one-sided p "
-            f"{st['p_one_sided']:.3f}{extra}; 95% CI [{fmt(st['ci95'][0])}, {fmt(st['ci95'][1])}]; 2-sd rule "
+            f"{pv(st['p_one_sided'])}{extra}; 95% CI [{fmt(st['ci95'][0])}, {fmt(st['ci95'][1])}]; 2-sd rule "
             f"{'met' if st['exceeds_2sd'] else 'not met'})")
 
 

@@ -32,6 +32,10 @@ FIGS = [("SFT vs RL: forgetting against in-distribution accuracy (W1, W2)", "sft
         ("RL to saturation (W3c)", "w3c_saturation.svg")]
 
 
+def pv(p):
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
 def decisions():
     rows = []
     for line in (ROOT / "results/phase15/decisions.jsonl").read_text().splitlines():
@@ -158,7 +162,7 @@ def robust_reading():
     rb = json.loads(f.read_text())
     s, r = rb["sft"], rb["rl"]
     cell = lambda st: (f"{st['mean']:+.4f} ± {st['sd']:.4f} nats, {st['positive']}/{st['n']} seeds > 0, one-sided p "
-                       f"{st['p_one_sided']:.3f}" + (f", Holm p {st['p_holm']:.3f}" if "p_holm" in st else "")
+                       f"{pv(st['p_one_sided'])}" + (f", Holm p {pv(st['p_holm'])}" if "p_holm" in st else "")
                        if st.get("n", 0) >= 2 else "not enough seeds yet")
     out = ["", "**After the robustness checks (exploratory: A28–A30; G3 and the Decision are not re-read):**", ""]
     for lr in ("3e-5", "1e-4", "2e-4", "3e-4"):
