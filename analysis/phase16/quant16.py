@@ -1,0 +1,142 @@
+"""Phase 1.6 P1.5 analysis (PREREG P1.5, R13): int4 quantisation loss of the pre-fine-tuning models.
+
+    python -m analysis.phase16.quant16
+
+Input: results/phase16/quant/*/<label>/{quant.json, loss.json, loss32.json, passk-base/, passk-q/} (tools/p16_quant.py).
+Per model: Δ val_fwe (L512 and L32) = quantised − fp16 baseline; Δ greedy pass@1 on the 512 eval problems. Per arm
+mean ± sd; Spearman of Δ val_fwe and Δ pass@1 against the P1.1 trace (L32) across all Track N models (M42 + extras);
+paired B − C, B − D, C − D per seed (seeds 0-5): mean, sd, n, paired t (two-sided p by a t approximation with n − 1
+df), sign counts. Writes results/phase16/quant/quant16.json and analysis/phase16/QUANT16.md.
+"""
+import json
+import math
+from pathlib import Path
+import statistics
+
+from analysis.phase15.mediation import t_two_sided_p
+from analysis.phase16.predictor import spearman, theta0_table
+
+ROOT = Path(__file__).resolve().parents[2]
+RES = ROOT / "results/phase16/quant"
+MD = ROOT / "analysis/phase16/QUANT16.md"
+
+
+def loss_pair(path):
+    try:
+        d = json.loads(Path(path).read_text())["models"]
+        return d["base"]["losses"]["val_fwe"], d["q"]["losses"]["val_fwe"]
+    except (OSError, KeyError, json.JSONDecodeError, TypeError):
+        return None
+
+
+def greedy(path):
+    try:
+        return json.loads(Path(path).read_text())["overall"]["pass1_greedy"]
+    except (OSError, KeyError, json.JSONDecodeError, TypeError):
+        return None
+
+
+def load():
+    rows = {}
+    for q in sorted(RES.glob("*/*/quant.json")):
+        if "smoke" in q.parent.name or "smoke" in q.parent.parent.name:
+            continue
+        rec = json.loads(q.read_text())
+        if not rec.get("ok"):
+            continue
+        d = q.parent
+        l512, l32 = loss_pair(d / "loss.json"), loss_pair(d / "loss32.json")
+        gb, gq = greedy(d / "passk-base/passk_after.json"), greedy(d / "passk-q/passk_after.json")
+        lab = rec["label"]
+        rows[lab] = {"label": lab, "track": rec["track"], "seed": rec["seed"],
+                     "arm": lab.split("-")[-1], "base_val_fwe": l512 and l512[0], "q_val_fwe": l512 and l512[1],
+                     "d_val_fwe": l512 and (l512[1] - l512[0]), "d_val_fwe_L32": l32 and (l32[1] - l32[0]),
+                     "base_pass1_greedy": gb, "q_pass1_greedy": gq,
+                     "d_pass1": None if gb is None or gq is None else gq - gb, "source": str(d.relative_to(ROOT))}
+    return rows
+
+
+def paired(xs):
+    xs = [x for x in xs if x is not None]
+    n = len(xs)
+    if n < 2:
+        return {"n": n, "mean": xs[0] if xs else None}
+    m, sd = statistics.fmean(xs), statistics.stdev(xs)
+    t = m / (sd / math.sqrt(n)) if sd else float("inf")
+    return {"n": n, "mean": m, "sd": sd, "t": t, "p_two_sided": t_two_sided_p(t, n - 1) if sd else 0.0,
+            "positive": sum(x > 0 for x in xs)}
+
+
+def main():
+    rows = load()
+    th = theta0_table()
+    arms = {}
+    for r in rows.values():
+        key = ("S" if r["track"] == "S" else "N", r["arm"])
+        arms.setdefault(key, []).append(r)
+    per_arm = {f"{k[0]}:{k[1]}": {"n": len(v), **{f"{m}_mean": statistics.fmean(x[m] for x in v if x[m] is not None)
+                                                  if any(x[m] is not None for x in v) else None for m in ("d_val_fwe", "d_pass1")},
+                                  **{f"{m}_sd": statistics.stdev([x[m] for x in v if x[m] is not None])
+                                     if sum(x[m] is not None for x in v) > 1 else None for m in ("d_val_fwe", "d_pass1")}}
+               for k, v in sorted(arms.items())}
+    tn = [r for r in rows.values() if r["track"] == "N" and r["label"] in th]
+    for r in tn:
+        r["trace"] = th[r["label"]]["trace"]["estimate"]
+    corr = {"n": len(tn)}
+    if len(tn) >= 3:
+        corr["d_val_fwe_vs_trace"] = spearman([r["trace"] for r in tn], [r["d_val_fwe"] for r in tn])
+        have = [r for r in tn if r["d_pass1"] is not None]
+        corr["d_pass1_vs_trace"] = spearman([r["trace"] for r in have], [r["d_pass1"] for r in have])
+    pairs = {}
+    for a, b in (("B", "C"), ("B", "D"), ("C", "D")):
+        for m in ("d_val_fwe", "d_pass1"):
+            diffs = []
+            for s in range(6):
+                x, y = rows.get(f"n-s{s}-{a}"), rows.get(f"n-s{s}-{b}")
+                if x and y and x[m] is not None and y[m] is not None:
+                    diffs.append(x[m] - y[m])
+            pairs[f"{a}-{b}|{m}"] = paired(diffs)
+    res = {"rows": rows, "per_arm": per_arm, "spearman_vs_trace": corr, "paired": pairs}
+    RES.mkdir(parents=True, exist_ok=True)
+    (RES / "quant16.json").write_text(json.dumps(res, indent=1) + "\n")
+    MD.write_text(markdown(res))
+    print(json.dumps({"models": len(rows), "spearman": corr}))
+    return res
+
+
+def f(x, nd=4):
+    return "—" if x is None else f"{x:+.{nd}f}"
+
+
+def markdown(res):
+    L = ["# Phase 1.6 P1.5 — int4 quantisation robustness of the pre-fine-tuning models (R13)", "",
+         "Generated by `analysis/phase16/quant16.py` from `tools/p16_quant.py`'s outputs; do not edit. Δ = int4 − fp16 "
+         "baseline of the same model (val_fwe nats on L512; greedy pass@1 on the 512 eval problems).", "",
+         "## Per arm (mean ± sd over seeds)", "", "| arm | n | Δ val_fwe | Δ pass@1 |", "| --- | --- | --- | --- |"]
+    for k, v in res["per_arm"].items():
+        sd1 = "" if v["d_val_fwe_sd"] is None else f" ± {v['d_val_fwe_sd']:.4f}"
+        sd2 = "" if v["d_pass1_sd"] is None else f" ± {v['d_pass1_sd']:.3f}"
+        L.append(f"| {k} | {v['n']} | {f(v['d_val_fwe_mean'])}{sd1} | {f(v['d_pass1_mean'], 3)}{sd2} |")
+    c = res["spearman_vs_trace"]
+    L += ["", f"Spearman ρ across Track N models (n = {c['n']}) against the P1.1 trace: Δ val_fwe "
+          f"{f(c.get('d_val_fwe_vs_trace'), 3)}, Δ pass@1 {f(c.get('d_pass1_vs_trace'), 3)}.", "",
+          "## Paired differences per seed (seeds 0–5)", "", "| pair | measure | n | mean | sd | positive | two-sided p |",
+          "| --- | --- | --- | --- | --- | --- | --- |"]
+    for k, v in res["paired"].items():
+        pair, m = k.split("|")
+        p = v.get("p_two_sided")
+        sd = "—" if v.get("sd") is None else f"{v['sd']:.4f}"
+        pv = "—" if p is None else f"{p:.3f}"
+        L.append(f"| {pair} | {m} | {v['n']} | {f(v.get('mean'), 4 if 'fwe' in m else 3)} | {sd} | "
+                 f"{v.get('positive', '—')} | {pv} |")
+    L += ["", "## Every model", "", "| model | Δ val_fwe (L512) | Δ val_fwe (L32) | pass@1 fp16 → int4 | Δ pass@1 |",
+          "| --- | --- | --- | --- | --- |"]
+    for lab, r in sorted(res["rows"].items(), key=lambda x: (x[1]["track"], x[0])):
+        gb = "—" if r["base_pass1_greedy"] is None else f"{r['base_pass1_greedy']:.3f}"
+        gq = "—" if r["q_pass1_greedy"] is None else f"{r['q_pass1_greedy']:.3f}"
+        L.append(f"| {lab} | {f(r['d_val_fwe'])} | {f(r['d_val_fwe_L32'])} | {gb} → {gq} | {f(r['d_pass1'], 3)} |")
+    return "\n".join(L) + "\n"
+
+
+if __name__ == "__main__":
+    main()
