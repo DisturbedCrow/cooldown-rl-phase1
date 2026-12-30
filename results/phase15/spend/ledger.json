@@ -1,5 +1,5 @@
 {
- "computed": "2026-12-30 12:02 IST",
+ "computed": "2026-12-30 12:12 IST",
  "per_wave": {
   "probe": {
    "a100_h": 0.30108333333333337,
@@ -107,138 +107,16 @@
    "inr": 990.0711415115743
   },
   "w7": {
-   "a100_h": 8.892152777777778,
+   "a100_h": 8.920763888888889,
    "t4_vm_h": 4.028888888888889,
    "t4_aml_h": 86.59805555555556,
-   "usd": 20.243418485,
-   "inr": 1880.7904673958333
+   "usd": 20.27117927388889,
+   "inr": 1883.3696875347223
   }
  },
- "total_attributed_usd": 74.48809247777778,
- "total_attributed_inr": 6920.595327972223,
- "billed": {
-  "queried": "2026-12-30 12:02 IST",
-  "currency": [
-   "INR"
-  ],
-  "rows": [
-   {
-    "Cost": 0.00143729265015573,
-    "ResourceGroupName": "rg-cooldown-rl-ci",
-    "MeterSubCategory": "Bandwidth Inter-Region",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 45.5252875000002,
-    "ResourceGroupName": "rg-cooldown-rl-ci",
-    "MeterSubCategory": "IP Addresses",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 465.162080689376,
-    "ResourceGroupName": "rg-cooldown-rl-ci",
-    "MeterSubCategory": "Premium SSD Managed Disks",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 225.30870545995,
-    "ResourceGroupName": "rg-cooldown-rl-ci",
-    "MeterSubCategory": "Rtn Preference: MGN",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 892.736747139469,
-    "ResourceGroupName": "rg-cooldown-rl-ci",
-    "MeterSubCategory": "Virtual Machines NCasT4 v3 Series",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 1.4587403097418,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Bandwidth Inter-Region",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 116.05124337004,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Blob Storage",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 0.000947669250000003,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Files",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 58.1446184687502,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "IP Addresses",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 0.0925371150000004,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Key Vault",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 185.871351885448,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Load Balancer",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 729.531754089603,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Premium SSD Managed Disks",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 0.0,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Rtn Preference: MGN",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 3032.35308905974,
-    "ResourceGroupName": "rg-cooldown-rl-scus",
-    "MeterSubCategory": "Virtual Machines NCasT4 v3 Series",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 0.000564024221152071,
-    "ResourceGroupName": "rg-cooldown-rl-sea",
-    "MeterSubCategory": "Bandwidth Inter-Region",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 22.7626437500001,
-    "ResourceGroupName": "rg-cooldown-rl-sea",
-    "MeterSubCategory": "IP Addresses",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 3342.99777965562,
-    "ResourceGroupName": "rg-cooldown-rl-sea",
-    "MeterSubCategory": "NCads A100 v4 Series Linux",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 118.1364041088,
-    "ResourceGroupName": "rg-cooldown-rl-sea",
-    "MeterSubCategory": "Premium SSD Managed Disks",
-    "Currency": "INR"
-   },
-   {
-    "Cost": 391.712638581712,
-    "ResourceGroupName": "rg-cooldown-rl-sea",
-    "MeterSubCategory": "Rtn Preference: MGN",
-    "Currency": "INR"
-   }
-  ],
-  "total": 9627.848570169372
- },
+ "total_attributed_usd": 74.51585326666667,
+ "total_attributed_inr": 6923.174548111111,
+ "billed": null,
  "prices": {
   "Standard_NC24ads_A100_v4|southeastasia|Spot": {
    "USD": {

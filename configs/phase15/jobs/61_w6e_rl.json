@@ -222,13 +222,15 @@
   "wave": "w6",
   "init": "hub:n-s5-E50",
   "lr": 3e-05,
-  "task_config": "configs/stage4/task_config_track_n.json"
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "A100"
  },
  {
   "name": "rl-p15-w6-n-s5-E50-lr1e-5",
   "wave": "w6",
   "init": "hub:n-s5-E50",
   "lr": 1e-05,
-  "task_config": "configs/stage4/task_config_track_n.json"
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "A100"
  }
 ]
