@@ -1,12 +1,17 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
 
-*Last updated: 2026-12-30 10:24 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-30 12:12 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase15/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md) (R1–R9 decision rules, gates G2–G6 verbatim, wave designs, amendments A1–A4, written before any Phase 1.5 GPU step). Decision log: `results/phase15/decisions.jsonl`.*
 
 **What Phase 1.5 answers.** The external review of Phase 1 left eight open points: equivalence needs a margin and more seeds; the dose effect may be all headroom; 300 RL steps is short (the B − A gap was still closing); no forgetting or SFT contrast; tasks are in-distribution; A's RL LR was at the grid edge; no hardware or RL-seed replicate; Track S had one seed, B_S at the ceiling and no C_S. Phase 1.5 runs every one of those, with the rules that decide run length, LR and task difficulty fixed in advance.
+
+**2026-12-30 12:12 IST — every run except W7's Hessian measurement is done; dose mediation (36 points) and W7's replicates logged.**
+- **Dose mediation, 6 doses × 6 seeds (A27; seed-stratified test, A29.4):** within a seed, dose predicts final pass@1 (ρ +0.72 at RL LR 3e-5, +0.96 at 1e-5). Given pre-RL pass@1: +0.05 (permutation p 0.78) at 3e-5 — fully mediated by where the model starts — and +0.38 (p 0.036) at 1e-5, a small residual ([MEDIATION.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/MEDIATION.md)).
+- **W7 (Track S) with RL seeds 1–2:** at the 1,500 cap A_S − B_S -0.184 (same sign as Track N); C_S − B_S +0.008, D_S − B_S +0.001 (within noise; Track S's own RL-seed noise threshold ±0.0902) ([W7.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/W7.md)).
+- **Left:** W7's Hessian measurement on the A100 (≈ 13:00); then the report is rebuilt from the logs and every VM is deallocated automatically.
 
 **2026-12-30 10:24 IST — the robustness runs are in: NO-GO stands, but the cooled-down model does forget more per unit of fine-tuning move.**
 - **SFT on 6 pretraining seeds (A28/A29, written before the data):** B − C Δ val_fwe at **matched update norm**: 3e-5 +0.0011 ± 0.0005 (6/6 seeds), Holm p 0.002; 1e-4 +0.0054 ± 0.0007 (6/6 seeds), Holm p < 0.001; 3e-4 +0.0176 ± 0.0050 (6/6 seeds), Holm p < 0.001 nats; 21/21 seed × LR pairs positive (2e-4 on seeds 0–2 too). At matched steps it holds at 1e-4 and 3e-4 but not at G3's 3e-5; at G3's matched accuracy it does not show — that statistic reads B after few steps ([ROBUST.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/ROBUST.md)).
