@@ -1,0 +1,1 @@
+[{"name": "rl-p15-w6-n-s5-C-lr1e-4", "init": "n-s5-C.pt", "lr": 0.0001, "task_config": "configs/stage4/task_config_track_n.json", "post_measure": true}]
