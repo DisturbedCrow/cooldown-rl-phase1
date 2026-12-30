@@ -1,0 +1,11 @@
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+seed 1: measure rc 1
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-C-lr3e-5/checkpoints/step_000300/*'].

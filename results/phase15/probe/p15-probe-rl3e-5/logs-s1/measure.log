@@ -1,0 +1,15 @@
+[measure 00:00:18] B: loaded /home/crl/p15work/probe/s1/B (81032320 params) losses {'val_mix': 3.1044395004898924, 'val_fwe': 3.2831957976489474}
+[measure 00:01:54] C: loaded /home/crl/p15work/probe/s1/C (81032320 params) losses {'val_mix': 3.261172990994719, 'val_fwe': 3.4506171329979325}
+[measure 00:03:34] B+0.5dC: loaded /home/crl/p15work/probe/s1/B_plus_0p5dC (81032320 params) losses {'val_mix': 3.1060598807833646, 'val_fwe': 3.28468847973955}
+[measure 00:05:17] C+0.5dB: loaded /home/crl/p15work/probe/s1/C_plus_0p5dB (81032320 params) losses {'val_mix': 3.2628933840366634, 'val_fwe': 3.4522018208881278}
+[measure 00:07:00] B+1dC: loaded /home/crl/p15work/probe/s1/B_plus_1dC (81032320 params) losses {'val_mix': 3.111362231675015, 'val_fwe': 3.2895791528278546}
+[measure 00:08:27] C+1dB: loaded /home/crl/p15work/probe/s1/C_plus_1dB (81032320 params) losses {'val_mix': 3.266707175171853, 'val_fwe': 3.4559675311762565}
+[measure 00:10:16] B+2dC: loaded /home/crl/p15work/probe/s1/B_plus_2dC (81032320 params) losses {'val_mix': 3.1386132226311916, 'val_fwe': 3.31040993743628}
+[measure 00:12:08] C+2dB: loaded /home/crl/p15work/probe/s1/C_plus_2dB (81032320 params) losses {'val_mix': 3.280943236626022, 'val_fwe': 3.4703211406808445}
+[measure 00:13:33] B+1dB: loaded /home/crl/p15work/probe/s1/B_plus_1dB (81032320 params) losses {'val_mix': 3.111291491041435, 'val_fwe': 3.28986961424409}
+[measure 00:15:11] C+1dC: loaded /home/crl/p15work/probe/s1/C_plus_1dC (81032320 params) losses {'val_mix': 3.2657642075509736, 'val_fwe': 3.4553033040066268}
+[measure 00:17:05] B+2dB: loaded /home/crl/p15work/probe/s1/B_plus_2dB (81032320 params) losses {'val_mix': 3.1319026947021484, 'val_fwe': 3.310906396233791}
+[measure 00:19:00] C+2dC: loaded /home/crl/p15work/probe/s1/C_plus_2dC (81032320 params) losses {'val_mix': 3.282600702078811, 'val_fwe': 3.47142188966216}
+[measure 00:20:45] B+r: loaded /home/crl/p15work/probe/s1/B_plus_r (81032320 params) losses {'val_mix': 3.1045730521835075, 'val_fwe': 3.2833068750704024}
+[measure 00:22:30] C+r: loaded /home/crl/p15work/probe/s1/C_plus_r (81032320 params) losses {'val_mix': 3.2613368048346287, 'val_fwe': 3.450769735804285}
+[measure 00:22:30] wrote /home/crl/p15/p15-probe-rl3e-5/measure-s1.json in 1407s
