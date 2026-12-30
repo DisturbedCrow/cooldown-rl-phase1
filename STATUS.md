@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 12:12 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 12:26 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -41,14 +41,20 @@ Updated: 2026-12-30 12:12 IST (times from the clock). Prompt: `claude-code-promp
 - **W7 (Track S) with all RL-seed replicates (logged):** see `analysis/phase15/W7.md` (A_S − B_S same sign as Track N;
   C_S − B_S and D_S − B_S within Track S's RL-seed noise; R1 not saturated at the 1,500 cap).
 
-## Still running (12:12 IST)
+## Still running (12:26 IST) — A32 (your "use all available gpus"): checks of the new forgetting reading
 
 | Where | What | Expected end |
 | --- | --- | --- |
-| crl-a100-01 | W7's measurement (D_S, then the A–B–C interpolation; A_S, B_S, C_S done) | ≈ 13:00 |
+| crl-a100-01 | A32.1 Track S SFT, B_S and C_S at 3 LRs with SFT seeds 1–2 (12 runs, 4 at a time); A32.4 probe on seeds 3–5 | ≈ 13:45 |
+| crl-t4-01 … -04 | A32.1 C_S SFT seed 0 (3); A32.3 SFT at 2e-4 seeds 3–5 (6); A32.5 SFT-seed replicate, seeds 0–2 (6) | ≈ 14:10 |
+| Azure ML (6 nodes) | A32.2 RL C at 2.6e-5 (matched move to B at 3e-5), seeds 0–5, with W1's loss measurement | ≈ 14:05 |
+| Kaggle | none: the account's weekly GPU quota (30 h) is used up (push refused) | — |
+| Colab | none: your account and Abhinav's both report "usage limits" | — |
 
-`runs/watch/finish.sh` then rebuilds every table and doc from the logs, commits, stops the queue and deallocates all
-five VMs (deallocate only). The Azure ML cluster scales to 0 by itself (min 0 nodes). Every other run is done.
+W7's measurement finished at 12:04 (all four models and the interpolation). `runs/watch/finish_a32.py` releases the
+A100 runs as memory allows, then rebuilds every table and doc, logs A32, commits, and deallocates all five VMs. Disk on
+the four T4 VMs filled at 12:20 (one A32 run failed 3 times on it); finished runs' copies were cleared (21–36 GB each)
+and the run was queued again.
 
 ## Deliverables (prompt §6)
 
