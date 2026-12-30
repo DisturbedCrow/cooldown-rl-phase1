@@ -1,0 +1,78 @@
+[
+ {
+  "file": "docs/phase15/review/00_start_here.md",
+  "title": "Phase 1.5 review pack — start here"
+ },
+ {
+  "file": "docs/phase15/review/01_design_and_measures.md",
+  "title": "1. Question, design, and how each number is measured"
+ },
+ {
+  "file": "docs/phase15/review/02_preregistration.md",
+  "title": "2. Pre-registration: rules, gates, wave designs (verbatim)"
+ },
+ {
+  "file": "docs/phase15/review/03_amendments.md",
+  "title": "3. Amendments A1–A33 (verbatim)"
+ },
+ {
+  "file": "docs/phase15/review/04a_decision_log.md",
+  "title": "4a. Decision log (2026-12-29)"
+ },
+ {
+  "file": "docs/phase15/review/04b_decision_log.md",
+  "title": "4b. Decision log (2026-12-30)"
+ },
+ {
+  "file": "docs/phase15/review/05_verdict_and_gates.md",
+  "title": "5. Verdict and the gates (G2–G6)"
+ },
+ {
+  "file": "docs/phase15/review/06_sft_matched_move.md",
+  "title": "6. Forgetting at a matched move — SFT"
+ },
+ {
+  "file": "docs/phase15/review/07_rl_matched_move.md",
+  "title": "7. Forgetting at a matched move — RL"
+ },
+ {
+  "file": "docs/phase15/review/08_plasticity.md",
+  "title": "8. Plasticity: saturation, equivalence, dose mediation"
+ },
+ {
+  "file": "docs/phase15/review/09_offpolicy_and_probe.md",
+  "title": "9. Off-policy (W5) and the same-direction probe"
+ },
+ {
+  "file": "docs/phase15/review/10_track_s.md",
+  "title": "10. Second model family: Track S"
+ },
+ {
+  "file": "docs/phase15/review/11_noise_hub_spend.md",
+  "title": "11. Noise, hardware, checkpoints and spend"
+ },
+ {
+  "file": "docs/phase15/review/12_code.md",
+  "title": "12. Code: how each number is produced"
+ },
+ {
+  "file": "docs/phase15/review/13_runs_sft.md",
+  "title": "13. All SFT runs"
+ },
+ {
+  "file": "docs/phase15/review/14a_runs_rl_phase15.md",
+  "title": "14a. All Phase 1.5 RL runs"
+ },
+ {
+  "file": "docs/phase15/review/14b_runs_rl_phase1.md",
+  "title": "14b. Phase 1 RL runs reused by Phase 1.5"
+ },
+ {
+  "file": "docs/phase15/review/15_threats_and_open_checks.md",
+  "title": "15. Where the conclusion could be wrong, and checks not yet run"
+ },
+ {
+  "file": "docs/phase15/review/16_phase2_design.md",
+  "title": "16. Phase 2 design (written, not run)"
+ }
+]

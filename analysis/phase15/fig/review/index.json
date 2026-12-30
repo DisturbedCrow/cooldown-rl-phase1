@@ -1,0 +1,203 @@
+[
+ {
+  "file": "analysis/phase15/fig/review/01_headline_matched_move.png",
+  "title": "Cooled-down B forgets more than constant-LR C once the move is matched",
+  "caption": "B − C forgetting (Δ val_fwe, held-out FineWeb-Edu loss) when both arms have moved the same distance in weight space, against that distance. Left: SFT at four LRs (interpolated on each run's 25-step eval grid, A29.1). Right: RL at three move sizes (A33.1 and A32.2 direct matches; A33.2 C interpolated between its 3e-5 and 1e-4 finals). The effect grows with the move under both methods.",
+  "sources": [
+   "results/phase15/robust/robust.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/02_sft_three_statistics.png",
+  "title": "The SFT result depends on where B and C are compared",
+  "caption": "G3 compared B and C at matched in-distribution accuracy (right column of each panel), which reads B after few SFT steps because B starts near C's final accuracy. At matched update norm (left column) or matched steps (middle) B forgets more at every LR above 3e-5.",
+  "sources": [
+   "results/phase15/robust/robust.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/03_sft_trajectories_lr3e-5.png",
+  "title": "SFT at LR 3e-5: forgetting against distance moved, per seed",
+  "caption": "Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.",
+  "sources": [
+   "results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-5/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/03_sft_trajectories_lr1e-4.png",
+  "title": "SFT at LR 1e-4: forgetting against distance moved, per seed",
+  "caption": "Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.",
+  "sources": [
+   "results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr1e-4/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/03_sft_trajectories_lr2e-4.png",
+  "title": "SFT at LR 2e-4: forgetting against distance moved, per seed",
+  "caption": "Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.",
+  "sources": [
+   "results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr2e-4/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/03_sft_trajectories_lr3e-4.png",
+  "title": "SFT at LR 3e-4: forgetting against distance moved, per seed",
+  "caption": "Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.",
+  "sources": [
+   "results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-4/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/04_sft_forgetting_vs_accuracy_lr3e-5.png",
+  "title": "SFT at LR 3e-5: forgetting against accuracy (G3's view)",
+  "caption": "B starts much nearer a* than C, so G3 reads B early in its run and C at its end; this is why G3's statistic differs from the matched-norm one.",
+  "sources": [
+   "results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-5/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/04_sft_forgetting_vs_accuracy_lr1e-4.png",
+  "title": "SFT at LR 1e-4: forgetting against accuracy (G3's view)",
+  "caption": "B starts much nearer a* than C, so G3 reads B early in its run and C at its end; this is why G3's statistic differs from the matched-norm one.",
+  "sources": [
+   "results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr1e-4/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/05_sft_learning_curves.png",
+  "title": "W2: SFT learning curves, seeds 0–2",
+  "caption": "pass@1 on 512 held-out problems (8 samples) during SFT. B and D start highest; A starts lowest (it has seen 0.2B fewer tokens).",
+  "sources": [
+   "results/phase15/w2/*/run/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/06_rl_forgetting_vs_move.png",
+  "title": "RL: forgetting against distance moved, per seed",
+  "caption": "At the same RL LR the constant-LR C moves further than B, so matched-LR comparisons mix two effects. Read vertically at a fixed ‖Δθ‖: B's line lies above C's.",
+  "sources": [
+   "results/phase15/w1/w1_table.json",
+   "results/phase15/w1b",
+   "results/phase15/w1c",
+   "results/phase15/w6m",
+   "steps.jsonl of each run (update_norm at step 300)"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/07_rl_forgetting_vs_move_zoom.png",
+  "title": "RL: forgetting against distance moved, per seed (‖Δθ‖ ≤ 5)",
+  "caption": "At the same RL LR the constant-LR C moves further than B, so matched-LR comparisons mix two effects. Read vertically at a fixed ‖Δθ‖: B's line lies above C's.",
+  "sources": [
+   "results/phase15/w1/w1_table.json",
+   "results/phase15/w1b",
+   "results/phase15/w1c",
+   "results/phase15/w6m",
+   "steps.jsonl of each run (update_norm at step 300)"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/08_rl_learning_curves.png",
+  "title": "RL to saturation: pass@1 against RL step",
+  "caption": "The arms converge to similar pass@1 by the 1,500 cap (G4: PASS). B starts highest; the plasticity question is whether A or C catch up faster.",
+  "sources": [
+   "results/phase15/w3c/*/eval.jsonl",
+   "results/phase15/w6/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/09_w1_rl_forgetting_by_lr.png",
+  "title": "W1: RL forgetting by arm and RL LR (seeds 0–2)",
+  "caption": "Forgetting rises steeply with the RL LR for every arm. G2 compared each arm at its own LR pick (B's pick is the lowest), which is why the matched comparisons were added.",
+  "sources": [
+   "results/phase15/w1/w1_table.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/10_r5_equivalence.png",
+  "title": "R5: final pass@1 of C and D against B, six seeds",
+  "caption": "Equivalent when the 90% CI lies inside the margin (TOST at 5%). C − B is read at the 1,500 cap, D − B at step 300.",
+  "sources": [
+   "results/phase15/r5/r5_table.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/11_dose_mediation.png",
+  "title": "Dose mediation: does more cooldown help RL beyond where the model starts?",
+  "caption": "Left: final pass@1 rises with the cooldown fraction. Right: the same points against pre-RL pass@1; the seed-stratified test (A29.4) asks whether dose still predicts the final once pre-RL pass@1 is accounted for.",
+  "sources": [
+   "results/phase15/mediation/mediation36.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/12_probe_ratios.png",
+  "title": "Same-direction probe (A30): mixed",
+  "caption": "Each SFT update (dB, dC at 3e-4) is applied to the other model; R compares the loss rises. The random-direction control should sit at 1; its spread (one value at −3.7) shows how noisy the ratio is.",
+  "sources": [
+   "results/phase15/probe/probe.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/13_track_s_sft.png",
+  "title": "Second model family (Track S, SmolLM2-135M): B_S − C_S at matched update norm",
+  "caption": "Same direction as Track N at 3e-5 and 1e-4, about a tenth of its size.",
+  "sources": [
+   "results/phase15/robust/robust.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/14_w7_track_s_rl.png",
+  "title": "W7: Track S RL curves (SmolLM2-135M at its real batch)",
+  "caption": "A_S − B_S has the same sign as Track N; C_S − B_S and D_S − B_S are within Track S's RL-seed noise.",
+  "sources": [
+   "results/phase15/w7/rl-p15-w7-s-*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/15_absolute_val_fwe.png",
+  "title": "Size context: B's held-out loss stays below C's after every SFT run",
+  "caption": "B starts with lower held-out loss than C (cooldown) and is still lower after SFT; the B − C forgetting differences in figure 1 are small next to this gap.",
+  "sources": [
+   "results/phase15/robust/robust.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/16_w5_offpolicy.png",
+  "title": "W5 at matched RL LR 3e-5 (A31): off-policy updates and forgetting",
+  "caption": "Both arms' forgetting rises about 30-fold from k = 1 to k = 4; B's rise exceeds A's on 2 of 3 seeds.",
+  "sources": [
+   "results/phase15/robust/robust.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/17_spend_by_wave.png",
+  "title": "Spend by wave: ≈ $81.29 attributed in total",
+  "caption": "From the queue log and Azure ML run times (analysis/phase15/spend.py).",
+  "sources": [
+   "results/phase15/spend/ledger.json"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/report_sft_vs_rl.png",
+  "title": "Report figure sft_vs_rl",
+  "caption": "PNG of analysis/phase15/fig/sft_vs_rl.svg (analysis/phase15/figures.py).",
+  "sources": [
+   "analysis/phase15/fig/sft_vs_rl.svg"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/report_w1_forgetting_by_lr.png",
+  "title": "Report figure w1_forgetting_by_lr",
+  "caption": "PNG of analysis/phase15/fig/w1_forgetting_by_lr.svg (analysis/phase15/figures.py).",
+  "sources": [
+   "analysis/phase15/fig/w1_forgetting_by_lr.svg"
+  ]
+ },
+ {
+  "file": "analysis/phase15/fig/review/report_w3c_saturation.png",
+  "title": "Report figure w3c_saturation",
+  "caption": "PNG of analysis/phase15/fig/w3c_saturation.svg (analysis/phase15/figures.py).",
+  "sources": [
+   "analysis/phase15/fig/w3c_saturation.svg"
+  ]
+ }
+]
