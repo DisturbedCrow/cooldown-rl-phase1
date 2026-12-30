@@ -88,6 +88,7 @@ nothing queued for it and was deallocated by hand at 17:50.
 - [x] W6: six-seed table, **R5 TOST (both equivalent)**, **mediation on 36 points** (A27; raw and seed-stratified, logged).
 - [x] W7: table at SmolLM2's batch with C_S, D_S and RL seeds 1–2 for A_S, B_S (logged; harder set failed R4's check, A20 → main config); measurements finished 12:04; A32.1 adds Track S SFT B_S vs C_S on 3 SFT seeds.
 - [x] `docs/PHASE15.md` ✓ (reasons reworded after the review, A29.5; robustness section), dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓, reviewer guide ✓, Notion ✓ (A33 entry 18:44).
+- [x] **Review pack** (19:35): `docs/phase15/review/` (19 pages: every table, 24 graphs, PREREG + amendments verbatim, decision log, code, all 299 runs, threats and open checks), also in Notion as the sub-page "Phase 1.5 review pack".
 - [x] Spend ledger ✓ (`analysis/phase15/SPEND.md`, ≈ $81.29); all VMs deallocated ✓ (18:42); Hub has every kept checkpoint ✓ (`analysis/phase15/HUB.md`; the Azure ML ones copied with the SAS, item 2 above).
 
 ## Done

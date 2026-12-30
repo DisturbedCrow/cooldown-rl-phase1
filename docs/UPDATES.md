@@ -1,12 +1,16 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
 
-*Last updated: 2026-12-30 18:44 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-30 19:35 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase15/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md) (R1–R9 decision rules, gates G2–G6 verbatim, wave designs, amendments A1–A4, written before any Phase 1.5 GPU step). Decision log: `results/phase15/decisions.jsonl`.*
 
 **What Phase 1.5 answers.** The external review of Phase 1 left eight open points: equivalence needs a margin and more seeds; the dose effect may be all headroom; 300 RL steps is short (the B − A gap was still closing); no forgetting or SFT contrast; tasks are in-distribution; A's RL LR was at the grid edge; no hardware or RL-seed replicate; Track S had one seed, B_S at the ceiling and no C_S. Phase 1.5 runs every one of those, with the rules that decide run length, LR and task difficulty fixed in advance.
+
+**2026-12-30 19:35 IST — a review pack for an independent reviewer.** Everything needed to check the conclusion in one place: every generated table, 24 graphs, the pre-registration and amendments A1–A33 verbatim, all 36 decision-log entries, the code that computes each number, all 299 runs in one table, and a page listing where the conclusion could be wrong (15 items) with the checks not yet run.
+- **Notion:** the sub-page "Phase 1.5 review pack" at the top of this page (start page plus 18 sub-pages).
+- **Repo:** [docs/phase15/review/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/docs/phase15/review) (built by [tools/build_review15.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_review15.py)); graphs [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py); all runs [results/phase15/review/runs.csv](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.csv) ([analysis/phase15/run_table.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/run_table.py)).
 
 **2026-12-30 18:44 IST — A33 is in: once the move is matched, B forgets more than C at every RL move size tried. All runs are done, the VMs are deallocated and every kept checkpoint is on the Hub.**
 - **Small move (A33.1, 6 seeds):** the earlier "no difference" at RL LR 1e-5 (+0.0001) compared a C that moved further (‖Δθ‖ 1.98–2.10) with B (1.53–1.64). With C at 7e-6 the moves match (C 1.56–1.68): B − C Δ val_fwe +0.0005 ± 0.0003 nats, 6/6 seeds, one-sided p 0.002 ([ROBUST.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/ROBUST.md)).
