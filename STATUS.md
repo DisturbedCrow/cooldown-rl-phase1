@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 12:26 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 16:05 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -17,57 +17,68 @@ Updated: 2026-12-30 12:26 IST (times from the clock). Prompt: `claude-code-promp
    read-only SAS handed to the A100 (fast; creates a time-limited credential: your yes), or (c) leave them in the blob
    store. Four checkpoints the new measurements needed were copied through the laptop (`tools/p15_blob_to_hub.py`).
 
-## Where the conclusion stands (10:24 IST) — read this first
+## Where the conclusion stands (16:05 IST, A32 complete) — read this first
 
 - **Verdict: NO-GO** by the pre-registered Decision (G3 failed at 08:47 on 2026-12-29). Unchanged.
 - **But its stated reason is not supported.** A methods review (a second model, 04:20) showed G3's matched-accuracy read
   favours the cooled-down model by construction. Pre-registered before the new data (A28–A31), on **6 pretraining
   seeds**: at **matched update norm** the cooled-down model B forgets more than the constant-LR model C under SFT at
-  every LR — 3e-5 +0.0011 ± 0.0005 (6/6 seeds), Holm p 0.002; 1e-4 +0.0054 ± 0.0007 (6/6 seeds),
-  Holm p < 0.001; 3e-4 +0.0176 ± 0.0050 (6/6 seeds), Holm p < 0.001 nats
-  (21/21 seed × LR pairs positive). A28's matched-steps reading holds at 1e-4 and 3e-4
-  (not at G3's 3e-5), so A28's fixed text applies: *The published direction (cooldown → more forgetting) appears at larger SFT moves at 81M; G3's NO-GO rests on the R8-picked LR and on G3's matched-accuracy read (A28.1's fixed text).*
-- **RL** (W1's measurement, 6 seeds): B − C at matched RL LR 3e-5 +0.0022 ± 0.0010 (6/6 seeds); at matched update
-  norm +0.0029 ± 0.0007 (6/6 seeds); at RL LR 1e-5 +0.0001 ± 0.0004 (5/6 seeds) (no difference).
-- **Probe (A30):** mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72.
+  every LR — 3e-5 +0.0011 ± 0.0005 (6/6 seeds), Holm p 0.002; 1e-4 +0.0054 ± 0.0007 (6/6), Holm p < 0.001;
+  2e-4 +0.0091 ± 0.0026 (6/6; A32.3, outside the Holm family); 3e-4 +0.0176 ± 0.0050 (6/6), Holm p < 0.001 nats.
+  Every seed × LR pair is positive (24/24, sign test). A28's matched-steps reading holds at 1e-4 and 3e-4 (not at
+  G3's 3e-5), so A28's fixed text applies.
+- **RL** (W1's measurement, 6 seeds): B − C at matched RL LR 3e-5 +0.0022 ± 0.0010 (6/6); at matched update norm
+  (interpolated) +0.0029 ± 0.0007 (6/6); **at a directly matched move (A32.2, C at 2.6e-5, norms B 3.68–4.04 /
+  C 3.79–4.10) +0.0030 ± 0.0005 (6/6, p < 0.001)**; at RL LR 1e-5 +0.0001 ± 0.0004 (no difference); at 1e-4
+  +0.0065 ± 0.0159 (3 seeds, inconclusive; one C seed gained no RL accuracy).
+- **Second model family (A32.1, Track S = SmolLM2-135M, one pretraining seed, 3 SFT seeds):** B_S − C_S at matched
+  norm: 1e-5 −0.0000 ± 0.0001 (no difference); 3e-5 +0.0004 ± 0.0000 (3/3, Holm p 0.005: B_S forgets more);
+  1e-4 +0.0004 ± 0.0003 (3/3, Holm p 0.132: no difference shown; val_mix +0.0013, p 0.008). Same direction,
+  about a tenth of Track N's size, and within one pretraining seed only.
+- **Noise checks (A32.5, engineering):** changing only the SFT data order moves Track N's matched-norm B − C by 0.0008
+  on average (0.0002–0.0018), about the pretraining-seed sd at 1e-4 (0.0007); every value stays positive. One Track S
+  run done on both an A100 and a T4 gives identical numbers to 5 decimals (`results/phase15_gpu_check/`).
+- **Probe (A30, now 6 seeds):** mixed by A30's rule. R at t = 1: 1.28, 1.19, 1.93, 2.14, 1.61, 2.80 (all > 1; seeds 0–1
+  below the 1.5 cut); the random-direction control is noisy (1.03, 0.73, −3.72, 0.71, 1.18, 2.60), so the probe is
+  weak evidence either way.
 - **W5 at matched RL LR (A31):** the thesis' prediction does not hold at matched LR.
 - **Size:** small next to B's lower val_fwe (B stays below C after every SFT run; ROBUST.md per-seed table).
+- **Dose mediation on 36 points per LR (A27):** within a seed, dose predicts final pass@1 (ρ +0.72 at 3e-5, +0.96 at
+  1e-5); given pre-RL pass@1 it is +0.05 (perm p 0.78) at 3e-5 and +0.38 (perm p 0.036) at 1e-5.
+- **W7 (Track S RL) with all RL-seed replicates:** `analysis/phase15/W7.md` (A_S − B_S same sign as Track N; C_S − B_S
+  and D_S − B_S within Track S's RL-seed noise; R1 not saturated at the 1,500 cap).
 - Everything: `docs/PHASE15.md` (generated), `analysis/phase15/ROBUST.md`, `PROBE.md`, `MEDIATION.md`; for a reviewer:
   `docs/phase15/FOR_REVIEWERS.md`.
 
-- **Dose mediation on 36 points per LR (A27, logged 12:12):** within a seed, dose predicts final pass@1 (ρ
-  +0.72 at 3e-5, +0.96 at 1e-5); given pre-RL pass@1 it is +0.05 (perm p
-  0.78) at 3e-5 and +0.38 (perm p 0.036) at 1e-5 — mediated at 3e-5, a small residual at 1e-5.
-- **W7 (Track S) with all RL-seed replicates (logged):** see `analysis/phase15/W7.md` (A_S − B_S same sign as Track N;
-  C_S − B_S and D_S − B_S within Track S's RL-seed noise; R1 not saturated at the 1,500 cap).
+## Still running (16:05 IST) — A33 (your "use all available gpus"): does the RL result hold at other move sizes?
 
-## Still running (12:26 IST) — A32 (your "use all available gpus"): checks of the new forgetting reading
+A32.2 tested RL at one move size. A33 (pre-registered 15:41, before any of its runs) adds a smaller and a larger one.
 
 | Where | What | Expected end |
 | --- | --- | --- |
-| crl-a100-01 | A32.1 Track S SFT, B_S and C_S at 3 LRs with SFT seeds 1–2 (12 runs, 4 at a time); A32.4 probe on seeds 3–5 | ≈ 13:45 |
-| crl-t4-01 … -04 | A32.1 C_S SFT seed 0 (3); A32.3 SFT at 2e-4 seeds 3–5 (6); A32.5 SFT-seed replicate, seeds 0–2 (6) | ≈ 14:10 |
-| Azure ML (6 nodes) | A32.2 RL C at 2.6e-5 (matched move to B at 3e-5), seeds 0–5, with W1's loss measurement | ≈ 14:05 |
-| Kaggle | none: the account's weekly GPU quota (30 h) is used up (push refused) | — |
-| Colab | none: your account and Abhinav's both report "usage limits" | — |
+| Azure ML (6 nodes, the quota's 24 cores) | A33.1: C at RL LR 7e-6 (its move matched to B at 1e-5), seeds 0–5, with W1's measurement on the lane | ≈ 17:20 |
+| crl-t4-01 … -04 | A33.2: B and C at RL LR 1e-4, seeds 3–4 (4 runs, started 15:42–15:47); then seeds 3–5's measurements | ≈ 17:30 |
+| crl-t4 (first two free) | A33.2: B and C at RL LR 1e-4, seed 5 (queued), then its measurement | ≈ 18:45 |
+| A100 | none: Spot capacity gone since 14:22 (OverconstrainedZonalAllocationRequest) | — |
+| Kaggle | none: weekly GPU quota (30 h) used up | — |
+| Colab | none: re-tried 15:45, both your account and Abhinav's still "Cannot connect to GPU backend" (usage limits) | — |
 
-W7's measurement finished at 12:04 (all four models and the interpolation). `runs/watch/finish_a32.py` releases the
-A100 runs as memory allows, then rebuilds every table and doc, logs A32, commits, and deallocates all five VMs. Disk on
-the four T4 VMs filled at 12:20 (one A32 run failed 3 times on it); finished runs' copies were cleared (21–36 GB each)
-and the run was queued again.
+`runs/watch/finish_a33.py` waits for all twelve A33 measurements, rebuilds every table and doc, logs A32/A33, commits,
+stops the queue and deallocates all five VMs. Events today: the A100's disk filled (five A32.1 runs failed 3 times;
+moved to the T4s, PREREG note 14:36); the laptop rebooted at 15:33 (watchers restarted; the VMs kept running).
 
 ## Deliverables (prompt §6)
 
-- [x] `configs/phase15/PREREG.md`: R1–R9, G2–G6, wave designs, dated before any GPU step; amendments A1–A27 dated.
+- [x] `configs/phase15/PREREG.md`: R1–R9, G2–G6, wave designs, dated before any GPU step; amendments A1–A33 dated.
 - [x] W0: tests (191; the 2 errors of a stale stub in `tests/test_post_stage.py` fixed 2026-12-30); GPU smoke = Phase 1's first rows (A3.18).
-- [x] `results/phase15/decisions.jsonl` (26 rule applications with inputs and outcomes).
+- [x] `results/phase15/decisions.jsonl` (34 entries: rule applications and exploratory logs, with inputs and outcomes).
 - [x] W1 tables + figures; **G2 FAIL**.
 - [x] W2 SFT (36 + R8 extras), SFT-vs-RL figure; **G3 FAIL** → NO-GO.
 - [x] W3a (R3), W3b + **G6 PASS**, W3c curves + saturation table, **G4 PASS**.
 - [x] W4: R4 froze no OOD config (all five kinds discarded, A17), so W4 RL "not run"; SFT OOD done; four-way table; **G5 not evaluable**.
 - [x] W5 (k = 4, A9.5): prediction does not hold.
 - [x] W6: six-seed table, **R5 TOST (both equivalent)**, **mediation on 36 points** (A27; raw and seed-stratified, logged).
-- [ ] W7: table at SmolLM2's batch with C_S, D_S and RL seeds 1–2 for A_S, B_S (logged; harder set failed R4's check, A20 → main config); measurements: D_S and interpolation ≈ 13:00.
+- [x] W7: table at SmolLM2's batch with C_S, D_S and RL seeds 1–2 for A_S, B_S (logged; harder set failed R4's check, A20 → main config); measurements finished 12:04; A32.1 adds Track S SFT B_S vs C_S on 3 SFT seeds.
 - [x] `docs/PHASE15.md` ✓ (reasons reworded after the review, A29.5; robustness section), dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓, reviewer guide ✓, Notion ✓ (rebuilt again when the last runs land).
 - [ ] Spend ledger ✓ (`analysis/phase15/SPEND.md`); all VMs deallocated (`runs/watch/finish.sh`, after W7's measurement); Hub has every checkpoint: inventory ✓ (`analysis/phase15/HUB.md`), copy of the Azure ML ones waits for your decision (item 2 above).
 
