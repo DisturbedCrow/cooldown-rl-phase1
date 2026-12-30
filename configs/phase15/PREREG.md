@@ -644,3 +644,6 @@ nothing re-decided.
    the SFT-seed spread of the matched-norm statistic beside the pretraining-seed spread.
    *A32.5 widened (2026-12-30 12:18 IST, before any of its runs): the SFT-seed replicate runs B and C at 1e-4 with SFT
    seed 1 on pretraining seeds 0, 1, 2 (6 runs, Kaggle) instead of seed 0 only on Colab.*
+   *Scheduling note (2026-12-30 12:20 IST).* Kaggle refused both A32 kernels: the account's weekly GPU quota (30 h) is used
+   up. A32.3 and A32.5's runs go to the Azure T4 VMs instead (three of A32.5's to a Colab lane if a GPU is available),
+   same recipe.
