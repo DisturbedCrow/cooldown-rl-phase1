@@ -642,3 +642,5 @@ nothing re-decided.
 4. **A30's probe on seeds 3–5** (A100; RL 3e-5 finals of W6/A27), so the probe has 6 seeds; same reading, on 6 seeds.
 5. **SFT-seed replicate on Track N** (Colab, if a GPU is available): B and C at 1e-4, pretraining seed 0, SFT seed 1:
    the SFT-seed spread of the matched-norm statistic beside the pretraining-seed spread.
+   *A32.5 widened (2026-12-30 12:18 IST, before any of its runs): the SFT-seed replicate runs B and C at 1e-4 with SFT
+   seed 1 on pretraining seeds 0, 1, 2 (6 runs, Kaggle) instead of seed 0 only on Colab.*

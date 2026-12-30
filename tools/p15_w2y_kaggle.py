@@ -28,7 +28,13 @@ def lane_job(j):
 def main():
     global PLAN
     from push_job import build_job, push
-    if "--a27k" in sys.argv:  # A27 tail on the free Kaggle slot: each lane waits for its branch on the Hub
+    if "--lanes" in sys.argv:  # generic: --lanes <job file> <slug> <name,name|name,name>  (SFT jobs, W2's lane format)
+        i = sys.argv.index("--lanes")
+        jobfile, slug, spec = sys.argv[i + 1], sys.argv[i + 2], sys.argv[i + 3]
+        PLAN = ROOT / f"runs/kaggle15/plan_{slug}.json"
+        jobs = {j["name"]: j for j in json.loads((ROOT / jobfile).read_text())}
+        lanes = [[lane_job(jobs[n]) for n in lane.split(",")] for lane in spec.split("|")]
+    elif "--a27k" in sys.argv:  # A27 tail on the free Kaggle slot: each lane waits for its branch on the Hub
         PLAN = ROOT / "runs/kaggle15/plan_a27k.json"
         jobs = {j["name"]: {**{k: v for k, v in j.items() if k not in ("gpu", "wave")}, "wait_hub_minutes": 300}
                 for j in json.loads((ROOT / "configs/phase15/jobs/61_w6e_rl.json").read_text())}
