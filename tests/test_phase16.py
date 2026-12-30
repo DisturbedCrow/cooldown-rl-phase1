@@ -1,0 +1,152 @@
+"""CPU tests of the Phase 1.6 code paths (PREREG P1.x). Every number here tests the code; none is a result."""
+import json
+import math
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+import torch
+
+from rl import grpo
+from tests.test_phase15 import strip
+from tests.test_rl import StubCharTokenizer, StubGenerator, read_jsonl, small_cfg, tiny_init
+
+ROOT = Path(__file__).resolve().parents[1]
+GOLDEN = ROOT / "tests/golden"
+
+
+class AdvantageClipTest(unittest.TestCase):
+    """P1.2's advantage_clip_min: None = the code before Phase 1.6 (byte-identical logs); 0.0 zeroes exactly the
+    negative-advantage token losses; old checkpoints keep their identity."""
+
+    def test_none_reproduces_the_pre_phase16_k4_logs(self):
+        # tests/golden/grpo_stub_k4_*: make_grpo_golden.run_case with updates_per_batch=4, run by the code at e520d87
+        with tempfile.TemporaryDirectory() as tmp:
+            tok = StubCharTokenizer()
+            cfg = small_cfg(tiny_init(Path(tmp) / "init"), steps=3, eval_every=2, updates_per_batch=4)
+            self.assertIsNone(cfg["advantage_clip_min"])
+            grpo.train(cfg, Path(tmp) / "run", device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+            for name in ("steps.jsonl", "eval.jsonl"):
+                want = strip(read_jsonl(GOLDEN / f"grpo_stub_k4_{name}"))
+                got = strip(read_jsonl(Path(tmp) / "run" / name))
+                self.assertEqual(len(got), len(want))
+                for a, b in zip(got, want):
+                    self.assertEqual(a, b, f"{name} step {b.get('step')}")
+
+    def test_zero_floor_zeroes_exactly_the_negative_advantage_token_losses(self):
+        adv = [[1.0, -0.5, 0.25, -0.75], [0.0, 0.0, 0.0, 0.0], [-0.1, 0.1, -0.2, 0.2]]
+        self.assertIs(grpo.clip_advantages(adv, None), adv)
+        clipped = grpo.clip_advantages(adv, 0.0)
+        self.assertEqual(clipped, [[1.0, 0.0, 0.25, 0.0], [0.0] * 4, [0.0, 0.1, 0.0, 0.2]])
+        gen = torch.Generator().manual_seed(1)
+        lengths = [3, 5, 2, 4]
+        a = torch.tensor([x for row in adv for x in row][:4])
+        c = torch.tensor([x for row in clipped for x in row][:4])
+        logp = torch.randn(sum(lengths), generator=gen) * 0.2
+        old = logp + torch.randn(sum(lengths), generator=gen) * 0.1
+        rep = lambda v: torch.repeat_interleave(v, torch.tensor(lengths))
+        per_plain = -torch.minimum(torch.exp(logp - old) * rep(a), torch.clamp(torch.exp(logp - old), 0.8, 1.2) * rep(a))
+        per_clip = -torch.minimum(torch.exp(logp - old) * rep(c), torch.clamp(torch.exp(logp - old), 0.8, 1.2) * rep(c))
+        neg = rep(a) < 0
+        self.assertTrue(torch.equal(per_clip[neg], torch.zeros(int(neg.sum()))))
+        self.assertTrue(torch.equal(per_clip[~neg], per_plain[~neg]))
+        got, _ = grpo.policy_loss(logp, old, rep(c), 100, 0.2)
+        self.assertAlmostEqual(float(got), float(per_clip.sum()) / 100, places=6)
+
+    def test_train_passes_the_clipped_advantages_to_the_update(self):
+        seen = []
+        real = grpo.optimise
+
+        def spy(policy, ref, opt, scaler, prompts, completions, advantages, cfg, *a, **kw):
+            seen.append(advantages)
+            return real(policy, ref, opt, scaler, prompts, completions, advantages, cfg, *a, **kw)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tok = StubCharTokenizer()
+            init = tiny_init(Path(tmp) / "init")
+            with mock.patch.object(grpo, "optimise", spy):
+                grpo.train(small_cfg(init, steps=1, eval_every=0, advantage_clip_min=0.0), Path(tmp) / "z",
+                           device="cpu", generator=StubGenerator(tok), tokenizer=tok)
+                grpo.train(small_cfg(init, steps=1, eval_every=0), Path(tmp) / "p", device="cpu",
+                           generator=StubGenerator(tok), tokenizer=tok)
+        zeroed, plain = seen
+        self.assertTrue(any(x < 0 for row in plain for x in row), "the stub batch has negative advantages")
+        self.assertEqual(zeroed, grpo.clip_advantages(plain, 0.0))
+
+    def test_identity_ignores_a_none_key_and_old_checkpoints_resume(self):
+        old = {k: v for k, v in grpo.make_config(init="x", lr=1e-5).items() if k != "advantage_clip_min"}
+        new = grpo.make_config(init="x", lr=1e-5)
+        self.assertEqual(grpo.identity(old), grpo.identity(new))
+        self.assertNotEqual(grpo.identity(new), grpo.identity(grpo.make_config(init="x", lr=1e-5,
+                                                                               advantage_clip_min=0.0)))
+        with tempfile.TemporaryDirectory() as tmp:  # a checkpoint whose saved config lacks the key resumes
+            tok = StubCharTokenizer()
+            init = tiny_init(Path(tmp) / "init")
+            out = Path(tmp) / "run"
+            grpo.train(small_cfg(init, steps=2, eval_every=0), out, device="cpu", generator=StubGenerator(tok),
+                       tokenizer=tok, max_steps_this_segment=1)
+            for st in out.glob("checkpoints/*/rl_state.json"):
+                d = json.loads(st.read_text())
+                d["config"].pop("advantage_clip_min")
+                st.write_text(json.dumps(d))
+            summary = grpo.train(small_cfg(init, steps=2, eval_every=0), out, device="cpu",
+                                 generator=StubGenerator(tok), tokenizer=tok)
+            self.assertEqual((summary["step"], summary["resumed_from_step"]), (2, 1))
+
+
+class QuadraticModel(torch.nn.Module):
+    """L(theta) = 1/2 theta^T A theta + b^T theta with a known Hessian A (two parameter tensors)."""
+
+    def __init__(self, a, b, n1):
+        super().__init__()
+        self.a, self.b, self.n1 = a, b, n1
+        self.p1 = torch.nn.Parameter(torch.randn(n1, generator=torch.Generator().manual_seed(3)))
+        self.p2 = torch.nn.Parameter(torch.randn(a.shape[0] - n1, generator=torch.Generator().manual_seed(4)))
+
+    def terms(self):
+        theta = torch.cat([self.p1, self.p2])
+        yield 0.5 * theta @ self.a @ theta + self.b @ theta
+
+
+class CurvatureR10Test(unittest.TestCase):
+    def setUp(self):
+        g = torch.Generator().manual_seed(0)
+        m = torch.randn(12, 12, generator=g)
+        self.A = m @ m.T / 12 + torch.diag(torch.arange(1.0, 13.0))
+        self.model = QuadraticModel(self.A, torch.randn(12, generator=g), 5)
+        self.params = [self.model.p1, self.model.p2]
+
+    def test_adaptive_trace_follows_the_fixed_probes_and_stops_by_the_rule(self):
+        from analysis.measure import curvature as C
+        fixed = C.hutchinson_trace(self.params, self.model.terms, 64, 0)
+        r = C.hutchinson_trace_adaptive(self.params, self.model.terms, 64, 512, 0.03, 0)
+        self.assertEqual(r["probes"][:64], fixed["probes"])  # same generator, same order
+        n = r["n_probes"]
+        self.assertGreaterEqual(n, 64)
+        se = r["std"] / math.sqrt(n) / abs(r["estimate"])
+        self.assertAlmostEqual(r["rel_stderr"], se, places=12)
+        if r["stop"] == "converged":
+            self.assertLess(se, 0.03)
+            if n > 64:  # it did not stop one probe earlier
+                vals = r["probes"][:n - 1]
+                m = sum(vals) / len(vals)
+                sd = math.sqrt(sum((x - m) ** 2 for x in vals) / (len(vals) - 1))
+                self.assertGreaterEqual(sd / math.sqrt(len(vals)) / abs(m), 0.03)
+        tight = C.hutchinson_trace_adaptive(self.params, self.model.terms, 8, 20, 1e-9, 0)
+        self.assertEqual((tight["n_probes"], tight["stop"]), (20, "max_probes"))
+        self.assertLess(abs(r["estimate"] - float(torch.trace(self.A))) / float(torch.trace(self.A)), 0.15)
+
+    def test_directional_curvature_is_the_rayleigh_quotient(self):
+        from analysis.measure import curvature as C
+        d = [torch.randn(5, generator=torch.Generator().manual_seed(7)),
+             torch.randn(7, generator=torch.Generator().manual_seed(8))]
+        r = C.directional_curvature(self.params, self.model.terms, d)
+        v = torch.cat(d)
+        self.assertAlmostEqual(r["c"], float(v @ self.A @ v / (v @ v)), places=5)
+        self.assertAlmostEqual(r["norm"], float(v.norm()), places=5)
+        self.assertAlmostEqual(C.cosine(d, [2 * x for x in d]), 1.0, places=6)
+
+
+if __name__ == "__main__":
+    unittest.main()

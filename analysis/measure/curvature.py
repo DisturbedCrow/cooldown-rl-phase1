@@ -126,3 +126,63 @@ def top_eigenvalue(params, loss_terms, n_iters=20, seed=0):
     return {"definition": "power iteration on exact HVPs; estimate = last Rayleigh quotient v^T H v, ||v|| = 1",
             "estimate": last, "n_iters": n_iters, "seed": seed, "rayleigh": rayleigh, "residuals": residuals,
             "rel_change_last": change, "residual_last": residuals[-1], "seconds": time.monotonic() - started}
+
+
+# ---- Phase 1.6 (PREREG R10) -------------------------------------------------------------------------------------
+
+def hutchinson_trace_adaptive(params, loss_terms, min_probes=64, max_probes=512, rel_se=0.03, seed=0, names=None):
+    """R10: Rademacher probes (the same generator and order as ``hutchinson_trace``, so its first n probe values are
+    those of a fixed n-probe run) until stderr / |mean| < ``rel_se`` with at least ``min_probes``, or ``max_probes``.
+    Returns ``hutchinson_trace``'s keys plus ``stop`` ("converged" | "max_probes") and ``rel_stderr``."""
+    import torch
+    started = time.monotonic()
+    gen = torch.Generator().manual_seed(seed)
+    names = names or [f"param{i}" for i in range(len(params))]
+    values, blocks = [], [0.0] * len(params)
+    stop, rel = "max_probes", float("nan")
+    while len(values) < max_probes:
+        v = rademacher(params, gen)
+        hv = hvp(params, loss_terms, v)
+        per = [float((a * b).sum(dtype=torch.float64)) for a, b in zip(v, hv)]
+        values.append(sum(per))
+        blocks = [s + x for s, x in zip(blocks, per)]
+        del v, hv
+        n = len(values)
+        if n >= max(min_probes, 2):
+            mean = sum(values) / n
+            sd = math.sqrt(sum((x - mean) ** 2 for x in values) / (n - 1))
+            rel = (sd / math.sqrt(n)) / abs(mean) if mean else float("inf")
+            if rel < rel_se:
+                stop = "converged"
+                break
+    n = len(values)
+    mean = sum(values) / n
+    std = math.sqrt(sum((x - mean) ** 2 for x in values) / (n - 1)) if n > 1 else float("nan")
+    n_params = sum(p.numel() for p in params)
+    return {"definition": "Hutchinson tr(H), Rademacher probes until stderr/|mean| < rel_se (min, max probes; R10)",
+            "estimate": mean, "std": std, "stderr": std / math.sqrt(n), "n_probes": n, "seed": seed, "probes": values,
+            "n_params": n_params, "trace_per_param": mean / n_params,
+            "block_traces": {nm: s / n for nm, s in zip(names, blocks)}, "seconds": time.monotonic() - started,
+            "stop": stop, "rel_stderr": (std / math.sqrt(n)) / abs(mean) if mean else float("inf"),
+            "min_probes": min_probes, "max_probes": max_probes, "rel_se_target": rel_se}
+
+
+def directional_curvature(params, loss_terms, direction):
+    """c(d) = d^T H d / ||d||^2 by one exact HVP (fp32), with ||d|| and ||H d|| (R10)."""
+    import torch
+    started = time.monotonic()
+    norm2 = _dot(direction, direction)
+    if norm2 == 0.0:
+        raise ValueError("zero direction")
+    hd = hvp(params, loss_terms, direction)
+    quad = _dot(direction, hd)
+    hd_norm = math.sqrt(sum(float(x.double().pow(2).sum()) for x in hd))
+    del hd
+    torch.cuda.empty_cache() if torch.cuda.is_available() else None
+    return {"c": quad / norm2, "dHd": quad, "norm": math.sqrt(norm2), "Hd_norm": hd_norm,
+            "seconds": time.monotonic() - started}
+
+
+def cosine(a, b):
+    na, nb = math.sqrt(_dot(a, a)), math.sqrt(_dot(b, b))
+    return _dot(a, b) / (na * nb) if na and nb else float("nan")

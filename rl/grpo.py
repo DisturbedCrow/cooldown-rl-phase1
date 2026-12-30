@@ -117,6 +117,10 @@ DEFAULTS = dict(
     ckpt_every=25, ckpt_minutes=15.0, keep_checkpoints=2, sync_check_every=25, log_rollouts=4, label="",
     # Phase 1.5: checkpoints at multiples of keep_every are never pruned (0 = off, Phase 1's behaviour)
     keep_every=0,
+    # Phase 1.6 (P1.2 mechanism control): advantages below this value are raised to it after the group-mean
+    # subtraction (0.0 = negative advantages zeroed). None = unchanged, and then the key is not part of a run's
+    # identity, so every earlier run and checkpoint keeps its identity.
+    advantage_clip_min=None,
 )
 # May differ between segments of one run (they do not change the math).
 NON_IDENTITY_KEYS = ("steps", "ckpt_every", "ckpt_minutes", "keep_checkpoints", "sync_check_every", "log_rollouts",
@@ -170,6 +174,13 @@ def group_advantages(rewards):
     return [[r - sum(row) / len(row) for r in row] for row in rewards]
 
 
+def clip_advantages(advantages, floor):
+    """Phase 1.6 P1.2: max(A, floor) per rollout (floor 0.0 zeroes the negative advantages); None returns the input."""
+    if floor is None:
+        return advantages
+    return [[a if a >= floor else floor for a in row] for row in advantages]
+
+
 def policy_loss(logp, old_logp, adv, normaliser, clip, ref_logp=None, kl_coef=0.0):
     """(this micro-batch's share of the step loss, number of tokens where the clip binds).
 
@@ -199,8 +210,13 @@ def lr_at(step, cfg):
     return lr
 
 
+# Keys added after runs were trained: absent or None in a saved config means the old behaviour.
+NEW_KEYS_DEFAULT_NONE = ("advantage_clip_min",)
+
+
 def identity(cfg):
-    return {k: v for k, v in cfg.items() if k not in NON_IDENTITY_KEYS}
+    return {k: v for k, v in cfg.items() if k not in NON_IDENTITY_KEYS
+            and not (k in NEW_KEYS_DEFAULT_NONE and v is None)}
 
 
 def _now(use_amp):
@@ -552,7 +568,7 @@ def train(cfg, out, resume_from=(), max_minutes=660.0, max_steps_this_segment=No
         t1 = _now(use_amp)
         texts = [[tokenizer.decode(c, skip_special_tokens=True) for c in row] for row in completions]
         rewards = [[REWARD_FN(text, problem["answer"], marker) for text in row] for row, problem in zip(texts, batch)]
-        advantages = group_advantages(rewards)
+        advantages = clip_advantages(group_advantages(rewards), cfg["advantage_clip_min"])
         metrics = optimise(policy, ref, opt, scaler, prompt_ids, completions, advantages, cfg, step, use_amp, pad_id)
         t2 = _now(use_amp)
         generator.sync(policy)

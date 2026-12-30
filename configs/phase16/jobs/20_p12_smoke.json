@@ -1,0 +1,19 @@
+[
+ {
+  "name": "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero",
+  "wave": "smoke",
+  "part": 1,
+  "init": "n-s0-stable.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "args": [
+   "--set",
+   "steps=10",
+   "eval_every=5",
+   "updates_per_batch=4",
+   "advantage_clip_min=0.0",
+   "sync_check_every=5"
+  ]
+ }
+]
