@@ -1,8 +1,8 @@
 # 14a. All Phase 1.5 RL runs
 
-*Every Phase 1.5 RL run (w3a LR edges, w3b replicates, w3c saturation, w5 off-policy, w6 seeds 3–5, w6m matched-move runs, w7 Track S). From [results/phase15/review/runs.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.json) ([CSV](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.csv)), built by [analysis/phase15/run_table.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/run_table.py) from each run's eval.jsonl / steps.jsonl / loss.json. Δ val_fwe and Δ val_mix in nats (after − before); — = not measured (e.g. 1,500-step runs, E arms, replicates).*
+*Every Phase 1.5 RL run (w3a LR edges, w3b replicates, w3c saturation, w5 off-policy, w6 seeds 3–5, w6m matched-move runs, w7 Track S). From [results/phase15/review/runs.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.json) ([CSV](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.csv)), built by [`analysis/phase15/run_table.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/run_table.py) from each run's eval.jsonl / steps.jsonl / loss.json. Δ `val_fwe` and Δ `val_mix` in nats (after − before); — = not measured (e.g. 1,500-step runs, E arms, replicates).*
 
-| run | wave | seed | arm | LR | suffix | steps | pass@1 0 → last | pass@8 | ‖Δθ‖ | KL | Δ val_fwe | Δ val_mix |
+| run | wave | seed | arm | LR | suffix | steps | pass@1 0 → last | pass@8 | ‖Δθ‖ | KL | Δ `val_fwe` | Δ `val_mix` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `rl-p15-w3a-n-s0-A-lr1e-4` | w3a | 0 | A | 1e-4 |  | 300 | 0.229 → 0.699 | 0.848 | 11.20 | 0.0400 | — | — |
 | `rl-p15-w3a-n-s1-A-lr1e-4` | w3a | 1 | A | 1e-4 |  | 300 | 0.216 → 0.727 | 0.855 | 11.44 | 0.0284 | — | — |

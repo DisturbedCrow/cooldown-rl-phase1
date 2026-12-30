@@ -4,11 +4,11 @@
 
 ![Cooled-down B forgets more than constant-LR C once the move is matched](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/01_headline_matched_move.png)
 
-*B − C forgetting (Δ val_fwe, held-out FineWeb-Edu loss) when both arms have moved the same distance in weight space, against that distance. Left: SFT at four LRs (interpolated on each run's 25-step eval grid, A29.1). Right: RL at three move sizes (A33.1 and A32.2 direct matches; A33.2 C interpolated between its 3e-5 and 1e-4 finals). The effect grows with the move under both methods.* Data: `results/phase15/robust/robust.json`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*B − C forgetting (Δ `val_fwe`, held-out FineWeb-Edu loss) when both arms have moved the same distance in weight space, against that distance. Left: SFT at four LRs (interpolated on each run's 25-step eval grid, A29.1). Right: RL at three move sizes (A33.1 and A32.2 direct matches; A33.2 C interpolated between its 3e-5 and 1e-4 finals). The effect grows with the move under both methods.* Data: `results/phase15/robust/robust.json`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ![The SFT result depends on where B and C are compared](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/02_sft_three_statistics.png)
 
-*G3 compared B and C at matched in-distribution accuracy (right column of each panel), which reads B after few SFT steps because B starts near C's final accuracy. At matched update norm (left column) or matched steps (middle) B forgets more at every LR above 3e-5.* Data: `results/phase15/robust/robust.json`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*G3 compared B and C at matched in-distribution accuracy (right column of each panel), which reads B after few SFT steps because B starts near C's final accuracy. At matched update norm (left column) or matched steps (middle) B forgets more at every LR above 3e-5.* Data: `results/phase15/robust/robust.json`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ## The tables (analysis/phase15/ROBUST.md, SFT part)
 
@@ -28,9 +28,9 @@
 
 Sign test over every seed × LR pair (matched update norm): 24/24 positive, one-sided p = 0.0000.
 
-**Per seed** (matched update norm; norms at step 300; B's and C's absolute val_fwe at step 0 → 300; LR-too-high flags):
+**Per seed** (matched update norm; norms at step 300; B's and C's absolute `val_fwe` at step 0 → 300; LR-too-high flags):
 
-| LR | seed | ‖Δθ‖ B / C | B − C at matched norm | at 300 steps | at matched acc. | val_fwe B (0 → 300) | val_fwe C (0 → 300) | pass1 B (0 → 300) | pass1 C (0 → 300) | flags |
+| LR | seed | ‖Δθ‖ B / C | B − C at matched norm | at 300 steps | at matched acc. | `val_fwe` B (0 → 300) | `val_fwe` C (0 → 300) | pass1 B (0 → 300) | pass1 C (0 → 300) | flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 3e-5 | 0 | 3.01 / 3.85 | +0.0010 | +0.0004 | -0.0008 | 3.272 → 3.274 | 3.436 → 3.438 | 0.712 → 0.864 | 0.367 → 0.827 |  |
 | 3e-5 | 1 | 3.06 / 3.95 | +0.0006 | -0.0001 | -0.0011 | 3.267 → 3.269 | 3.436 → 3.438 | 0.765 → 0.857 | 0.360 → 0.843 |  |
@@ -57,7 +57,7 @@ Sign test over every seed × LR pair (matched update norm): 24/24 positive, one-
 | 3e-4 | 4 | 23.96 / 21.68 | +0.0185 | +0.0273 | -0.0098 | 3.273 → 3.318 | 3.438 → 3.457 | 0.680 → 0.648 | 0.244 → 0.728 | B LR too high |
 | 3e-4 | 5 | 20.55 / 20.83 | +0.0180 | +0.0178 | +0.0118 | 3.278 → 3.318 | 3.438 → 3.460 | 0.544 → 0.725 | 0.233 → 0.709 |  |
 
-Forgetting per unit squared move (Δ val_fwe / ‖Δθ‖² at 300), B relative to C (B/C − 1):
+Forgetting per unit squared move (Δ `val_fwe` / ‖Δθ‖² at 300), B relative to C (B/C − 1):
 
 - 3e-5: +2.2548 ± 3.6729 (n 6, 6/6 > 0, one-sided p 0.096; 95% CI [-1.6004, +6.1099]; 2-sd rule not met)
 - 1e-4: +1.1486 ± 0.2798 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.8549, +1.4424]; 2-sd rule met)
@@ -71,38 +71,38 @@ Seeds 0–2 vs seeds 3–5 (matched update norm):
 - 2e-4: seeds 0–2 +0.0082 ± 0.0031 (n 3, 3/3 > 0, one-sided p 0.022; 95% CI [+0.0005, +0.0159]; 2-sd rule met); seeds 3–5 +0.0100 ± 0.0023 (n 3, 3/3 > 0, one-sided p 0.009; 95% CI [+0.0042, +0.0157]; 2-sd rule met)
 - 3e-4: seeds 0–2 +0.0161 ± 0.0074 (n 3, 3/3 > 0, one-sided p 0.032; 95% CI [-0.0023, +0.0345]; 2-sd rule met); seeds 3–5 +0.0191 ± 0.0014 (n 3, 3/3 > 0, one-sided p < 0.001; 95% CI [+0.0155, +0.0226]; 2-sd rule met)
 
-## Per-seed trajectories: Δ val_fwe against ‖Δθ‖
+## Per-seed trajectories: Δ `val_fwe` against ‖Δθ‖
 
 ![SFT at LR 3e-5: forgetting against distance moved, per seed](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/03_sft_trajectories_lr3e-5.png)
 
-*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-5/run/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-5/run/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ![SFT at LR 1e-4: forgetting against distance moved, per seed](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/03_sft_trajectories_lr1e-4.png)
 
-*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr1e-4/run/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr1e-4/run/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ![SFT at LR 2e-4: forgetting against distance moved, per seed](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/03_sft_trajectories_lr2e-4.png)
 
-*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr2e-4/run/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr2e-4/run/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ![SFT at LR 3e-4: forgetting against distance moved, per seed](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/03_sft_trajectories_lr3e-4.png)
 
-*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-4/run/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*Each line is one SFT run (300 steps, eval every 25). At the same ‖Δθ‖ the cooled-down B (blue) sits above the constant-LR C (orange) when the dots separate; the vertical gap at the dashed line is the per-seed value plotted in figure 1.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-4/run/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
-## G3's view: Δ val_fwe against pass@1
+## G3's view: Δ `val_fwe` against pass@1
 
 ![SFT at LR 3e-5: forgetting against accuracy (G3's view)](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/04_sft_forgetting_vs_accuracy_lr3e-5.png)
 
-*B starts much nearer a* than C, so G3 reads B early in its run and C at its end; this is why G3's statistic differs from the matched-norm one.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-5/run/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*B starts much nearer `a*` than C, so G3 reads B early in its run and C at its end; this is why G3's statistic differs from the matched-norm one.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr3e-5/run/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ![SFT at LR 1e-4: forgetting against accuracy (G3's view)](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/04_sft_forgetting_vs_accuracy_lr1e-4.png)
 
-*B starts much nearer a* than C, so G3 reads B early in its run and C at its end; this is why G3's statistic differs from the matched-norm one.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr1e-4/run/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*B starts much nearer `a*` than C, so G3 reads B early in its run and C at its end; this is why G3's statistic differs from the matched-norm one.* Data: `results/phase15/w2*/p15-w2*-n-s*-{B,C}-lr1e-4/run/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ## Size context
 
 ![Size context: B's held-out loss stays below C's after every SFT run](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/15_absolute_val_fwe.png)
 
-*B starts with lower held-out loss than C (cooldown) and is still lower after SFT; the B − C forgetting differences in figure 1 are small next to this gap.* Data: `results/phase15/robust/robust.json`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*B starts with lower held-out loss than C (cooldown) and is still lower after SFT; the B − C forgetting differences in figure 1 are small next to this gap.* Data: `results/phase15/robust/robust.json`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 *Sign test over every seed × LR pair at matched norm: 24/24 positive, one-sided p = 6e-08.*

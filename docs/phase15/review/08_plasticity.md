@@ -2,7 +2,7 @@
 
 ![RL to saturation: pass@1 against RL step](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/08_rl_learning_curves.png)
 
-*The arms converge to similar pass@1 by the 1,500 cap (G4: PASS). B starts highest; the plasticity question is whether A or C catch up faster.* Data: `results/phase15/w3c/*/eval.jsonl`, `results/phase15/w6/*/eval.jsonl`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*The arms converge to similar pass@1 by the 1,500 cap (G4: PASS). B starts highest; the plasticity question is whether A or C catch up faster.* Data: `results/phase15/w3c/*/eval.jsonl`, `results/phase15/w6/*/eval.jsonl`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ## W6 — equivalence on six pretraining seeds (R5)
 
@@ -33,7 +33,7 @@ pass@1 on the 512 held-out problems (8 samples each); pre-RL pass@64 from `resul
 
 ![R5: final pass@1 of C and D against B, six seeds](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/10_r5_equivalence.png)
 
-*Equivalent when the 90% CI lies inside the margin (TOST at 5%). C − B is read at the 1,500 cap, D − B at step 300.* Data: `results/phase15/r5/r5_table.json`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*Equivalent when the 90% CI lies inside the margin (TOST at 5%). C − B is read at the 1,500 cap, D − B at step 300.* Data: `results/phase15/r5/r5_table.json`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 *Included unchanged from [analysis/phase15/R5.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/R5.md) (generated; do not edit here).*
 
@@ -96,7 +96,7 @@ Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is 
 
 ![Dose mediation: does more cooldown help RL beyond where the model starts?](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/11_dose_mediation.png)
 
-*Left: final pass@1 rises with the cooldown fraction. Right: the same points against pre-RL pass@1; the seed-stratified test (A29.4) asks whether dose still predicts the final once pre-RL pass@1 is accounted for.* Data: `results/phase15/mediation/mediation36.json`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*Left: final pass@1 rises with the cooldown fraction. Right: the same points against pre-RL pass@1; the seed-stratified test (A29.4) asks whether dose still predicts the final once pre-RL pass@1 is accounted for.* Data: `results/phase15/mediation/mediation36.json`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 *Included unchanged from [analysis/phase15/MEDIATION.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/MEDIATION.md) (generated; do not edit here).*
 
@@ -133,15 +133,15 @@ Reading: a partial ρ near 0 (large p) means the dose effect on final pass@1 is 
 *Included unchanged from [analysis/phase15/W3C.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/W3C.md) (generated; do not edit here).*
 
 
-Saturation step S* = 1500 (R1 stop).
+Saturation step `S*` = 1500 (R1 stop).
 
-| arm | pre-RL pass@64 | pass@1 at S* (mean ± sd) | residual | band (1.5 sd) | within |
+| arm | pre-RL pass@64 | pass@1 at `S*` (mean ± sd) | residual | band (1.5 sd) | within |
 |---|---|---|---|---|---|
 | A | 0.824 | 0.898 ± 0.016 | -0.0096 | 0.0236 | True |
 | B | 0.993 | 0.915 ± 0.013 | -0.0053 | 0.0192 | True |
 | C | 0.889 | 0.921 ± 0.018 | +0.0113 | 0.0269 | True |
 
-Fit: logit(y) = 2.211 + 0.048 · logit(p̃). B − A +0.017, C − A +0.023, B − C -0.006 at S*.
+Fit: logit(y) = 2.211 + 0.048 · logit(p̃). B − A +0.017, C − A +0.023, B − C -0.006 at `S*`.
 
 R2: 45 run-boundary checks, 0 collapsed.
 

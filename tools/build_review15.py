@@ -156,8 +156,38 @@ def unwrap(text):
     return "\n".join(out)
 
 
+LINK_TARGET = re.compile(r"(\]\([^)\s]*\))")
+UNDERSCORE_TOKEN = re.compile(r"(?<![`\w/.-])([\w./′-]*_[\w./′-]*\w)")
+STAR_TOKEN = re.compile(r"(‖Δθ‖\*|\ba\*|\bS\*)(?=[\s,.;:)]|$)")
+
+
+def notion_safe(text):
+    """Notion's markdown paste reads any `_` (and a lone `*`) as an emphasis marker and drops it, and it keeps
+    backslash escapes literally. So names with an underscore (val_fwe, B_S, update_norm, ...) and the starred
+    symbols ‖Δθ‖* and a* are put in inline code outside code spans, code fences and link targets."""
+    out, fence = [], False
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            fence = not fence
+            out.append(line)
+            continue
+        if fence:
+            out.append(line)
+            continue
+        parts = re.split(r"(`[^`]*`)", line)
+        for i, seg in enumerate(parts):
+            if i % 2:
+                continue
+            bits = LINK_TARGET.split(seg)
+            for j in range(0, len(bits), 2):
+                bits[j] = STAR_TOKEN.sub(r"`\1`", UNDERSCORE_TOKEN.sub(r"`\1`", bits[j]))
+            parts[i] = "".join(bits)
+        out.append("".join(parts))
+    return "\n".join(out)
+
+
 def page(slug, title, body):
-    body = unwrap(body)
+    body = notion_safe(unwrap(body))
     PAGES.append({"file": f"docs/phase15/review/{slug}.md", "title": title})
     tables = len(re.findall(r"(?m)^\|.*\|\n\| ---", body))
     rows = len(re.findall(r"(?m)^\|", body))

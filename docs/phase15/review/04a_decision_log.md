@@ -29,9 +29,9 @@
 | A28/A29 robustness of the forgetting claims (exploratory) | 2026-12-30 18:41 | SFT 3e-5: B forgets more than C per unit move (n = 6); SFT 1e-4: B forgets more than C per unit move (n = 6); SFT 3e-4: B forgets more than C per unit move (n = |
 | Mediation 36 (A3.15/A27) | 2026-12-30 11:53 | LR 3e-05: dose rho +0.31 (p 0.06), given pass@1 -0.58 (p 0.00), given pass@64 -0.06 (p 0.72); seed-stratified given pass@1 —; LR 1e-05: dose rho +0.72 (p 0.00), |
 | Mediation 36 seed-stratified (A29.4) | 2026-12-30 11:53 | LR 3e-05: within-seed dose rho +0.72 (perm p 0.0001); given pre-RL pass@1 +0.05 (perm p 0.7790); LR 1e-05: within-seed dose rho +0.96 (perm p 0.0001); given pre |
-| W7 sign check (A20/A24) | 2026-12-30 12:02 | {"signs": {"A-B@300": {"step": 300, "track_s": -0.237548828125, "track_n": -0.06722005208333333, "verdict": "same sign as Track N"}, "C-B@300": {"step": 300, "t |
-| A32 exploratory checks of the per-unit-move reading | 2026-12-30 16:01 | {"A32.1_track_s": {"1e-5": {"fwe": {"n": 3, "diffs": [-8.770044999373283e-05, 2.1051830882523603e-05, 4.72156537050239e-05], "mean": -6.477655135395111e-06, "sd |
-| A32/A33 exploratory checks of the per-unit-move reading | 2026-12-30 18:41 | {"A32.1_track_s": {"1e-5": {"fwe": {"n": 3, "diffs": [-8.770044999373283e-05, 2.1051830882523603e-05, 4.72156537050239e-05], "mean": -6.477655135395111e-06, "sd |
+| W7 sign check (A20/A24) | 2026-12-30 12:02 | {"signs": {"A-B@300": {"step": 300, "`track_s`": -0.237548828125, "`track_n`": -0.06722005208333333, "verdict": "same sign as Track N"}, "C-B@300": {"step": 300, "t |
+| A32 exploratory checks of the per-unit-move reading | 2026-12-30 16:01 | {"`A32.1_track_s`": {"1e-5": {"fwe": {"n": 3, "diffs": [-8.770044999373283e-05, 2.1051830882523603e-05, 4.72156537050239e-05], "mean": -6.477655135395111e-06, "sd |
+| A32/A33 exploratory checks of the per-unit-move reading | 2026-12-30 18:41 | {"`A32.1_track_s`": {"1e-5": {"fwe": {"n": 3, "diffs": [-8.770044999373283e-05, 2.1051830882523603e-05, 4.72156537050239e-05], "mean": -6.477655135395111e-06, "sd |
 
 
 ## 1. 2026-12-29 01:26 — R1 (exploratory: Phase 1 300-step curves, PREREG A3.3)

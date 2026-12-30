@@ -4,17 +4,17 @@
 
 ![RL: forgetting against distance moved, per seed](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/06_rl_forgetting_vs_move.png)
 
-*At the same RL LR the constant-LR C moves further than B, so matched-LR comparisons mix two effects. Read vertically at a fixed ‖Δθ‖: B's line lies above C's.* Data: `results/phase15/w1/w1_table.json`, `results/phase15/w1b`, `results/phase15/w1c`, `results/phase15/w6m`, `steps.jsonl of each run (update_norm at step 300)`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*At the same RL LR the constant-LR C moves further than B, so matched-LR comparisons mix two effects. Read vertically at a fixed ‖Δθ‖: B's line lies above C's.* Data: `results/phase15/w1/w1_table.json`, `results/phase15/w1b`, `results/phase15/w1c`, `results/phase15/w6m`, `steps.jsonl of each run (update_norm at step 300)`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 ![RL: forgetting against distance moved, per seed (‖Δθ‖ ≤ 5)](https://raw.githubusercontent.com/DisturbedCrow/cooldown-rl-phase1/master/analysis/phase15/fig/review/07_rl_forgetting_vs_move_zoom.png)
 
-*At the same RL LR the constant-LR C moves further than B, so matched-LR comparisons mix two effects. Read vertically at a fixed ‖Δθ‖: B's line lies above C's.* Data: `results/phase15/w1/w1_table.json`, `results/phase15/w1b`, `results/phase15/w1c`, `results/phase15/w6m`, `steps.jsonl of each run (update_norm at step 300)`. Script: [analysis/phase15/review_figs.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
+*At the same RL LR the constant-LR C moves further than B, so matched-LR comparisons mix two effects. Read vertically at a fixed ‖Δθ‖: B's line lies above C's.* Data: `results/phase15/w1/w1_table.json`, `results/phase15/w1b`, `results/phase15/w1c`, `results/phase15/w6m`, `steps.jsonl of each run (update_norm at step 300)`. Script: [`analysis/phase15/review_figs.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/review_figs.py).
 
 *From [analysis/phase15/ROBUST.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/ROBUST.md) (RL sections, unchanged):*
 
 ## RL: B − C forgetting (W1's measurement of the step-300 finals)
 
-| comparison | B − C Δ val_fwe |
+| comparison | B − C Δ `val_fwe` |
 | --- | --- |
 | matched RL LR 3e-05 | +0.0022 ± 0.0010 (n 6, 6/6 > 0, one-sided p 0.001; 95% CI [+0.0012, +0.0033]; 2-sd rule met) |
 | matched RL LR 1e-05 | +0.0001 ± 0.0004 (n 6, 5/6 > 0, one-sided p 0.201; 95% CI [-0.0002, +0.0005]; 2-sd rule not met) |
@@ -23,9 +23,9 @@
 
 ## RL at a directly matched move (A32.2): B @ 3e-5 vs C @ 2.6e-5
 
-B − C Δ val_fwe: +0.0030 ± 0.0005 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.0024, +0.0036]; 2-sd rule met). Reading: B forgets more than C at a matched RL move (n = 6).
+B − C Δ `val_fwe`: +0.0030 ± 0.0005 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.0024, +0.0036]; 2-sd rule met). Reading: B forgets more than C at a matched RL move (n = 6).
 
-| seed | ‖Δθ‖ B / C | Δ val_fwe B | Δ val_fwe C | B − C | C gained no RL accuracy |
+| seed | ‖Δθ‖ B / C | Δ `val_fwe` B | Δ `val_fwe` C | B − C | C gained no RL accuracy |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 3.68 / 3.79 | +0.0061 | +0.0031 | +0.0030 |  |
 | 1 | 3.88 / 3.87 | +0.0067 | +0.0037 | +0.0030 |  |
@@ -36,9 +36,9 @@ B − C Δ val_fwe: +0.0030 ± 0.0005 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI
 
 ## RL at a matched small move (A33.1): B @ 1e-5 vs C @ 7e-6
 
-B − C Δ val_fwe (primary): +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002; 95% CI [+0.0003, +0.0008]; 2-sd rule met). Reading: B forgets more than C at a matched small RL move (n = 6). Beside it, C linear in norm between its 7e-6 and 1e-5 finals, read at B's norm: +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002; 95% CI [+0.0003, +0.0008]; 2-sd rule not met).
+B − C Δ `val_fwe` (primary): +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002; 95% CI [+0.0003, +0.0008]; 2-sd rule met). Reading: B forgets more than C at a matched small RL move (n = 6). Beside it, C linear in norm between its 7e-6 and 1e-5 finals, read at B's norm: +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002; 95% CI [+0.0003, +0.0008]; 2-sd rule not met).
 
-| seed | ‖Δθ‖ B / C | Δ val_fwe B | Δ val_fwe C | B − C | B − C (C at B's norm) | C gained no RL accuracy |
+| seed | ‖Δθ‖ B / C | Δ `val_fwe` B | Δ `val_fwe` C | B − C | B − C (C at B's norm) | C gained no RL accuracy |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 1.53 / 1.57 | +0.0010 | +0.0005 | +0.0005 | +0.0005 (extrapolated) |  |
 | 1 | 1.55 / 1.56 | +0.0009 | +0.0007 | +0.0001 | +0.0001 (extrapolated) |  |
@@ -49,9 +49,9 @@ B − C Δ val_fwe (primary): +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002
 
 ## RL at a large move (A33.2): B @ 1e-4 vs C at B's norm (C between its 3e-5 and 1e-4 finals)
 
-B − C Δ val_fwe at B's norm: +0.0123 ± 0.0113 (n 6, 5/6 > 0, one-sided p 0.023; 95% CI [+0.0004, +0.0242]; 2-sd rule not met); without seeds where an arm gained no RL accuracy: +0.0158 ± 0.0084 (n 5, 5/5 > 0, one-sided p 0.007; 95% CI [+0.0054, +0.0261]; 2-sd rule not met).
+B − C Δ `val_fwe` at B's norm: +0.0123 ± 0.0113 (n 6, 5/6 > 0, one-sided p 0.023; 95% CI [+0.0004, +0.0242]; 2-sd rule not met); without seeds where an arm gained no RL accuracy: +0.0158 ± 0.0084 (n 5, 5/5 > 0, one-sided p 0.007; 95% CI [+0.0054, +0.0261]; 2-sd rule not met).
 
-| seed | ‖Δθ‖ B | C's norms (3e-5, 1e-4) | Δ val_fwe B | Δ val_fwe C at B's norm | B − C | no RL gain |
+| seed | ‖Δθ‖ B | C's norms (3e-5, 1e-4) | Δ `val_fwe` B | Δ `val_fwe` C at B's norm | B − C | no RL gain |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 10.32 | 4.16, 10.90 | +0.0366 | +0.0311 | +0.0055 |  |
 | 1 | 11.04 | 4.38, 11.33 | +0.0491 | +0.0542 | -0.0051 | C |
@@ -65,7 +65,7 @@ B − C Δ val_fwe at B's norm: +0.0123 ± 0.0113 (n 6, 5/6 > 0, one-sided p 0.0
 
 Runs measured: 86. Δ = after RL − before RL on identical tokens (nats).
 
-| set | arm | RL LR | n | Δ val_fwe | Δ val_mix | Δ tasks | pass@64 before → after | pass@1 after | KL(π‖π0) |
+| set | arm | RL LR | n | Δ `val_fwe` | Δ `val_mix` | Δ tasks | pass@64 before → after | pass@1 after | KL(π‖π0) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | kl | A | 3e-05 | 3 | +0.0044 ± 0.0002 | +0.0039 ± 0.0002 | -0.0053 ± 0.0015 | 0.824 → 0.973 | +0.774 ± 0.034 | +0.0203 ± 0.0029 |
 | kl | B | 1e-05 | 3 | +0.0008 ± 0.0002 | +0.0008 ± 0.0002 | -0.0004 ± 0.0003 | 0.993 → 0.993 | +0.839 ± 0.021 | +0.0016 ± 0.0005 |

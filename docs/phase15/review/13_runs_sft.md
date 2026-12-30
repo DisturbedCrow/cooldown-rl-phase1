@@ -1,8 +1,8 @@
 # 13. All SFT runs
 
-*Every SFT run (300 steps; Track N waves w2, w2x, w2y, w4; Track S w7). From [results/phase15/review/runs.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.json) ([CSV](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.csv)), built by [analysis/phase15/run_table.py](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/run_table.py) from each run's eval.jsonl / steps.jsonl / loss.json. Δ val_fwe and Δ val_mix in nats (after − before); — = not measured (e.g. 1,500-step runs, E arms, replicates).*
+*Every SFT run (300 steps; Track N waves w2, w2x, w2y, w4; Track S w7). From [results/phase15/review/runs.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.json) ([CSV](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/review/runs.csv)), built by [`analysis/phase15/run_table.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase15/run_table.py) from each run's eval.jsonl / steps.jsonl / loss.json. Δ `val_fwe` and Δ `val_mix` in nats (after − before); — = not measured (e.g. 1,500-step runs, E arms, replicates).*
 
-| run | wave | seed | arm | LR | suffix | steps | pass@1 0 → last | pass@8 | ‖Δθ‖ | KL | Δ val_fwe | Δ val_mix |
+| run | wave | seed | arm | LR | suffix | steps | pass@1 0 → last | pass@8 | ‖Δθ‖ | KL | Δ `val_fwe` | Δ `val_mix` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `p15-w2-n-s0-A-lr1e-4` | w2 | 0 | A | 1e-4 |  | 300 | 0.229 → 0.806 | 0.971 | 8.85 | 0.0186 | +0.0083 | +0.0073 |
 | `p15-w2-n-s1-A-lr1e-4` | w2 | 1 | A | 1e-4 |  | 300 | 0.216 → 0.809 | 0.961 | 9.37 | 0.0228 | +0.0054 | +0.0049 |

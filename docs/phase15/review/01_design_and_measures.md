@@ -2,13 +2,13 @@
 
 ## The question and the arms
 
-*From [docs/phase15/FOR_REVIEWERS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/phase15/FOR_REVIEWERS.md), section “The question and the arms”.*
+*From [`docs/phase15/FOR_REVIEWERS.md`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/phase15/FOR_REVIEWERS.md), section “The question and the arms”.*
 
 
 - **Question:** does skipping the learning-rate cooldown at the end of pretraining make a base model easier to improve with RL afterwards (more plasticity), or does it only change where the model starts? A second question, from the literature: does a cooled-down model forget more when it is fine-tuned?
 - **Model:** Track N, an 81M Llama trained on 1B tokens (seeds 0–5). Track S: SmolLM2-135M, one pretraining seed.
 - **Arms (all branch from the same stable run at 0.8B tokens):** A = the stable run itself (no cooldown, 0.8B tokens); B = linear LR cooldown over the last 0.2B tokens; C = constant LR for the same 0.2B tokens; D = uniform average of C's 20 snapshots; E05/E10/E25/E50 = cooldown over the last 5/10/25/50% of the 0.2B tokens.
-- **RL:** Dr. GRPO on synthetic tasks (3-digit multiplication, sorting 8 numbers), pass@1 on 512 held-out problems, 8 samples each. **SFT:** on solutions to the same tasks. **Forgetting:** Δ val_fwe, the change in held-out FineWeb-Edu loss (nats); also Δ val_mix (the pretraining mix).
+- **RL:** Dr. GRPO on synthetic tasks (3-digit multiplication, sorting 8 numbers), pass@1 on 512 held-out problems, 8 samples each. **SFT:** on solutions to the same tasks. **Forgetting:** Δ `val_fwe`, the change in held-out FineWeb-Edu loss (nats); also Δ `val_mix` (the pretraining mix).
 
 ## Common definitions (every rule)
 
@@ -23,11 +23,11 @@
 ## How the measured quantities are computed
 
 - **pass@1, pass@8:** 512 held-out problems (`test` split), 8 samples at T = 1.0, unbiased estimator; also greedy pass@1. Every 25 steps and at step 0 (`rl/grpo.py` `evaluate`, `sft/sft.py` `evaluate`).
-- **‖Δθ‖ (update_norm):** ‖θ_t − θ_0‖₂ over all parameters, against a frozen fp32 copy of θ_0 (RL: `steps.jsonl` every step; SFT: `eval.jsonl` every 25 steps).
-- **KL:** RL: k3 estimator of KL(π_t ‖ π_0) on each step's own rollouts (`kl` in `steps.jsonl`); SFT and W1: `kl_exact` on fixed prompts.
-- **Δ val_fwe / Δ val_mix:** mean token cross-entropy on fixed held-out FineWeb-Edu / pretraining-mix batches (fp32, identical tokens before and after), after − before. SFT: logged every 25 steps in `eval.jsonl` (`loss_val_fwe`, `loss_val_mix`). RL: measured once on the step-300 final by W1 / W1b / W1c (`analysis.measure`, `loss.json` with models `pre` and `post`).
-- **Matched update norm (A29.1):** SFT: ‖Δθ‖* = min of B's and C's step-300 norms; each arm's Δ val_fwe read where its own ‖Δθ‖ first reaches ‖Δθ‖* (linear between 25-step eval points). RL: direct matches (C's LR chosen so its step-300 norm equals B's: A32.2, A33.1) or C interpolated linearly in norm between two of its finals (A29.2, A33.2).
-- **Matched accuracy (G3):** a* = min of B's and C's step-300 pass@1; each arm's Δ val_fwe where its pass@1 first reaches a*.
+- **‖Δθ‖ (`update_norm`):** ‖`θ_t` − `θ_0`‖₂ over all parameters, against a frozen fp32 copy of `θ_0` (RL: `steps.jsonl` every step; SFT: `eval.jsonl` every 25 steps).
+- **KL:** RL: k3 estimator of KL(`π_t` ‖ `π_0`) on each step's own rollouts (`kl` in `steps.jsonl`); SFT and W1: `kl_exact` on fixed prompts.
+- **Δ `val_fwe` / Δ `val_mix`:** mean token cross-entropy on fixed held-out FineWeb-Edu / pretraining-mix batches (fp32, identical tokens before and after), after − before. SFT: logged every 25 steps in `eval.jsonl` (`loss_val_fwe`, `loss_val_mix`). RL: measured once on the step-300 final by W1 / W1b / W1c (`analysis.measure`, `loss.json` with models `pre` and `post`).
+- **Matched update norm (A29.1):** SFT: `‖Δθ‖*` = min of B's and C's step-300 norms; each arm's Δ `val_fwe` read where its own ‖Δθ‖ first reaches `‖Δθ‖*` (linear between 25-step eval points). RL: direct matches (C's LR chosen so its step-300 norm equals B's: A32.2, A33.1) or C interpolated linearly in norm between two of its finals (A29.2, A33.2).
+- **Matched accuracy (G3):** `a*` = min of B's and C's step-300 pass@1; each arm's Δ `val_fwe` where its pass@1 first reaches `a*`.
 - **Statistics:** paired by pretraining seed; one-sided t (df = n − 1); Holm over the SFT LRs {3e-5, 1e-4, 3e-4} for the primary statistic; a one-sided sign test over all seed × LR pairs; the pre-registered “2-sd rule” (mean > 2 × paired sd) is an effect-size bar, reported beside the tests.
 
 ## Training recipes (code docstrings, verbatim)
@@ -158,7 +158,7 @@ command resumes from the newest checkpoint; a different recipe refuses to resume
 
 ## Where everything is
 
-*From [docs/phase15/FOR_REVIEWERS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/phase15/FOR_REVIEWERS.md), section “Where everything is”.*
+*From [`docs/phase15/FOR_REVIEWERS.md`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/phase15/FOR_REVIEWERS.md), section “Where everything is”.*
 
 
 | what | where |
