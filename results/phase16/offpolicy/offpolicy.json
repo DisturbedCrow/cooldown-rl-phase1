@@ -1,0 +1,278 @@
+{
+ "table": [
+  {
+   "arm": "A",
+   "seed": 0,
+   "k": 1,
+   "negzero": false,
+   "run": "rl-n-s0-A-lr3e-5",
+   "dfwe": 0.004476394355005908,
+   "norm": 4.247195626886518,
+   "kl": 0.017127890329495764,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.011989396856958963,
+   "pass1_300": 0.7861328125,
+   "source": "W1",
+   "device": "cuda",
+   "r11": null
+  },
+  {
+   "arm": "A",
+   "seed": 0,
+   "k": 4,
+   "negzero": false,
+   "run": "rl-p15-w5-n-s0-A-lr3e-5-k4",
+   "dfwe": 0.14769480305333316,
+   "norm": 13.607980736243313,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.014511086856112758,
+   "pass1_300": 0.806884765625,
+   "source": "results/phase15/w5/rl-p15-w5-n-s0-A-lr3e-5-k4/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.01140575042122327,
+   "sft_source": "w2/p15-w2-n-s0-A-lr3e-4 (SFT 3e-4)",
+   "minus_sft": 0.13628905263210989,
+   "r11": null
+  },
+  {
+   "arm": "A",
+   "seed": 1,
+   "k": 1,
+   "negzero": false,
+   "run": "rl-n-s1-A-lr3e-5",
+   "dfwe": 0.0041024813088039735,
+   "norm": 4.4918836323759,
+   "kl": 0.02142003546697339,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.019378237347328537,
+   "pass1_300": 0.7998046875,
+   "source": "W1",
+   "device": "cuda",
+   "r11": null
+  },
+  {
+   "arm": "A",
+   "seed": 1,
+   "k": 4,
+   "negzero": false,
+   "run": "rl-p15-w5-n-s1-A-lr3e-5-k4",
+   "dfwe": 0.1601755528156361,
+   "norm": 15.792073278804686,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.018300816353317567,
+   "pass1_300": 0.822998046875,
+   "source": "results/phase15/w5/rl-p15-w5-n-s1-A-lr3e-5-k4/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.011230648115385211,
+   "sft_source": "w2/p15-w2-n-s1-A-lr3e-4 (SFT 3e-4)",
+   "minus_sft": 0.1489449047002509,
+   "r11": null
+  },
+  {
+   "arm": "A",
+   "seed": 2,
+   "k": 1,
+   "negzero": false,
+   "run": "rl-n-s2-A-lr3e-5",
+   "dfwe": 0.005453290594404692,
+   "norm": 4.638931016078443,
+   "kl": 0.024166630049842753,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.025695960924203665,
+   "pass1_300": 0.741943359375,
+   "source": "W1",
+   "device": "cuda",
+   "r11": null
+  },
+  {
+   "arm": "A",
+   "seed": 2,
+   "k": 4,
+   "negzero": false,
+   "run": "rl-p15-w5-n-s2-A-lr3e-5-k4",
+   "dfwe": 0.1356952849953985,
+   "norm": 15.989279728145968,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.01907060536002881,
+   "pass1_300": 0.749267578125,
+   "source": "results/phase15/w5/rl-p15-w5-n-s2-A-lr3e-5-k4/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.013821784880118315,
+   "sft_source": "w2/p15-w2-n-s2-A-lr3e-4 (SFT 3e-4)",
+   "minus_sft": 0.1218735001152802,
+   "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 0,
+   "k": 1,
+   "negzero": false,
+   "run": "rl-n-s0-B-lr3e-5",
+   "dfwe": 0.006080655408394975,
+   "norm": 3.680783844552254,
+   "kl": 0.0031189687464359284,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.008300431020506064,
+   "pass1_300": 0.834228515625,
+   "source": "W1",
+   "device": "cuda",
+   "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 0,
+   "k": 4,
+   "negzero": false,
+   "run": "rl-p15-w5-n-s0-B-lr3e-5-k4",
+   "dfwe": 0.162625308144011,
+   "norm": 13.338534494935915,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.015077325255922855,
+   "pass1_300": 0.806640625,
+   "source": "results/phase15/w5/rl-p15-w5-n-s0-B-lr3e-5-k4/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.014410085792859295,
+   "sft_source": "w2x/p15-w2x-n-s0-B-lr3e-4 (SFT 3e-4)",
+   "minus_sft": 0.1482152223511517,
+   "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 1,
+   "k": 1,
+   "negzero": false,
+   "run": "rl-n-s1-B-lr3e-5",
+   "dfwe": 0.0066738147306768525,
+   "norm": 3.879651442500766,
+   "kl": 0.0020366265954235305,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.013172080139533502,
+   "pass1_300": 0.8662109375,
+   "source": "W1",
+   "device": "cuda",
+   "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 1,
+   "k": 4,
+   "negzero": false,
+   "run": "rl-p15-w5-n-s1-B-lr3e-5-k4",
+   "dfwe": 0.15989317385914958,
+   "norm": 13.496938583134027,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.012713357479561527,
+   "pass1_300": 0.840576171875,
+   "source": "results/phase15/w5/rl-p15-w5-n-s1-B-lr3e-5-k4/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.01942201240820074,
+   "sft_source": "w2x/p15-w2x-n-s1-B-lr3e-4 (SFT 3e-4)",
+   "minus_sft": 0.14047116145094884,
+   "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 2,
+   "k": 1,
+   "negzero": false,
+   "run": "rl-n-s2-B-lr3e-5",
+   "dfwe": 0.006721669977361788,
+   "norm": 4.040628713468142,
+   "kl": 0.0033717800050768096,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.017824265660237572,
+   "pass1_300": 0.824951171875,
+   "source": "W1",
+   "device": "cuda",
+   "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 2,
+   "k": 4,
+   "negzero": false,
+   "run": "rl-p15-w5-n-s2-B-lr3e-5-k4",
+   "dfwe": 0.21315872214756437,
+   "norm": 15.6911931871908,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.023999162084514004,
+   "pass1_300": 0.82275390625,
+   "source": "results/phase15/w1c/p15-w1c/rl-p15-w5-n-s2-B-lr3e-5-k4/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.0257952871388909,
+   "sft_source": "w2x/p15-w2x-n-s2-B-lr3e-4 (SFT 3e-4)",
+   "minus_sft": 0.18736343500867347,
+   "r11": null
+  }
+ ],
+ "rise_pairs": [
+  {
+   "seed": 0,
+   "k": 4,
+   "rise_A": 0.14321840869832725,
+   "rise_B": 0.15654465273561602,
+   "B_minus_A": 0.01332624403728877
+  },
+  {
+   "seed": 1,
+   "k": 4,
+   "rise_A": 0.15607307150683214,
+   "rise_B": 0.15321935912847273,
+   "B_minus_A": -0.0028537123783594076
+  },
+  {
+   "seed": 2,
+   "k": 4,
+   "rise_A": 0.13024199440099382,
+   "rise_B": 0.20643705217020258,
+   "B_minus_A": 0.07619505776920876
+  }
+ ],
+ "sign_test": {
+  "positive": 2,
+  "n": 3,
+  "p_one_sided": 0.5
+ },
+ "per_k": {
+  "2": {
+   "positive": 0,
+   "n": 0
+  },
+  "4": {
+   "positive": 2,
+   "n": 3
+  },
+  "8": {
+   "positive": 0,
+   "n": 0
+  }
+ },
+ "slopes": [
+  {
+   "seed": 0
+  },
+  {
+   "seed": 1
+  },
+  {
+   "seed": 2
+  }
+ ],
+ "negzero": [],
+ "mechanism": {
+  "A": {
+   "n": 0,
+   "holds": false
+  },
+  "B": {
+   "n": 0,
+   "holds": false
+  }
+ }
+}

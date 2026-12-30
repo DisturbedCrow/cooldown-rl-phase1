@@ -250,3 +250,57 @@ class QuantTest(unittest.TestCase):
                     self.assertLess(float((rows - rows.round()).abs().max()), 2e-2)
                 else:  # embeddings and norms: plain fp16
                     self.assertTrue(torch.equal(qs[n], bs[n]))
+
+
+class ProbeControlTest(unittest.TestCase):
+    """P1.4's random control: 8 seeded Gaussian draws, each exactly at the requested norm, the same for every base;
+    the analysis averages the 8 deltas."""
+
+    def test_eight_draws_at_the_norm_and_reproducible(self):
+        from tools.p16_probe import N_RANDOM, random_dirs
+        shapes = [(3, 4), (5,)]
+        a, b = random_dirs(shapes, 2, 2.5), random_dirs(shapes, 2, 2.5)
+        self.assertEqual(len(a), N_RANDOM)
+        self.assertEqual(N_RANDOM, 8)
+        for r, r2 in zip(a, b):
+            self.assertAlmostEqual(math.sqrt(sum(float(x.double().pow(2).sum()) for x in r)), 2.5, places=5)
+            self.assertTrue(all(torch.equal(x, y) for x, y in zip(r, r2)))
+        other = random_dirs(shapes, 3, 2.5)
+        self.assertFalse(torch.equal(a[0][0], other[0][0]), "another seed draws other directions")
+
+    def test_analysis_averages_the_draws(self):
+        from analysis.phase16 import probe16
+        d = {"losses": {"B": {"base": 1.0, **{f"rand-rl3e-5|{i}|1": 1.0 + 0.001 * (i + 1) for i in range(8)},
+                              "rl3e-5|C|1": 1.02},
+                        "C": {"base": 2.0, **{f"rand-rl3e-5|{i}|1": 2.0 + 0.002 for i in range(8)}, "rl3e-5|C|1": 2.01}}}
+        shared, rstat = probe16.deltas(d)
+        self.assertAlmostEqual(rstat[("rl3e-5", 1)]["B"][0], 0.0045, places=9)
+        self.assertAlmostEqual(rstat[("rl3e-5", 1)]["C"][0], 0.002, places=9)
+        self.assertAlmostEqual(shared[("rl3e-5", "C", 1)]["B"], 0.02, places=9)
+
+
+class PredictorSyntheticTest(unittest.TestCase):
+    """analysis/phase16/predictor.py on synthetic points: Δ = ½ c ‖Δθ‖² exactly gives ρ = 1, slope 1, R² = 1 for P."""
+
+    def test_exact_law_is_recovered_and_nonpositive_points_are_excluded_from_logs(self):
+        from analysis.phase16 import predictor as P
+        theta0 = {f"n-s{s}-{a}": {"c_sft": {"final": {"mean": c}}, "c_rl": {"final": {"mean": 2 * c}},
+                                  "trace": {"estimate": 1000.0 * c}, "n_params": 1e6}
+                  for s in range(3) for a, c in (("B", 3.0), ("C", 1.0))}
+        pts = []
+        for s in range(3):
+            for a, c in (("B", 3.0), ("C", 1.0)):
+                for norm in (1.0, 2.0, 4.0):
+                    pts.append({"run": f"sft-{s}-{a}-{norm}", "alg": "SFT", "seed": s, "arm": a, "norm": norm,
+                                "dfwe": 0.5 * c * norm ** 2, "kl": 0.01 * norm})
+        pts.append({"run": "neg", "alg": "SFT", "seed": 0, "arm": "C", "norm": 0.5, "dfwe": -1e-4, "kl": 0.001})
+        P.attach(pts, theta0)
+        fit = P.fits(pts)["SFT"]
+        self.assertAlmostEqual(fit["P"]["loglog"]["slope"], 1.0, places=9)
+        self.assertAlmostEqual(fit["P"]["loglog"]["r2"], 1.0, places=9)
+        self.assertEqual(fit["P"]["loglog"]["excluded"], 1)
+        self.assertEqual(fit["P"]["excluded_runs"], ["neg"])
+        self.assertGreater(fit["P"]["spearman"], 0.99)
+        self.assertLess(fit["norm2"]["loglog"]["r2"], 1.0)
+        self.assertAlmostEqual(P.spearman([1, 2, 3, 4], [10, 20, 30, 40]), 1.0)
+        self.assertAlmostEqual(P.spearman([1, 2, 2, 3], [1, 3, 2, 4]), P.pearson([1, 2.5, 2.5, 4], [1, 3, 2, 4]))
