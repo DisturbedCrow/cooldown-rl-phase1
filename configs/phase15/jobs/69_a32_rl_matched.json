@@ -1,0 +1,56 @@
+[
+ {
+  "name": "rl-p15-w6m-n-s0-C-lr2.6e-5",
+  "wave": "w6m",
+  "init": "n-s0-C.pt",
+  "lr": 2.6e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s1-C-lr2.6e-5",
+  "wave": "w6m",
+  "init": "n-s1-C.pt",
+  "lr": 2.6e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s2-C-lr2.6e-5",
+  "wave": "w6m",
+  "init": "n-s2-C.pt",
+  "lr": 2.6e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s3-C-lr2.6e-5",
+  "wave": "w6m",
+  "init": "n-s3-C.pt",
+  "lr": 2.6e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s4-C-lr2.6e-5",
+  "wave": "w6m",
+  "init": "n-s4-C.pt",
+  "lr": 2.6e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s5-C-lr2.6e-5",
+  "wave": "w6m",
+  "init": "n-s5-C.pt",
+  "lr": 2.6e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ }
+]

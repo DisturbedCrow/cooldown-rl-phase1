@@ -36,7 +36,10 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     work = Path.home() / "p15work/probe"
     work.mkdir(parents=True, exist_ok=True)
-    plan = {i["name"]: i for i in json.loads((ROOT / "configs/phase15/w1_plan.json").read_text())["items"]}
+    plan = {}
+    for f in ("w1_plan.json", "w1b_plan.json", "w1b_plan_a27.json"):  # seeds 0-2: Phase 1's runs; 3-5: W6's and A27's (A32.4)
+        plan.update({i["name"]: i for i in json.loads((ROOT / "configs/phase15" / f).read_text())["items"]})
+    rname = lambda seed, arm: f"rl-n-s{seed}-{arm}-lr3e-5" if seed <= 2 else f"rl-p15-w6-n-s{seed}-{arm}-lr3e-5"
     for seed in a.seeds:
         dest = out / f"probe-s{seed}.json"
         if dest.exists():
@@ -45,7 +48,7 @@ def main(argv=None):
         logs.mkdir(exist_ok=True)
         models, norms = {}, {}
         for arm in ("B", "C"):
-            item = plan[f"rl-n-s{seed}-{arm}-lr3e-5"]
+            item = plan[rname(seed, arm)]
             final, src, _ = W.fetch_final(item, work, logs)
             if final is None:
                 raise SystemExit(f"seed {seed} {arm}: final not found ({src})")

@@ -17,7 +17,7 @@ SRC = ROOT / "results/phase15/probe/p15-probe-rl3e-5"
 def main():
     import sys
     rows = []
-    for f in sorted(SRC.glob("probe-s*.json")):
+    for f in sorted(list(SRC.glob("probe-s*.json")) + list(SRC.parent.glob("p15-probe-rl3e-5-s345/probe-s*.json"))):
         d = json.loads(f.read_text())
         L = {k: v["val_fwe"] for k, v in d["losses"].items()}
         row = {"seed": d["seed"], "norm_dB": d["norm_dB"], "norm_dC": d["norm_dC"]}

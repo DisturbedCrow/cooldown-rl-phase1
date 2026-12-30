@@ -623,3 +623,22 @@ rises from k = 1 to k = 4 by more than A's does. W5 as logged is unchanged.
    deallocated during the weights download at 06:36 and the restarted job read the truncated file). It is re-run
    unchanged as `p15-w6-prerl-s5-E05-r2` (fresh download); the failed record is kept in
    `results/stage3/passk-colab/_failed/`.
+
+**A32 (2026-12-30 12:16 IST; the human: "use all available gpus"; data seen: A28–A31 as logged; nothing of the runs below).**
+**Exploratory** checks of the new reading ("the cooled-down model forgets more per unit of parameter movement"); no gate,
+nothing re-decided.
+1. **Second model family (Track S, SmolLM2-135M at its real batch; one pretraining seed):** SFT B_S and C_S at SFT LR
+   {1e-5, 3e-5, 1e-4} × SFT seed {0, 1, 2} (`--set seed=k`: example order and init RNG), W7's recipe and code path
+   (`tools/p15_sft_job.py --track S`). New: C_S seed 0 (3 runs, T4 like B_S seed 0) and B_S, C_S seeds 1–2 (12 runs,
+   A100; each B/C pair on one GPU type). Statistic: B_S − C_S Δ val_fwe (Track S's FineWeb-Edu shard) at matched update
+   norm, paired by SFT seed, one-sided t, Holm over the 3 LRs; Δ val_mix beside it. Reading: "B_S forgets more than
+   C_S per unit move at LR x" iff Holm p < 0.05 — within one pretraining seed, so it says nothing about seed-to-seed
+   variation.
+2. **RL at a directly matched move (Track N, 6 seeds):** C at RL LR 2.6e-5 (the median over seeds of the LR at which
+   C's step-300 update norm equals B@3e-5's, linear between C's logged 1e-5 and 3e-5 norms: per-seed 2.45–2.74e-5),
+   300 steps, Azure ML T4 lanes with W1's loss measurement on the lane. Statistic: B@3e-5 − C@2.6e-5 Δ val_fwe, paired
+   by seed, one-sided t, both arms' norms reported. Reading: "B forgets more than C at a matched RL move" iff p < 0.05.
+3. **SFT at 2e-4 on seeds 3–5** (Kaggle; w2x's recipe), so 2e-4 has 6 seeds; reported beside the Holm family.
+4. **A30's probe on seeds 3–5** (A100; RL 3e-5 finals of W6/A27), so the probe has 6 seeds; same reading, on 6 seeds.
+5. **SFT-seed replicate on Track N** (Colab, if a GPU is available): B and C at 1e-4, pretraining seed 0, SFT seed 1:
+   the SFT-seed spread of the matched-norm statistic beside the pretraining-seed spread.
