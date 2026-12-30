@@ -1,0 +1,22 @@
+{
+ "kind": "passk",
+ "seed": 5,
+ "arm": "E05",
+ "returncode": 1,
+ "seconds": 16.41214346885681,
+ "cmd": [
+  "-m",
+  "rl.calibrate",
+  "--model",
+  "/home/crl/prerl-vm/p15-w6-prerl-s5-E05/weights/n-s5-E05/ckpt.pt",
+  "--backend",
+  "vllm",
+  "--task-config",
+  "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "--out",
+  "/home/crl/prerl-vm/p15-w6-prerl-s5-E05/passk/n-s5-E05"
+ ],
+ "task_config": "configs/stage4/task_config_track_n.json",
+ "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/crl/code-rl/rl/calibrate.py\", line 305, in <module>\n    main()\n  File \"/home/crl/code-rl/rl/calibrate.py\", line 294, in main\n    cells, selected = run(args.model, args.out, args.revision, args.backend, args.task_config,\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/code-rl/rl/calibrate.py\", line 110, in run\n    policy, tokenizer, eos_id, pad_id = load_policy(model, revision, device, tokenizer)\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/code-rl/rl/policy.py\", line 20, in load_policy\n    model, _ = load_model(init, device=device, dtype=torch.float32, revision=revision)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/code-rl/train/load.py\", line 37, in load_model\n    blob = torch.load(p, map_location=\"cpu\", weights_only=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/venv/lib/python3.12/site-packages/torch/serialization.py\", line 1641, in load\n    return _legacy_load(\n           ^^^^^^^^^^^^^\n  File \"/home/crl/venv/lib/python3.12/site-packages/torch/serialization.py\", line 1904, in _legacy_load\n    magic_number = pickle_module.load(f, **pickle_load_args)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: Ran out of input\n",
+ "colab_account": "colab_vm_p15-w6-prerl-s5-E05.txt"
+}
