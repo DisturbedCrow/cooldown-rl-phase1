@@ -1,0 +1,330 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "B=/home/crl/p15work/probe/s4/B",
+   "C=/home/crl/p15work/probe/s4/C",
+   "B+0.5dC=/home/crl/p15work/probe/s4/B_plus_0p5dC",
+   "C+0.5dB=/home/crl/p15work/probe/s4/C_plus_0p5dB",
+   "B+1dC=/home/crl/p15work/probe/s4/B_plus_1dC",
+   "C+1dB=/home/crl/p15work/probe/s4/C_plus_1dB",
+   "B+2dC=/home/crl/p15work/probe/s4/B_plus_2dC",
+   "C+2dB=/home/crl/p15work/probe/s4/C_plus_2dB",
+   "B+1dB=/home/crl/p15work/probe/s4/B_plus_1dB",
+   "C+1dC=/home/crl/p15work/probe/s4/C_plus_1dC",
+   "B+2dB=/home/crl/p15work/probe/s4/B_plus_2dB",
+   "C+2dC=/home/crl/p15work/probe/s4/C_plus_2dC",
+   "B+r=/home/crl/p15work/probe/s4/B_plus_r",
+   "C+r=/home/crl/p15work/probe/s4/C_plus_r",
+   "--measures",
+   "loss",
+   "--loss_sets",
+   "val_mix",
+   "val_fwe",
+   "--eval_dir",
+   "/home/crl/p15data/data/N/val_mix",
+   "--fwe_dir",
+   "/home/crl/p15data/data/N/val_fwe",
+   "--batches",
+   "32",
+   "--batch_size",
+   "16",
+   "--seq",
+   "1024",
+   "--micro_batch",
+   "4",
+   "--out",
+   "/home/crl/p15/p15-probe-rl3e-5-s345/measure-s4.json"
+  ],
+  "code_sha": "3e62534b3015a543e0a923d78d7073e09a049f1b",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.16",
+  "started": "2026-12-30T07:10:40+0000",
+  "seconds": 1160.7835251589997,
+  "peak_mem_gb": 2.270900224,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "B=/home/crl/p15work/probe/s4/B",
+   "C=/home/crl/p15work/probe/s4/C",
+   "B+0.5dC=/home/crl/p15work/probe/s4/B_plus_0p5dC",
+   "C+0.5dB=/home/crl/p15work/probe/s4/C_plus_0p5dB",
+   "B+1dC=/home/crl/p15work/probe/s4/B_plus_1dC",
+   "C+1dB=/home/crl/p15work/probe/s4/C_plus_1dB",
+   "B+2dC=/home/crl/p15work/probe/s4/B_plus_2dC",
+   "C+2dB=/home/crl/p15work/probe/s4/C_plus_2dB",
+   "B+1dB=/home/crl/p15work/probe/s4/B_plus_1dB",
+   "C+1dC=/home/crl/p15work/probe/s4/C_plus_1dC",
+   "B+2dB=/home/crl/p15work/probe/s4/B_plus_2dB",
+   "C+2dC=/home/crl/p15work/probe/s4/C_plus_2dC",
+   "B+r=/home/crl/p15work/probe/s4/B_plus_r",
+   "C+r=/home/crl/p15work/probe/s4/C_plus_r"
+  ],
+  "eval_dir": "/home/crl/p15data/data/N/val_mix",
+  "out": "/home/crl/p15/p15-probe-rl3e-5-s345/measure-s4.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_mix",
+   "val_fwe"
+  ],
+  "fwe_dir": "/home/crl/p15data/data/N/val_fwe",
+  "batches": 32,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "####",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "B": {
+   "path": "/home/crl/p15work/probe/s4/B",
+   "local_path": "/home/crl/p15work/probe/s4/B",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "f9c8e90784e58bd3fdaac7633aac69e8e751156f0ae494ba814dba579002c4d2",
+   "weights_norm": 723.7765064971325,
+   "losses": {
+    "val_mix": 3.110604391536172,
+    "val_fwe": 3.2893765804704684
+   },
+   "load_seconds": 93.97381702000007
+  },
+  "C": {
+   "path": "/home/crl/p15work/probe/s4/C",
+   "local_path": "/home/crl/p15work/probe/s4/C",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "d853b112b0bd07968fc027b56ddc260d5fe762550b492ad408d2d47469c97ea2",
+   "weights_norm": 771.6670545603515,
+   "losses": {
+    "val_mix": 3.2655050663654404,
+    "val_fwe": 3.455096778981497
+   },
+   "load_seconds": 62.93728401600015
+  },
+  "B+0.5dC": {
+   "path": "/home/crl/p15work/probe/s4/B_plus_0p5dC",
+   "local_path": "/home/crl/p15work/probe/s4/B_plus_0p5dC",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "ba3480dda7e5933abb19aba902c75cfb84b81e1311a07221ac868a2cb11a45b1",
+   "weights_norm": 723.895927783159,
+   "losses": {
+    "val_mix": 3.111851894494259,
+    "val_fwe": 3.290587263955632
+   },
+   "load_seconds": 92.55578036700012
+  },
+  "C+0.5dB": {
+   "path": "/home/crl/p15work/probe/s4/C_plus_0p5dB",
+   "local_path": "/home/crl/p15work/probe/s4/C_plus_0p5dB",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "9d8ba6ae50e1a5230dda141a80c2a62ae42db314ec719d8a7f1f27cbc2968a8f",
+   "weights_norm": 771.8155853082802,
+   "losses": {
+    "val_mix": 3.2661290042910758,
+    "val_fwe": 3.455688834539956
+   },
+   "load_seconds": 62.4765566640001
+  },
+  "B+1dC": {
+   "path": "/home/crl/p15work/probe/s4/B_plus_1dC",
+   "local_path": "/home/crl/p15work/probe/s4/B_plus_1dC",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "adee0c3f3e32ec06b176ce1e61fa2fb2173bf23cd684a744e645b65a1237d694",
+   "weights_norm": 724.0214930837853,
+   "losses": {
+    "val_mix": 3.1163936738044984,
+    "val_fwe": 3.294885918774796
+   },
+   "load_seconds": 90.4205433709999
+  },
+  "C+1dB": {
+   "path": "/home/crl/p15work/probe/s4/C_plus_1dB",
+   "local_path": "/home/crl/p15work/probe/s4/C_plus_1dB",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "df7c3cda8445c20f215a19b49cc1016c8d152f26fb78dc754ee4066c246f1497",
+   "weights_norm": 771.9690992524656,
+   "losses": {
+    "val_mix": 3.268912173669243,
+    "val_fwe": 3.4585140149963918
+   },
+   "load_seconds": 90.06586787899982
+  },
+  "B+2dC": {
+   "path": "/home/crl/p15work/probe/s4/B_plus_2dC",
+   "local_path": "/home/crl/p15work/probe/s4/B_plus_2dC",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "0103f728023e1fbefa4b78b074c8871769fe948e4ce2cf98214a0c96d02dbcf4",
+   "weights_norm": 724.2910427355041,
+   "losses": {
+    "val_mix": 3.14513739159846,
+    "val_fwe": 3.313474442602253
+   },
+   "load_seconds": 77.79239748600003
+  },
+  "C+2dB": {
+   "path": "/home/crl/p15work/probe/s4/C_plus_2dB",
+   "local_path": "/home/crl/p15work/probe/s4/C_plus_2dB",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "37a01e8e8ea31634e6a9b4a25c6711f57627d8ab7652c7725107d5d1d4fa49e8",
+   "weights_norm": 772.2910647357189,
+   "losses": {
+    "val_mix": 3.281253510789321,
+    "val_fwe": 3.471062213677698
+   },
+   "load_seconds": 91.74734310300005
+  },
+  "B+1dB": {
+   "path": "/home/crl/p15work/probe/s4/B_plus_1dB",
+   "local_path": "/home/crl/p15work/probe/s4/B_plus_1dB",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "da0acf86740599e2ec7274eec014185e02097be666367688613518d43c68f76c",
+   "weights_norm": 724.0684611047078,
+   "losses": {
+    "val_mix": 3.1172585063199727,
+    "val_fwe": 3.296288808186849
+   },
+   "load_seconds": 83.81390696100016
+  },
+  "C+1dC": {
+   "path": "/home/crl/p15work/probe/s4/C_plus_1dC",
+   "local_path": "/home/crl/p15work/probe/s4/C_plus_1dC",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "01e9cf180afd15e65a96146f7c80194ec80e0c67fa47173b022c406d143fdfa4",
+   "weights_norm": 771.9390845869291,
+   "losses": {
+    "val_mix": 3.26858753845722,
+    "val_fwe": 3.4584482571479747
+   },
+   "load_seconds": 87.222698993
+  },
+  "B+2dB": {
+   "path": "/home/crl/p15work/probe/s4/B_plus_2dB",
+   "local_path": "/home/crl/p15work/probe/s4/B_plus_2dB",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "49873e020604b029f446959af86efc6a647496f8f9f8dba551de3d553a70977d",
+   "weights_norm": 724.3816623379558,
+   "losses": {
+    "val_mix": 3.139236930295286,
+    "val_fwe": 3.3187079984305075
+   },
+   "load_seconds": 85.23123224100027
+  },
+  "C+2dC": {
+   "path": "/home/crl/p15work/probe/s4/C_plus_2dC",
+   "local_path": "/home/crl/p15work/probe/s4/C_plus_2dC",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "3a3387b203f1be43ae4f8a2940ebcb93fb9d3b442517d1eef584d7eb1a59df95",
+   "weights_norm": 772.2341345633903,
+   "losses": {
+    "val_mix": 3.283126599860914,
+    "val_fwe": 3.471731967124305
+   },
+   "load_seconds": 87.58164792099979
+  },
+  "B+r": {
+   "path": "/home/crl/p15work/probe/s4/B_plus_r",
+   "local_path": "/home/crl/p15work/probe/s4/B_plus_r",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "ccaffa975964b21988f5b7c91625e9b4c51a0c1f610652279f9d5a89ed43140d",
+   "weights_norm": 723.78813111964,
+   "losses": {
+    "val_mix": 3.1107443224999214,
+    "val_fwe": 3.289524812968712
+   },
+   "load_seconds": 90.33087256699991
+  },
+  "C+r": {
+   "path": "/home/crl/p15work/probe/s4/C_plus_r",
+   "local_path": "/home/crl/p15work/probe/s4/C_plus_r",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "6e34c6b984e9d7ae87ff643e301d9ce276049f376cc79e78e0183b884a9a649c",
+   "weights_norm": 771.6779189941356,
+   "losses": {
+    "val_mix": 3.2656418901967394,
+    "val_fwe": 3.455222052446442
+   },
+   "load_seconds": 58.042066358000284
+  }
+ },
+ "loss_sets": {
+  "val_mix": {
+   "name": "val_mix",
+   "n_batches": 32,
+   "rows": 512,
+   "n_input_tokens": 524288,
+   "n_targets": 523776,
+   "tokens_sha256": "28e1fa3553fe3751613c3a18a735efbf70c5f0c47c5b67be965aa1054939b03d",
+   "source": "/home/crl/p15data/data/N/val_mix",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  },
+  "val_fwe": {
+   "name": "val_fwe",
+   "n_batches": 32,
+   "rows": 512,
+   "n_input_tokens": 524288,
+   "n_targets": 523776,
+   "tokens_sha256": "9c3c280b987e5a957a1e101d7e954a98cf61830e8cc19d6b8230b16282e53afa",
+   "source": "/home/crl/p15data/data/N/val_fwe",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": null
+}
