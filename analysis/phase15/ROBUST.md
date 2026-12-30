@@ -59,10 +59,10 @@ Seeds 0–2 vs seeds 3–5 (matched update norm):
 
 | comparison | B − C Δ val_fwe |
 | --- | --- |
-| matched RL LR 3e-05 | +0.0018 ± 0.0010 (n 3, 3/3 > 0, one-sided p 0.045; 95% CI [-0.0007, +0.0043]; 2-sd rule not met) |
-| matched RL LR 1e-05 | +0.0000 ± 0.0005 (n 3, 2/3 > 0, one-sided p 0.471; 95% CI [-0.0012, +0.0012]; 2-sd rule not met) |
-| matched RL LR 1e-04 | n = 0 |
-| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0026 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.012; 95% CI [+0.0008, +0.0044]; 2-sd rule met) |
+| matched RL LR 3e-05 | +0.0022 ± 0.0010 (n 6, 6/6 > 0, one-sided p 0.001; 95% CI [+0.0012, +0.0033]; 2-sd rule met) |
+| matched RL LR 1e-05 | +0.0001 ± 0.0004 (n 6, 5/6 > 0, one-sided p 0.201; 95% CI [-0.0002, +0.0005]; 2-sd rule not met) |
+| matched RL LR 1e-04 | -0.0022 ± 0.0072 (n 2, 1/2 > 0, one-sided p 0.627; 95% CI [-0.0671, +0.0628]; 2-sd rule not met); no RL gain: seed 1 C |
+| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0029 ± 0.0007 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.0021, +0.0036]; 2-sd rule met) |
 
 ## W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5
 

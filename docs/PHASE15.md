@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 07:04 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 07:31 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -32,9 +32,10 @@
 - **SFT at 2e-4:** B − C Δ val_fwe at matched update norm +0.0082 ± 0.0031 nats, 3/3 seeds > 0, one-sided p 0.022; at 300 steps +0.0037 ± 0.0060 nats, 2/3 seeds > 0, one-sided p 0.196; at G3's matched accuracy -0.0011 ± 0.0059 nats, 1/3 seeds > 0, one-sided p 0.613. (1 seed(s) flagged 'LR too high'.)
 - **SFT at 3e-4:** B − C Δ val_fwe at matched update norm +0.0176 ± 0.0050 nats, 6/6 seeds > 0, one-sided p < 0.001, Holm p < 0.001; at 300 steps +0.0196 ± 0.0105 nats, 6/6 seeds > 0, one-sided p 0.003; at G3's matched accuracy -0.0047 ± 0.0096 nats, 1/6 seeds > 0, one-sided p 0.857. Reading (A29): B forgets more than C per unit move (n = 6). Reading (A28): B forgets more than C at matched steps (n = 6). (3 seed(s) flagged 'LR too high'.)
 - **SFT, every seed × LR pair:** B − C > 0 at matched update norm in 21/21 (one-sided sign test p 0.0000).
-- **RL at matched RL LR 3e-05:** B − C Δ val_fwe +0.0018 ± 0.0010 nats, 3/3 seeds > 0, one-sided p 0.045.
-- **RL at matched RL LR 1e-05:** B − C Δ val_fwe +0.0000 ± 0.0005 nats, 2/3 seeds > 0, one-sided p 0.471.
-- **RL at matched update norm (RL LR 3e-5):** B − C +0.0026 ± 0.0007 nats, 3/3 seeds > 0, one-sided p 0.012.
+- **RL at matched RL LR 3e-05:** B − C Δ val_fwe +0.0022 ± 0.0010 nats, 6/6 seeds > 0, one-sided p 0.001.
+- **RL at matched RL LR 1e-05:** B − C Δ val_fwe +0.0001 ± 0.0004 nats, 5/6 seeds > 0, one-sided p 0.201.
+- **RL at matched RL LR 1e-04:** B − C Δ val_fwe -0.0022 ± 0.0072 nats, 1/2 seeds > 0, one-sided p 0.627.
+- **RL at matched update norm (RL LR 3e-5):** B − C +0.0029 ± 0.0007 nats, 6/6 seeds > 0, one-sided p < 0.001.
 - **Same-direction probe (A30):** mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72.
 - **A28.1's fixed statement applies:** The published direction (cooldown → more forgetting) appears at larger SFT moves at 81M; G3's NO-GO rests on the R8-picked LR and on G3's matched-accuracy read (A28.1's fixed text).
 - **Net:** the NO-GO stands by the pre-registered Decision, but its stated reason ('no excess forgetting') is not what the matched-update-norm read shows: per unit of parameter movement the cooled-down model forgets more under SFT (Holm p < 0.05 at 3e-5, 1e-4, 3e-4). In absolute terms the effect is small next to B's lower val_fwe: B starts 0.165 nats below C on average and is still 0.133 nats or more below C after every SFT run.
@@ -419,10 +420,10 @@ Seeds 0–2 vs seeds 3–5 (matched update norm):
 
 | comparison | B − C Δ val_fwe |
 | --- | --- |
-| matched RL LR 3e-05 | +0.0018 ± 0.0010 (n 3, 3/3 > 0, one-sided p 0.045; 95% CI [-0.0007, +0.0043]; 2-sd rule not met) |
-| matched RL LR 1e-05 | +0.0000 ± 0.0005 (n 3, 2/3 > 0, one-sided p 0.471; 95% CI [-0.0012, +0.0012]; 2-sd rule not met) |
-| matched RL LR 1e-04 | n = 0 |
-| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0026 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.012; 95% CI [+0.0008, +0.0044]; 2-sd rule met) |
+| matched RL LR 3e-05 | +0.0022 ± 0.0010 (n 6, 6/6 > 0, one-sided p 0.001; 95% CI [+0.0012, +0.0033]; 2-sd rule met) |
+| matched RL LR 1e-05 | +0.0001 ± 0.0004 (n 6, 5/6 > 0, one-sided p 0.201; 95% CI [-0.0002, +0.0005]; 2-sd rule not met) |
+| matched RL LR 1e-04 | -0.0022 ± 0.0072 (n 2, 1/2 > 0, one-sided p 0.627; 95% CI [-0.0671, +0.0628]; 2-sd rule not met); no RL gain: seed 1 C |
+| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0029 ± 0.0007 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.0021, +0.0036]; 2-sd rule met) |
 
 ### W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5
 

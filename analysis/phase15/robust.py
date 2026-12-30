@@ -185,6 +185,15 @@ def rl_norm(name):
     return None
 
 
+def rl_gained(name):
+    """False when the run's step-300 pass1 is not above its step 0 by > 0.02 (unstable or no learning; A18's clause)."""
+    for f in list(ROOT.glob(f"results/stage4/*/{name}/eval.jsonl")) + list(RES.glob(f"*/{name}/eval.jsonl")):
+        ev = {r["step"]: r["pass1"] for r in D.read_jsonl(f)}
+        if 0 in ev and 300 in ev:
+            return ev[300] - ev[0] > 0.02
+    return True
+
+
 def rl_name(seed, arm, lr):
     lrs = {3e-5: "3e-5", 1e-5: "1e-5", 1e-4: "1e-4"}[lr]
     if seed <= 2:
@@ -201,7 +210,8 @@ def rl():
             b, c = meas.get(rl_name(s, "B", lr)), meas.get(rl_name(s, "C", lr))
             if b is None or c is None:
                 continue
-            per.append({"seed": s, "B": b, "C": c})
+            flags = [a for a in ("B", "C") if not rl_gained(rl_name(s, a, lr))]
+            per.append({"seed": s, "B": b, "C": c, "no_rl_gain": flags})
             diffs.append(b - c)
         out["matched_lr"][f"{lr:.0e}"] = {"per_seed": per, **paired(diffs)}
     per = []
@@ -296,7 +306,8 @@ def markdown(s, r):
     L += ["", "## RL: B − C forgetting (W1's measurement of the step-300 finals)", "",
           "| comparison | B − C Δ val_fwe |", "| --- | --- |"]
     for lr, x in r["matched_lr"].items():
-        L.append(f"| matched RL LR {lr} | {stat_cell(x)} |")
+        fl = [f"seed {p['seed']} {'/'.join(p['no_rl_gain'])}" for p in x["per_seed"] if p["no_rl_gain"]]
+        L.append(f"| matched RL LR {lr} | {stat_cell(x)}" + (f"; no RL gain: {', '.join(fl)}" if fl else "") + " |")
     L.append(f"| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | {stat_cell(r['matched_norm_3e-5'])} |")
     w5 = r.get("w5_matched_lr")
     if w5:
