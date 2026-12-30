@@ -241,8 +241,8 @@ def w5_matched_lr():
             k1run = R / f"stage4/sweep/rl-n-s{s_}-{arm}-lr3e-5"
             k1loss = sorted(R.glob(f"phase15/w1/p15-w1-part*/rl-n-s{s_}-{arm}-lr3e-5/loss.json"))
             k4run = R / f"phase15/w5/rl-p15-w5-n-s{s_}-{arm}-lr3e-5-k4"
-            k4loss = [k4run / "loss.json"] if (k4run / "loss.json").exists() else \
-                sorted(R.glob(f"phase15/w1c/*/rl-p15-w5-n-s{s_}-{arm}-lr3e-5-k4/loss.json"))
+            k4loss = [f for f in [k4run / "loss.json"] if f.exists() and d_val_fwe(f) is not None] or \
+                sorted(R.glob(f"phase15/w1c/*/rl-p15-w5-n-s{s_}-{arm}-lr3e-5-k4/loss.json"))  # an unfinished on-run file: W1c's
             row[arm] = {"k1": d_val_fwe(k1loss[0]) if k1loss else None, "k4": d_val_fwe(k4loss[0]) if k4loss else None,
                         "pass1_k1": pass1_300(k1run) if k1run.exists() else None,
                         "pass1_k4": pass1_300(k4run) if k4run.exists() else None}

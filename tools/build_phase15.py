@@ -185,6 +185,15 @@ def robust_reading():
     x = r.get("matched_norm_3e-5") or {}
     if x.get("n", 0) >= 2:
         out.append(f"- **RL at matched update norm (RL LR 3e-5):** B − C {cell(x)}.")
+    w5 = r.get("w5_matched_lr") or {}
+    if w5.get("per_seed"):
+        rows5 = w5["per_seed"]
+        def rise(x, a):
+            v = x[a]["rise"]
+            return "—" if v is None else f"{v:+.3f}"
+        out.append("- **W5 at matched RL LR 3e-5 (A31):** k = 1 → k = 4 rise in Δ val_fwe, A "
+                   + ", ".join(rise(x, "A") for x in rows5) + "; B " + ", ".join(rise(x, "B") for x in rows5)
+                   + f" nats (seeds {', '.join(str(x['seed']) for x in rows5)}). Reading: {w5['reading']}.")
     pf = ROOT / "results/phase15/probe/probe.json"
     if pf.exists():
         pr = json.loads(pf.read_text())
