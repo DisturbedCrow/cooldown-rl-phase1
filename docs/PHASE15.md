@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 04:51 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 06:38 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -27,14 +27,16 @@
 
 **After the robustness checks (exploratory: A28–A30; G3 and the Decision are not re-read):**
 
-- **SFT at 3e-5:** B − C Δ val_fwe at matched update norm +0.0008 ± 0.0002 nats, 3/3 seeds > 0, one-sided p 0.013, Holm p 0.026; at 300 steps +0.0000 ± 0.0004 nats, 1/3 seeds > 0, one-sided p 0.453; at G3's matched accuracy -0.0009 ± 0.0002 nats, 0/3 seeds > 0, one-sided p 0.995. Reading: B forgets more than C per unit move (n = 3).
-- **SFT at 1e-4:** B − C Δ val_fwe at matched update norm +0.0051 ± 0.0007 nats, 3/3 seeds > 0, one-sided p 0.003, Holm p 0.008; at 300 steps +0.0027 ± 0.0015 nats, 3/3 seeds > 0, one-sided p 0.043; at G3's matched accuracy +0.0002 ± 0.0022 nats, 2/3 seeds > 0, one-sided p 0.436. Reading: B forgets more than C per unit move (n = 3).
-- **SFT at 3e-4:** B − C Δ val_fwe at matched update norm +0.0161 ± 0.0074 nats, 3/3 seeds > 0, one-sided p 0.032, Holm p 0.032; at 300 steps +0.0202 ± 0.0146 nats, 3/3 seeds > 0, one-sided p 0.069; at G3's matched accuracy -0.0090 ± 0.0073 nats, 0/3 seeds > 0, one-sided p 0.918. Reading: B forgets more than C per unit move (n = 3). (2 seed(s) flagged 'LR too high'.)
-- **SFT, every seed × LR pair:** B − C > 0 at matched update norm in 9/9 (one-sided sign test p 0.0020).
+- **SFT at 3e-5:** B − C Δ val_fwe at matched update norm +0.0009 ± 0.0003 nats, 4/4 seeds > 0, one-sided p 0.005, Holm p 0.010; at 300 steps +0.0001 ± 0.0004 nats, 2/4 seeds > 0, one-sided p 0.250; at G3's matched accuracy -0.0008 ± 0.0002 nats, 0/4 seeds > 0, one-sided p 0.998. Reading: B forgets more than C per unit move (n = 4).
+- **SFT at 1e-4:** B − C Δ val_fwe at matched update norm +0.0055 ± 0.0008 nats, 4/4 seeds > 0, one-sided p 0.000, Holm p 0.001; at 300 steps +0.0028 ± 0.0012 nats, 4/4 seeds > 0, one-sided p 0.010; at G3's matched accuracy +0.0006 ± 0.0019 nats, 3/4 seeds > 0, one-sided p 0.293. Reading: B forgets more than C per unit move (n = 4).
+- **SFT at 2e-4:** B − C Δ val_fwe at matched update norm +0.0082 ± 0.0031 nats, 3/3 seeds > 0, one-sided p 0.022; at 300 steps +0.0037 ± 0.0060 nats, 2/3 seeds > 0, one-sided p 0.196; at G3's matched accuracy -0.0011 ± 0.0059 nats, 1/3 seeds > 0, one-sided p 0.613. (1 seed(s) flagged 'LR too high'.)
+- **SFT at 3e-4:** B − C Δ val_fwe at matched update norm +0.0173 ± 0.0065 nats, 4/4 seeds > 0, one-sided p 0.006, Holm p 0.010; at 300 steps +0.0181 ± 0.0126 nats, 4/4 seeds > 0, one-sided p 0.032; at G3's matched accuracy -0.0075 ± 0.0066 nats, 0/4 seeds > 0, one-sided p 0.946. Reading: B forgets more than C per unit move (n = 4). (2 seed(s) flagged 'LR too high'.)
+- **SFT, every seed × LR pair:** B − C > 0 at matched update norm in 15/15 (one-sided sign test p 0.0000).
 - **RL at matched RL LR 3e-05:** B − C Δ val_fwe +0.0018 ± 0.0010 nats, 3/3 seeds > 0, one-sided p 0.045.
 - **RL at matched RL LR 1e-05:** B − C Δ val_fwe +0.0000 ± 0.0005 nats, 2/3 seeds > 0, one-sided p 0.471.
 - **RL at matched update norm (RL LR 3e-5):** B − C +0.0026 ± 0.0007 nats, 3/3 seeds > 0, one-sided p 0.012.
-- **Net:** the NO-GO stands by the pre-registered Decision, but its stated reason ('no excess forgetting') is not what the matched-update-norm read shows: per unit of parameter movement the cooled-down model forgets more under SFT (Holm p < 0.05 at 3e-5, 1e-4, 3e-4). In absolute terms the effect is small next to B's lower val_fwe: B starts 0.166 nats below C on average and is still 0.133 nats or more below C after every SFT run.
+- **Same-direction probe (A30):** mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72.
+- **Net:** the NO-GO stands by the pre-registered Decision, but its stated reason ('no excess forgetting') is not what the matched-update-norm read shows: per unit of parameter movement the cooled-down model forgets more under SFT (Holm p < 0.05 at 3e-5, 1e-4, 3e-4). In absolute terms the effect is small next to B's lower val_fwe: B starts 0.167 nats below C on average and is still 0.133 nats or more below C after every SFT run.
 
 *For a reviewer: [docs/phase15/FOR_REVIEWERS.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/docs/phase15/FOR_REVIEWERS.md) says where every number comes from, what each claim rests on and its known weaknesses.*
 
@@ -363,12 +365,12 @@ Generated by `analysis/phase15/robust.py` (`results/phase15/robust/robust.json`)
 
 | SFT LR | matched update norm (A29.1, primary) | matched steps (A28.1) | G3's matched accuracy | reading |
 | --- | --- | --- | --- | --- |
-| 3e-5 | +0.0008 ± 0.0002 (n 3, 3/3 > 0, one-sided p 0.013, Holm p 0.026; 95% CI [+0.0002, +0.0014]; 2-sd rule met) | +0.0000 ± 0.0004 (n 3, 1/3 > 0, one-sided p 0.453; 95% CI [-0.0008, +0.0009]; 2-sd rule not met) | -0.0009 ± 0.0002 (n 3, 0/3 > 0, one-sided p 0.995; 95% CI [-0.0013, -0.0005]; 2-sd rule not met) | B forgets more than C per unit move (n = 3) |
-| 1e-4 | +0.0051 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.003, Holm p 0.008; 95% CI [+0.0035, +0.0068]; 2-sd rule met) | +0.0027 ± 0.0015 (n 3, 3/3 > 0, one-sided p 0.043; 95% CI [-0.0009, +0.0064]; 2-sd rule not met) | +0.0002 ± 0.0022 (n 3, 2/3 > 0, one-sided p 0.436; 95% CI [-0.0052, +0.0056]; 2-sd rule not met) | B forgets more than C per unit move (n = 3) |
-| 2e-4 | n = 0 | n = 0 | n = 0 | not in the Holm family (seeds 0–2 only) |
-| 3e-4 | +0.0161 ± 0.0074 (n 3, 3/3 > 0, one-sided p 0.032, Holm p 0.032; 95% CI [-0.0023, +0.0345]; 2-sd rule met) | +0.0202 ± 0.0146 (n 3, 3/3 > 0, one-sided p 0.069; 95% CI [-0.0159, +0.0564]; 2-sd rule not met) | -0.0090 ± 0.0073 (n 3, 0/3 > 0, one-sided p 0.918; 95% CI [-0.0271, +0.0090]; 2-sd rule not met) | B forgets more than C per unit move (n = 3) |
+| 3e-5 | +0.0009 ± 0.0003 (n 4, 4/4 > 0, one-sided p 0.005, Holm p 0.010; 95% CI [+0.0004, +0.0014]; 2-sd rule met) | +0.0001 ± 0.0004 (n 4, 2/4 > 0, one-sided p 0.250; 95% CI [-0.0004, +0.0007]; 2-sd rule not met) | -0.0008 ± 0.0002 (n 4, 0/4 > 0, one-sided p 0.998; 95% CI [-0.0012, -0.0005]; 2-sd rule not met) | B forgets more than C per unit move (n = 4) |
+| 1e-4 | +0.0055 ± 0.0008 (n 4, 4/4 > 0, one-sided p 0.000, Holm p 0.001; 95% CI [+0.0041, +0.0068]; 2-sd rule met) | +0.0028 ± 0.0012 (n 4, 4/4 > 0, one-sided p 0.010; 95% CI [+0.0009, +0.0048]; 2-sd rule met) | +0.0006 ± 0.0019 (n 4, 3/4 > 0, one-sided p 0.293; 95% CI [-0.0024, +0.0036]; 2-sd rule not met) | B forgets more than C per unit move (n = 4) |
+| 2e-4 | +0.0082 ± 0.0031 (n 3, 3/3 > 0, one-sided p 0.022; 95% CI [+0.0005, +0.0159]; 2-sd rule met) | +0.0037 ± 0.0060 (n 3, 2/3 > 0, one-sided p 0.196; 95% CI [-0.0111, +0.0185]; 2-sd rule not met) | -0.0011 ± 0.0059 (n 3, 1/3 > 0, one-sided p 0.613; 95% CI [-0.0158, +0.0135]; 2-sd rule not met) | not in the Holm family (seeds 0–2 only) |
+| 3e-4 | +0.0173 ± 0.0065 (n 4, 4/4 > 0, one-sided p 0.006, Holm p 0.010; 95% CI [+0.0070, +0.0275]; 2-sd rule met) | +0.0181 ± 0.0126 (n 4, 4/4 > 0, one-sided p 0.032; 95% CI [-0.0020, +0.0382]; 2-sd rule not met) | -0.0075 ± 0.0066 (n 4, 0/4 > 0, one-sided p 0.946; 95% CI [-0.0181, +0.0030]; 2-sd rule not met) | B forgets more than C per unit move (n = 4) |
 
-Sign test over every seed × LR pair (matched update norm): 9/9 positive, one-sided p = 0.0020.
+Sign test over every seed × LR pair (matched update norm): 15/15 positive, one-sided p = 0.0000.
 
 **Per seed** (matched update norm; norms at step 300; B's and C's absolute val_fwe at step 0 → 300; LR-too-high flags):
 
@@ -377,26 +379,32 @@ Sign test over every seed × LR pair (matched update norm): 9/9 positive, one-si
 | 3e-5 | 0 | 3.01 / 3.85 | +0.0010 | +0.0004 | -0.0008 | 3.272 → 3.274 | 3.436 → 3.438 | 0.712 → 0.864 | 0.367 → 0.827 |  |
 | 3e-5 | 1 | 3.06 / 3.95 | +0.0006 | -0.0001 | -0.0011 | 3.267 → 3.269 | 3.436 → 3.438 | 0.765 → 0.857 | 0.360 → 0.843 |  |
 | 3e-5 | 2 | 3.34 / 4.18 | +0.0008 | -0.0003 | -0.0009 | 3.273 → 3.276 | 3.440 → 3.443 | 0.696 → 0.862 | 0.311 → 0.828 |  |
+| 3e-5 | 3 | 3.39 / 4.30 | +0.0013 | +0.0005 | -0.0006 | 3.274 → 3.276 | 3.442 → 3.444 | 0.628 → 0.832 | 0.306 → 0.805 |  |
 | 1e-4 | 0 | 6.99 / 8.84 | +0.0050 | +0.0026 | +0.0024 | 3.272 → 3.282 | 3.436 → 3.443 | 0.712 → 0.828 | 0.367 → 0.812 |  |
 | 1e-4 | 1 | 7.22 / 8.43 | +0.0059 | +0.0042 | -0.0020 | 3.267 → 3.276 | 3.436 → 3.441 | 0.765 → 0.816 | 0.360 → 0.848 |  |
 | 1e-4 | 2 | 7.59 / 9.13 | +0.0046 | +0.0013 | +0.0003 | 3.273 → 3.284 | 3.440 → 3.450 | 0.696 → 0.797 | 0.311 → 0.832 |  |
+| 1e-4 | 3 | 7.69 / 9.60 | +0.0064 | +0.0031 | +0.0016 | 3.274 → 3.285 | 3.442 → 3.450 | 0.628 → 0.815 | 0.306 → 0.795 |  |
+| 2e-4 | 0 | 12.84 / 14.83 | +0.0072 | +0.0040 | -0.0023 | 3.272 → 3.288 | 3.436 → 3.448 | 0.712 → 0.732 | 0.367 → 0.775 | B LR too high |
+| 2e-4 | 1 | 12.99 / 14.54 | +0.0117 | +0.0096 | +0.0053 | 3.267 → 3.286 | 3.436 → 3.445 | 0.765 → 0.796 | 0.360 → 0.767 |  |
+| 2e-4 | 2 | 12.95 / 15.59 | +0.0058 | -0.0024 | -0.0064 | 3.273 → 3.295 | 3.440 → 3.464 | 0.696 → 0.756 | 0.311 → 0.792 |  |
 | 3e-4 | 0 | 18.42 / 21.13 | +0.0083 | +0.0047 | -0.0108 | 3.272 → 3.295 | 3.436 → 3.454 | 0.712 → 0.738 | 0.367 → 0.684 |  |
 | 3e-4 | 1 | 19.56 / 19.94 | +0.0231 | +0.0223 | -0.0152 | 3.267 → 3.306 | 3.436 → 3.452 | 0.765 → 0.769 | 0.360 → 0.761 | B LR too high |
 | 3e-4 | 2 | 24.74 / 22.08 | +0.0169 | +0.0336 | -0.0010 | 3.273 → 3.345 | 3.440 → 3.478 | 0.696 → 0.698 | 0.311 → 0.711 | B LR too high |
+| 3e-4 | 3 | 20.32 / 23.21 | +0.0207 | +0.0118 | -0.0031 | 3.274 → 3.321 | 3.442 → 3.477 | 0.628 → 0.674 | 0.306 → 0.642 |  |
 
 Forgetting per unit squared move (Δ val_fwe / ‖Δθ‖² at 300), B relative to C (B/C − 1):
 
-- 3e-5: +0.6947 ± 0.3483 (n 3, 3/3 > 0, one-sided p 0.037; 95% CI [-0.1707, +1.5601]; 2-sd rule not met)
-- 1e-4: +1.1181 ± 0.4374 (n 3, 3/3 > 0, one-sided p 0.024; 95% CI [+0.0314, +2.2049]; 2-sd rule met)
-- 2e-4: n = 0
-- 3e-4: +0.8659 ± 0.4906 (n 3, 3/3 > 0, one-sided p 0.046; 95% CI [-0.3529, +2.0848]; 2-sd rule not met)
+- 3e-5: +0.7699 ± 0.3217 (n 4, 4/4 > 0, one-sided p 0.009; 95% CI [+0.2580, +1.2818]; 2-sd rule met)
+- 1e-4: +1.1219 ± 0.3572 (n 4, 4/4 > 0, one-sided p 0.004; 95% CI [+0.5535, +1.6902]; 2-sd rule met)
+- 2e-4: +0.8683 ± 0.6049 (n 3, 3/3 > 0, one-sided p 0.065; 95% CI [-0.6345, +2.3711]; 2-sd rule not met)
+- 3e-4: +0.8339 ± 0.4057 (n 4, 4/4 > 0, one-sided p 0.013; 95% CI [+0.1885, +1.4793]; 2-sd rule met)
 
 Seeds 0–2 vs seeds 3–5 (matched update norm):
 
-- 3e-5: seeds 0–2 +0.0008 ± 0.0002 (n 3, 3/3 > 0, one-sided p 0.013; 95% CI [+0.0002, +0.0014]; 2-sd rule met); seeds 3–5 n = 0
-- 1e-4: seeds 0–2 +0.0051 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.003; 95% CI [+0.0035, +0.0068]; 2-sd rule met); seeds 3–5 n = 0
-- 2e-4: seeds 0–2 n = 0; seeds 3–5 n = 0
-- 3e-4: seeds 0–2 +0.0161 ± 0.0074 (n 3, 3/3 > 0, one-sided p 0.032; 95% CI [-0.0023, +0.0345]; 2-sd rule met); seeds 3–5 n = 0
+- 3e-5: seeds 0–2 +0.0008 ± 0.0002 (n 3, 3/3 > 0, one-sided p 0.013; 95% CI [+0.0002, +0.0014]; 2-sd rule met); seeds 3–5 n = 1
+- 1e-4: seeds 0–2 +0.0051 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.003; 95% CI [+0.0035, +0.0068]; 2-sd rule met); seeds 3–5 n = 1
+- 2e-4: seeds 0–2 +0.0082 ± 0.0031 (n 3, 3/3 > 0, one-sided p 0.022; 95% CI [+0.0005, +0.0159]; 2-sd rule met); seeds 3–5 n = 0
+- 3e-4: seeds 0–2 +0.0161 ± 0.0074 (n 3, 3/3 > 0, one-sided p 0.032; 95% CI [-0.0023, +0.0345]; 2-sd rule met); seeds 3–5 n = 1
 
 ### RL: B − C forgetting (W1's measurement of the step-300 finals)
 
@@ -407,9 +415,36 @@ Seeds 0–2 vs seeds 3–5 (matched update norm):
 | matched RL LR 1e-04 | n = 0 |
 | matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0026 ± 0.0007 (n 3, 3/3 > 0, one-sided p 0.012; 95% CI [+0.0008, +0.0044]; 2-sd rule met) |
 
+### W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5
+
+| seed | A k1 → k4 | B k1 → k4 | B's rise − A's rise | pass@1 A k1 → k4 | pass@1 B k1 → k4 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | +0.0045 → +0.1477 | +0.0061 → — | — | 0.786 → 0.807 | 0.834 → — |
+| 1 | +0.0041 → +0.1602 | +0.0067 → — | — | 0.800 → 0.823 | 0.866 → — |
+| 2 | +0.0055 → +0.1357 | +0.0067 → — | — | 0.742 → 0.749 | 0.825 → — |
+
+Reading (A31): incomplete.
+
 ## Same-direction forgetting probe (A30, exploratory)
 
-*Not written yet (its runs are still running).*
+Generated by `analysis/phase15/probe.py` from `tools/p15_probe.py`'s outputs; do not edit. Δ val_fwe (nats) of each model moved along an RL update (RL LR 3e-5, step 300), paired tokens.
+
+| seed | ‖dB‖ | ‖dC‖ | t | B along dC | C along dB | R | B along dB (own) | C along dC (own) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 4.33 | 4.71 | 0.5 | +0.0012 | +0.0010 | 1.25 | — | — |
+| 0 | 4.33 | 4.71 | 1 | +0.0050 | +0.0039 | 1.28 | +0.0061 | +0.0034 |
+| 0 | 4.33 | 4.71 | 2 | +0.0210 | +0.0161 | 1.30 | +0.0261 | +0.0152 |
+| 0 | | | random | +0.0001 | +0.0001 | 1.03 | | |
+| 1 | 4.64 | 5.11 | 0.5 | +0.0015 | +0.0016 | 0.94 | — | — |
+| 1 | 4.64 | 5.11 | 1 | +0.0064 | +0.0054 | 1.19 | +0.0067 | +0.0047 |
+| 1 | 4.64 | 5.11 | 2 | +0.0272 | +0.0197 | 1.38 | +0.0277 | +0.0208 |
+| 1 | | | random | +0.0001 | +0.0002 | 0.73 | | |
+| 2 | 4.87 | 5.34 | 0.5 | +0.0017 | +0.0007 | 2.34 | — | — |
+| 2 | 4.87 | 5.34 | 1 | +0.0070 | +0.0036 | 1.93 | +0.0067 | +0.0060 |
+| 2 | 4.87 | 5.34 | 2 | +0.0296 | +0.0163 | 1.82 | +0.0283 | +0.0245 |
+| 2 | | | random | +0.0001 | -0.0000 | -3.72 | | |
+
+**Reading:** mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72.
 
 ## Open decisions for the human (STATUS)
 
@@ -463,3 +498,4 @@ Seeds 0–2 vs seeds 3–5 (matched update norm):
 | A28 | 2026-12-30 04:07 IST; the human: "do other gpu runs that are | Two exploratory robustness checks of the claims the verdict leans on. |
 | A29 | 2026-12-30 04:14 IST; an independent methods review by a sec | The review's points, adopted before seeds 3–5's data: (a) G3's matched-accuracy read favours B by construction (a* is C's own step-300 value, B crosses it about half-way); (b) at the same LR B moves l |
 | A30 | 2026-12-30 04:39 IST; the methods review's item 3; data seen | Exploratory mechanism probe, loss-only (`tools/p15_probe.py`, A100): seeds 0–2, the RL 3e-5 updates dB and dC (step-300 finals minus their inits). |
+| A31 | 2026-12-30 04:56 IST; the methods review: W5 compares A at R | Exploratory: RL B at 3e-5 with k = 4 updates per batch, seeds 0–2, 300 steps, W5's recipe (`updates_per_batch=4`, W1's loss measurement on the lane), Kaggle and Colab T4s. |
