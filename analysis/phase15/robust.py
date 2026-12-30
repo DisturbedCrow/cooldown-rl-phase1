@@ -258,6 +258,83 @@ def w5_matched_lr():
     return {"per_seed": per, "reading": reading, **paired(d)}
 
 
+def track_s_sft():
+    """A32.1: Track S (SmolLM2-135M, one pretraining seed) B_S vs C_S at matched update norm, paired by SFT seed."""
+    out = {}
+    for lr in ("1e-5", "3e-5", "1e-4"):
+        per = []
+        for k in (0, 1, 2):
+            suf = f"-sftseed{k}" if k else ""
+            rows = {}
+            for arm in ("B", "C"):
+                d = RES / "w7" / f"p15-w7-s-{arm}-lr{lr}{suf}"
+                ev = d / "run/eval.jsonl"
+                if ev.exists() and (d / "DONE").exists() and (d / "DONE").read_text().strip() == "0":
+                    r = D.read_jsonl(ev)
+                    if r and r[-1]["step"] == 300:
+                        rows[arm] = r
+            if len(rows) < 2:
+                continue
+            b, c = rows["B"], rows["C"]
+            star = min(b[-1]["update_norm"], c[-1]["update_norm"])
+            row = {"sft_seed": k, "norm_B": b[-1]["update_norm"], "norm_C": c[-1]["update_norm"]}
+            for key in ("loss_val_fwe", "loss_val_mix"):
+                row[key] = _sub(interp_at(b, "update_norm", star, key), interp_at(c, "update_norm", star, key))
+            row["pass1_B"], row["pass1_C"] = [b[0]["pass1"], b[-1]["pass1"]], [c[0]["pass1"], c[-1]["pass1"]]
+            per.append(row)
+        out[lr] = {"per_seed": per, "fwe": paired([r["loss_val_fwe"] for r in per]), "mix": paired([r["loss_val_mix"] for r in per])}
+    ps = {lr: v["fwe"]["p_one_sided"] for lr, v in out.items() if "p_one_sided" in v["fwe"]}
+    for lr, pp in holm(ps).items():
+        out[lr]["fwe"]["p_holm"] = pp
+        n = out[lr]["fwe"]["n"]
+        out[lr]["reading"] = ("B_S forgets more than C_S per unit move" if pp < 0.05 else "no difference shown") + f" (n = {n} SFT seeds)"
+    return out
+
+
+def rl_matched_direct():
+    """A32.2: B@3e-5 vs C@2.6e-5 (C's LR chosen so its update norm matches B's), Delta val_fwe on 6 seeds."""
+    meas = rl_runs()
+    per = []
+    for s_ in range(6):
+        cname = f"rl-p15-w6m-n-s{s_}-C-lr2.6e-5"
+        f = RES / "w6m" / cname / "loss.json"
+        fc = _loss_delta(json.loads(f.read_text()), "val_fwe") if f.exists() else None
+        fb = meas.get(rl_name(s_, "B", 3e-5))
+        if fc is None or fb is None:
+            continue
+        per.append({"seed": s_, "dfwe_B": fb, "dfwe_C": fc, "norm_B": rl_norm(rl_name(s_, "B", 3e-5)), "norm_C": rl_norm(cname),
+                    "diff": fb - fc, "C_no_rl_gain": not rl_gained(cname)})
+    st = paired([p["diff"] for p in per])
+    st["reading"] = (("B forgets more than C at a matched RL move" if st.get("p_one_sided", 1) < 0.05 else "no difference shown")
+                     + f" (n = {st.get('n', 0)})") if st.get("n", 0) >= 2 else "—"
+    return {"per_seed": per, **st}
+
+
+def sft_seed_spread():
+    """A32.5: Track N, 1e-4: the matched-norm B - C with SFT seed 1 against SFT seed 0, per pretraining seed 0-2."""
+    per = []
+    for s_ in (0, 1, 2):
+        vals = {}
+        for k, suf in ((0, ""), (1, "-sftseed1")):
+            rows = {}
+            for arm in ("B", "C"):
+                for wave in ("w2", "w2x"):
+                    for lrname in ("1e-4", "0.0001"):
+                        d = RES / wave / f"p15-{wave}-n-s{s_}-{arm}-lr{lrname}{suf}"
+                        ev = d / "run/eval.jsonl"
+                        if ev.exists() and (d / "DONE").exists():
+                            r = D.read_jsonl(ev)
+                            if r and r[-1]["step"] == 300:
+                                rows[arm] = r
+            if len(rows) == 2:
+                b, c = rows["B"], rows["C"]
+                star = min(b[-1]["update_norm"], c[-1]["update_norm"])
+                vals[k] = _sub(interp_at(b, "update_norm", star), interp_at(c, "update_norm", star))
+        if 0 in vals and 1 in vals:
+            per.append({"seed": s_, "sft_seed0": vals[0], "sft_seed1": vals[1], "abs_diff": abs(vals[1] - vals[0])})
+    return {"per_seed": per, "mean_abs_sft_seed_diff": statistics.mean([p["abs_diff"] for p in per]) if per else None}
+
+
 def fmt(x, nd=4, sign=True):
     return "—" if x is None else (f"{x:+.{nd}f}" if sign else f"{x:.{nd}f}")
 
@@ -303,12 +380,32 @@ def markdown(s, r):
     L += ["", "Seeds 0–2 vs seeds 3–5 (matched update norm):", ""]
     for lr in SFT_LRS:
         L.append(f"- {lr}: seeds 0–2 {stat_cell(s[lr]['seeds_0_2'])}; seeds 3–5 {stat_cell(s[lr]['seeds_3_5'])}")
+    ts = s.get("track_s") or {}
+    if any(v["per_seed"] for v in ts.values()):
+        L += ["", "## Second model family: Track S (SmolLM2-135M at its real batch; A32.1)", "",
+              "B_S − C_S at matched update norm, paired by SFT seed (one pretraining seed, so this is within-model variation).", "",
+              "| SFT LR | Δ val_fwe (FineWeb-Edu shard) | Δ val_mix | reading |", "| --- | --- | --- | --- |"]
+        for lr, v in ts.items():
+            L.append(f"| {lr} | {stat_cell(v['fwe'])} | {stat_cell(v['mix'])} | {v.get('reading', '—')} |")
+    sp = s.get("sft_seed_spread") or {}
+    if sp.get("per_seed"):
+        L += ["", "**SFT-seed spread on Track N (A32.5, 1e-4):** matched-norm B − C with SFT seed 0 → seed 1: "
+              + "; ".join(f"pretraining seed {x['seed']}: {fmt(x['sft_seed0'])} → {fmt(x['sft_seed1'])}" for x in sp["per_seed"])
+              + f" (mean |difference| {sp['mean_abs_sft_seed_diff']:.4f}; the pretraining-seed sd at 1e-4 is in the SFT table above)."]
     L += ["", "## RL: B − C forgetting (W1's measurement of the step-300 finals)", "",
           "| comparison | B − C Δ val_fwe |", "| --- | --- |"]
     for lr, x in r["matched_lr"].items():
         fl = [f"seed {p['seed']} {'/'.join(p['no_rl_gain'])}" for p in x["per_seed"] if p["no_rl_gain"]]
         L.append(f"| matched RL LR {lr} | {stat_cell(x)}" + (f"; no RL gain: {', '.join(fl)}" if fl else "") + " |")
     L.append(f"| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | {stat_cell(r['matched_norm_3e-5'])} |")
+    md = r.get("matched_direct") or {}
+    if md.get("per_seed"):
+        L += ["", "## RL at a directly matched move (A32.2): B @ 3e-5 vs C @ 2.6e-5", "",
+              f"B − C Δ val_fwe: {stat_cell(md) if md.get('n', 0) >= 2 else 'n < 2'}. Reading: {md.get('reading')}.", "",
+              "| seed | ‖Δθ‖ B / C | Δ val_fwe B | Δ val_fwe C | B − C | C gained no RL accuracy |", "| --- | --- | --- | --- | --- | --- |"]
+        for x in md["per_seed"]:
+            nb, nc = x["norm_B"], x["norm_C"]
+            L.append(f"| {x['seed']} | {nb:.2f} / {nc:.2f} | {fmt(x['dfwe_B'])} | {fmt(x['dfwe_C'])} | {fmt(x['diff'])} | {'yes' if x['C_no_rl_gain'] else ''} |")
     w5 = r.get("w5_matched_lr")
     if w5:
         L += ["", "## W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5", "",
@@ -332,6 +429,9 @@ def main(argv=None):
     p.add_argument("--log", action="store_true")
     a = p.parse_args(argv)
     s, r = sft(), rl()
+    r["matched_direct"] = rl_matched_direct()
+    s["track_s"] = track_s_sft()
+    s["sft_seed_spread"] = sft_seed_spread()
     dest = RES / "robust"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "robust.json").write_text(json.dumps({"sft": s, "rl": r}, indent=1) + "\n")
