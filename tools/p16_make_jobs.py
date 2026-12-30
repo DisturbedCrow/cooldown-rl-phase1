@@ -275,7 +275,20 @@ def p15_quant(n_jobs=6):
     return {"40_p15_quant.json": jobs}
 
 
-MAKERS = {"p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
+def p3_runs():
+    """Part 3 (A34: one job per run to 1,500 steps, boundary checkpoints with optimizer state kept and pushed)."""
+    ext = ["--set", "steps=1500", "keep_every=300"]
+    p31 = [{"name": f"rl-p16-c-n-s{s}-A-lr3e-5", "wave": "c", "part": 3, "init": init_of(s, "A"), "lr": 3e-5,
+            "task_config": TC, "gpu": None, "args": ext, "keep_state": True} for s in (3, 4, 5)]
+    p32 = [{"name": f"rl-p16-x1-n-s{s}-{a}-lr{lr_name(lr)}", "wave": "x1", "part": 3, "init": init_of(s, a), "lr": lr,
+            "task_config": X1, "gpu": None, "args": ext, "keep_state": True}
+           for s in (0, 1, 2) for a, lr in (("A", 3e-5), ("B", 1e-5), ("C", 1e-5))]
+    p33 = [{"name": f"rl-p16-d-n-s{s}-D-lr3e-5", "wave": "d", "part": 3, "init": init_of(s, "D"), "lr": 3e-5,
+            "task_config": TC, "gpu": None, "args": ext, "keep_state": True} for s in range(6)]
+    return {"50_p31_a.json": p31, "51_p32_x1.json": p32, "52_p33_d.json": p33}
+
+
+MAKERS = {"p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
           "p14": p14_probe, "p15": p15_quant}
 
 

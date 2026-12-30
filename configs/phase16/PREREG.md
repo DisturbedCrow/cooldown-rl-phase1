@@ -318,4 +318,11 @@ Estimates (measured Phase 1.5 rates; written to STATUS before each part):
 
 ## Amendments
 
-(none yet)
+**A34 (2026-12-31 04:53 IST, before any Part 3 GPU step; no Part 3 data exists; Part 1's GPU smoke of P1.2 is running, no
+Phase 1.6 result has been read).** Operational detail of Part 3's segments, as Phase 1.5's A4 (the human's decision for
+W3c): every Part 3 run is **one job to 1,500 steps** (`steps=1500`, `keep_every=300`: full checkpoints with the
+optimizer state at every 300-step boundary, pushed to the Hub with the run), and R1 and R2 are applied at each
+boundary (300, 600, …) to the logged curves of the comparison set, in lockstep (the set's seed means at the same
+boundary). A run that continues past its set's saturation step adds data after it that no Part 3 comparison uses
+(every Part 3 comparison is read at the saturation step); R2's rescue, if triggered, resumes the boundary checkpoint as
+written in R2. A run cut by the lane's time limit resumes from its newest checkpoint (same optimizer state).
