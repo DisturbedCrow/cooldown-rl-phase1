@@ -239,19 +239,25 @@ def main(argv=None):
                     state["idle_since"].pop(vm, None)
                     AD.log("job started", job=pick, vm=vm, slot=k, gpu=w["gpu"], part=jobs[pick]["part"],
                            attempt=state["attempts"][pick])
-        # start a deallocated VM when a job is eligible for its GPU type and no up VM of that type has a free slot
-        for vm, w in workers.items():
-            if vm not in state["deallocated"] or args.dry_run:
-                continue
-            want = [n for n in eligible if gpu_ok(jobs[n], w["gpu"]) and
-                    not (w["gpu"] == "A100" and jobs[n]["part"] == 3 and (1 in open_parts or 2 in open_parts))]
-            if want:
+        # start deallocated VMs when eligible jobs exceed the free slots of the VMs that are up (per GPU type)
+        for gpu in sorted({w["gpu"] for w in workers.values()}):
+            want = [n for n in eligible if gpu_ok(jobs[n], gpu) and
+                    not (gpu == "A100" and jobs[n]["part"] == 3 and (1 in open_parts or 2 in open_parts))]
+            up_free = sum(w["slots"] - sum(1 for n, (v, _) in state["running"].items() if v == vm)
+                          for vm, w in workers.items() if w["gpu"] == gpu and vm not in state["deallocated"])
+            need = len(want) - max(0, up_free)
+            for vm, w in workers.items():
+                if need <= 0 or args.dry_run:
+                    break
+                if w["gpu"] != gpu or vm not in state["deallocated"]:
+                    continue
                 try:
                     AD.az("vm", "start", "-g", w["rg"], "-n", vm, "--no-wait", timeout=300)
                     state["deallocated"].remove(vm)
                     if vm in state["prepared"]:
                         state["prepared"].remove(vm)
-                    AD.log("eligible work for a deallocated VM: starting it", vm=vm, first=want[0])
+                    need -= w["slots"]
+                    AD.log("eligible work for a deallocated VM: starting it", vm=vm, first=want[0], waiting=len(want))
                 except Exception as exc:
                     AD.log("start failed", vm=vm, error=str(exc)[:200])
         # deallocate a VM idle for IDLE_MINUTES with nothing eligible for it (never delete)
