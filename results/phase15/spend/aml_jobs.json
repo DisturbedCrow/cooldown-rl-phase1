@@ -410,53 +410,53 @@
   "jobs": [
    "rl-p15-w6m-n-s0-C-lr7e-6"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 10:14:42",
-  "end": null
+  "end": "2026-12-30 11:37:31"
  },
  "aml55": {
   "job": "zen_owl_yj9dy41qxw",
   "jobs": [
    "rl-p15-w6m-n-s1-C-lr7e-6"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 10:14:50",
-  "end": null
+  "end": "2026-12-30 11:38:42"
  },
  "aml56": {
   "job": "honest_music_c74dh5pthn",
   "jobs": [
    "rl-p15-w6m-n-s2-C-lr7e-6"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 10:15:19",
-  "end": null
+  "end": "2026-12-30 11:41:02"
  },
  "aml57": {
   "job": "bold_shark_x62520kf70",
   "jobs": [
    "rl-p15-w6m-n-s3-C-lr7e-6"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 10:16:30",
-  "end": null
+  "end": "2026-12-30 11:40:34"
  },
  "aml58": {
   "job": "olive_market_ghkl3qvgdr",
   "jobs": [
    "rl-p15-w6m-n-s4-C-lr7e-6"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 10:16:33",
-  "end": null
+  "end": "2026-12-30 11:40:12"
  },
  "aml59": {
   "job": "joyful_flag_x911fksb4n",
   "jobs": [
    "rl-p15-w6m-n-s5-C-lr7e-6"
   ],
-  "status": "Running",
+  "status": "Completed",
   "start": "2026-12-30 10:16:32",
-  "end": null
+  "end": "2026-12-30 11:47:14"
  }
 }

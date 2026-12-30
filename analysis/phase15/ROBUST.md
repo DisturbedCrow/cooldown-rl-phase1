@@ -76,7 +76,7 @@ B_S − C_S at matched update norm, paired by SFT seed (one pretraining seed, so
 | --- | --- |
 | matched RL LR 3e-05 | +0.0022 ± 0.0010 (n 6, 6/6 > 0, one-sided p 0.001; 95% CI [+0.0012, +0.0033]; 2-sd rule met) |
 | matched RL LR 1e-05 | +0.0001 ± 0.0004 (n 6, 5/6 > 0, one-sided p 0.201; 95% CI [-0.0002, +0.0005]; 2-sd rule not met) |
-| matched RL LR 1e-04 | +0.0065 ± 0.0159 (n 3, 2/3 > 0, one-sided p 0.275; 95% CI [-0.0329, +0.0459]; 2-sd rule not met); no RL gain: seed 1 C |
+| matched RL LR 1e-04 | +0.0099 ± 0.0111 (n 6, 5/6 > 0, one-sided p 0.040; 95% CI [-0.0017, +0.0216]; 2-sd rule not met); no RL gain: seed 1 C |
 | matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | +0.0029 ± 0.0007 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI [+0.0021, +0.0036]; 2-sd rule met) |
 
 ## RL at a directly matched move (A32.2): B @ 3e-5 vs C @ 2.6e-5
@@ -92,15 +92,32 @@ B − C Δ val_fwe: +0.0030 ± 0.0005 (n 6, 6/6 > 0, one-sided p < 0.001; 95% CI
 | 4 | 3.93 / 3.83 | +0.0069 | +0.0031 | +0.0038 |  |
 | 5 | 3.72 / 3.96 | +0.0044 | +0.0022 | +0.0022 |  |
 
+## RL at a matched small move (A33.1): B @ 1e-5 vs C @ 7e-6
+
+B − C Δ val_fwe (primary): +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002; 95% CI [+0.0003, +0.0008]; 2-sd rule met). Reading: B forgets more than C at a matched small RL move (n = 6).
+Beside it, C linear in norm between its 7e-6 and 1e-5 finals, read at B's norm: +0.0005 ± 0.0003 (n 6, 6/6 > 0, one-sided p 0.002; 95% CI [+0.0003, +0.0008]; 2-sd rule not met).
+
+| seed | ‖Δθ‖ B / C | Δ val_fwe B | Δ val_fwe C | B − C | B − C (C at B's norm) | C gained no RL accuracy |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 1.53 / 1.57 | +0.0010 | +0.0005 | +0.0005 | +0.0005 (extrapolated) |  |
+| 1 | 1.55 / 1.56 | +0.0009 | +0.0007 | +0.0001 | +0.0001 (extrapolated) |  |
+| 2 | 1.64 / 1.63 | +0.0009 | +0.0003 | +0.0006 | +0.0006 |  |
+| 3 | 1.60 / 1.61 | +0.0009 | +0.0004 | +0.0006 | +0.0006 (extrapolated) |  |
+| 4 | 1.56 / 1.58 | +0.0009 | +0.0004 | +0.0004 | +0.0004 (extrapolated) |  |
+| 5 | 1.55 / 1.68 | +0.0006 | -0.0002 | +0.0009 | +0.0010 (extrapolated) |  |
+
 ## RL at a large move (A33.2): B @ 1e-4 vs C at B's norm (C between its 3e-5 and 1e-4 finals)
 
-B − C Δ val_fwe at B's norm: +0.0089 ± 0.0159 (n 3, 2/3 > 0, one-sided p 0.218; 95% CI [-0.0306, +0.0484]; 2-sd rule not met); without seeds where an arm gained no RL accuracy: +0.0159 ± 0.0146 (n 2, 2/2 > 0, one-sided p 0.184; 95% CI [-0.1151, +0.1469]; 2-sd rule not met).
+B − C Δ val_fwe at B's norm: +0.0123 ± 0.0113 (n 6, 5/6 > 0, one-sided p 0.023; 95% CI [+0.0004, +0.0242]; 2-sd rule not met); without seeds where an arm gained no RL accuracy: +0.0158 ± 0.0084 (n 5, 5/5 > 0, one-sided p 0.007; 95% CI [+0.0054, +0.0261]; 2-sd rule not met).
 
 | seed | ‖Δθ‖ B | C's norms (3e-5, 1e-4) | Δ val_fwe B | Δ val_fwe C at B's norm | B − C | no RL gain |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 10.32 | 4.16, 10.90 | +0.0366 | +0.0311 | +0.0055 |  |
 | 1 | 11.04 | 4.38, 11.33 | +0.0491 | +0.0542 | -0.0051 | C |
 | 2 | 11.39 | 4.56, 11.89 | +0.0638 | +0.0377 | +0.0262 |  |
+| 3 | 11.49 | 4.22, 11.00 | +0.0542 | +0.0385 (extrapolated) | +0.0158 |  |
+| 4 | 11.09 | 4.22, 12.89 | +0.0578 | +0.0363 | +0.0214 |  |
+| 5 | 10.84 | 4.32, 11.00 | +0.0444 | +0.0345 | +0.0099 |  |
 
 ## W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5
 
