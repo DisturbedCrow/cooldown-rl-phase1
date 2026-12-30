@@ -154,5 +154,18 @@
    "--parts",
    "passk"
   ]
+ },
+ {
+  "name": "p15-w6-prerl-s5-E05-r2",
+  "wave": "w6",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_prerl_job.py",
+  "args": [
+   "--models",
+   "s5:E05@hub",
+   "--parts",
+   "passk"
+  ]
  }
 ]

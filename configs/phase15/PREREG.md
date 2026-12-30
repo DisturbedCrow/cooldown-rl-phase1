@@ -619,3 +619,7 @@ rises from k = 1 to k = 4 by more than A's does. W5 as logged is unchanged.
    *Scheduling note (2026-12-30 05:19 IST; no rule changed).* The A100 is shared by three pretraining runs and W1b/A30, so
    the last E branches land about 08:50–09:20. Their RL runs (E50 of seeds 3–5, E25 of seed 5) may run on the A100 as
    well as on T4s, whichever is free first (G6: hardware difference ≤ 0.003); each run's GPU is in its config/log.
+   *Engineering note (2026-12-30 11:40 IST; no rule changed).* Seed 5 E05's pre-RL pass@64 job failed (rc 1: its VM was
+   deallocated during the weights download at 06:36 and the restarted job read the truncated file). It is re-run
+   unchanged as `p15-w6-prerl-s5-E05-r2` (fresh download); the failed record is kept in
+   `results/stage3/passk-colab/_failed/`.
