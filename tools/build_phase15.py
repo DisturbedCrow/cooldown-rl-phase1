@@ -202,6 +202,13 @@ def robust_reading():
     x = r.get("matched_norm_3e-5") or {}
     if x.get("n", 0) >= 2:
         out.append(f"- **RL at matched update norm (RL LR 3e-5):** B − C {cell(x)}.")
+    md = r.get("matched_direct") or {}
+    if md.get("n", 0) >= 2:
+        out.append(f"- **RL at a directly matched move (A32.2: C at RL LR 2.6e-5 vs B at 3e-5):** B − C {cell(md)}. Reading: {md['reading']}.")
+    for lr, v in (s.get("track_s") or {}).items():
+        if v["fwe"].get("n", 0) >= 2:
+            out.append(f"- **Track S (SmolLM2-135M; A32.1), SFT at {lr}:** B_S − C_S at matched update norm {cell(v['fwe'])} "
+                       f"(paired by SFT seed, one pretraining seed). Reading: {v.get('reading', '—')}.")
     w5 = r.get("w5_matched_lr") or {}
     if w5.get("per_seed"):
         rows5 = w5["per_seed"]

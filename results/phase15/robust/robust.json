@@ -1105,6 +1105,45 @@
    "positive": 21,
    "n": 21,
    "p_one_sided": 4.76837158203125e-07
+  },
+  "track_s": {
+   "1e-5": {
+    "per_seed": [],
+    "fwe": {
+     "n": 0,
+     "diffs": []
+    },
+    "mix": {
+     "n": 0,
+     "diffs": []
+    }
+   },
+   "3e-5": {
+    "per_seed": [],
+    "fwe": {
+     "n": 0,
+     "diffs": []
+    },
+    "mix": {
+     "n": 0,
+     "diffs": []
+    }
+   },
+   "1e-4": {
+    "per_seed": [],
+    "fwe": {
+     "n": 0,
+     "diffs": []
+    },
+    "mix": {
+     "n": 0,
+     "diffs": []
+    }
+   }
+  },
+  "sft_seed_spread": {
+   "per_seed": [],
+   "mean_abs_sft_seed_diff": null
   }
  },
  "rl": {
@@ -1473,6 +1512,12 @@
    ],
    "positive": 2,
    "exceeds_2sd": false
+  },
+  "matched_direct": {
+   "per_seed": [],
+   "n": 0,
+   "diffs": [],
+   "reading": "\u2014"
   }
  }
 }
