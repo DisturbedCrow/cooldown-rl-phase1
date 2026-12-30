@@ -326,3 +326,16 @@ boundary (300, 600, …) to the logged curves of the comparison set, in lockstep
 boundary). A run that continues past its set's saturation step adds data after it that no Part 3 comparison uses
 (every Part 3 comparison is read at the saturation step); R2's rescue, if triggered, resumes the boundary checkpoint as
 written in R2. A run cut by the lane's time limit resumes from its newest checkpoint (same optimizer state).
+
+**A35 (2026-12-31 05:11 IST; data state: P1.2's GPU smoke passed, its first 4 runs are at their first steps; no Part 1
+measurement exists).** The A100 (`crl-a100-01`, southeastasia) has failed every Spot allocation since 04:44
+(`OverconstrainedZonalAllocationRequest`). Lane change only, no design change: Part 1 **cmd jobs whose outputs are
+small files and never a checkpoint** — P1.1's θ₀ curvature (`p16-curv-*`) and P1.5's quantisation (`p16-quant-*`),
+each preceded by its own GPU smoke (`p16-curv-smoke`, and a new one-model `p16-quant-smoke`) — may run on the Azure ML
+low-priority T4 cluster used in Phase 1.5 (A14; `tools/p16_aml.py`; separate 24-core quota). Their outputs are read
+from the workspace blob store with `az storage blob download` (no SAS, nothing copied to the Hub), and each result
+folder records its lane and GPU (`lane.json`). On a T4 the vLLM memory share is 0.30 (engineering; A100 0.08). The
+quantities are fp32 (TF32 off) and identical in definition on either GPU; differences are fp32 rounding. A job given to
+an Azure ML lane is held from the VM queue until its result is collected or the lane fails. Jobs that need the
+checkpoint store or the Kaggle token (P1.0 SFT, c(u), P1.3, P1.4) stay on the VM queue.
+

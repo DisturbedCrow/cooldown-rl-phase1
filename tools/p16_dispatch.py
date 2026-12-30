@@ -189,7 +189,9 @@ def main(argv=None):
                     state["prefer"][name] = [vm, time.time()]
                     AD.log("JOB FAILED: queued again", job=name, vm=vm, attempt=a, rc=s["rc"], tail=tail)
         open_parts = {jobs[n]["part"] for n in jobs if n not in done}
-        eligible = [n for n in jobs if n not in done and n not in state["running"]
+        held_file = DIR / "held.json"  # jobs on an Azure ML lane (tools/p16_aml.py): never started here meanwhile
+        held = set(json.loads(held_file.read_text())) if held_file.exists() else set()
+        eligible = [n for n in jobs if n not in done and n not in state["running"] and n not in held
                     and n not in state["failed_for_good"] and all(d in done for d in jobs[n].get("after", []))]
         prefer = {n: v for n, (v, t0) in state["prefer"].items() if time.time() - t0 < PREFER_MINUTES * 60}
         busy = {(v, k) for n, (v, k) in state["running"].items()}

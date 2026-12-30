@@ -1,5 +1,17 @@
 [
  {
+  "name": "p16-quant-smoke",
+  "wave": "quant",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p16_quant.py",
+  "args": [
+   "--models",
+   "smoke-n-s0-B=n-s0-B.pt@0"
+  ]
+ },
+ {
   "name": "p16-quant-00",
   "wave": "quant",
   "part": 1,
@@ -7,6 +19,9 @@
   "gpu": "A100",
   "group": "quant",
   "group_max": 2,
+  "after": [
+   "p16-quant-smoke"
+  ],
   "script": "tools/p16_quant.py",
   "args": [
    "--models",
@@ -30,6 +45,9 @@
   "gpu": "A100",
   "group": "quant",
   "group_max": 2,
+  "after": [
+   "p16-quant-smoke"
+  ],
   "script": "tools/p16_quant.py",
   "args": [
    "--models",
@@ -53,6 +71,9 @@
   "gpu": "A100",
   "group": "quant",
   "group_max": 2,
+  "after": [
+   "p16-quant-smoke"
+  ],
   "script": "tools/p16_quant.py",
   "args": [
    "--models",
@@ -76,6 +97,9 @@
   "gpu": "A100",
   "group": "quant",
   "group_max": 2,
+  "after": [
+   "p16-quant-smoke"
+  ],
   "script": "tools/p16_quant.py",
   "args": [
    "--models",
@@ -99,6 +123,9 @@
   "gpu": "A100",
   "group": "quant",
   "group_max": 2,
+  "after": [
+   "p16-quant-smoke"
+  ],
   "script": "tools/p16_quant.py",
   "args": [
    "--models",
@@ -121,6 +148,9 @@
   "gpu": "A100",
   "group": "quant",
   "group_max": 2,
+  "after": [
+   "p16-quant-smoke"
+  ],
   "script": "tools/p16_quant.py",
   "args": [
    "--models",

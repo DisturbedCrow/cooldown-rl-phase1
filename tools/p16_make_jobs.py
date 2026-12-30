@@ -264,13 +264,17 @@ def p14_probe():
     return {"30_p14_probe.json": jobs}
 
 
+SMOKE15 = "p16-quant-smoke"
+
+
 def p15_quant(n_jobs=6):
     models = [(lab, spec) for lab, spec in theta0_models()]
-    jobs = []
+    jobs = [{"name": SMOKE15, "wave": "quant", "part": 1, "kind": "cmd", "gpu": "A100", "script": "tools/p16_quant.py",
+             "args": ["--models", "smoke-n-s0-B=n-s0-B.pt@0"]}]
     for i in range(n_jobs):
         part = models[i::n_jobs]
         jobs.append({"name": f"p16-quant-{i:02d}", "wave": "quant", "part": 1, "kind": "cmd", "gpu": "A100",
-                     "group": "quant", "group_max": 2, "script": "tools/p16_quant.py",
+                     "group": "quant", "group_max": 2, "after": [SMOKE15], "script": "tools/p16_quant.py",
                      "args": ["--models", *[f"{lab}={spec}" for lab, spec in part]]})
     return {"40_p15_quant.json": jobs}
 
