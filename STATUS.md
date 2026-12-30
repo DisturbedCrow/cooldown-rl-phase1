@@ -10,12 +10,13 @@ Updated: 2026-12-30 16:05 IST (times from the clock). Prompt: `claude-code-promp
 1. **W7 task set (A20).** R4's harder Track S set failed its B_S pass@1 ≤ 0.70 check on every R4 choice, so per the X1
    precedent it was stopped; W7 runs on the **main Track S config**. RL seeds 1–2: **restored by your answer (A24)**.
    Still open: the main-config choice itself (the alternative is no W7 RL, "not run (R4)", as W4).
-2. **Checkpoints not on the Hub (W8; `analysis/phase15/HUB.md`, generated).** 21 RL runs that ran on Azure ML lanes have
-   their 300-step and final checkpoints only in the Azure ML workspace blob store (recoverable). Not kept by design:
-   Kaggle lanes (`drop_checkpoints`, small disk), SFT on Azure ML lanes, Colab runtimes; their logged curves are the
-   result. Copying through this laptop runs at ≈ 0.45 MB/s (measured), so the full copy needs either (a) a short-lived
-   read-only SAS handed to the A100 (fast; creates a time-limited credential: your yes), or (c) leave them in the blob
-   store. Four checkpoints the new measurements needed were copied through the laptop (`tools/p15_blob_to_hub.py`).
+2. **Checkpoints not on the Hub (W8): DECIDED — you said yes (16:10) to a short-lived read-only SAS.** 33 RL runs that
+   ran on Azure ML lanes had their checkpoints only in the workspace blob store (116 folders, 48.3 GB without
+   `trainer_state.pt`). A container SAS (read only, HTTPS only, expires 22:10 IST) was written straight into a file on
+   crl-t4-01 (same region as the blob store; never printed or committed); `tools/p15_blob_to_hub_vm.py` copies each run
+   to `runs/<run>/checkpoints/` on the Hub (sizes checked, one commit per run) from the manifest of
+   `tools/p15_blob_manifest.py`. First pass started 16:13 (≈ 80 MB/s); A33.1's six lanes follow when they finish
+   (`runs/watch/blob2hub_a33.sh`), then the SAS file is deleted on the VM. `HUB.md` is regenerated in the final rebuild.
 
 ## Where the conclusion stands (16:05 IST, A32 complete) — read this first
 
