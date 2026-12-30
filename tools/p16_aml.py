@@ -92,6 +92,8 @@ def submit(lane, sha, names):
         args = t4_args(list(j["args"]))
         if j["script"].endswith("p16_quant.py") and "--vllm_mem" not in args:
             args += ["--vllm_mem", "0.30"]
+        if j["script"].endswith("p16_curv.py") and "--micro" not in args:
+            args += ["--micro", "1"]  # 15 GB T4: one 1,024-token row per HVP piece (the HVP sums exactly over pieces)
         defs.append({"name": n, "script": j["script"], "args": args})
     b64 = base64.b64encode(json.dumps(defs).encode()).decode()
     with tempfile.TemporaryDirectory() as tmp:
