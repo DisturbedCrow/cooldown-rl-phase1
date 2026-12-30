@@ -654,3 +654,19 @@ nothing re-decided.
    memory, not training), so each B/C pair still shares one GPU type. C_S 1e-5 SFT-seed 2, which had finished on the
    A100, runs again on a T4; its A100 copy is kept in `results/phase15_gpu_check/w7/` and reported only as a GPU-type
    difference, never in the statistic.
+
+**A33 (2026-12-30 15:41 IST; the human: "use all available gpus - azure, kaggle and collab"; data seen: A28–A32.4 as
+logged or printed by `analysis/phase15/robust.py`; no result of the runs below exists).** **Exploratory**: does the RL
+result of A32.2 ("B forgets more than C at a matched RL move", one move size) hold at a smaller and a larger RL move? No
+gate, nothing re-decided. Kaggle (weekly quota used up) and Colab (usage limits at 12:20) are not counted on.
+1. **Small RL move (6 seeds):** C at RL LR 7e-6, 300 steps, Azure ML T4 lanes with W1's measurement on the lane (A32.2's
+   path). 7e-6 is the median over seeds of the LR at which C's step-300 update norm equals B@1e-5's, from a power law
+   through C's logged 1e-5 and 3e-5 norms (per seed 6.3–7.2e-6). Statistic (primary): B@1e-5 − C@7e-6 Δ val_fwe,
+   paired by seed, one-sided t; both arms' norms reported. Beside it: B − C at B's step-300 norm with C linear in norm
+   between its 7e-6 and 1e-5 finals (extrapolation flagged). Reading: "B forgets more than C at a matched small RL
+   move" iff the primary p < 0.05.
+2. **Large RL move (seeds 3–5 added, so 6 seeds):** B and C at RL LR 1e-4, 300 steps, Azure T4 VMs (`train.rl_pod`),
+   measured afterwards by W1's measurement (job `p15-w1c-a33`, plan `configs/phase15/w1c_plan_a33.json`, T4, vLLM
+   share 0.5 because the GPU is not shared). Statistics: matched-LR B − C at 1e-4 (6 seeds), and B − C at B's step-300
+   norm with C linear in norm between its 3e-5 and 1e-4 finals; paired one-sided t each. A18's clause applies: seeds
+   where an arm gained no RL accuracy are flagged and the statistic is also given without them. Reading as A29's RL rows.

@@ -1,0 +1,121 @@
+[
+ {
+  "name": "rl-p15-w6-n-s3-B-lr1e-4",
+  "wave": "w6",
+  "init": "n-s3-B.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s3-C-lr1e-4",
+  "wave": "w6",
+  "init": "n-s3-C.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-B-lr1e-4",
+  "wave": "w6",
+  "init": "n-s4-B.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s4-C-lr1e-4",
+  "wave": "w6",
+  "init": "n-s4-C.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-B-lr1e-4",
+  "wave": "w6",
+  "init": "n-s5-B.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6-n-s5-C-lr1e-4",
+  "wave": "w6",
+  "init": "n-s5-C.pt",
+  "lr": 0.0001,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4"
+ },
+ {
+  "name": "rl-p15-w6m-n-s0-C-lr7e-6",
+  "wave": "w6m",
+  "init": "n-s0-C.pt",
+  "lr": 7e-06,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s1-C-lr7e-6",
+  "wave": "w6m",
+  "init": "n-s1-C.pt",
+  "lr": 7e-06,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s2-C-lr7e-6",
+  "wave": "w6m",
+  "init": "n-s2-C.pt",
+  "lr": 7e-06,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s3-C-lr7e-6",
+  "wave": "w6m",
+  "init": "n-s3-C.pt",
+  "lr": 7e-06,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s4-C-lr7e-6",
+  "wave": "w6m",
+  "init": "n-s4-C.pt",
+  "lr": 7e-06,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "rl-p15-w6m-n-s5-C-lr7e-6",
+  "wave": "w6m",
+  "init": "n-s5-C.pt",
+  "lr": 7e-06,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": "T4",
+  "post_measure": true
+ },
+ {
+  "name": "p15-w1c-a33",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "T4",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan_a33.json",
+   "--part",
+   "0",
+   "--parts",
+   "1",
+   "--vllm_mem",
+   "0.5"
+  ]
+ }
+]
