@@ -5,12 +5,12 @@ Source: `results/phase15/hub_inventory.json` (`python -m analysis.phase15.hub_ch
 | kind | where the model is | runs |
 | --- | --- | --- |
 | pretrain | Hub | 28 |
-| rl | Azure ML blob store: recoverable | 27 |
+| rl | Azure ML blob store: recoverable | 33 |
 | rl | Colab: not kept | 7 |
 | rl | Hub | 43 |
 | rl | Kaggle lane, drop_checkpoints: not kept | 6 |
 | sft | Azure ML lane: not kept | 9 |
-| sft | Hub | 14 |
+| sft | Hub | 41 |
 | sft | Kaggle lane, drop_checkpoints: not kept | 41 |
 
 ## Not on the Hub
@@ -99,6 +99,12 @@ Source: `results/phase15/hub_inventory.json` (`python -m analysis.phase15.hub_ch
 | rl-p15-w6-n-s4-E50-lr3e-5 | Kaggle lane, drop_checkpoints (A15): not kept |
 | rl-p15-w6-n-s5-E05-lr3e-5 | Azure ML blob store (aml40): recoverable, steps [275, 300] |
 | rl-p15-w6-n-s5-E25-lr3e-5 | Azure ML blob store (aml46): recoverable, steps [275, 300] |
+| rl-p15-w6m-n-s0-C-lr2.6e-5 | Azure ML blob store (aml48): recoverable, steps [275, 300] |
+| rl-p15-w6m-n-s1-C-lr2.6e-5 | Azure ML blob store (aml49): recoverable, steps [275, 300] |
+| rl-p15-w6m-n-s2-C-lr2.6e-5 | Azure ML blob store (aml50): recoverable, steps [275, 300] |
+| rl-p15-w6m-n-s3-C-lr2.6e-5 | Azure ML blob store (aml51): recoverable, steps [275, 300] |
+| rl-p15-w6m-n-s4-C-lr2.6e-5 | Azure ML blob store (aml52): recoverable, steps [275, 300] |
+| rl-p15-w6m-n-s5-C-lr2.6e-5 | Azure ML blob store (aml53): recoverable, steps [275, 300] |
 | rl-p15-w7-s-A-lr3e-5 | Azure ML blob store (aml22): recoverable, steps [300, 600, 900, 1200, 1475, 1500] |
 | rl-p15-w7-s-A-lr3e-5-rlseed1 | Azure ML blob store (aml28): recoverable, steps [300, 600, 900, 1200, 1475, 1500] |
 | rl-p15-w7-s-A-lr3e-5-rlseed2 | Azure ML blob store (aml29): recoverable, steps [300, 600, 900, 1200, 1475, 1500] |

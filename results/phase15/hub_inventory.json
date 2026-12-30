@@ -477,6 +477,15 @@
   "where": "Kaggle lane, drop_checkpoints (A15): not kept"
  },
  {
+  "run": "p15-w2x-n-s0-B-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w2x-n-s0-B-lr2e-4",
   "kind": "sft",
   "on_hub": false,
@@ -489,6 +498,15 @@
   "on_hub": false,
   "steps": [],
   "where": "Azure ML lane (aml11): no model file synced, not kept"
+ },
+ {
+  "run": "p15-w2x-n-s0-C-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
  },
  {
   "run": "p15-w2x-n-s0-C-lr2e-4",
@@ -505,6 +523,15 @@
   "where": "Azure ML lane (aml11): no model file synced, not kept"
  },
  {
+  "run": "p15-w2x-n-s1-B-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w2x-n-s1-B-lr2e-4",
   "kind": "sft",
   "on_hub": false,
@@ -517,6 +544,15 @@
   "on_hub": false,
   "steps": [],
   "where": "Azure ML lane (aml11): no model file synced, not kept"
+ },
+ {
+  "run": "p15-w2x-n-s1-C-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
  },
  {
   "run": "p15-w2x-n-s1-C-lr2e-4",
@@ -533,6 +569,15 @@
   "where": "Azure ML lane (aml12): no model file synced, not kept"
  },
  {
+  "run": "p15-w2x-n-s2-B-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w2x-n-s2-B-lr2e-4",
   "kind": "sft",
   "on_hub": false,
@@ -547,6 +592,15 @@
   "where": "Azure ML lane (aml12): no model file synced, not kept"
  },
  {
+  "run": "p15-w2x-n-s2-C-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w2x-n-s2-C-lr2e-4",
   "kind": "sft",
   "on_hub": false,
@@ -559,6 +613,60 @@
   "on_hub": false,
   "steps": [],
   "where": "Azure ML lane (aml12): no model file synced, not kept"
+ },
+ {
+  "run": "p15-w2x-n-s3-B-lr2e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w2x-n-s3-C-lr2e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w2x-n-s4-B-lr2e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w2x-n-s4-C-lr2e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w2x-n-s5-B-lr2e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w2x-n-s5-C-lr2e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
  },
  {
   "run": "rl-p15-w3a-n-s0-A-lr1e-4",
@@ -1299,6 +1407,48 @@
   "where": "Hub"
  },
  {
+  "run": "rl-p15-w6m-n-s0-C-lr2.6e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml48): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6m-n-s1-C-lr2.6e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml49): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6m-n-s2-C-lr2.6e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml50): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6m-n-s3-C-lr2.6e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml51): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6m-n-s4-C-lr2.6e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml52): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6m-n-s5-C-lr2.6e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml53): recoverable, steps [275, 300]"
+ },
+ {
   "run": "p15-w7-s-A-lr3e-5",
   "kind": "sft",
   "on_hub": true,
@@ -1317,6 +1467,24 @@
   "where": "Hub"
  },
  {
+  "run": "p15-w7-s-B-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-B-lr1e-4-sftseed2",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w7-s-B-lr1e-5",
   "kind": "sft",
   "on_hub": true,
@@ -1326,7 +1494,124 @@
   "where": "Hub"
  },
  {
+  "run": "p15-w7-s-B-lr1e-5-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-B-lr1e-5-sftseed2",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w7-s-B-lr3e-5",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-B-lr3e-5-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-B-lr3e-5-sftseed2",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr1e-4",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr1e-4-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr1e-4-sftseed2",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr1e-5",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr1e-5-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr1e-5-sftseed2",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr3e-5",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr3e-5-sftseed1",
+  "kind": "sft",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "p15-w7-s-C-lr3e-5-sftseed2",
   "kind": "sft",
   "on_hub": true,
   "steps": [
