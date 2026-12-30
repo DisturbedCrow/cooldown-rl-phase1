@@ -1,0 +1,137 @@
+{
+ "model": "/home/crl/p15work/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/2961a20f69aa414e0634994ee0da3ebca8c46b61/runs/rl-p15-w3a-n-s1-C-lr1e-4/checkpoints/step_000300",
+ "weights_sha256": "1d336ccf67c46eea",
+ "task_config": {
+  "version": 1,
+  "tasks": [
+   {
+    "kind": "mul",
+    "size": 3
+   },
+   {
+    "kind": "sort",
+    "size": 8
+   }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "calibration": {
+   "mode": "sweep",
+   "model": "/workspace/runs/n-s0-stable/ckpt.pt",
+   "revision": null,
+   "backend": "hf",
+   "split": "val",
+   "samples_per_problem": 32,
+   "problems_per_cell": 16,
+   "temperature": 1.0,
+   "max_new_tokens": 256,
+   "few_shot": 0,
+   "few_shot_seed": 0,
+   "seed": 0,
+   "band": {
+    "pass1": [
+     0.1,
+     0.4
+    ],
+    "pass32": [
+     0.6,
+     0.9
+    ]
+   },
+   "target_pass1": 0.25,
+   "code_sha": "91da04effa04646ba50fe6f438d12a0719816ad7",
+   "decisions": {
+    "add": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "sub": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "mul": {
+     "size": 3,
+     "in_band": [
+      3,
+      4
+     ]
+    },
+    "sort": {
+     "size": 8,
+     "in_band": [
+      6,
+      7,
+      8
+     ]
+    },
+    "max": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "min": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "count": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    }
+   },
+   "rule": "per kind: pass@1 in band and pass@32 in band; nearest pass@1 0.25, then smaller size"
+  }
+ },
+ "eval_questions_hash": 454495389588772351,
+ "samples": 64,
+ "max_new_tokens": 256,
+ "overall": {
+  "pass1": 0.34088134765625,
+  "pass8": 0.4415867466549024,
+  "pass64": 0.484375,
+  "pass1_greedy": 0.37109375,
+  "problems": 512
+ },
+ "by_task": {
+  "mul-3": {
+   "kind": "mul",
+   "size": 3,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.6817626953125,
+   "pass2": 0.7762431795634921,
+   "pass4": 0.8367524517470758,
+   "pass8": 0.8831734933098048,
+   "pass16": 0.9197848253090335,
+   "pass32": 0.9480578544089678,
+   "pass64": 0.96875,
+   "pass1_greedy": 0.7421875,
+   "response_len": 61.8492431640625,
+   "max_len_frac": 0.00054931640625,
+   "repetition_rate": 0.92926025390625
+  },
+  "sort-8": {
+   "kind": "sort",
+   "size": 8,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.0,
+   "pass2": 0.0,
+   "pass4": 0.0,
+   "pass8": 0.0,
+   "pass16": 0.0,
+   "pass32": 0.0,
+   "pass64": 0.0,
+   "pass1_greedy": 0.0,
+   "response_len": 88.57135009765625,
+   "max_len_frac": 0.0003662109375,
+   "repetition_rate": 0.99981689453125
+  }
+ },
+ "kl": {
+  "kl_exact": 0.46870698707789965,
+  "kl_tokens": 19272,
+  "kl_prompts": 256,
+  "kl_method": "exact per-token KL(pi || pi_0) over the vocabulary along pi's greedy completions",
+  "ref": "/home/crl/prerl/weights/n-s1-C.pt",
+  "ref_sha256": "caf5853f9dcb6976"
+ }
+}
