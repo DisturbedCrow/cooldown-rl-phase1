@@ -76,6 +76,14 @@ def summary(r):
     res = r.get("result") or {}
     if r["rule"].startswith("R8"):
         return "picks: " + ", ".join(f"{a} {v['lr']:g} ({v.get('note', '')})" for a, v in res.items() if isinstance(v, dict))
+    if r["rule"].startswith("A30"):
+        return res.get("summary", "")
+    if r["rule"].startswith("A28/A29"):
+        sft = res.get("sft", {})
+        parts = [f"SFT {lr}: {v.get('reading')}" for lr, v in sft.items() if v.get("reading")]
+        rl = res.get("rl", {}).get("matched_lr", {})
+        parts += [f"RL {lr} B-C {v['mean']:+.4f} ({v.get('positive')}/{v.get('n')})" for lr, v in rl.items() if "mean" in v]
+        return "; ".join(parts)
     if r["rule"].startswith("Mediation"):
         f = lambda d: f"{d['rho']:+.2f} (p {d['p']:.2f})" if d else "—"
         return "; ".join(f"LR {lr}: dose rho {f(v.get('raw_spearman'))}, given pass@1 {f(v.get('partial_given_pass1'))}, "

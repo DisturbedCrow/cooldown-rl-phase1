@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 09:19 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 09:20 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -63,8 +63,8 @@
 | W5 (A5.5) | 2026-12-30 00:53 | prediction does not hold (fails on seed(s) 0, 1, 2) |
 | R5 (C-B) | 2026-12-30 02:08 | equivalent |
 | R5 (D-B) | 2026-12-30 02:08 | equivalent |
-| A30 same-direction probe (exploratory) | 2026-12-30 09:19 | {"reading": "mixed", "summary": "mixed (A30's reading, 3 seeds): R = \u0394L(B + t\u00b7dC) / \u0394L(C + t\u00b7dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1. |
-| A28/A29 robustness of the forgetting claims (exploratory) | 2026-12-30 09:19 | {"sft": {"3e-5": {"matched_norm": {"n": 6, "diffs": [0.00103044199812663, 0.0005777035376022255, 0.0007783376361105709, 0.0013133424741211819, 0.000705249994853 |
+| A30 same-direction probe (exploratory) | 2026-12-30 09:19 | mixed (A30's reading, 3 seeds): R = ΔL(B + t·dC) / ΔL(C + t·dB) at t = 1: 1.28, 1.19, 1.93; t = 2: 1.30, 1.38, 1.82; random direction: 1.03, 0.73, -3.72. |
+| A28/A29 robustness of the forgetting claims (exploratory) | 2026-12-30 09:19 | SFT 3e-5: B forgets more than C per unit move (n = 6); SFT 1e-4: B forgets more than C per unit move (n = 6); SFT 3e-4: B forgets more than C per unit move (n = |
 
 ## Figures (`python3 -m analysis.phase15.figures`)
 
