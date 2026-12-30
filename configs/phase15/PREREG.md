@@ -647,3 +647,10 @@ nothing re-decided.
    *Scheduling note (2026-12-30 12:20 IST).* Kaggle refused both A32 kernels: the account's weekly GPU quota (30 h) is used
    up. A32.3 and A32.5's runs go to the Azure T4 VMs instead (three of A32.5's to a Colab lane if a GPU is available),
    same recipe.
+   *Engineering note (2026-12-30 14:36 IST, before any rerun below; data seen: no Track S SFT-seed-2 result was read).*
+   Five of A32.1's SFT-seed-2 runs (B_S 1e-5, 3e-5, 1e-4; C_S 3e-5, 1e-4) failed three times on the A100 with "No
+   space left on device", and the A100 cannot be restarted (Spot: OverconstrainedZonalAllocationRequest). All six
+   SFT-seed-2 runs move to the Azure T4 VMs (vLLM memory fraction back to the T4 default; it sets the inference engine's
+   memory, not training), so each B/C pair still shares one GPU type. C_S 1e-5 SFT-seed 2, which had finished on the
+   A100, runs again on a T4; its A100 copy is kept in `results/phase15_gpu_check/w7/` and reported only as a GPU-type
+   difference, never in the statistic.
