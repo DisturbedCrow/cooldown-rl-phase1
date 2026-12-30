@@ -1029,11 +1029,32 @@
   "where": "Azure ML blob store (aml41): recoverable, steps [275, 300]"
  },
  {
+  "run": "rl-p15-w6-n-s3-E25-lr1e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Kaggle lane, drop_checkpoints (A15): not kept"
+ },
+ {
   "run": "rl-p15-w6-n-s3-E25-lr3e-5",
   "kind": "rl",
   "on_hub": false,
   "steps": [],
   "where": "Azure ML blob store (aml43): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6-n-s3-E50-lr1e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Kaggle lane, drop_checkpoints (A15): not kept"
+ },
+ {
+  "run": "rl-p15-w6-n-s3-E50-lr3e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml45): recoverable, steps [275, 300]"
  },
  {
   "run": "rl-p15-w6-n-s4-B-lr1e-5",
@@ -1127,6 +1148,34 @@
   "where": "Hub"
  },
  {
+  "run": "rl-p15-w6-n-s4-E25-lr1e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml44): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6-n-s4-E25-lr3e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Kaggle lane, drop_checkpoints (A15): not kept"
+ },
+ {
+  "run": "rl-p15-w6-n-s4-E50-lr1e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml47): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6-n-s4-E50-lr3e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Kaggle lane, drop_checkpoints (A15): not kept"
+ },
+ {
   "run": "rl-p15-w6-n-s5-B-lr1e-5",
   "kind": "rl",
   "on_hub": true,
@@ -1216,6 +1265,40 @@
   "where": "Hub"
  },
  {
+  "run": "rl-p15-w6-n-s5-E25-lr1e-5",
+  "kind": "rl",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "rl-p15-w6-n-s5-E25-lr3e-5",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml46): recoverable, steps [275, 300]"
+ },
+ {
+  "run": "rl-p15-w6-n-s5-E50-lr1e-5",
+  "kind": "rl",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
+  "run": "rl-p15-w6-n-s5-E50-lr3e-5",
+  "kind": "rl",
+  "on_hub": true,
+  "steps": [
+   300
+  ],
+  "where": "Hub"
+ },
+ {
   "run": "p15-w7-s-A-lr3e-5",
   "kind": "sft",
   "on_hub": true,
@@ -1259,6 +1342,13 @@
   "where": "Azure ML blob store (aml22): recoverable, steps [300, 600, 900, 1200, 1475, 1500]"
  },
  {
+  "run": "rl-p15-w7-s-A-lr3e-5-rlseed1",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml28): recoverable, steps [300, 600, 900, 1200, 1475, 1500]"
+ },
+ {
   "run": "rl-p15-w7-s-A-lr3e-5-rlseed2",
   "kind": "rl",
   "on_hub": false,
@@ -1278,6 +1368,13 @@
   "on_hub": false,
   "steps": [],
   "where": "Azure ML blob store (aml30): recoverable, steps [300, 600, 900, 1200, 1475, 1500]"
+ },
+ {
+  "run": "rl-p15-w7-s-B-lr1e-5-rlseed2",
+  "kind": "rl",
+  "on_hub": false,
+  "steps": [],
+  "where": "Azure ML blob store (aml31): recoverable, steps [300, 600, 900, 1200, 1475, 1500]"
  },
  {
   "run": "rl-p15-w7-s-C-lr3e-5",

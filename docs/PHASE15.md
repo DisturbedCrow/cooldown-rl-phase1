@@ -1,6 +1,6 @@
 # Phase 1.5 — closing the reviewer's holes before a bigger model
 
-*Built 2026-12-30 11:53 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
+*Built 2026-12-30 12:11 IST by `tools/build_phase15.py` from [the decision log](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase15/decisions.jsonl), the analysis tables in [analysis/phase15/](https://github.com/DisturbedCrow/cooldown-rl-phase1/tree/master/analysis/phase15) and [the pre-registration](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase15/PREREG.md). No number below is typed by hand.*
 
 ## Verdict
 
@@ -67,6 +67,7 @@
 | A28/A29 robustness of the forgetting claims (exploratory) | 2026-12-30 09:19 | SFT 3e-5: B forgets more than C per unit move (n = 6); SFT 1e-4: B forgets more than C per unit move (n = 6); SFT 3e-4: B forgets more than C per unit move (n = |
 | Mediation 36 (A3.15/A27) | 2026-12-30 11:53 | LR 3e-05: dose rho +0.31 (p 0.06), given pass@1 -0.58 (p 0.00), given pass@64 -0.06 (p 0.72); seed-stratified given pass@1 —; LR 1e-05: dose rho +0.72 (p 0.00), |
 | Mediation 36 seed-stratified (A29.4) | 2026-12-30 11:53 | LR 3e-05: within-seed dose rho +0.72 (perm p 0.0001); given pre-RL pass@1 +0.05 (perm p 0.7790); LR 1e-05: within-seed dose rho +0.96 (perm p 0.0001); given pre |
+| W7 sign check (A20/A24) | 2026-12-30 12:02 | {"signs": {"A-B@300": {"step": 300, "track_s": -0.237548828125, "track_n": -0.06722005208333333, "verdict": "same sign as Track N"}, "C-B@300": {"step": 300, "t |
 
 ## Figures (`python3 -m analysis.phase15.figures`)
 
@@ -339,23 +340,23 @@ Source: `results/phase15/w7/w7_table.json` (`python -m analysis.phase15.w7`). Ex
 
 ### RL (A_S 3e-5, B_S 1e-5, C_S 3e-5, D_S 3e-5; cap 1,500)
 
-R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are read at the cap (1500) and reported as not saturated. Noise threshold: ±0.0064 (Track N's 0.0032 (A20; replicates not all in)).
+R1 (post hoc): cap reached: not saturated at 1,500 steps — the contrasts are read at the cap (1500) and reported as not saturated. Noise threshold: ±0.0902 (Track S RL-seed sd {'A': 0.04510791237352389, 'B': 0.001252832382677462}).
 
 | arm | runs | pass@1 at 300 | pass@1 at saturation |
 | --- | --- | --- | --- |
-| A_S | 1 | 0.737 | 0.777 |
-| B_S | 1 | 0.974 | 0.983 |
+| A_S | 3 | 0.736 | 0.801 |
+| B_S | 3 | 0.973 | 0.984 |
 | C_S | 1 | 0.976 | 0.993 |
 | D_S | 1 | 0.960 | 0.985 |
 
 | contrast | step | Track S | Track N | verdict |
 | --- | --- | --- | --- | --- |
-| A-B | 300 | -0.237 | -0.067 | same sign as Track N |
-| C-B | 300 | +0.002 | -0.026 | within noise |
-| D-B | 300 | -0.014 | -0.001 | same sign as Track N |
-| A-B | 1500 | -0.206 | -0.017 | same sign as Track N |
-| C-B | 1500 | +0.010 | +0.006 | same sign as Track N |
-| D-B | 1500 | +0.002 | — | within noise |
+| A-B | 300 | -0.238 | -0.067 | same sign as Track N |
+| C-B | 300 | +0.003 | -0.026 | within noise |
+| D-B | 300 | -0.013 | -0.001 | within noise |
+| A-B | 1500 | -0.184 | -0.017 | same sign as Track N |
+| C-B | 1500 | +0.008 | +0.006 | within noise |
+| D-B | 1500 | +0.001 | — | within noise |
 
 ### SFT (R8 on B_S; A_S at the pick; 300 steps)
 
