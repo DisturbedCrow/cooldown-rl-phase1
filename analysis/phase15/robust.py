@@ -202,7 +202,37 @@ def rl():
         per.append({"seed": s, "norm_B": nb, "dfwe_B": fb, "C_points": pts, "dfwe_C_at_norm_B": fc,
                     "extrapolated": not (min(n1, n3) <= nb <= max(n1, n3)), "diff": None if fc is None else fb - fc})
     out["matched_norm_3e-5"] = {"per_seed": per, **paired([p["diff"] for p in per])}
+    out["w5_matched_lr"] = w5_matched_lr()
     return out
+
+
+def w5_matched_lr():
+    """A31: k = 1 -> k = 4 rise in Delta val_fwe of A and B, both at RL LR 3e-5 (W5's A runs; A31's B runs; k = 1 =
+    Phase 1's sweep finals with W1's loss.json). B's k = 4 loss: the run's on-lane loss.json, else W1c's."""
+    from analysis.phase15.w5 import d_val_fwe, pass1_300
+    R = ROOT / "results"
+    per = []
+    for s_ in (0, 1, 2):
+        row = {"seed": s_}
+        for arm in ("A", "B"):
+            k1run = R / f"stage4/sweep/rl-n-s{s_}-{arm}-lr3e-5"
+            k1loss = sorted(R.glob(f"phase15/w1/p15-w1-part*/rl-n-s{s_}-{arm}-lr3e-5/loss.json"))
+            k4run = R / f"phase15/w5/rl-p15-w5-n-s{s_}-{arm}-lr3e-5-k4"
+            k4loss = [k4run / "loss.json"] if (k4run / "loss.json").exists() else \
+                sorted(R.glob(f"phase15/w1c/*/rl-p15-w5-n-s{s_}-{arm}-lr3e-5-k4/loss.json"))
+            row[arm] = {"k1": d_val_fwe(k1loss[0]) if k1loss else None, "k4": d_val_fwe(k4loss[0]) if k4loss else None,
+                        "pass1_k1": pass1_300(k1run) if k1run.exists() else None,
+                        "pass1_k4": pass1_300(k4run) if k4run.exists() else None}
+            r = row[arm]
+            r["rise"] = None if r["k1"] is None or r["k4"] is None else r["k4"] - r["k1"]
+        row["B_rise_minus_A_rise"] = (None if row["A"]["rise"] is None or row["B"]["rise"] is None
+                                      else row["B"]["rise"] - row["A"]["rise"])
+        per.append(row)
+    d = [r["B_rise_minus_A_rise"] for r in per]
+    complete = all(x is not None for x in d)
+    reading = (("the thesis' prediction holds at matched LR" if all(x > 0 for x in d) else
+                "the thesis' prediction does not hold at matched LR") if complete else "incomplete")
+    return {"per_seed": per, "reading": reading, **paired(d)}
 
 
 def fmt(x, nd=4, sign=True):
@@ -252,6 +282,18 @@ def markdown(s, r):
     for lr, x in r["matched_lr"].items():
         L.append(f"| matched RL LR {lr} | {stat_cell(x)} |")
     L.append(f"| matched update norm at RL LR 3e-5 (C interpolated between its 1e-5 and 3e-5 finals) | {stat_cell(r['matched_norm_3e-5'])} |")
+    w5 = r.get("w5_matched_lr")
+    if w5:
+        L += ["", "## W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5", "",
+              "| seed | A k1 → k4 | B k1 → k4 | B's rise − A's rise | pass@1 A k1 → k4 | pass@1 B k1 → k4 |",
+              "| --- | --- | --- | --- | --- | --- |"]
+        for x in w5["per_seed"]:
+            a, b = x["A"], x["B"]
+            pf = lambda v: "—" if v is None else f"{v:.3f}"
+            L.append(f"| {x['seed']} | {fmt(a['k1'])} → {fmt(a['k4'])} | {fmt(b['k1'])} → {fmt(b['k4'])} | "
+                     f"{fmt(x['B_rise_minus_A_rise'])} | {pf(a['pass1_k1'])} → {pf(a['pass1_k4'])} | "
+                     f"{pf(b['pass1_k1'])} → {pf(b['pass1_k4'])} |")
+        L += ["", f"Reading (A31): {w5['reading']}."]
     ext = [p["seed"] for p in r["matched_norm_3e-5"]["per_seed"] if p["extrapolated"]]
     if ext:
         L.append(f"\nMatched-norm RL rows extrapolated (B's norm outside C's two finals): seeds {ext}.")
