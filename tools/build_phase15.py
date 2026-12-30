@@ -84,6 +84,15 @@ def summary(r):
         rl = res.get("rl", {}).get("matched_lr", {})
         parts += [f"RL {lr} B-C {v['mean']:+.4f} ({v.get('positive')}/{v.get('n')})" for lr, v in rl.items() if "mean" in v]
         return "; ".join(parts)
+    if r["rule"].startswith("Mediation 36 seed-stratified"):
+        return "; ".join(f"LR {lr}: within-seed dose rho {v['rho_dose_within_seed']:+.2f} (perm p {v['p_perm_within_seed']:.4f}); "
+                         f"given pre-RL pass@1 {v['rho_dose_resid']:+.2f} (perm p {v['p_perm_resid']:.4f})" for lr, v in res.items())
+    if r["rule"].startswith("Mediation 36"):
+        f = lambda d: f"{d['rho']:+.2f} (p {d['p']:.2f})" if d else "—"
+        return "; ".join(f"LR {lr}: dose rho {f(v.get('raw_spearman'))}, given pass@1 {f(v.get('partial_given_pass1'))}, "
+                         f"given pass@64 {f(v.get('partial_given_pass64'))}; seed-stratified given pass@1 "
+                         + (f"{v['stratified']['rho_dose_resid']:+.2f} (perm p {v['stratified']['p_perm_resid']:.3f})"
+                            if v.get("stratified") else "—") for lr, v in res.items())
     if r["rule"].startswith("Mediation"):
         f = lambda d: f"{d['rho']:+.2f} (p {d['p']:.2f})" if d else "—"
         return "; ".join(f"LR {lr}: dose rho {f(v.get('raw_spearman'))}, given pass@1 {f(v.get('partial_given_pass1'))}, "

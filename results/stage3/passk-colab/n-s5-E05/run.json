@@ -2,21 +2,21 @@
  "kind": "passk",
  "seed": 5,
  "arm": "E05",
- "returncode": 1,
- "seconds": 16.41214346885681,
+ "returncode": 0,
+ "seconds": 413.32783031463623,
  "cmd": [
   "-m",
   "rl.calibrate",
   "--model",
-  "/home/crl/prerl-vm/p15-w6-prerl-s5-E05/weights/n-s5-E05/ckpt.pt",
+  "/home/crl/prerl-vm/p15-w6-prerl-s5-E05-r2/weights/n-s5-E05/ckpt.pt",
   "--backend",
   "vllm",
   "--task-config",
   "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
   "--out",
-  "/home/crl/prerl-vm/p15-w6-prerl-s5-E05/passk/n-s5-E05"
+  "/home/crl/prerl-vm/p15-w6-prerl-s5-E05-r2/passk/n-s5-E05"
  ],
  "task_config": "configs/stage4/task_config_track_n.json",
- "log_tail": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/crl/code-rl/rl/calibrate.py\", line 305, in <module>\n    main()\n  File \"/home/crl/code-rl/rl/calibrate.py\", line 294, in main\n    cells, selected = run(args.model, args.out, args.revision, args.backend, args.task_config,\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/code-rl/rl/calibrate.py\", line 110, in run\n    policy, tokenizer, eos_id, pad_id = load_policy(model, revision, device, tokenizer)\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/code-rl/rl/policy.py\", line 20, in load_policy\n    model, _ = load_model(init, device=device, dtype=torch.float32, revision=revision)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/code-rl/train/load.py\", line 37, in load_model\n    blob = torch.load(p, map_location=\"cpu\", weights_only=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/crl/venv/lib/python3.12/site-packages/torch/serialization.py\", line 1641, in load\n    return _legacy_load(\n           ^^^^^^^^^^^^^\n  File \"/home/crl/venv/lib/python3.12/site-packages/torch/serialization.py\", line 1904, in _legacy_load\n    magic_number = pickle_module.load(f, **pickle_load_args)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: Ran out of input\n",
- "colab_account": "colab_vm_p15-w6-prerl-s5-E05.txt"
+ "log_tail": "odel.layers.[0-9].mlp.{down_proj,gate_up_proj}, lm_head\n(MainProcess pid=19874) INFO 12-30 06:11:22 [model_runner.py:461] Model loading took 0.15 GiB memory and 1.369700 seconds\n(MainProcess pid=19874) WARNING 12-30 06:11:22 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.\n(MainProcess pid=19874) INFO 12-30 06:11:22 [torch_utils.py:302] Reducing Torch threads from 4 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\n(MainProcess pid=19874) INFO 12-30 06:11:22 [utils.py:428] Using LBNHC KV cache layout.\n(MainProcess pid=19874) INFO 12-30 06:11:23 [gpu_worker.py:866] Available KV cache memory: 4.29 GiB\n(MainProcess pid=19874) INFO 12-30 06:11:23 [gpu_worker.py:1237] Free memory on device (15.11/15.56 GiB) on startup. Desired GPU memory utilization is (0.3, 4.67 GiB). Actual usage is 0.27 GiB for consumed memory (weights + non-torch), 0.11 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4447393895` (4.14 GiB) to fit into requested memory, or `--kv-cache-memory=15662707200` (14.59 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.29 GiB.\n(MainProcess pid=19874) INFO 12-30 06:11:24 [extensible_kv_cache.py:710] Memory after warmup: 14.63 GiB free, 0.21 GiB committed to the KV cache, 0.12 GiB kept for transient activations (0.12 GiB allocated at peak, 0.12 GiB of torch reservation growth); 2803 KV cache blocks (4.28 GiB) fit within the requested 4.67 GiB. Torch may reserve up to 10.63 GiB.\n(MainProcess pid=19874) INFO 12-30 06:11:24 [kv_cache_utils.py:1218] GPU KV cache size: 179,392 tokens, Maximum concurrency for 1,024 tokens per request: 175.19x\n(MainProcess pid=19874) INFO 12-30 06:11:24 [extensible_kv_cache.py:546] Extended KV cache to 2803 blocks (4.28 GiB).\n(MainProcess pid=19874) INFO 12-30 06:11:24 [core.py:452] init engine (profile, create kv cache, warmup model) took 2.07 s\n(MainProcess pid=19874) INFO 12-30 06:11:24 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\n{\"kind\": \"mul\", \"size\": 3, \"problems\": 256, \"samples\": 64, \"pass1\": 0.42401123046875, \"pass2\": 0.595920138888889, \"pass4\": 0.749787619604376, \"pass8\": 0.8602824706924873, \"pass16\": 0.9288265179621228, \"pass32\": 0.9683812201247355, \"pass64\": 0.98828125, \"pass1_greedy\": 0.71484375, \"response_len\": 65.42022705078125, \"max_len_frac\": 0.01190185546875, \"repetition_rate\": 0.91827392578125}\n{\"kind\": \"sort\", \"size\": 8, \"problems\": 256, \"samples\": 64, \"pass1\": 0.4166259765625, \"pass2\": 0.49829682849702384, \"pass4\": 0.5496435132504218, \"pass8\": 0.591042930583872, \"pass16\": 0.6346706488693815, \"pass32\": 0.6832985880745723, \"pass64\": 0.73828125, \"pass1_greedy\": 0.5078125, \"response_len\": 188.3192138671875, \"max_len_frac\": 0.0028076171875, \"repetition_rate\": 0.99945068359375}\n",
+ "colab_account": "colab_vm_p15-w6-prerl-s5-E05-r2.txt"
 }

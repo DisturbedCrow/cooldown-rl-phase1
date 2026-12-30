@@ -179,6 +179,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--log", action="store_true")
     p.add_argument("--log36", action="store_true", help="log the 36-point result (A27); refused until it is complete")
+    p.add_argument("--log_stratified", action="store_true", help="log A29.4's seed-stratified test on the 36 points")
     args = p.parse_args(argv)
     arms = json.loads((ROOT / "results/stage4/wave2_table.json").read_text())["arms"]
     out, out36 = {}, {}
@@ -238,6 +239,11 @@ def main(argv=None):
         decide.log("Mediation (A5.15/A9.3)", {"points": "Phase 1, 6 doses x 3 seeds, per LR"},
                    {k: {q: v[q] for q in ("n", "raw_spearman", "partial_given_pass1", "partial_given_pass64") if q in v}
                     for k, v in out.items()}, ["results/stage4/wave2_table.json"])
+    if args.log_stratified:
+        if not complete:
+            raise SystemExit("--log_stratified: not all 36 points per LR are in yet")
+        decide.log("Mediation 36 seed-stratified (A29.4)", {"points": "6 doses x 6 seeds, seed fixed effects, dose permuted within seed"},
+                   {k: v["stratified"] for k, v in out36.items()}, ["results/stage4/wave2_table.json", "results/phase15/w6"])
     if args.log36:
         if not complete:
             raise SystemExit("--log36: not all 36 points per LR are in yet")
