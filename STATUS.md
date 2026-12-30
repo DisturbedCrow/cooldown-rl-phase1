@@ -1,6 +1,6 @@
 # Phase 1.6 status
 
-Updated: 2026-12-31 04:47 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2026-12-31 05:27 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
 
@@ -23,10 +23,21 @@ P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; 
 measurements; P1.3–P1.5 ≈ 4 A100-h → **≈ 14 A100-h ($13.6) + 45 T4-h ($7.9) ≈ $21.5** (plus ≤ $7 if R11 adds k = 16).
 Phase 1.6 spent before Part 1: $0.
 
-## Running (04:50)
+## Running (05:27 IST)
 
-- A100 (`crl-a100-01`, 6 slots): booting; then P1.0 SFT re-runs and P1.1 (GPU smoke first).
-- T4 `crl-t4-01`: P1.2's 10-step GPU smoke (k = 4, negative advantages zeroed); the 18 P1.2 runs start after it.
+- **A100** (`crl-a100-01`): Spot allocation failed 04:44–05:12 (`OverconstrainedZonalAllocationRequest`), up since
+  ≈ 05:13. Its disk was full (124 GB; W7 SFT-seed copies of Hub runs and caches): checkpoints of 10 runs already on the
+  Hub and the download caches deleted (28 GB free); P1.0 SFT jobs now drop their local checkpoint once it is listed on
+  the Hub. Now: P1.1's GPU smoke (`p16-curv-smoke`) + P1.0 SFT re-runs, 5 at a time (≈ 23 min each, 13 evals dominate).
+- **T4s** (`crl-t4-01`…`-04`): P1.2 k = 2 runs (A, B × seeds 0, 1), 15.6 s/step ≈ 1.5 h each; then k = 8 and the
+  zeroed-negative k = 4.
+- **Azure ML low-priority T4 lanes (A35):** P1.1 θ₀ curvature (10 jobs, micro-batch 1) and P1.5 quantisation (with its
+  own smoke) go there once the curvature smoke passes, so the A100 keeps SFT, c(u), the probe, the measurements and
+  Part 2.
+- **P2.1 finding:** the 1.7B nanotron checkpoint uses interleaved RoPE (`rope_interleaved: true` in `config.yaml`;
+  `model_config.json` omits the flag; 135M and 360M do not). The Track S converter would silently mis-order Q/K rows;
+  `tools/p16_p2.py` permutes them and checks the layout and the loss against the HF intermediate checkpoint
+  (1.7B `step-4625000`, 360M `step-2080000`).
 
 ---
 
