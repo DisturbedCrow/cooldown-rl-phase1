@@ -1,0 +1,22 @@
+{
+ "kind": "passk",
+ "seed": 3,
+ "arm": "E50",
+ "returncode": 0,
+ "seconds": 436.28949069976807,
+ "cmd": [
+  "-m",
+  "rl.calibrate",
+  "--model",
+  "/home/crl/prerl-vm/p15-w6-prerl-s3-E50/weights/n-s3-E50/ckpt.pt",
+  "--backend",
+  "vllm",
+  "--task-config",
+  "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "--out",
+  "/home/crl/prerl-vm/p15-w6-prerl-s3-E50/passk/n-s3-E50"
+ ],
+ "task_config": "configs/stage4/task_config_track_n.json",
+ "log_tail": "n.{o_proj,qkv_proj}, model.layers.[0-9].mlp.{down_proj,gate_up_proj}, lm_head\n(MainProcess pid=3495) INFO 12-30 04:05:29 [model_runner.py:461] Model loading took 0.15 GiB memory and 3.224282 seconds\n(MainProcess pid=3495) WARNING 12-30 04:05:29 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.\n(MainProcess pid=3495) INFO 12-30 04:05:29 [torch_utils.py:302] Reducing Torch threads from 4 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\n(MainProcess pid=3495) INFO 12-30 04:05:29 [utils.py:428] Using LBNHC KV cache layout.\n(MainProcess pid=3495) INFO 12-30 04:05:37 [gpu_worker.py:866] Available KV cache memory: 4.29 GiB\n(MainProcess pid=3495) INFO 12-30 04:05:38 [gpu_worker.py:1237] Free memory on device (15.11/15.56 GiB) on startup. Desired GPU memory utilization is (0.3, 4.67 GiB). Actual usage is 0.27 GiB for consumed memory (weights + non-torch), 0.11 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4447393895` (4.14 GiB) to fit into requested memory, or `--kv-cache-memory=15662707200` (14.59 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.29 GiB.\n(MainProcess pid=3495) INFO 12-30 04:05:38 [extensible_kv_cache.py:710] Memory after warmup: 14.63 GiB free, 0.21 GiB committed to the KV cache, 0.12 GiB kept for transient activations (0.12 GiB allocated at peak, 0.12 GiB of torch reservation growth); 2803 KV cache blocks (4.28 GiB) fit within the requested 4.67 GiB. Torch may reserve up to 10.63 GiB.\n(MainProcess pid=3495) INFO 12-30 04:05:38 [kv_cache_utils.py:1218] GPU KV cache size: 179,392 tokens, Maximum concurrency for 1,024 tokens per request: 175.19x\n(MainProcess pid=3495) INFO 12-30 04:05:38 [extensible_kv_cache.py:546] Extended KV cache to 2803 blocks (4.28 GiB).\n(MainProcess pid=3495) INFO 12-30 04:05:38 [core.py:452] init engine (profile, create kv cache, warmup model) took 9.13 s\n(MainProcess pid=3495) INFO 12-30 04:05:39 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\n{\"kind\": \"mul\", \"size\": 3, \"problems\": 256, \"samples\": 64, \"pass1\": 0.5059814453125, \"pass2\": 0.6908385261656746, \"pass4\": 0.8353964387327346, \"pass8\": 0.923591947322458, \"pass16\": 0.9670364175194553, \"pass32\": 0.9850998739736706, \"pass64\": 0.9921875, \"pass1_greedy\": 0.8203125, \"response_len\": 62.90069580078125, \"max_len_frac\": 0.0025634765625, \"repetition_rate\": 0.919189453125}\n{\"kind\": \"sort\", \"size\": 8, \"problems\": 256, \"samples\": 64, \"pass1\": 0.7333984375, \"pass2\": 0.8527173239087301, \"pass4\": 0.9108597273996027, \"pass8\": 0.9427357251448496, \"pass16\": 0.9626034216090286, \"pass32\": 0.9754141712639728, \"pass64\": 0.984375, \"pass1_greedy\": 0.88671875, \"response_len\": 176.170166015625, \"max_len_frac\": 0.0018310546875, \"repetition_rate\": 0.9996337890625}\n",
+ "colab_account": "colab_vm_p15-w6-prerl-s3-E50.txt"
+}
