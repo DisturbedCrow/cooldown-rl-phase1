@@ -150,3 +150,62 @@ class CurvatureR10Test(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CurvToolTest(unittest.TestCase):
+    """tools/p16_curv.py: the RL gradient is the Dr.-GRPO policy gradient at ratio 1; R10's pair/doubling rule."""
+
+    def test_rl_gradient_matches_a_brute_force_sum(self):
+        import numpy as np
+        from analysis.measure import common
+        from rl.policy import completion_logprobs, load_policy
+        from tests.test_rl import TASKS
+        from tools import p16_curv as PC
+        tok = StubCharTokenizer()
+        with tempfile.TemporaryDirectory() as tmp:
+            policy, _, _, pad = load_policy(tiny_init(Path(tmp) / "i"), tokenizer=tok)
+            d = Path(tmp) / "fwe"
+            d.mkdir()
+            np.random.default_rng(0).integers(1, 256, 4000).astype(np.uint16).tofile(d / "x_000.bin")
+            ls = common.val_loss_set(d, 1, 2, 64, 256, 4242, name="val_fwe")
+            t0 = PC.Theta0.for_test(policy, tok, ls, TASKS)
+            t0.generator = StubGenerator(tok)
+            g, info = t0.grad_rl(0, n=4, group=4)
+            # brute force: the same batch, loss = -sum_i A_i sum_t logp_t / (n * group * max_new)
+            from rl import grpo, problems as P
+            from rl.generation import seed_of
+            batch = P.rl_batch(TASKS["tasks"], 4, 0, 1, t0.prompter.shot_questions())
+            prompts = [tok(t0.prompter.prompt(p))["input_ids"] for p in batch]
+            comps = StubGenerator(tok).generate(prompts, 4, 1.0, 24, seed_of(0, "rollout", 1))
+            rewards = [[grpo.REWARD_FN(tok.decode(c), p["answer"], "####") for c in row] for row, p in zip(comps, batch)]
+            adv = grpo.group_advantages(rewards)
+            policy.zero_grad(set_to_none=True)
+            total = 0
+            for i in range(4):
+                for j in range(4):
+                    lp, _ = completion_logprobs(policy, [prompts[i]], [comps[i][j]], pad, False)
+                    total = total - adv[i][j] * lp.sum()
+            (total / (4 * 4 * 24)).backward()
+            want = [p.grad for p in t0.params]
+            for a, b in zip(g, want):
+                self.assertTrue(torch.allclose(a, b, atol=1e-6, rtol=1e-4))
+            self.assertGreater(info["nonzero_adv_group_frac"], 0)
+            r = __import__("analysis.measure.curvature", fromlist=["x"]).directional_curvature(t0.params, t0.terms, g)
+            self.assertTrue(math.isfinite(r["c"]))
+
+    def test_pair_doubles_once_when_seeds_differ_by_more_than_ten_percent(self):
+        from tools import p16_curv as PC
+        values = {(0, 64): 1.0, (1, 64): 1.2, (0, 128): 1.0, (1, 128): 1.05}
+        with mock.patch.object(PC, "c_of", lambda t0, kind, s, n: {"c": values[(s, n)]}):
+            rec = {}
+            final = PC.pair(type("T", (), {"spec": "x"})(), "sft", rec, lambda: None)
+        self.assertEqual(final["batch"], 128)
+        self.assertAlmostEqual(final["mean"], 1.025)
+        self.assertFalse(final["flag"])
+        self.assertIn("n64", rec["c_sft"])
+        values[(1, 64)] = 1.05
+        with mock.patch.object(PC, "c_of", lambda t0, kind, s, n: {"c": values[(s, n)]}):
+            rec = {}
+            final = PC.pair(type("T", (), {"spec": "x"})(), "rl", rec, lambda: None)
+        self.assertEqual(final["batch"], 64)
+        self.assertNotIn("n128", rec["c_rl"])

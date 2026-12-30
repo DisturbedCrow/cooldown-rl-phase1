@@ -111,6 +111,27 @@ class Theta0:
         self.prompter = P.Prompter(self.tasks, self.task_cfg.get("few_shot", 0), self.task_cfg.get("few_shot_seed", 0),
                                    "\n\n", exclude={p["question"] for p in self.evalset})
 
+    @classmethod
+    def for_test(cls, model, tok, loss_set, task_cfg, device="cpu", micro=2):
+        """CPU tests: a tiny model, a stub tokenizer and a small loss set instead of the fetched θ₀ and L32."""
+        from analysis.measure import common
+        from rl import problems as P
+        self = cls.__new__(cls)
+        self.spec, self.seed, self.device, self.micro, self.track = "test", 0, device, micro, "N"
+        self.model, self.tok = model, tok
+        self.eos = self.pad = tok.eos_token_id
+        self.model.eval()
+        self.names, self.params = common.params_of(model)
+        self.n_params = sum(p.numel() for p in self.params)
+        self.L32 = loss_set
+        self.terms = common.loss_terms(model, loss_set, device, micro)
+        self.task_cfg = task_cfg
+        self.tasks, self.marker = task_cfg["tasks"], P.marker_of(task_cfg)
+        self.evalset = P.eval_problems(self.tasks, 8, 0)
+        self.prompter = P.Prompter(self.tasks, 0, 0, "\n\n", exclude={p["question"] for p in self.evalset})
+        self.max_new = 24
+        return self
+
     def _grads(self):
         g = [p.grad.detach().clone() if p.grad is not None else None for p in self.params]
         g = [x if x is not None else __import__("torch").zeros_like(p) for x, p in zip(g, self.params)]
@@ -126,14 +147,15 @@ class Theta0:
         loss, tokens = sft_loss(self.model, ex, self.pad, False, 16, None)
         return self._grads(), {"batch": n, "loss": loss, "tokens": tokens}
 
-    def grad_rl(self, s, n=64, group=8, max_new=256):
+    def grad_rl(self, s, n=64, group=8, max_new=None):
         import torch
         from rl import grpo, problems as P
         from rl.generation import HFGenerator, seed_of
         from rl.policy import completion_logprobs, encode
+        max_new = max_new or getattr(self, "max_new", 256)
         batch = P.rl_batch(self.tasks, n, s, 1, self.prompter.shot_questions())
         prompts = [encode(self.tok, self.prompter.prompt(p)) for p in batch]
-        gen = HFGenerator(self.model, self.eos, self.pad, 128, self.device.startswith("cuda"))
+        gen = getattr(self, "generator", None) or HFGenerator(self.model, self.eos, self.pad, 128, self.device.startswith("cuda"))
         with torch.no_grad():
             comps = gen.generate(prompts, group, 1.0, max_new, seed_of(s, "rollout", 1))
         texts = [[self.tok.decode(c, skip_special_tokens=True) for c in row] for row in comps]

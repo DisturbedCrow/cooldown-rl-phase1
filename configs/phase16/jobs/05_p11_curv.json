@@ -1,0 +1,248 @@
+[
+ {
+  "name": "p16-curv-smoke",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-B=n-s0-B.pt@0",
+   "s-B=hub:s15-B@0",
+   "--min_probes",
+   "4",
+   "--max_probes",
+   "6"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-00",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-A=n-s0-stable.pt@0",
+   "n-s1-A=n-s1-stable.pt@1",
+   "n-s2-A=n-s2-stable.pt@2",
+   "n-s3-A=n-s3-stable.pt@3",
+   "n-s5-C=n-s5-C.pt@5",
+   "n-s5-E05=hub:n-s5-E05@5"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-01",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-B=n-s0-B.pt@0",
+   "n-s1-B=n-s1-B.pt@1",
+   "n-s2-B=n-s2-B.pt@2",
+   "n-s3-B=n-s3-B.pt@3",
+   "n-s5-D=n-s5-D.pt@5",
+   "n-s5-E10=hub:n-s5-E10@5"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-02",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-Bp=n-s0-Bp.pt@0",
+   "n-s1-Bp=n-s1-Bp.pt@1",
+   "n-s2-Bp=n-s2-Bp.pt@2",
+   "n-s3-C=n-s3-C.pt@3",
+   "n-s3-E05=hub:n-s3-E05@3",
+   "n-s5-E25=hub:n-s5-E25@5"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-03",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-C=n-s0-C.pt@0",
+   "n-s1-C=n-s1-C.pt@1",
+   "n-s2-C=n-s2-C.pt@2",
+   "n-s3-D=n-s3-D.pt@3",
+   "n-s3-E10=hub:n-s3-E10@3",
+   "n-s5-E50=hub:n-s5-E50@5"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-04",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-D=n-s0-D.pt@0",
+   "n-s1-D=n-s1-D.pt@1",
+   "n-s2-D=n-s2-D.pt@2",
+   "n-s4-A=n-s4-stable.pt@4",
+   "n-s3-E25=hub:n-s3-E25@3",
+   "s-A=hub:s15-stable@0"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-05",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-E05=n-s0-E05.pt@0",
+   "n-s1-E05=n-s1-E05.pt@1",
+   "n-s2-E05=n-s2-E05.pt@2",
+   "n-s4-B=n-s4-B.pt@4",
+   "n-s3-E50=hub:n-s3-E50@3",
+   "s-B=hub:s15-B@0"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-06",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-E10=n-s0-E10.pt@0",
+   "n-s1-E10=n-s1-E10.pt@1",
+   "n-s2-E10=n-s2-E10.pt@2",
+   "n-s4-C=n-s4-C.pt@4",
+   "n-s4-E05=hub:n-s4-E05@4",
+   "s-C=hub:s15-C@0"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-07",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-E25=n-s0-E25.pt@0",
+   "n-s1-E25=n-s1-E25.pt@1",
+   "n-s2-E25=n-s2-E25.pt@2",
+   "n-s4-D=n-s4-D.pt@4",
+   "n-s4-E10=hub:n-s4-E10@4",
+   "s-D=hub:s15-D@0"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-08",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-E50=n-s0-E50.pt@0",
+   "n-s1-E50=n-s1-E50.pt@1",
+   "n-s2-E50=n-s2-E50.pt@2",
+   "n-s5-A=n-s5-stable.pt@5",
+   "n-s4-E25=hub:n-s4-E25@4"
+  ]
+ },
+ {
+  "name": "p16-curv-theta0-09",
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "theta0",
+   "--models",
+   "n-s0-F=n-s0-F.pt@0",
+   "n-s1-F=n-s1-F.pt@1",
+   "n-s2-F=n-s2-F.pt@2",
+   "n-s5-B=n-s5-B.pt@5",
+   "n-s4-E50=hub:n-s4-E50@4"
+  ]
+ }
+]

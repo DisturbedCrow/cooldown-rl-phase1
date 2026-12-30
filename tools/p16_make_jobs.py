@@ -61,7 +61,42 @@ def p12_offpolicy():
     return {"20_p12_smoke.json": smoke, "21_p12_k.json": runs}
 
 
-MAKERS = {"p10": p10_sft, "p12": p12_offpolicy}
+def theta0_models():
+    """(label, spec@seed) of M42 then the extras (PREREG common definitions), in that order."""
+    m = []
+    for seed in (0, 1, 2):
+        for arm in ("A", "B", "Bp", "C", "D", "E05", "E10", "E25", "E50", "F"):
+            m.append((f"n-s{seed}-{arm}", f"{init_of(seed, arm)}@{seed}"))
+    for seed in (3, 4, 5):
+        for arm in ("A", "B", "C", "D"):
+            m.append((f"n-s{seed}-{arm}", f"{init_of(seed, arm)}@{seed}"))
+    for seed in (3, 4, 5):
+        for arm in ("E05", "E10", "E25", "E50"):
+            m.append((f"n-s{seed}-{arm}", f"hub:n-s{seed}-{arm}@{seed}"))
+    for arm, run in (("A", "s15-stable"), ("B", "s15-B"), ("C", "s15-C"), ("D", "s15-D")):
+        m.append((f"s-{arm}", f"hub:{run}@0"))
+    return m
+
+
+SMOKE11 = "p16-curv-smoke"
+
+
+def p11_curv(n_jobs=10):
+    """P1.1 theta0 curvature: a GPU smoke (one Track N, one Track S model, tiny probe counts), then the models."""
+    models = theta0_models()
+    smoke = [{"name": SMOKE11, "wave": "curv", "part": 1, "kind": "cmd", "gpu": "A100", "script": "tools/p16_curv.py",
+              "args": ["theta0", "--models", "n-s0-B=n-s0-B.pt@0", "s-B=hub:s15-B@0", "--min_probes", "4",
+                       "--max_probes", "6"]}]
+    jobs = []
+    for i in range(n_jobs):
+        part = models[i::n_jobs]
+        jobs.append({"name": f"p16-curv-theta0-{i:02d}", "wave": "curv", "part": 1, "kind": "cmd", "gpu": "A100",
+                     "group": "curv", "group_max": 3, "after": [SMOKE11], "script": "tools/p16_curv.py",
+                     "args": ["theta0", "--models", *[f"{lab}={spec}" for lab, spec in part]]})
+    return {"05_p11_curv.json": smoke + jobs}
+
+
+MAKERS = {"p10": p10_sft, "p11": p11_curv, "p12": p12_offpolicy}
 
 
 def main(argv=None):

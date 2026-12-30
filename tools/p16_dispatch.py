@@ -80,9 +80,12 @@ def gpu_ok(job, gpu):
     return job.get("gpu") in (None, gpu)
 
 
-def pick_for_slot(eligible, jobs, gpu, vm, prefer, open_parts, rl_running_here=0):
-    """The job a free slot of ``vm`` (``gpu``) takes, or None. ``open_parts``: parts with a job not done."""
-    cands = [n for n in eligible if gpu_ok(jobs[n], gpu) and prefer.get(n) in (None, vm)]
+def pick_for_slot(eligible, jobs, gpu, vm, prefer, open_parts, rl_running_here=0, group_running=None):
+    """The job a free slot of ``vm`` (``gpu``) takes, or None. ``open_parts``: parts with a job not done.
+    A job with ``group`` and ``group_max`` waits while ``group_max`` jobs of its group run (anywhere)."""
+    group_running = group_running or {}
+    cands = [n for n in eligible if gpu_ok(jobs[n], gpu) and prefer.get(n) in (None, vm)
+             and not (jobs[n].get("group") and group_running.get(jobs[n]["group"], 0) >= jobs[n].get("group_max", 99))]
     if gpu == "A100" and (1 in open_parts or 2 in open_parts):
         cands = [n for n in cands if jobs[n]["part"] != 3]
         if rl_running_here >= A100_RL_MAX:
@@ -200,7 +203,11 @@ def main(argv=None):
             for k in free:
                 rl_here = sum(1 for n, (v, _) in state["running"].items() if v == vm and n in jobs
                               and jobs[n].get("kind", "rl") == "rl")
-                pick = pick_for_slot(eligible, jobs, w["gpu"], vm, prefer, open_parts, rl_here)
+                groups = {}
+                for n in state["running"]:
+                    if n in jobs and jobs[n].get("group"):
+                        groups[jobs[n]["group"]] = groups.get(jobs[n]["group"], 0) + 1
+                pick = pick_for_slot(eligible, jobs, w["gpu"], vm, prefer, open_parts, rl_here, groups)
                 if pick is None:
                     break
                 held3 = [n for n in eligible if jobs[n]["part"] == 3 and gpu_ok(jobs[n], w["gpu"])
@@ -222,7 +229,7 @@ def main(argv=None):
                         break
                     state["prepared"].append(vm)
                 job_def = dict(jobs[pick])
-                for key in ("part", "after"):
+                for key in ("part", "after", "group", "group_max"):
                     job_def.pop(key, None)
                 sticky = state["work"].get(pick)
                 if sticky and sticky[0] == vm:
