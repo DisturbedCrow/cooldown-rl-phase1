@@ -38,7 +38,8 @@ def p10_sft():
             jobs.append({"name": name, "wave": "sft", "part": 1, "kind": "cmd", "gpu": "A100",
                          "script": "tools/p15_sft_job.py",
                          "args": ["--name", name, "--init", init_of(seed, arm), "--seed", str(seed), "--lr", f"{lr:g}",
-                                  "--task_config", TC, "--set", A100_VLLM, "keep_every=0", "keep_checkpoints=1"]})
+                                  "--task_config", TC, "--drop_after_push", "--set", A100_VLLM, "keep_every=0",
+                                  "keep_checkpoints=1"]})
     return {"10_p10_sft.json": jobs}
 
 

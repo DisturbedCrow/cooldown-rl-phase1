@@ -37,6 +37,9 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--no_push", action="store_true")
     p.add_argument("--track", choices=["N", "S"], default="N")
+    p.add_argument("--drop_after_push", action="store_true",
+                   help="Phase 1.6: once the final is on the Hub (checked by listing it), delete the local checkpoints "
+                        "and init_hf (the VM disk is finite); off by default (Phase 1.5's behaviour)")
     args = p.parse_args(argv)
     out = Path(args.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
@@ -123,6 +126,13 @@ def run_sft(args, out, init, val_mix, val_fwe):
                               allow_patterns=["*.json", "*.jsonl", f"checkpoints/{last}/*"],
                               commit_message=f"Phase 1.5 SFT {args.name}")
         print("pushed", args.name, last, flush=True)
+        if getattr(args, "drop_after_push", False):
+            files = set(HfApi().list_repo_files(HUB))
+            if f"runs/{args.name}/checkpoints/{last}/model.safetensors" in files:
+                import shutil
+                shutil.rmtree(run / "checkpoints", ignore_errors=True)
+                shutil.rmtree(run / "init_hf", ignore_errors=True)
+                print("local checkpoints dropped (final listed on the Hub)", flush=True)
     return 0 if code == 0 and finished else (code or 1)
 
 
