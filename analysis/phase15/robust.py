@@ -310,6 +310,62 @@ def rl_matched_direct():
     return {"per_seed": per, **st}
 
 
+def _w6m_delta(name):
+    f = RES / "w6m" / name / "loss.json"
+    return _loss_delta(json.loads(f.read_text()), "val_fwe") if f.exists() else None
+
+
+def _reading(st, what):
+    if st.get("n", 0) < 2:
+        return "—"
+    return (what if st.get("p_one_sided", 1) < 0.05 else "no difference shown") + f" (n = {st['n']})"
+
+
+def rl_small_move():
+    """A33.1: B@1e-5 vs C@7e-6 (C's LR chosen so its update norm matches B@1e-5's), Delta val_fwe on 6 seeds (primary);
+    beside it B - C at B's step-300 norm with C linear in norm between its 7e-6 and 1e-5 finals."""
+    meas = rl_runs()
+    per = []
+    for s_ in range(6):
+        cname = f"rl-p15-w6m-n-s{s_}-C-lr7e-6"
+        fc, fb = _w6m_delta(cname), meas.get(rl_name(s_, "B", 1e-5))
+        if fc is None or fb is None:
+            continue
+        nb, nc = rl_norm(rl_name(s_, "B", 1e-5)), rl_norm(cname)
+        n1, f1 = rl_norm(rl_name(s_, "C", 1e-5)), meas.get(rl_name(s_, "C", 1e-5))
+        fci = None if None in (nb, nc, n1, f1) or n1 == nc else fc + (nb - nc) / (n1 - nc) * (f1 - fc)
+        per.append({"seed": s_, "dfwe_B": fb, "dfwe_C": fc, "norm_B": nb, "norm_C": nc, "diff": fb - fc,
+                    "C_no_rl_gain": not rl_gained(cname), "dfwe_C_at_norm_B": fci,
+                    "diff_interp": None if fci is None else fb - fci,
+                    "extrapolated": None if None in (nb, nc, n1) else not (min(nc, n1) <= nb <= max(nc, n1))})
+    st = paired([p["diff"] for p in per])
+    st["reading"] = _reading(st, "B forgets more than C at a matched small RL move")
+    st["interp"] = paired([p["diff_interp"] for p in per if p["diff_interp"] is not None])
+    return {"per_seed": per, **st}
+
+
+def rl_matched_norm_1e4():
+    """A33.2: B@1e-4 - C at B's step-300 norm, C linear in norm between its 3e-5 and 1e-4 finals; seeds where an arm
+    gained no RL accuracy (A18's clause) flagged, and the statistic also without them."""
+    meas = rl_runs()
+    per = []
+    for s_ in range(6):
+        bn = rl_name(s_, "B", 1e-4)
+        nb, fb = rl_norm(bn), meas.get(bn)
+        pts = [(rl_norm(rl_name(s_, "C", lr)), meas.get(rl_name(s_, "C", lr))) for lr in (3e-5, 1e-4)]
+        if nb is None or fb is None or any(x is None or y is None for x, y in pts):
+            continue
+        (n3, f3), (n4, f4) = pts
+        fc = f3 + (nb - n3) / (n4 - n3) * (f4 - f3) if n4 != n3 else None
+        flags = [a for a in ("B", "C") if not rl_gained(rl_name(s_, a, 1e-4))]
+        per.append({"seed": s_, "norm_B": nb, "dfwe_B": fb, "C_points": pts, "dfwe_C_at_norm_B": fc,
+                    "extrapolated": not (min(n3, n4) <= nb <= max(n3, n4)), "diff": None if fc is None else fb - fc,
+                    "no_rl_gain": flags})
+    st = paired([p["diff"] for p in per if p["diff"] is not None])
+    st["without_no_gain_seeds"] = paired([p["diff"] for p in per if p["diff"] is not None and not p["no_rl_gain"]])
+    return {"per_seed": per, **st}
+
+
 def sft_seed_spread():
     """A32.5: Track N, 1e-4: the matched-norm B - C with SFT seed 1 against SFT seed 0, per pretraining seed 0-2."""
     per = []
@@ -406,6 +462,31 @@ def markdown(s, r):
         for x in md["per_seed"]:
             nb, nc = x["norm_B"], x["norm_C"]
             L.append(f"| {x['seed']} | {nb:.2f} / {nc:.2f} | {fmt(x['dfwe_B'])} | {fmt(x['dfwe_C'])} | {fmt(x['diff'])} | {'yes' if x['C_no_rl_gain'] else ''} |")
+    sm = r.get("small_move") or {}
+    if sm.get("per_seed"):
+        L += ["", "## RL at a matched small move (A33.1): B @ 1e-5 vs C @ 7e-6", "",
+              f"B − C Δ val_fwe (primary): {stat_cell(sm) if sm.get('n', 0) >= 2 else 'n < 2'}. Reading: {sm.get('reading')}.",
+              f"Beside it, C linear in norm between its 7e-6 and 1e-5 finals, read at B's norm: "
+              f"{stat_cell(sm['interp']) if sm['interp'].get('n', 0) >= 2 else 'n < 2'}.", "",
+              "| seed | ‖Δθ‖ B / C | Δ val_fwe B | Δ val_fwe C | B − C | B − C (C at B's norm) | C gained no RL accuracy |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+        for x in sm["per_seed"]:
+            nb, nc = x["norm_B"], x["norm_C"]
+            nbs = "—" if nb is None or nc is None else f"{nb:.2f} / {nc:.2f}"
+            L.append(f"| {x['seed']} | {nbs} | {fmt(x['dfwe_B'])} | {fmt(x['dfwe_C'])} | {fmt(x['diff'])} | "
+                     f"{fmt(x['diff_interp'])}{' (extrapolated)' if x['extrapolated'] else ''} | {'yes' if x['C_no_rl_gain'] else ''} |")
+    m4 = r.get("matched_norm_1e-4") or {}
+    if m4.get("per_seed"):
+        wo = m4["without_no_gain_seeds"]
+        L += ["", "## RL at a large move (A33.2): B @ 1e-4 vs C at B's norm (C between its 3e-5 and 1e-4 finals)", "",
+              f"B − C Δ val_fwe at B's norm: {stat_cell(m4) if m4.get('n', 0) >= 2 else 'n < 2'}; without seeds where an arm "
+              f"gained no RL accuracy: {stat_cell(wo) if wo.get('n', 0) >= 2 else 'n < 2'}.", "",
+              "| seed | ‖Δθ‖ B | C's norms (3e-5, 1e-4) | Δ val_fwe B | Δ val_fwe C at B's norm | B − C | no RL gain |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+        for x in m4["per_seed"]:
+            (n3, _), (n4, _) = x["C_points"]
+            L.append(f"| {x['seed']} | {x['norm_B']:.2f} | {n3:.2f}, {n4:.2f} | {fmt(x['dfwe_B'])} | {fmt(x['dfwe_C_at_norm_B'])}"
+                     f"{' (extrapolated)' if x['extrapolated'] else ''} | {fmt(x['diff'])} | {'/'.join(x['no_rl_gain'])} |")
     w5 = r.get("w5_matched_lr")
     if w5:
         L += ["", "## W5 at matched RL LR (A31): k = 1 → k = 4 rise in Δ val_fwe, A and B both at RL LR 3e-5", "",
@@ -430,6 +511,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     s, r = sft(), rl()
     r["matched_direct"] = rl_matched_direct()
+    r["small_move"] = rl_small_move()
+    r["matched_norm_1e-4"] = rl_matched_norm_1e4()
     s["track_s"] = track_s_sft()
     s["sft_seed_spread"] = sft_seed_spread()
     dest = RES / "robust"
@@ -446,6 +529,18 @@ def main(argv=None):
                "rl": {"matched_lr": {k: {q: v[q] for q in v if q != "per_seed"} for k, v in r["matched_lr"].items()},
                       "matched_norm_3e-5": {q: v for q, v in r["matched_norm_3e-5"].items() if q != "per_seed"}}},
               ["results/phase15/w2", "results/phase15/w2x", "results/phase15/w2y", "results/phase15/w1", "results/phase15/w1b"])
+        strip = lambda v: {q: w for q, w in v.items() if q != "per_seed"} if isinstance(v, dict) else v
+        out = {"A32.1_track_s": {k: strip(v) for k, v in (s.get("track_s") or {}).items()},
+               "A32.2_rl_matched_direct": strip(r["matched_direct"]),
+               "A32.5_sft_seed_spread": strip(s.get("sft_seed_spread") or {})}
+        a33 = r["small_move"].get("n", 0) == 6 and r["matched_lr"].get("1e-04", {}).get("n", 0) == 6
+        if a33:  # A33 is logged only once all six seeds of both parts have a result
+            out |= {"A33.1_rl_small_move": strip(r["small_move"]),
+                    "A33.2_rl_matched_lr_1e-4": strip(r["matched_lr"]["1e-04"]),
+                    "A33.2_rl_matched_norm_1e-4": strip(r["matched_norm_1e-4"])}
+        D.log("A32/A33 exploratory checks of the per-unit-move reading" if a33 else "A32 exploratory checks of the per-unit-move reading",
+              {"runs": "w7 (Track S SFT), w6m" + (", w6 1e-4, w1c" if a33 else "")}, out,
+              ["results/phase15/w7", "results/phase15/w6m"] + (["results/phase15/w6", "results/phase15/w1c"] if a33 else []))
     return 0
 
 
