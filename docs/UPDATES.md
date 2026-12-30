@@ -1,6 +1,18 @@
-# Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1 and Phase 1.5 updates
+# Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1, 1.5 and 1.6 updates
 
-*Last updated: 2026-12-30 19:35 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-31 04:58 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+
+## Phase 1.6 (started 2026-12-31 04:31 IST): the last small-scale runs before 1.7B
+
+*Status: `STATUS.md` (top section). Pre-registration: [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (rules R10–R14, Part 1 P1.0–P1.6, Part 2 P2.1–P2.3, Part 3 P3.0–P3.4; written 04:31–04:42, before any Phase 1.6 GPU step). Papers A and B (curvature × move; "merge, don't anneal") are reported on this page; Paper C (the pre-registered null) has its own Notion page.*
+
+**2026-12-31 04:58 IST — Phase 1.6 started.**
+- **Pre-registered before any GPU step:** R10 (Hutchinson trace to < 3 % relative stderr, 64–512 probes; directional curvature c(g) = gᵀHg/‖g‖² along the SFT and RL gradients at θ₀ on 32 held-out FineWeb-Edu sequences, two batches, doubled once if > 10 % apart), R11 (off-policy run health), R12 (1.7B smoke ladder), R13 (int4 quantisation protocol), R14 (lane priority). The predictor is fixed now: **P = ½ · c(g_alg) · ‖Δθ‖²**.
+- **Found before running (shapes the design):** the W2 SFT finals of seeds 0–2 were never kept, so P1.0 re-runs 31 of them with checkpoints kept (as replicates of the originals) and adds D and A SFT on seeds 3–5 (12 new). No X1 run and no D run has its step-300 optimizer state, so Part 3 re-runs them from step 0 by Phase 1.5's A1/A4 precedent (flagged for your decision; they are last in the queue).
+- **Tests:** `advantage_clip_min` (P1.2's negative-advantage control) reproduces the pre-change k = 4 logs byte for byte (golden from `e520d87`) and zeroes exactly the negative-advantage token losses; R10's trace follows the fixed-probe run and stops by its rule; the RL gradient equals a brute-force sum; int4 of an identity matrix is exact. 10-step GPU smoke of k = 4 with zeroed negatives on a T4: no skipped or non-finite step, `sync_err` 0.00019, pass@1 0.229 → 0.618.
+- **Running:** P1.2 (k = 2, 8 and zeroed-negative k = 4 for A and B at RL LR 3e-5, 18 runs) on the four Azure T4s. The A100 (P1.0, P1.1, P1.3–P1.5, Part 2) has no Spot capacity in its zone (`OverconstrainedZonalAllocationRequest`); the queue retries every 5 min.
+- **P2.1 (Hub record, no GPU):** `HuggingFaceTB/SmolLM2-nanotron-ckpt` (rev `1d4b538`) has both pre-decay checkpoints, public: **1.7B** at step 4,714,000 (decay starts at 4,716,000), batch 4 × 1 × 256 × 2,048 = 2,097,152 tokens, peak LR 5e-4; **360M** at step 2,080,000, batch 6 × 1 × 128 × 2,048 = 1,572,864 tokens, peak LR 3e-3 ([p21_hub_record.json](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/results/phase16/p2/p21_hub_record.json)).
+- **Budget:** Part 1 estimate ≈ $21.5 of the $60 Azure cap; Phase 1.6 total estimate ≈ $55–62 (Part 3 starts on Azure only if it fits).
 
 ## Phase 1.5 (started 2026-12-29 00:20 IST): closing the reviewer's holes before a bigger model
 
