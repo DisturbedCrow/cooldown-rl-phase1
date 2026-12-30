@@ -1,0 +1,14 @@
+done rl-p15-w6-n-s3-C-lr3e-5 {'loss': (0, 200.7), 'passk': (0, 438.0)}
+done rl-p15-w6-n-s3-D-lr3e-5 {'loss': (0, 194.3), 'passk': (0, 404.7)}
+done rl-p15-w6-n-s3-B-lr1e-5 {'loss': (0, 181.5), 'passk': (1, 432.2)}
+done rl-p15-w6-n-s4-C-lr3e-5 {'loss': (0, 202.8), 'passk': (1, 19.5)}
+done rl-p15-w6-n-s4-D-lr3e-5 {'loss': (0, 239.7), 'passk': (0, 528.6)}
+done rl-p15-w6-n-s4-B-lr1e-5 {'loss': (0, 197.5), 'passk': (0, 553.7)}
+skip rl-p15-w6-n-s3-C-lr3e-5
+skip rl-p15-w6-n-s3-D-lr3e-5
+skip rl-p15-w6-n-s3-B-lr1e-5
+skip rl-p15-w6-n-s4-C-lr3e-5
+skip rl-p15-w6-n-s4-D-lr3e-5
+skip rl-p15-w6-n-s4-B-lr1e-5
+done rl-p15-w6-n-s5-C-lr3e-5 {'loss': (0, 'kept'), 'passk': (0, 623.4)}
+done rl-p15-w6-n-s5-B-lr1e-5 {'loss': (0, 256.9), 'passk': (0, 573.6)}
