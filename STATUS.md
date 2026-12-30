@@ -1,6 +1,6 @@
 # Phase 1.5 status
 
-Updated: 2026-12-30 10:24 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
+Updated: 2026-12-30 12:12 IST (times from the clock). Prompt: `claude-code-prompt-phase15.md` (edited by the human
 2026-12-29: all waves on Azure Spot; Kaggle/Colab one account each, small jobs only). Pre-registration:
 `configs/phase15/PREREG.md` (R1–R9, gates verbatim, wave designs, amendments A1–A4). Decision log:
 `results/phase15/decisions.jsonl`. Queue: `tools/p15_dispatch.py` (jobs in `configs/phase15/jobs/`).
@@ -35,17 +35,20 @@ Updated: 2026-12-30 10:24 IST (times from the clock). Prompt: `claude-code-promp
 - Everything: `docs/PHASE15.md` (generated), `analysis/phase15/ROBUST.md`, `PROBE.md`, `MEDIATION.md`; for a reviewer:
   `docs/phase15/FOR_REVIEWERS.md`.
 
-## Still running (10:24 IST) — late because of Spot evictions (the A100 was evicted 4 times this morning)
+- **Dose mediation on 36 points per LR (A27, logged 12:12):** within a seed, dose predicts final pass@1 (ρ
+  +0.72 at 3e-5, +0.96 at 1e-5); given pre-RL pass@1 it is +0.05 (perm p
+  0.78) at 3e-5 and +0.38 (perm p 0.036) at 1e-5 — mediated at 3e-5, a small residual at 1e-5.
+- **W7 (Track S) with all RL-seed replicates (logged):** see `analysis/phase15/W7.md` (A_S − B_S same sign as Track N;
+  C_S − B_S and D_S − B_S within Track S's RL-seed noise; R1 not saturated at the 1,500 cap).
+
+## Still running (12:12 IST)
 
 | Where | What | Expected end |
 | --- | --- | --- |
-| crl-a100-01 | A27 RL seed 5 E50 (both LRs); W7's measurement (C_S, D_S, interpolation) | ≈ 11:15–11:20; ≈ 12:00 |
-| Azure ML | W7 replicates A_S RL-seed 1, B_S RL-seed 2 (preempted, resumed from step 1,200); A27 RL s3-E50 3e-5, s5-E25 3e-5, s4-E50 1e-5 | ≈ 11:25 / 11:50; ≈ 11:00–11:30 |
-| crl-t4-03 | A27 RL s5-E25 1e-5 | ≈ 10:40 |
-| Kaggle | A27 RL tail (s3/s4 E50) | ≈ 10:50 |
+| crl-a100-01 | W7's measurement (D_S, then the A–B–C interpolation; A_S, B_S, C_S done) | ≈ 13:00 |
 
-When they land: `bash runs/watch/final_build.sh` (every table and doc from the logs), then
-`python -m analysis.phase15.mediation --log36` (all 36 points) and `python -m analysis.phase15.w7 --log` (all replicates).
+`runs/watch/finish.sh` then rebuilds every table and doc from the logs, commits, stops the queue and deallocates all
+five VMs (deallocate only). The Azure ML cluster scales to 0 by itself (min 0 nodes). Every other run is done.
 
 ## Deliverables (prompt §6)
 
@@ -57,10 +60,10 @@ When they land: `bash runs/watch/final_build.sh` (every table and doc from the l
 - [x] W3a (R3), W3b + **G6 PASS**, W3c curves + saturation table, **G4 PASS**.
 - [x] W4: R4 froze no OOD config (all five kinds discarded, A17), so W4 RL "not run"; SFT OOD done; four-way table; **G5 not evaluable**.
 - [x] W5 (k = 4, A9.5): prediction does not hold.
-- [ ] W6: six-seed table + **R5 TOST (both equivalent)** done; **mediation on 36 points: A27, last runs land ≈ 11:00–11:30** (18-point and seed-stratified results in MEDIATION.md).
-- [ ] W7: seed 0 table at SmolLM2's batch with C_S, D_S done (harder set failed R4's check, A20 → main config); RL seeds 1–2: 2 of 4 in, 2 preempted (end ≈ 11:25–11:50); measurements resumed (≈ 12:00).
+- [x] W6: six-seed table, **R5 TOST (both equivalent)**, **mediation on 36 points** (A27; raw and seed-stratified, logged).
+- [ ] W7: table at SmolLM2's batch with C_S, D_S and RL seeds 1–2 for A_S, B_S (logged; harder set failed R4's check, A20 → main config); measurements: D_S and interpolation ≈ 13:00.
 - [x] `docs/PHASE15.md` ✓ (reasons reworded after the review, A29.5; robustness section), dossier ✓ (§ 13–14), `docs/PHASE2_DESIGN.md` ✓, verdict with reasons ✓, reviewer guide ✓, Notion ✓ (rebuilt again when the last runs land).
-- [ ] Spend ledger ✓ (`analysis/phase15/SPEND.md`); all VMs deallocated (at the end); Hub has every checkpoint: inventory ✓ (`analysis/phase15/HUB.md`), copy of the Azure ML ones waits for your decision (item 2 above).
+- [ ] Spend ledger ✓ (`analysis/phase15/SPEND.md`); all VMs deallocated (`runs/watch/finish.sh`, after W7's measurement); Hub has every checkpoint: inventory ✓ (`analysis/phase15/HUB.md`), copy of the Azure ML ones waits for your decision (item 2 above).
 
 ## Done
 
