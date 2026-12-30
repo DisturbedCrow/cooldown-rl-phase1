@@ -1,0 +1,17 @@
+[
+ {
+  "name": "p15-w1c",
+  "wave": "w1c",
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p15_w1.py",
+  "args": [
+   "--plan",
+   "configs/phase15/w1c_plan.json",
+   "--part",
+   "0",
+   "--parts",
+   "1"
+  ]
+ }
+]
