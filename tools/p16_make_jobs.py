@@ -293,7 +293,19 @@ def p3_runs():
     return {"50_p31_a.json": p31, "51_p32_x1.json": p32, "52_p33_d.json": p33}
 
 
-MAKERS = {"p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
+def p2_jobs():
+    """Part 2 (A100, after Part 1 by R14): 360M convert -> smoke, then 1.7B convert -> smoke (one VM: /nvme scratch)."""
+    jobs, prev = [], []
+    for size in ("360M", "1700M"):
+        for what in ("convert", "smoke"):
+            name = f"p16-p2-{what}-{size}"
+            jobs.append({"name": name, "wave": "p2", "part": 2, "kind": "cmd", "gpu": "A100", "after": prev,
+                         "script": "tools/p16_p2.py", "args": [what, "--size", size]})
+            prev = [name]
+    return {"60_p2.json": jobs}
+
+
+MAKERS = {"p2": p2_jobs, "p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
           "p14": p14_probe, "p15": p15_quant}
 
 

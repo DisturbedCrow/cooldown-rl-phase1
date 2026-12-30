@@ -1,0 +1,334 @@
+"""Phase 1.6 Part 2 (PREREG P2.1-P2.2), ON the A100: convert SmolLM2 360M / 1.7B pre-decay checkpoints and smoke-test them.
+
+    python tools/p16_p2.py convert --size 360M --out ~/p15/<job>      # P2.1
+    python tools/p16_p2.py smoke --size 360M --out ~/p15/<job>        # P2.2 (needs the convert job's output on this VM)
+
+Large files live on the VM's local NVMe (formatted and mounted at /nvme when missing; ephemeral).
+
+convert (the Track S path, tracks_s.convert_nanotron.convert, optimizer "auto" = carried AdamW moments when they map):
+  * snapshot of HuggingFaceTB/SmolLM2-nanotron-ckpt <size>/pre-decay at the pinned revision;
+  * the model flags of config.yaml (rope_theta, rope_interleaved) override model_config.json, which omits them for
+    1700M; when rope_interleaved is true, every q_proj/k_proj row block (weights and both moments) is permuted from
+    interleaved-pair to half-split order (tracks_s.convert_nanotron.interleave_permute, the Meta -> HF permute);
+  * checks: layout cosines against HuggingFaceTB/SmolLM2-<size>-intermediate-checkpoints at the nearest stable-phase
+    step (360M: step-2080000 = the same step; 1.7B: step-4625000, 89k steps before), the val_fwe loss (Track S's
+    FineWeb-Edu shard, 8 x 16 x 1,024 tokens, seed 4242) of the converted model vs that checkpoint (|difference| <=
+    0.02 nats), and 20 greedy generations of fixed prompts -> convert.json.
+smoke (R12): 10-step GRPO (vLLM, Track S's frozen config, sync_check_every 5) + its 10-step HF-generation reference,
+  10-step SFT, a 16-probe Hutchinson trace and one directional HVP on L32, one val_fwe measurement, lm-eval MMLU
+  (2 per subject = 114) + HellaSwag (200) + ARC-easy (200); peak memory sampled with nvidia-smi every 2 s; on OOM the
+  R12 ladder, one step at a time -> smoke.json.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+REPO, REV = "HuggingFaceTB/SmolLM2-nanotron-ckpt", "1d4b5389c70476e372ebe3666a3040cdc20bbeb0"
+INTERMEDIATE = {"360M": ("HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints", "step-2080000"),
+                "1700M": ("HuggingFaceTB/SmolLM2-1.7B-intermediate-checkpoints", "step-4625000")}
+PROMPTS = ["The capital of France is", "Water boils at a temperature of", "The largest planet in the solar system is",
+           "In 1492, Christopher Columbus", "The chemical symbol for gold is", "A triangle has three",
+           "The theory of evolution was proposed by", "To make a cup of tea, you first", "The square root of 81 is",
+           "Photosynthesis is the process by which", "The Great Wall of China was built to", "Shakespeare wrote",
+           "The speed of light is approximately", "Python is a programming language that", "The human heart has",
+           "Mount Everest is located in", "The French Revolution began in", "A prime number is a number that",
+           "The Pacific Ocean is", "Q: What is 12 + 35?\nA:"]
+
+
+def log(msg):
+    print(f"[p16_p2 {time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def nvme():
+    """/nvme on the local NVMe (formatted ext4 and mounted when missing; it is ephemeral, nothing kept there matters)."""
+    root = Path("/nvme")
+    if not os.path.ismount(root):
+        subprocess.run("sudo mkdir -p /nvme && (sudo blkid /dev/nvme0n1 || sudo mkfs.ext4 -q -F /dev/nvme0n1) && "
+                       "sudo mount /dev/nvme0n1 /nvme && sudo chown $(id -u):$(id -g) /nvme", shell=True, check=True)
+    return root
+
+
+class PeakMem:
+    """nvidia-smi memory.used sampled every 2 s (MiB), max over the block."""
+
+    def __init__(self):
+        self.peak, self._stop = 0, False
+
+    def __enter__(self):
+        def run():
+            while not self._stop:
+                try:
+                    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                                         capture_output=True, text=True, timeout=10).stdout
+                    self.peak = max(self.peak, max(int(x) for x in out.split()))
+                except Exception:
+                    pass
+                time.sleep(2)
+        self._t = threading.Thread(target=run, daemon=True)
+        self._t.start()
+        return self
+
+    def __exit__(self, *a):
+        self._stop = True
+        self._t.join(timeout=5)
+
+
+def merged_model_config(folder):
+    import yaml
+    mc = json.loads((folder / "model_config.json").read_text())
+    ym = yaml.safe_load((folder / "config.yaml").read_text())["model"]["model_config"]
+    for k in ("rope_theta", "rope_interleaved", "rope_scaling"):
+        if k in ym:
+            mc[k] = ym[k]
+    return mc
+
+
+def convert(args):
+    import torch
+    from huggingface_hub import snapshot_download
+    from tracks_s import convert_nanotron as cn
+    from tracks_s.convert_job import layout_check, hf_state
+    from train import pretrain
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    scratch = nvme() / f"p2-{args.size}"
+    scratch.mkdir(parents=True, exist_ok=True)
+    rec = {"size": args.size, "repo": REPO, "revision": REV, "host": os.uname().nodename, "steps": {}}
+    t = time.time()
+    root = Path(snapshot_download(REPO, revision=REV, allow_patterns=[f"{args.size}/pre-decay/*"],
+                                  ignore_patterns=[f"{args.size}/pre-decay/random/*"], cache_dir=str(scratch / "hf")))
+    folder = root / args.size / "pre-decay"
+    rec["steps"]["download_s"] = time.time() - t
+    mc = merged_model_config(folder)
+    interleaved = bool(mc.get("rope_interleaved"))
+    rec["model_config_merged"] = mc
+    rec["rope_interleaved"] = interleaved
+    for name, dims in (("smollm2_360m", dict(hidden_size=960, intermediate_size=2560, num_hidden_layers=32,
+                                              num_attention_heads=15, num_key_value_heads=5, rms_norm_eps=1e-5)),
+                       ("smollm2_1700m", dict(hidden_size=2048, intermediate_size=8192, num_hidden_layers=24,
+                                               num_attention_heads=32, num_key_value_heads=32, rms_norm_eps=1e-5))):
+        pretrain.SHAPES.setdefault(name, dims)
+    real_read, real_to_hf = cn.read_checkpoint, cn.to_hf
+
+    def read(f, with_optimizer=True):
+        info = real_read(f, with_optimizer)
+        info["model_config"] = {**merged_model_config(Path(f)), "rope_interleaved": False}  # permuted below instead
+        return info
+
+    def to_hf(tensors, m, dtype=None):
+        out_ = real_to_hf(tensors, m, dtype)
+        if interleaved:
+            for k in list(out_):
+                if k.endswith("q_proj.weight"):
+                    out_[k] = cn.interleave_permute(out_[k], m["num_attention_heads"]).contiguous()
+                elif k.endswith("k_proj.weight"):
+                    out_[k] = cn.interleave_permute(out_[k], m["num_key_value_heads"]).contiguous()
+        return out_
+
+    cn.read_checkpoint, cn.to_hf = read, to_hf
+    t = time.time()
+    report = cn.convert(folder, scratch / "converted", optimizer="auto", target_device="cuda")
+    rec["steps"]["convert_s"] = time.time() - t
+    rec["conversion"] = {k: report[k] for k in ("step", "tokens", "lr", "optimizer", "weights_source", "shape",
+                                                 "rms_norm_eps", "rope_theta", "outputs")}
+    (out / "convert.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    from train.load import load_model
+    conv, _ = load_model(scratch / "converted/hf", device="cuda", dtype=torch.float32)
+    repo, rev = INTERMEDIATE[args.size]
+    ref, _ = load_model(repo, revision=rev, device="cuda", dtype=torch.float32)
+    rec["layout_vs_intermediate"] = {"repo": repo, "revision": rev,
+                                     **layout_check(hf_state(conv), hf_state(ref), {**mc, "rope_interleaved": False})}
+    from analysis.measure import common
+    from tools.p16_curv import fwe_dir
+    vocab = conv.config.vocab_size
+    L = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 8, 16, 1024, vocab, common.VAL_SEED, name="val_fwe")
+    rec["val_fwe"] = {"converted": common.mean_loss(conv, L, "cuda", 4), "intermediate": common.mean_loss(ref, L, "cuda", 4),
+                      "loss_set": L.describe()}
+    rec["val_fwe"]["difference"] = rec["val_fwe"]["converted"] - rec["val_fwe"]["intermediate"]
+    rec["val_fwe"]["within_0.02"] = abs(rec["val_fwe"]["difference"]) <= 0.02
+    from train.load import load_tokenizer
+    tok = load_tokenizer()
+    gens = []
+    with torch.no_grad():
+        for p in PROMPTS:
+            ids = torch.tensor([tok(p, add_special_tokens=False)["input_ids"]], device="cuda")
+            o = conv.generate(ids, max_new_tokens=32, do_sample=False, pad_token_id=tok.eos_token_id or 0)
+            gens.append({"prompt": p, "completion": tok.decode(o[0, ids.shape[1]:], skip_special_tokens=True)})
+    rec["generations"] = gens
+    rec["ok"] = rec["layout_vs_intermediate"]["ok"] and rec["val_fwe"]["within_0.02"]
+    (out / "convert.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    log(f"{args.size}: layout ok {rec['layout_vs_intermediate']['ok']}, val_fwe diff {rec['val_fwe']['difference']:+.4f}")
+    return 0 if rec["ok"] else 1
+
+
+def run(cmd, logf, env=None):
+    t = time.time()
+    with PeakMem() as pm, open(logf, "w") as fh:
+        code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                              env={**os.environ, "PYTHONPATH": str(ROOT), **(env or {})}).returncode
+    text = Path(logf).read_text(errors="replace")[-20000:]
+    return {"rc": code, "seconds": time.time() - t, "peak_mib": pm.peak,
+            "oom": "CUDA out of memory" in text or "OutOfMemoryError" in text}
+
+
+def summary_rows(path):
+    rows = [json.loads(x) for x in Path(path).read_text().splitlines() if x.strip()] if Path(path).exists() else []
+    return rows
+
+
+def smoke(args):
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    scratch = nvme() / f"p2-{args.size}"
+    hf = scratch / "converted/hf"
+    if not (hf / "config.json").exists():
+        raise SystemExit(f"{hf}: run the convert job on this VM first")
+    from tools.p15_sft_job import track_s_data
+    val_mix, val_fwe = track_s_data(Path.home() / "p15data/data/S")
+    tc = "configs/stage4/task_config_track_s.json"
+    rec = {"size": args.size, "host": os.uname().nodename, "items": {}}
+
+    def save():
+        (out / "smoke.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+
+    ladder = [{}, {"vllm_gpu_memory_utilization": 0.20}, {"micro_batch": 4}, {"gen_batch": 64}]
+    base = {"steps": 10, "eval_every": 10, "sync_check_every": 5, "vllm_gpu_memory_utilization": 0.30, "micro_batch": 8,
+            "gen_batch": 128}
+    grpo = None
+    for i, step in enumerate(ladder):
+        cfg = {**base, **{k: v for s in ladder[:i + 1] for k, v in s.items()}}
+        d = scratch / f"grpo-{i}"
+        cmd = [sys.executable, "-m", "rl.grpo", "--init", str(hf), "--task-config", tc, "--lr", "1e-6", "--backend",
+               "vllm", "--out", str(d), "--set", *[f"{k}={v}" for k, v in cfg.items()]]
+        r = run(cmd, out / f"grpo-{i}.log")
+        rows = summary_rows(d / "steps.jsonl")
+        r.update(ladder_step=i, config=cfg, rows=[{k: x.get(k) for k in ("step", "reward_mean", "gen_s", "train_s",
+                                                                        "sync_s", "step_s", "mem_alloc_gb", "mem_used_gb",
+                                                                        "sync_err", "loss", "grad_norm", "skipped")}
+                                                  for x in rows])
+        rec["items"][f"grpo_vllm_ladder{i}"] = r
+        save()
+        if not r["oom"]:
+            grpo = (d, cfg, rows)
+            break
+    if grpo:
+        d, cfg, rows = grpo
+        cmd = [sys.executable, "-m", "rl.grpo", "--init", str(hf), "--task-config", tc, "--lr", "1e-6", "--backend", "hf",
+               "--out", str(scratch / "grpo-hf"), "--set", *[f"{k}={v}" for k, v in cfg.items()
+                                                             if k not in ("vllm_gpu_memory_utilization",)]]
+        r = run(cmd, out / "grpo-hf.log")
+        hrows = summary_rows(scratch / "grpo-hf/steps.jsonl")
+        r["rows"] = [{k: x.get(k) for k in ("step", "reward_mean", "gen_s", "train_s", "step_s")} for x in hrows]
+        rec["items"]["grpo_hf_reference"] = r
+        import statistics
+        if len(rows) == 10 and len(hrows) == 10:
+            mv, mh = statistics.fmean(x["reward_mean"] for x in rows), statistics.fmean(x["reward_mean"] for x in hrows)
+            sv, sh = statistics.stdev(x["reward_mean"] for x in rows), statistics.stdev(x["reward_mean"] for x in hrows)
+            bound = 2 * (sv ** 2 / 10 + sh ** 2 / 10) ** 0.5
+            vrows = rec["items"][[k for k in rec["items"] if k.startswith("grpo_vllm")][-1]]
+            nonfinite = any(x.get("loss") is None or x.get("grad_norm") is None or (x.get("skipped") or 0) > 0 for x in rows)
+            sync = [x["sync_err"] for x in rows if x.get("sync_err") is not None]
+            rec["r12"] = {"no_oom": True, "peak_mib": vrows["peak_mib"], "peak_le_76GB": vrows["peak_mib"] <= 76 * 1024,
+                          "sync_err_max": max(sync) if sync else None,
+                          "sync_err_le_0.002": bool(sync) and max(sync) <= 0.002, "no_nonfinite": not nonfinite,
+                          "reward_mean_vllm": mv, "reward_mean_hf": mh, "noise_bound": bound,
+                          "rewards_match": abs(mv - mh) < bound}
+            rec["r12"]["pass"] = all(rec["r12"][k] for k in ("no_oom", "peak_le_76GB", "sync_err_le_0.002",
+                                                             "no_nonfinite", "rewards_match"))
+        save()
+    else:
+        rec["r12"] = {"pass": False, "reason": "OOM after ladder steps 1-3 (step 4, a CPU reference copy, is not "
+                                                 "implemented in rl.grpo): stopped, as R12 says"}
+        save()
+    cmd = [sys.executable, "-m", "sft.sft", "--init", str(hf), "--task-config", tc, "--lr", "1e-5", "--backend", "vllm",
+           "--out", str(scratch / "sft"), "--set", "steps=10", "eval_every=10", f"val_mix_dir={val_mix}",
+           f"val_fwe_dir={val_fwe}", "vllm_gpu_memory_utilization=0.30"]
+    r = run(cmd, out / "sft.log")
+    r["rows"] = [{k: x.get(k) for k in ("step", "loss", "step_s")} for x in summary_rows(scratch / "sft/steps.jsonl")]
+    r["eval"] = [{k: x.get(k) for k in ("step", "eval_s", "pass1", "loss_val_fwe")} for x in
+                 summary_rows(scratch / "sft/eval.jsonl")]
+    rec["items"]["sft"] = r
+    save()
+    cmd = [sys.executable, str(ROOT / "tools/p16_p2.py"), "curv", "--hf", str(hf), "--out", str(out / "curv.json")]
+    rec["items"]["curvature"] = run(cmd, out / "curv.log")
+    if (out / "curv.json").exists():
+        rec["items"]["curvature"]["result"] = json.loads((out / "curv.json").read_text())
+    save()
+    lm = Path.home() / "venv-lmeval"
+    if not (lm / "bin/lm_eval").exists():
+        subprocess.run(f"python3 -m venv {lm} && {lm}/bin/pip install -q 'lm-eval==0.4.9' 'transformers==4.57.6' "
+                       f"accelerate", shell=True, check=False)
+    res_dir = scratch / "lmeval"
+    evals = {}
+    for task, limit in (("mmlu", 2), ("hellaswag", 200), ("arc_easy", 200)):
+        cmd = [str(lm / "bin/lm_eval"), "--model", "hf", "--model_args", f"pretrained={hf},dtype=bfloat16",
+               "--tasks", task, "--limit", str(limit), "--batch_size", "16", "--output_path", str(res_dir / task)]
+        r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")})
+        files = sorted((res_dir / task).rglob("results*.json"))
+        if files:
+            r["results"] = json.loads(files[-1].read_text()).get("results")
+        evals[task] = r
+    rec["items"]["lm_eval"] = evals
+    save()
+    return 0
+
+
+def curv(args):
+    """One 16-probe Hutchinson trace and one directional HVP (SFT gradient, batch 64, seed 0) on L32 of Track S."""
+    import torch
+    from analysis.measure import curvature
+    from tools.p16_curv import Theta0
+    t0 = Theta0.__new__(Theta0)
+    from analysis.measure import common
+    from rl import problems as P
+    from rl.policy import load_policy
+    t0.spec, t0.seed, t0.device, t0.micro, t0.track = str(args.hf), 0, "cuda", 2, "S"
+    torch.backends.cuda.matmul.allow_tf32 = False
+    t0.model, t0.tok, t0.eos, t0.pad = load_policy(str(args.hf), device="cuda")
+    t0.model.eval()
+    t0.names, t0.params = common.params_of(t0.model)
+    from tools.p16_curv import fwe_dir
+    t0.L32 = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 2, 16, 1024, t0.model.config.vocab_size,
+                                 common.VAL_SEED, name="val_fwe")
+    t0.terms = common.loss_terms(t0.model, t0.L32, "cuda", 2)
+    t0.task_cfg = P.load_task_config(str(ROOT / "configs/stage4/task_config_track_s.json"))
+    t0.tasks, t0.marker = t0.task_cfg["tasks"], P.marker_of(t0.task_cfg)
+    t0.evalset = P.eval_problems(t0.tasks, 512, 0)
+    t0.prompter = P.Prompter(t0.tasks, 0, 0, "\n\n", exclude={p["question"] for p in t0.evalset})
+    t = time.time()
+    loss = common.mean_loss(t0.model, t0.L32, "cuda", 2)
+    loss_s = time.time() - t
+    tr = curvature.hutchinson_trace(t0.params, t0.terms, 16, 0)
+    g, _ = t0.grad_sft(0)
+    c = curvature.directional_curvature(t0.params, t0.terms, g)
+    res = {"loss_L32": loss, "loss_seconds": loss_s, "trace16": {k: tr[k] for k in ("estimate", "stderr", "seconds")},
+           "seconds_per_hvp": tr["seconds"] / 16, "c_sft": c["c"], "hvp_seconds": c["seconds"],
+           "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9}
+    Path(args.out).write_text(json.dumps(res, indent=1) + "\n")
+    return 0
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name in ("convert", "smoke"):
+        s = sub.add_parser(name)
+        s.add_argument("--size", required=True, choices=["360M", "1700M"])
+        s.add_argument("--out", required=True)
+    c = sub.add_parser("curv")
+    c.add_argument("--hf", required=True)
+    c.add_argument("--out", required=True)
+    args = p.parse_args(argv)
+    return {"convert": convert, "smoke": smoke, "curv": curv}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
