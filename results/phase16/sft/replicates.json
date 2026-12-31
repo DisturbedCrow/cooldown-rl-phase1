@@ -1,6 +1,21 @@
 {
  "rows": [
   {
+   "run": "p16-sft-n-s0-A-lr1e-4",
+   "original": "p15-w2-n-s0-A-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.786865234375,
+   "pass1_orig": 0.80615234375,
+   "update_norm_new": 8.864372734879963,
+   "update_norm_orig": 8.848984076978264,
+   "kl_exact_new": 0.018750587422144128,
+   "kl_exact_orig": 0.018631879371926,
+   "dfwe_new": 0.008535241567960483,
+   "dfwe_orig": 0.008255377775995942
+  },
+  {
    "run": "p16-sft-n-s0-A-lr3e-5",
    "original": "p15-w2-n-s0-A-lr3e-5",
    "init_sha_match": true,
@@ -32,8 +47,8 @@
   }
  ],
  "mean_abs_diff": {
-  "pass1": 0.0064697265625,
-  "update_norm": 0.00638747332530798,
-  "dfwe": 3.1397606037320003e-06
+  "pass1": 0.0107421875,
+  "update_norm": 0.009387868184105011,
+  "dfwe": 9.538110439066827e-05
  }
 }
