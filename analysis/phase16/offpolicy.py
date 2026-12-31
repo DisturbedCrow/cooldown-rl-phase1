@@ -187,7 +187,9 @@ def markdown(res):
     for r in res["negzero"]:
         L.append(f"| {r['arm']} | {r['seed']} | {r['dfwe_ratio']:.3f} | {r['norm_ratio']:.3f} | {r['per_move2_ratio']:.3f} |")
     L += ["", "Mechanism prediction (PREREG: holds for an arm iff Δ/‖Δθ‖² of negzero ÷ plain k = 4 < 0.5 on all 3 seeds): "
-          + "; ".join(f"{a}: {'holds' if v['holds'] else 'does not hold'} (n = {v['n']})" for a, v in res["mechanism"].items())]
+          + "; ".join(f"{a}: " + (("holds" if v["holds"] else "does not hold") if v["n"] == 3 else
+                                   f"pending (n = {v['n']} of 3)") + (f" (n = {v['n']})" if v["n"] == 3 else "")
+                      for a, v in res["mechanism"].items())]
     return "\n".join(L) + "\n"
 
 

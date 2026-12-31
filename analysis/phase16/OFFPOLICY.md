@@ -57,4 +57,4 @@ Sign test (one-sided, B − A > 0): 6/8 pairs, p = 0.145; per k: k = 2: 3/3, k =
 | A | 0 | 0.027 | 0.478 | 0.120 |
 | B | 0 | 0.024 | 0.387 | 0.161 |
 
-Mechanism prediction (PREREG: holds for an arm iff Δ/‖Δθ‖² of negzero ÷ plain k = 4 < 0.5 on all 3 seeds): A: does not hold (n = 1); B: does not hold (n = 1)
+Mechanism prediction (PREREG: holds for an arm iff Δ/‖Δθ‖² of negzero ÷ plain k = 4 < 0.5 on all 3 seeds): A: pending (n = 1 of 3); B: pending (n = 1 of 3)
