@@ -1,6 +1,6 @@
 # Phase 1.6 status
 
-Updated: 2026-12-31 15:49 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2026-12-31 16:55 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
 
@@ -25,8 +25,8 @@ Phase 1.6 spent before Part 1: $0.
 
 ## Running (15:49 IST)
 
-- **Part 1:** P1.0 ✅, P1.5 ✅, P1.3 ✅; P1.1 θ₀ curvature 48 of 58 (Azure ML c1, c2 finishing), c(u) of 171 finals
-  (P1.2's new finals next); P1.2: 16 of 18 runs done (k = 8 seed 2 on the A100); P1.4 probes: seeds 0, 2, 4 done.
+- **Part 1 (16:55):** P1.0 ✅, P1.1 θ₀ ✅ (58 models), P1.3 ✅, P1.5 ✅; P1.2 16 of 18 runs (k = 8 seed 2 on the A100) and
+  their measurements running; P1.4 probe seeds 2–5 done (seeds 0–1 running); then c(u) of P1.2's finals and P1.6.
 - **Part 2:** waits for the A100 (after the probes).
 - **Part 3:** P3.1 A seeds 3–5 on the VM T4s; P3.3 D seeds 0–5 on six Azure ML lanes (A36); **P3.2 X1 (9 runs) on
   six Colab lanes started by the human** — cC (s0 A, s0 B), cD (s0 C, s1 A; Abhinav's account), cE (s1 B, s1 C), cF (s2

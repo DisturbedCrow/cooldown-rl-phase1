@@ -1,10 +1,16 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1, 1.5 and 1.6 updates
 
-*Last updated: 2026-12-31 13:10 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-31 16:55 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.6 (started 2026-12-31 04:31 IST): the last small-scale runs before 1.7B
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (rules R10–R14, Part 1 P1.0–P1.6, Part 2 P2.1–P2.3, Part 3 P3.0–P3.4; written 04:31–04:42, before any Phase 1.6 GPU step). Papers A and B (curvature × move; "merge, don't anneal") are reported on this page; Paper C (the pre-registered null) has its own Notion page.*
+
+**2026-12-31 16:55 IST — P1.1's θ₀ curvature complete; the directional predictor does not beat the trace; the probe so far supports a geometry effect.** (spend ≤ $29.01 of $60)
+- **P1.1 (58 models, 220 runs; [PREDICTOR.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/PREDICTOR.md)):** pooled Spearman ρ of Δ `val_fwe` with P = ½ c(g_alg) ‖Δθ‖² 0.926 (log–log R² 0.797), with the trace-based ½ (trace/d) ‖Δθ‖² 0.938 (R² 0.804), with ‖Δθ‖² alone 0.909 (R² 0.775), with KL 0.49 (R² 0.23). The same ordering within SFT and within RL. **The pre-registered directional predictor adds nothing over the bulk trace.** B/C trace ratio 1.33–1.35 on all 6 seeds; c(g) B/C 0.64–1.90 (SFT), 0.77–2.11 (RL).
+- **P1.4 (seeds 2–5 of 6; [PROBE16.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/PROBE16.md)):** applying the same update d to every base, ΔL(B + d) > ΔL(C + d) and > ΔL(D + d) on every seed for nearly every direction (B/C ≈ 1.1–3), and D tends to forget less than C (D/C ≈ 0.6–0.9). Seeds 0–1 still running; the PREREG reading is computed on all 6.
+- **Part 3 running:** P3.1 A seeds 3–5 (VM T4s), P3.3 D seeds 0–5 (Azure ML, A36), P3.2 X1 (9 runs on six Colab lanes started by the human). Part 2 starts on the A100 after the last probe.
+- **Infrastructure:** the laptop rebooted ≈ 14:20 (queue restarted 15:13; VM jobs unaffected); the A100 and one T4 were evicted meanwhile and resumed.
 
 **2026-12-31 13:10 IST — P1.5 complete; KL fails as a forgetting law across on- and off-policy updates.** (spend ≤ $21.51 of $60)
 - **P1.5 (all 58 models; [QUANT16.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/QUANT16.md)):** int4 Δ `val_fwe` (mean ± sd over 6 seeds) D +0.038 ± 0.004, A +0.046 ± 0.005, C +0.050 ± 0.004, B +0.062 ± 0.006; paired by seed B − C +0.012, B − D +0.025, C − D +0.012 nats, each 6/6 seeds (p < 0.001). Greedy pass@1 lost: B 0.152, A 0.082, C 0.060, D 0.042. Track S the same order (pass@1 lost B_S 0.93, C_S 0.88, D_S 0.66, A_S 0.08). Spearman with the θ₀ trace +0.87 (34 models). **Paper B's prediction was D ≈ C < B: B is the least robust, as predicted, but D is more robust than C, not equal.**

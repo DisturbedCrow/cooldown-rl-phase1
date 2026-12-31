@@ -1,0 +1,20 @@
+No files matched allow_patterns=['runs/rl-n-s2-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-A-lr3e-5/checkpoints/step_000300/*'].
+Terminated
+No files matched allow_patterns=['runs/rl-n-s2-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-A-lr3e-5/checkpoints/step_000300/*'].
+seed 2 base B: 73 losses (2310s)
+seed 2 base C: 73 losses (4855s)
+No files matched allow_patterns=['runs/rl-n-s2-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s2-A-lr3e-5/checkpoints/step_000300/*'].
+seed 2 base D: 73 losses (2555s)
+seed 2 base A: 73 losses (4987s)
+seed 3 base B: 67 losses (2266s)
+seed 3 base C: 67 losses (2109s)
+seed 3 base D: 67 losses (4423s)
