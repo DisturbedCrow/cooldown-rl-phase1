@@ -6,6 +6,7 @@
   "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.grpo_vllm_ladder0": "died 5 s after start (rc 120: stdout flush failed) while the A100 root disk was full (18:30)",
   "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.grpo_hf_reference.peak_mib": "nvidia-smi peak shared with two P1.2 k = 16 runs on the same GPU until 18:40",
   "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.curvature": "converted 1.7B HF directory loaded with hub kernels (silu_backward warning in curv.log); A38",
-  "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.lm_eval": "not run: the job was stopped during lm-eval (19:0x) to free the A100 for the A38 test"
+  "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.lm_eval": "not run: the job was stopped during lm-eval (19:0x) to free the A100 for the A38 test",
+  "results/phase16/p2/p16-p2-gsm-1700M/smoke_gsm.json": "a leftover process (pid 22403, 15.12 GiB) held GPU memory through every ladder step and SFT (named in each OOM message); R12's OOM verdict is not a measurement of the 1.7B; re-run as p16-p2-gsm-1700M-r2 with leftovers cleared"
  }
 }

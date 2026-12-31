@@ -156,5 +156,21 @@
    "--size",
    "1700M"
   ]
+ },
+ {
+  "name": "p16-p2-gsm-1700M-r2",
+  "wave": "p2",
+  "part": 2,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "p16-p2-smoke-1700M-r2"
+  ],
+  "script": "tools/p16_p2.py",
+  "args": [
+   "gsm",
+   "--size",
+   "1700M"
+  ]
  }
 ]

@@ -170,13 +170,57 @@ def convert(args):
     return 0 if rec["ok"] else 1
 
 
+def gpu_procs():
+    """[(pid, MiB, command)] of the processes holding GPU memory."""
+    out = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader,nounits"],
+                         capture_output=True, text=True, timeout=30).stdout
+    procs = []
+    for line in out.splitlines():
+        if "," in line:
+            pid, mib = (x.strip() for x in line.split(",", 1))
+            try:
+                cmd = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")[:200]
+            except OSError:
+                cmd = ""
+            procs.append((int(pid), int(mib), cmd))
+    return procs
+
+
+def clear_gpu():
+    """A Part 2 job has its VM to itself (the queue starts nothing beside it), so a process still holding GPU memory
+    before one of its steps is a leftover (on 2026-12-31 a 15.12 GiB leftover sat through the whole 1.7B GSM8K
+    smoke): it is killed, and what was killed is returned for the record."""
+    import signal
+    found = gpu_procs()
+    for pid, _, _ in found:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except OSError:
+            pass
+    deadline = time.time() + 60
+    while found and gpu_procs() and time.time() < deadline:
+        time.sleep(2)
+    left = gpu_procs()
+    if left:
+        raise SystemExit(f"GPU memory still held by {left} after killing leftovers")
+    return [{"pid": p, "mib": m, "cmd": c} for p, m, c in found]
+
+
 def run(cmd, logf, env=None):
+    """``cmd`` in its own session (its leftovers are killed when it ends), on a GPU cleared of leftovers first."""
+    import signal
+    killed = clear_gpu()
     t = time.time()
     with PeakMem() as pm, open(logf, "w") as fh:
-        code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
-                              env={**os.environ, "PYTHONPATH": str(ROOT), **(env or {})}).returncode
+        proc = subprocess.Popen(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True,
+                                env={**os.environ, "PYTHONPATH": str(ROOT), **(env or {})})
+        code = proc.wait()
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except OSError:
+            pass
     text = Path(logf).read_text(errors="replace")[-20000:]
-    return {"rc": code, "seconds": time.time() - t, "peak_mib": pm.peak,
+    return {"rc": code, "seconds": time.time() - t, "peak_mib": pm.peak, "killed_before": killed,
             "oom": "CUDA out of memory" in text or "OutOfMemoryError" in text}
 
 
