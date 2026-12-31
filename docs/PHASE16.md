@@ -1,6 +1,6 @@
 # Phase 1.6 — the last small-scale runs before 1.7B
 
-*Generated 2026-12-31 23:30 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
+*Generated 2026-12-31 23:51 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
 
 # §A — Papers A and B (Part 1)
 
@@ -1609,7 +1609,12 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 
 ### P3.3 — D to saturation and the D − B TOST
 
-*No D run finished yet.*
+- R1 (D) at 300: **continue: another 300 steps**
+- R1 (D) at 600: **continue: another 300 steps**
+- R1 (D) at 900: **continue: another 300 steps**
+- R1 (D) at 1200: **continue: another 300 steps**
+- R1 (D) at 1500: **cap reached: not saturated at 1,500 steps**
+- D − B TOST at step 1500: —
 
 ### P3.4 — step 300 vs 1,500 (same runs, same tools)
 
@@ -1644,4 +1649,5 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 | 2026-12-31T17:18:10+0530 | R11 | healthy | rl-p16-k-n-s2-B-lr3e-5-k8 |
 | 2026-12-31T17:38:36+0530 | R11 | healthy | rl-p16-k-n-s2-A-lr3e-5-k8 |
 | 2026-12-31T17:38:36+0530 | R11-k16 | {"A": {"k8_collapsed_seeds": 0, "outcome": "add k = 16"}, "B": {"k8_collapsed_seeds": 0, "outcome": "add k = 16"}} | rl-p16-k-n-s0-A-lr3e-5-k16, rl-p16-k-n-s1-A-lr3e-5-k16, rl-p16-k-n-s2-A-lr3e-5-k16, rl-p16-k-n-s0-B-lr3e-5-k16 … |
+| 2026-12-31T23:43:26+0530 | R14 | part-3 job held: a part-1/2 job took the lane | rl-p16-x1-n-s0-C-lr1e-5, rl-p16-x1-n-s1-A-lr3e-5, rl-p16-x1-n-s1-C-lr1e-5, p16-fm-p34-300 … |
 

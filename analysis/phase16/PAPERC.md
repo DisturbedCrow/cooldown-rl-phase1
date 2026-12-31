@@ -22,7 +22,12 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 
 ## P3.3 — D to saturation and the D − B TOST
 
-*No D run finished yet.*
+- R1 (D) at 300: **continue: another 300 steps**
+- R1 (D) at 600: **continue: another 300 steps**
+- R1 (D) at 900: **continue: another 300 steps**
+- R1 (D) at 1200: **continue: another 300 steps**
+- R1 (D) at 1500: **cap reached: not saturated at 1,500 steps**
+- D − B TOST at step 1500: —
 
 ## P3.4 — step 300 vs 1,500 (same runs, same tools)
 

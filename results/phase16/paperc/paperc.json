@@ -707,7 +707,173 @@
   "seeds": []
  },
  "p33": {
-  "seeds": []
+  "seeds": [
+   0
+  ],
+  "r1": [
+   {
+    "set": "P3.3 D",
+    "boundary": 300,
+    "arms": {
+     "D": {
+      "steps": [
+       125,
+       150,
+       175,
+       200,
+       225,
+       250,
+       275,
+       300
+      ],
+      "rise200": 0.03162202380952381,
+      "range200": 0.0302734375,
+      "sigma_hat": 0.00451767498338159,
+      "rise200_ci95": [
+       0.01797574330081517,
+       0.04526830431823245
+      ],
+      "signal_dead": [
+       false
+      ],
+      "flat": false
+     }
+    },
+    "pairs": {},
+    "outcome": "continue: another 300 steps",
+    "saturated": false
+   },
+   {
+    "set": "P3.3 D",
+    "boundary": 600,
+    "arms": {
+     "D": {
+      "steps": [
+       425,
+       450,
+       475,
+       500,
+       525,
+       550,
+       575,
+       600
+      ],
+      "rise200": -0.004650297619047619,
+      "range200": 0.037353515625,
+      "sigma_hat": 0.012287901377850711,
+      "rise200_ci95": [
+       -0.04176765326821,
+       0.03246705803011476
+      ],
+      "signal_dead": [
+       false
+      ],
+      "flat": false
+     }
+    },
+    "pairs": {},
+    "outcome": "continue: another 300 steps",
+    "saturated": false
+   },
+   {
+    "set": "P3.3 D",
+    "boundary": 900,
+    "arms": {
+     "D": {
+      "steps": [
+       725,
+       750,
+       775,
+       800,
+       825,
+       850,
+       875,
+       900
+      ],
+      "rise200": 0.033528645833333336,
+      "range200": 0.053466796875,
+      "sigma_hat": 0.015049288797172872,
+      "rise200_ci95": [
+       -0.011929873679078648,
+       0.0789871653457453
+      ],
+      "signal_dead": [
+       false
+      ],
+      "flat": false
+     }
+    },
+    "pairs": {},
+    "outcome": "continue: another 300 steps",
+    "saturated": false
+   },
+   {
+    "set": "P3.3 D",
+    "boundary": 1200,
+    "arms": {
+     "D": {
+      "steps": [
+       1025,
+       1050,
+       1075,
+       1100,
+       1125,
+       1150,
+       1175,
+       1200
+      ],
+      "rise200": -0.014090401785714286,
+      "range200": 0.034423828125,
+      "sigma_hat": 0.011140801058110364,
+      "rise200_ci95": [
+       -0.047742777596267515,
+       0.01956197402483894
+      ],
+      "signal_dead": [
+       false
+      ],
+      "flat": false
+     }
+    },
+    "pairs": {},
+    "outcome": "continue: another 300 steps",
+    "saturated": false
+   },
+   {
+    "set": "P3.3 D",
+    "boundary": 1500,
+    "arms": {
+     "D": {
+      "steps": [
+       1325,
+       1350,
+       1375,
+       1400,
+       1425,
+       1450,
+       1475,
+       1500
+      ],
+      "rise200": 0.006277901785714285,
+      "range200": 0.0341796875,
+      "sigma_hat": 0.012060304473447248,
+      "rise200_ci95": [
+       -0.030151965008710122,
+       0.042707768580138694
+      ],
+      "signal_dead": [
+       false
+      ],
+      "flat": false
+     }
+    },
+    "pairs": {},
+    "outcome": "cap reached: not saturated at 1,500 steps",
+    "saturated": false
+   }
+  ],
+  "saturation_step": 1500,
+  "tost_D_minus_B": null
  },
  "p34": {
   "rows": []
