@@ -227,6 +227,8 @@ def main(argv=None):
                 else:
                     state["prefer"][name] = [vm, time.time()]
                     AD.log("JOB FAILED: queued again", job=name, vm=vm, attempt=a, rc=s["rc"], tail=tail)
+        for n in [n for n in state["running"] if n in done]:  # a finished job's entry (e.g. after a restart) is cleared
+            state["running"].pop(n)
         open_parts = {jobs[n]["part"] for n in jobs if n not in done}
         held_file = DIR / "held.json"  # jobs on an Azure ML lane (tools/p16_aml.py): never started here meanwhile
         held = set(json.loads(held_file.read_text())) if held_file.exists() else set()
@@ -291,6 +293,7 @@ def main(argv=None):
                     state["idle_since"].pop(vm, None)
                     AD.log("job started", job=pick, vm=vm, slot=k, gpu=w["gpu"], part=jobs[pick]["part"],
                            attempt=state["attempts"][pick])
+                    state_path.write_text(json.dumps(state, indent=1))  # a crash later in the round must not forget it
         # start deallocated VMs when eligible jobs exceed the free slots of the VMs that are up (per GPU type)
         for gpu in sorted({w["gpu"] for w in workers.values()}):
             want = [n for n in eligible if gpu_ok(jobs[n], gpu) and
