@@ -179,11 +179,71 @@
    "kl_exact_orig": 0.0021829159910717656,
    "dfwe_new": 0.0019073933799944598,
    "dfwe_orig": 0.0019090042785463446
+  },
+  {
+   "run": "p16-sft-n-s1-C-lr1e-4",
+   "original": "p15-w2-n-s1-C-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.853271484375,
+   "pass1_orig": 0.847900390625,
+   "update_norm_new": 8.428928434932706,
+   "update_norm_orig": 8.426392825094341,
+   "kl_exact_new": 0.013124091850472423,
+   "kl_exact_orig": 0.013280314115341365,
+   "dfwe_new": 0.00523993975955328,
+   "dfwe_orig": 0.0050076571377837276
+  },
+  {
+   "run": "p16-sft-n-s1-D-lr1e-4",
+   "original": "p15-w2-n-s1-D-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.818603515625,
+   "pass1_orig": 0.82177734375,
+   "update_norm_new": 8.123698155345776,
+   "update_norm_orig": 8.035908953695635,
+   "kl_exact_new": 0.004197809686240681,
+   "kl_exact_orig": 0.0042715440444028915,
+   "dfwe_new": 0.006905101727646912,
+   "dfwe_orig": 0.00677719936575949
+  },
+  {
+   "run": "p16-sft-n-s1-D-lr3e-5",
+   "original": "p15-w2-n-s1-D-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.856201171875,
+   "pass1_orig": 0.85791015625,
+   "update_norm_new": 3.4198231886383885,
+   "update_norm_orig": 3.422980863662813,
+   "kl_exact_new": 0.0032156096968593605,
+   "kl_exact_orig": 0.003170775959595712,
+   "dfwe_new": 0.0007289763419859874,
+   "dfwe_orig": 0.0007286929431664646
+  },
+  {
+   "run": "p16-sft-n-s2-A-lr3e-5",
+   "original": "p15-w2-n-s2-A-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.751220703125,
+   "pass1_orig": 0.750732421875,
+   "update_norm_new": 4.400509921687548,
+   "update_norm_orig": 4.400791747806502,
+   "kl_exact_new": 0.021469815257000563,
+   "kl_exact_orig": 0.021464303010541294,
+   "dfwe_new": 0.0019090788571829442,
+   "dfwe_orig": 0.0019108985759177521
   }
  ],
  "mean_abs_diff": {
-  "pass1": 0.006266276041666667,
-  "update_norm": 0.04464142347793173,
-  "dfwe": 7.958534914416966e-05
+  "pass1": 0.00537109375,
+  "update_norm": 0.03934133714794155,
+  "dfwe": 8.233201818383384e-05
  }
 }
