@@ -16,6 +16,14 @@
   ]
  },
  {
+  "file": "analysis/phase16/fig/03_probe_shared_directions.png",
+  "title": "The same update applied to every base model (P1.4)",
+  "caption": "B + d forgetting more than C + d and D + d for the same d would mean B's geometry, not its update, causes the extra forgetting. Crosses: 8-draw random directions at the same norm.",
+  "sources": [
+   "results/phase16/probe/probe16.json"
+  ]
+ },
+ {
   "file": "analysis/phase16/fig/04_quantisation.png",
   "title": "4-bit quantisation loss of the pre-fine-tuning models (R13)",
   "caption": "Lines: arm means. Paper B's prediction: D \u2248 C < B.",
