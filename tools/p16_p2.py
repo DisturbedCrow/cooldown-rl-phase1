@@ -250,7 +250,11 @@ def ensure_converted(size, out):
     wiped the ephemeral disk, with that conversion's record in <out>/reconvert/."""
     hf = nvme() / f"p2-{size}" / "converted/hf"
     if not (hf / "config.json").exists():
-        rc = convert(argparse.Namespace(size=size, out=str(Path(out) / "reconvert")))
+        # a subprocess: in-process, the conversion's layout check left ~15 GB of CUDA memory held by this job's own
+        # process through every later step (the "leftover" of the first 1.7B GSM8K smoke, 2026-12-31)
+        rc = subprocess.run([sys.executable, str(ROOT / "tools/p16_p2.py"), "convert", "--size", size, "--out",
+                             str(Path(out) / "reconvert")], cwd=ROOT,
+                            env={**os.environ, "PYTHONPATH": str(ROOT)}).returncode
         if rc or not (hf / "config.json").exists():
             raise SystemExit(f"{hf}: re-conversion failed (rc {rc})")
     return hf
@@ -339,12 +343,18 @@ def smoke(args):
     if (out / "curv.json").exists():
         rec["items"]["curvature"]["result"] = json.loads((out / "curv.json").read_text())
     save()
-    lm = Path.home() / "venv-lmeval"
-    if lm.is_symlink() and not lm.exists():  # its target on /nvme was wiped by an eviction
-        lm.resolve().mkdir(parents=True, exist_ok=True)
+    rec["items"]["lm_eval"] = lm_eval(hf, scratch, out)
+    save()
+    return 0
+
+
+def lm_eval(hf, scratch, out):
+    """mmlu (limit 2), hellaswag and arc_easy (limit 200) with lm-eval 0.4.9 in its own venv on /nvme (rebuilt after an
+    eviction wipes it; protobuf + sentencepiece are needed by the SmolLM2 tokenizer conversion)."""
+    lm = nvme() / "venv-lmeval"
     if not (lm / "bin/lm_eval").exists():
         subprocess.run(f"python3 -m venv {lm} && {lm}/bin/pip install -q 'lm-eval==0.4.9' 'transformers==4.57.6' "
-                       f"accelerate", shell=True, check=False)
+                       f"accelerate protobuf sentencepiece", shell=True, check=False)
     res_dir = scratch / "lmeval"
     evals = {}
     for task, limit in (("mmlu", 2), ("hellaswag", 200), ("arc_easy", 200)):
@@ -355,9 +365,17 @@ def smoke(args):
         if files:
             r["results"] = json.loads(files[-1].read_text()).get("results")
         evals[task] = r
-    rec["items"]["lm_eval"] = evals
-    save()
-    return 0
+    return evals
+
+
+def lmeval_only(args):
+    """lm-eval of the converted model alone (the first smokes' lm-eval failed: protobuf missing); <out>/lmeval.json."""
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    hf = ensure_converted(args.size, out)
+    rec = {"size": args.size, "host": os.uname().nodename, "lm_eval": lm_eval(hf, nvme() / f"p2-{args.size}", out)}
+    (out / "lmeval.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    return 0 if all(v.get("rc") == 0 for v in rec["lm_eval"].values()) else 1
 
 
 def curv(args):
@@ -483,7 +501,7 @@ def dtype_probe(args):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("convert", "smoke", "gsm", "recurv", "dtype"):
+    for name in ("convert", "smoke", "gsm", "recurv", "dtype", "lmeval"):
         s = sub.add_parser(name)
         s.add_argument("--size", required=True, choices=["360M", "1700M"])
         s.add_argument("--out", required=True)
@@ -494,7 +512,7 @@ def main(argv=None):
     if args.cmd == "gsm":
         args.gsm = True
         return smoke(args)
-    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe}[args.cmd](args)
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe, "lmeval": lmeval_only}[args.cmd](args)
 
 
 if __name__ == "__main__":

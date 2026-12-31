@@ -30,7 +30,8 @@
   ],
   "post_measure": true,
   "after": [
-   "p16-p2-gsm-1700M-r2"
+   "p16-p2-gsm-1700M-r2",
+   "p16-p2-lmeval-360M"
   ]
  },
  {
@@ -47,7 +48,8 @@
   ],
   "post_measure": true,
   "after": [
-   "p16-p2-gsm-1700M-r2"
+   "p16-p2-gsm-1700M-r2",
+   "p16-p2-lmeval-360M"
   ]
  },
  {
