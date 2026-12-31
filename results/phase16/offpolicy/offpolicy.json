@@ -189,6 +189,35 @@
   {
    "arm": "A",
    "seed": 1,
+   "k": 4,
+   "negzero": true,
+   "run": "rl-p16-k-n-s1-A-lr3e-5-k4-negzero",
+   "dfwe": 0.004086756403262282,
+   "norm": 6.35317240467707,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.012830875489421533,
+   "pass1_300": 0.7802734375,
+   "source": "results/phase16/k/rl-p16-k-n-s1-A-lr3e-5-k4-negzero/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.0023183386757343882,
+   "sft_source": "w2/p15-w2-n-s1-A-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.0017684177275278934,
+   "r11": {
+    "run": "rl-p16-k-n-s1-A-lr3e-5-k4-negzero",
+    "entropy_mean_251_300": 0.012830875489421533,
+    "pass1_step0": 0.2158203125,
+    "pass1_step300": 0.7802734375,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "A",
+   "seed": 1,
    "k": 8,
    "negzero": false,
    "run": "rl-p16-k-n-s1-A-lr3e-5-k8",
@@ -468,6 +497,35 @@
   {
    "arm": "B",
    "seed": 1,
+   "k": 4,
+   "negzero": true,
+   "run": "rl-p16-k-n-s1-B-lr3e-5-k4-negzero",
+   "dfwe": 0.003920190611659269,
+   "norm": 5.16976587826428,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.01116501722405008,
+   "pass1_300": 0.8388671875,
+   "source": "results/phase16/k/rl-p16-k-n-s1-B-lr3e-5-k4-negzero/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.005110578363941798,
+   "sft_source": "w2/p15-w2-n-s1-B-lr1e-4 (SFT 1e-4)",
+   "minus_sft": -0.001190387752282529,
+   "r11": {
+    "run": "rl-p16-k-n-s1-B-lr3e-5-k4-negzero",
+    "entropy_mean_251_300": 0.01116501722405008,
+    "pass1_step0": 0.7646484375,
+    "pass1_step300": 0.8388671875,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "B",
+   "seed": 1,
    "k": 8,
    "negzero": false,
    "run": "rl-p16-k-n-s1-B-lr3e-5-k8",
@@ -665,20 +723,34 @@
    "per_move2_ratio": 0.11996868253442008
   },
   {
+   "arm": "A",
+   "seed": 1,
+   "dfwe_ratio": 0.025514233173686528,
+   "norm_ratio": 0.40230135033656245,
+   "per_move2_ratio": 0.1576447599766075
+  },
+  {
    "arm": "B",
    "seed": 0,
    "dfwe_ratio": 0.02408156239024245,
    "norm_ratio": 0.38710923288209403,
    "per_move2_ratio": 0.16070063789145675
+  },
+  {
+   "arm": "B",
+   "seed": 1,
+   "dfwe_ratio": 0.0245175608003915,
+   "norm_ratio": 0.3830324815083989,
+   "per_move2_ratio": 0.1671113904456104
   }
  ],
  "mechanism": {
   "A": {
-   "n": 1,
+   "n": 2,
    "holds": false
   },
   "B": {
-   "n": 1,
+   "n": 2,
    "holds": false
   }
  }
