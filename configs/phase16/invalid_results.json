@@ -7,6 +7,8 @@
   "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.grpo_hf_reference.peak_mib": "nvidia-smi peak shared with two P1.2 k = 16 runs on the same GPU until 18:40",
   "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.curvature": "converted 1.7B HF directory loaded with hub kernels (silu_backward warning in curv.log); A38",
   "results/phase16/p2/p16-p2-smoke-1700M/smoke.json#items.lm_eval": "not run: the job was stopped during lm-eval (19:0x) to free the A100 for the A38 test",
-  "results/phase16/p2/p16-p2-gsm-1700M/smoke_gsm.json": "a leftover process (pid 22403, 15.12 GiB) held GPU memory through every ladder step and SFT (named in each OOM message); R12's OOM verdict is not a measurement of the 1.7B; re-run as p16-p2-gsm-1700M-r2 with leftovers cleared"
+  "results/phase16/p2/p16-p2-gsm-1700M/smoke_gsm.json": "a leftover process (pid 22403, 15.12 GiB) held GPU memory through every ladder step and SFT (named in each OOM message); R12's OOM verdict is not a measurement of the 1.7B; re-run as p16-p2-gsm-1700M-r2 with leftovers cleared",
+  "results/phase16/p2/p16-p2-smoke-1700M-r2/smoke.json#items.*.peak_mib,seconds": "attempt 3 found attempt 2's finished run folders and exited at once: its peak_mib/seconds are of those no-op re-checks; the rows (step times, sync_err, mem_used_gb) are attempt 2's, run alone (23:48-00:2x)",
+  "results/phase16/p2/p16-p2-smoke-1700M-r2/smoke.json#items.curvature": "OOM at micro-batch 2 with hub kernels off (79.18 GiB); re-run as p16-p2-recurv-1700M at micro-batch 1"
  }
 }

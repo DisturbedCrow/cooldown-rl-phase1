@@ -271,6 +271,9 @@ def smoke(args):
     tc = "configs/phase16/task_config_p2_gsm8k.json" if gsm else "configs/stage4/task_config_track_s.json"
     rec = {"size": args.size, "host": os.uname().nodename, "task_config": tc, "items": {}}
     name = "smoke_gsm.json" if gsm else "smoke.json"
+    import shutil  # a retried smoke measures again: an old finished run folder would make rl.grpo/sft.sft exit at once
+    for d in [*scratch.glob("gsm-grpo-*" if gsm else "grpo-*"), scratch / ("gsm-sft" if gsm else "sft")]:
+        shutil.rmtree(d, ignore_errors=True)
 
     def save():
         (out / name).write_text(json.dumps(rec, indent=1, default=str) + "\n")
@@ -393,24 +396,26 @@ def curv(args):
     t0.model, t0.tok, t0.eos, t0.pad = load_policy(str(args.hf), device="cuda")
     t0.model.eval()
     t0.names, t0.params = common.params_of(t0.model)
+    # micro-batch 1 above 1B parameters: with hub kernels off, micro 2 needs > 79 GB at 1.7B (OOM 2027-01-01 00:2x)
+    t0.micro = 1 if sum(x.numel() for x in t0.params) > 1e9 else 2
     from tools.p16_curv import fwe_dir
     t0.L32 = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 2, 16, 1024, t0.model.config.vocab_size,
                                  common.VAL_SEED, name="val_fwe")
-    t0.terms = common.loss_terms(t0.model, t0.L32, "cuda", 2)
+    t0.terms = common.loss_terms(t0.model, t0.L32, "cuda", t0.micro)
     check = curvature.checked(t0.model, t0.params, t0.terms)
     t0.task_cfg = P.load_task_config(str(ROOT / "configs/stage4/task_config_track_s.json"))
     t0.tasks, t0.marker = t0.task_cfg["tasks"], P.marker_of(t0.task_cfg)
     t0.evalset = P.eval_problems(t0.tasks, 512, 0)
     t0.prompter = P.Prompter(t0.tasks, 0, 0, "\n\n", exclude={p["question"] for p in t0.evalset})
     t = time.time()
-    loss = common.mean_loss(t0.model, t0.L32, "cuda", 2)
+    loss = common.mean_loss(t0.model, t0.L32, "cuda", t0.micro)
     loss_s = time.time() - t
     tr = curvature.hutchinson_trace(t0.params, t0.terms, 16, 0)
     g, _ = t0.grad_sft(0)
     c = curvature.directional_curvature(t0.params, t0.terms, g)
     res = {"loss_L32": loss, "loss_seconds": loss_s, "trace16": {k: tr[k] for k in ("estimate", "stderr", "seconds")},
            "seconds_per_hvp": tr["seconds"] / 16, "c_sft": c["c"], "hvp_seconds": c["seconds"],
-           "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "hvp_check": check}
+           "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "hvp_check": check, "micro_batch": t0.micro}
     Path(args.out).write_text(json.dumps(res, indent=1) + "\n")
     return 0
 
