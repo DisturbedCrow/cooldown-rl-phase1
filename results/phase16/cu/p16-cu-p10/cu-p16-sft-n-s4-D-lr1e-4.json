@@ -1,0 +1,18 @@
+{
+ "run": "p16-sft-n-s4-D-lr1e-4",
+ "theta0": "n-s4-D.pt",
+ "seed": 4,
+ "alg": "sft",
+ "theta0_sha": "b43019132c6d55ce",
+ "host": "177d087fee71454095d7d8752fabb88c000006",
+ "config_init_sha256": "b43019132c6d55ce",
+ "final_source": "hub",
+ "final_safetensors_sha256": "8b3cf16198e66ca446d149254edff122e7dda96f1e862f5267a43667230eac72",
+ "norm": 8.793631936388312,
+ "c_u": 0.0002314595668626278,
+ "uHu_raw": 0.017898296741125135,
+ "Hu_norm": 0.17833029779615556,
+ "cos_u_g": -0.04223719367438789,
+ "seconds": 18.602810877000593,
+ "ok": true
+}
