@@ -1,0 +1,3 @@
+[p16_p2 15:13:23] 1700M fp32: val_fwe loss 2.1573, non-finite logits 0, max |h| 4.672e+04 at layer18; gsm prompts non-finite logits 0, max |h| 3.045e+04 at layer7
+[p16_p2 15:13:25] 1700M fp16_autocast: val_fwe loss 2.1573, non-finite logits 0, max |h| 4.677e+04 at layer18; gsm prompts non-finite logits 0, max |h| 3.046e+04 at layer7
+[p16_p2 15:13:26] 1700M bf16_autocast: val_fwe loss 2.1574, non-finite logits 0, max |h| 4.719e+04 at layer18; gsm prompts non-finite logits 0, max |h| 3.054e+04 at layer7

@@ -1,6 +1,6 @@
 # Phase 1.6 — the last small-scale runs before 1.7B
 
-*Generated 2026-12-31 20:42 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
+*Generated 2026-12-31 21:03 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
 
 # §A — Papers A and B (Part 1)
 
