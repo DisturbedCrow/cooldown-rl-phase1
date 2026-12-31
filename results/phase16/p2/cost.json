@@ -7,7 +7,8 @@
      "grpo": "configs/phase16/task_config_p2_gsm8k.json smoke, grpo_vllm_ladder1",
      "gsm_eval": "GSM8K smoke, SFT step-0 eval (64 problems, greedy + 8 samples)",
      "hvp": "recurv (hub kernels off, micro-batch 1)",
-     "train": "trainrate (seq 2048, micro-batch 1); a LOWER BOUND on the rate (larger micro-batches not measured cleanly; the re-measure was dropped at the human's request, so the branch item is an upper bound)"
+     "train": "trainrate (seq 2048, micro-batch 1); a LOWER BOUND on the rate (larger micro-batches not measured cleanly; the re-measure was dropped at the human's request, so the branch item is an upper bound)",
+     "lmeval": "lm-eval job (mmlu limit 2/subject, hellaswag 200, arc_easy 200)"
     },
     "grpo_gen_s": 41.52532147710004,
     "grpo_train_s": 46.0337842045,
@@ -21,6 +22,7 @@
     "s_per_hvp": 84.50176418431249,
     "l32_s": 8.79615068435669,
     "train_tok_s": 7023.812042339763,
+    "lmeval_s": 363.75537490844727,
     "sft_step_s": 6.5784789970843125
    },
    "items": [
@@ -66,14 +68,12 @@
     },
     {
      "item": "lm-eval (3 tasks), 24 models",
-     "gpu_h": null,
+     "gpu_h": 2.425035832722982,
      "how": "24 x measured lm-eval seconds"
     }
    ],
-   "total_gpu_h_known": 322.6290592316381,
-   "pending": [
-    "lm-eval (3 tasks), 24 models"
-   ]
+   "total_gpu_h_known": 325.0540950643611,
+   "pending": []
   },
   "360M": {
    "rates": {
@@ -81,7 +81,8 @@
      "grpo": "configs/phase16/task_config_p2_gsm8k.json smoke, grpo_vllm_ladder0",
      "gsm_eval": "GSM8K smoke, SFT step-0 eval (64 problems, greedy + 8 samples)",
      "hvp": "recurv (hub kernels off, micro-batch 2)",
-     "train": "trainrate (seq 2048, micro-batch 8)"
+     "train": "trainrate (seq 2048, micro-batch 8)",
+     "lmeval": "lm-eval job (mmlu limit 2/subject, hellaswag 200, arc_easy 200)"
     },
     "grpo_gen_s": 17.295904004900013,
     "grpo_train_s": 16.13607250189998,
@@ -95,6 +96,7 @@
     "s_per_hvp": 23.369352263250022,
     "l32_s": 2.333599805831909,
     "train_tok_s": 34459.272252939,
+    "lmeval_s": 353.6830987930298,
     "sft_step_s": 1.34088728458446
    },
    "items": [
@@ -140,14 +142,12 @@
     },
     {
      "item": "lm-eval (3 tasks), 24 models",
-     "gpu_h": null,
+     "gpu_h": 2.3578873252868653,
      "how": "24 x measured lm-eval seconds"
     }
    ],
-   "total_gpu_h_known": 92.97697941751241,
-   "pending": [
-    "lm-eval (3 tasks), 24 models"
-   ]
+   "total_gpu_h_known": 95.33486674279928,
+   "pending": []
   }
  }
 }

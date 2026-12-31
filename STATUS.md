@@ -10,11 +10,11 @@ From Part 2's measured rates ([COST.md](https://github.com/DisturbedCrow/cooldow
 
 | matrix | A100-h | $ | wall, one A100 | wall, two GPUs |
 | --- | --- | --- | --- | --- |
-| 1.7B | ≈ 323 (+ lm-eval, pending, small) | ≈ 313 | ≈ 13.4 days | ≈ 6.7 days |
-| 360M | ≈ 93 (+ lm-eval) | ≈ 90 | ≈ 3.9 days | ≈ 1.9 days |
+| 1.7B | ≈ 325 | ≈ 315 | ≈ 13.5 days | ≈ 6.8 days |
+| 360M | ≈ 95 | ≈ 92 | ≈ 4.0 days | ≈ 2.0 days |
 
 Largest item: branches B and C to 2B tokens (1.7B: 158 A100-h at 7,024 tok/s — a lower bound on the rate, measured
-at micro-batch 1; a clean re-measure at larger micro-batches is queued for when the A100 is free). GRPO k = 4 assumes
+at micro-batch 1; so this item is an upper bound — the re-measure was dropped to focus). GRPO k = 4 assumes
 training time linear in k; only final evaluations are priced (in-run evals every 25 steps would add more).
 
 What the smokes say about one A100 (R12):
