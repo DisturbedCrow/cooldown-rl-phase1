@@ -1,0 +1,20 @@
+[p16_curv 12:07:09] rl-p16-k-n-s0-B-lr3e-5-k2: c(u) 0.001042155424256812 norm 6.150369653635607 ok True
+[p16_curv 12:07:40] rl-p16-k-n-s0-B-lr3e-5-k4-negzero: c(u) 0.0002910111528153934 norm 5.163469852561048 ok True
+[p16_curv 12:08:11] rl-p16-k-n-s0-B-lr3e-5-k8: c(u) 0.0006696072615893503 norm 22.243931257235776 ok True
+[p16_curv 12:09:26] rl-p16-k-n-s0-A-lr3e-5-k2: c(u) 0.0006645897457413089 norm 6.982551179243384 ok True
+[p16_curv 12:09:54] rl-p16-k-n-s0-A-lr3e-5-k4-negzero: c(u) 0.0002562219256400527 norm 6.510007566436402 ok True
+[p16_curv 12:10:22] rl-p16-k-n-s0-A-lr3e-5-k8: c(u) 0.0005125223582919809 norm 27.31278614563382 ok True
+[W1231 12:11:23.391398408 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 48758784, total: 85093777408).
+[p16_curv 12:11:32] rl-p16-k-n-s1-B-lr3e-5-k2: c(u) 0.0010881051794448878 norm 6.844739117853127 ok True
+[p16_curv 12:12:03] rl-p16-k-n-s1-B-lr3e-5-k4-negzero: c(u) 0.0002836271846693279 norm 5.169765883146419 ok True
+[p16_curv 12:12:34] rl-p16-k-n-s1-B-lr3e-5-k8: c(u) 0.0007032428877165126 norm 29.16086943392465 ok True
+[W1231 12:13:21.352933059 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 73400320 bytes (free: 42467328, total: 85093777408).
+[p16_curv 12:13:40] rl-p16-k-n-s1-A-lr3e-5-k2: c(u) 0.0007255350117395185 norm 7.373246306856631 ok True
+[p16_curv 12:14:12] rl-p16-k-n-s1-A-lr3e-5-k4-negzero: c(u) 0.0002654172312251895 norm 6.353172407677092 ok True
+[p16_curv 12:14:42] rl-p16-k-n-s1-A-lr3e-5-k8: c(u) 0.0005906611763914255 norm 30.16916925498174 ok True
+[p16_curv 12:15:51] rl-p16-k-n-s2-B-lr3e-5-k2: c(u) 0.0011731056596313765 norm 7.044397900423283 ok True
+[p16_curv 12:16:19] rl-p16-k-n-s2-B-lr3e-5-k4-negzero: c(u) 0.0002396462674646073 norm 5.539385945650546 ok True
+[p16_curv 12:16:48] rl-p16-k-n-s2-B-lr3e-5-k8: c(u) 0.0005807368917604209 norm 31.136117012847567 ok True
+[p16_curv 12:18:01] rl-p16-k-n-s2-A-lr3e-5-k2: c(u) 0.0007045659628459862 norm 7.721803591228937 ok True
+[p16_curv 12:18:32] rl-p16-k-n-s2-A-lr3e-5-k4-negzero: c(u) 0.00025602301784951356 norm 6.6920680911331445 ok True
+[p16_curv 12:19:05] rl-p16-k-n-s2-A-lr3e-5-k8: c(u) 0.0005758494735291777 norm 28.951889417007337 ok True
