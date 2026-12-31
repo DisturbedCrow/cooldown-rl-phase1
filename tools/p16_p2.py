@@ -362,7 +362,8 @@ def lm_eval(hf, scratch, out):
     res_dir = scratch / "lmeval"
     evals = {}
     for task, limit in (("mmlu", 2), ("hellaswag", 200), ("arc_easy", 200)):
-        cmd = [str(lm / "bin/lm_eval"), "--model", "hf", "--model_args", f"pretrained={hf},dtype=bfloat16",
+        cmd = [str(lm / "bin/lm_eval"), "--model", "hf", "--model_args",  # the converted folder has no tokenizer files
+               f"pretrained={hf},tokenizer=HuggingFaceTB/SmolLM2-135M,dtype=bfloat16",
                "--tasks", task, "--limit", str(limit), "--batch_size", "16", "--output_path", str(res_dir / task)]
         r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")}, exclusive=False)
         files = sorted((res_dir / task).rglob("results*.json"))
@@ -520,46 +521,50 @@ def train_rate(args):
     hf = ensure_converted(args.size, out)
     seq = 2048
     rec = {"size": args.size, "host": os.uname().nodename, "seq": seq, "tries": []}
+    def one(micro):
+        """One micro-batch size; every tensor is local here, so an OOM frees with the exception (a first version kept
+        the failed step's graph referenced and made every smaller size OOM too)."""
+        model, _ = load_model(str(hf), device="cuda", dtype=torch.float32)
+        model.train()
+        opt = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=0.01)
+        scaler = torch.amp.GradScaler("cuda")
+        ls = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 12, micro, seq, model.config.vocab_size,
+                                 common.VAL_SEED, name="val_fwe")
+        times = []
+        for ids, targets in ls.batches:
+            torch.cuda.synchronize()
+            t = time.time()
+            with torch.autocast("cuda", dtype=torch.float16):
+                logits = model(input_ids=ids.cuda(), use_cache=False).logits
+            loss = F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), targets.cuda().reshape(-1),
+                                   ignore_index=-100)
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(opt)
+            scaler.update()
+            opt.zero_grad(set_to_none=True)
+            del logits
+            torch.cuda.synchronize()
+            times.append(time.time() - t)
+        steady = times[2:]
+        return {"micro": micro, "ok": True, "step_s": sum(steady) / len(steady),
+                "tok_s": micro * seq * len(steady) / sum(steady),
+                "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "loss_last": float(loss)}
+
     for micro in (8, 4, 2, 1):
-        model = opt = None
         torch.cuda.reset_peak_memory_stats()
         try:
-            model, _ = load_model(str(hf), device="cuda", dtype=torch.float32)
-            model.train()
-            opt = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=0.01)
-            scaler = torch.amp.GradScaler("cuda")
-            ls = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 12, micro, seq, model.config.vocab_size,
-                                     common.VAL_SEED, name="val_fwe")
-            times = []
-            for ids, targets in ls.batches:
-                torch.cuda.synchronize()
-                t = time.time()
-                with torch.autocast("cuda", dtype=torch.float16):
-                    logits = model(input_ids=ids.cuda(), use_cache=False).logits
-                loss = F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), targets.cuda().reshape(-1),
-                                       ignore_index=-100)
-                scaler.scale(loss).backward()
-                scaler.unscale_(opt)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                scaler.step(opt)
-                scaler.update()
-                opt.zero_grad(set_to_none=True)
-                torch.cuda.synchronize()
-                times.append(time.time() - t)
-            steady = times[2:]
-            rec["tries"].append({"micro": micro, "ok": True, "step_s": sum(steady) / len(steady),
-                                 "tok_s": micro * seq * len(steady) / sum(steady),
-                                 "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "loss_last": float(loss)})
-            log(f"{args.size} micro {micro}: {rec['tries'][-1]['tok_s']:.0f} tok/s, "
-                f"peak {rec['tries'][-1]['peak_alloc_gb']:.1f} GB")
-            break
+            r = one(micro)
         except torch.OutOfMemoryError:
-            rec["tries"].append({"micro": micro, "ok": False, "oom": True})
-            log(f"{args.size} micro {micro}: OOM")
-        finally:
-            del model, opt
-            gc.collect()
-            torch.cuda.empty_cache()
+            r = {"micro": micro, "ok": False, "oom": True}
+        gc.collect()
+        torch.cuda.empty_cache()
+        rec["tries"].append(r)
+        log(f"{args.size} micro {micro}: " + (f"{r['tok_s']:.0f} tok/s, peak {r['peak_alloc_gb']:.1f} GB" if r["ok"]
+                                              else "OOM"))
+        if r["ok"]:
+            break
     (out / "trainrate.json").write_text(json.dumps(rec, indent=1) + "\n")
     return 0 if any(t["ok"] for t in rec["tries"]) else 1
 

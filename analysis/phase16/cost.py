@@ -71,11 +71,13 @@ def rates(size, gsm_tokens):
         r["s_per_hvp"] = curv["seconds_per_hvp"]
         r["l32_s"] = curv["loss_seconds"]
         r["sources"]["hvp"] = f"recurv (hub kernels off, micro-batch {curv.get('micro_batch', 2)})"
-    tr = load(f"p16-p2-trainrate-{size}/trainrate.json")
+    tr = load(f"p16-p2-trainrate-{size}-r2/trainrate.json") or load(f"p16-p2-trainrate-{size}/trainrate.json")
     ok = [t for t in (tr or {}).get("tries", []) if t.get("ok")]
     if ok:
         r["train_tok_s"] = ok[0]["tok_s"]
-        r["sources"]["train"] = f"trainrate (seq {tr['seq']}, micro-batch {ok[0]['micro']})"
+        r["sources"]["train"] = f"trainrate (seq {tr['seq']}, micro-batch {ok[0]['micro']})" + (
+            "; a LOWER BOUND on the rate (larger micro-batches not measured cleanly; re-measure pending)"
+            if size == "1700M" and not (P2 / f"p16-p2-trainrate-{size}-r2/trainrate.json").exists() else "")
     lm = load(f"p16-p2-lmeval-{size}/lmeval.json")
     if lm and all(v.get("rc") == 0 for v in lm["lm_eval"].values()):
         r["lmeval_s"] = sum(v["seconds"] for v in lm["lm_eval"].values())

@@ -252,5 +252,21 @@
    "--size",
    "360M"
   ]
+ },
+ {
+  "name": "p16-p2-trainrate-1700M-r2",
+  "wave": "p2",
+  "part": 2,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "p16-p2-trainrate-360M"
+  ],
+  "script": "tools/p16_p2.py",
+  "args": [
+   "trainrate",
+   "--size",
+   "1700M"
+  ]
  }
 ]
