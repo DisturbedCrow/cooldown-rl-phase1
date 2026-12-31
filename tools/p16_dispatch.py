@@ -262,6 +262,9 @@ def main(argv=None):
             free = [str(k) for k in range(w["slots"]) if (vm, str(k)) not in busy
                     and not (pr["slots"].get(str(k)) or {}).get("alive")]
             started_here = 0
+            here = [n for n, (v, _) in state["running"].items() if v == vm and n in jobs]
+            if any(jobs[n].get("wave") == "p2" for n in here):
+                continue  # a Part 2 smoke has its GPU to itself (R12 measures its peak memory)
             for k in free:
                 if started_here >= STARTS_PER_ROUND:
                     break
@@ -272,6 +275,10 @@ def main(argv=None):
                     if n in jobs and jobs[n].get("group"):
                         groups[jobs[n]["group"]] = groups.get(jobs[n]["group"], 0) + 1
                 pick = pick_for_slot(eligible, jobs, w["gpu"], vm, prefer, open_parts, rl_here, groups)
+                if pick is not None and jobs[pick].get("wave") == "p2" and (
+                        [n for n, (v, _) in state["running"].items() if v == vm] or started_here):
+                    pick = pick_for_slot([n for n in eligible if jobs[n].get("wave") != "p2"], jobs, w["gpu"], vm,
+                                         prefer, open_parts, rl_here, groups)  # it waits for an empty VM
                 if pick is None:
                     break
                 held3 = [n for n in eligible if jobs[n]["part"] == 3 and gpu_ok(jobs[n], w["gpu"])
