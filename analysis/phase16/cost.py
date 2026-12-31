@@ -76,7 +76,7 @@ def rates(size, gsm_tokens):
     if ok:
         r["train_tok_s"] = ok[0]["tok_s"]
         r["sources"]["train"] = f"trainrate (seq {tr['seq']}, micro-batch {ok[0]['micro']})" + (
-            "; a LOWER BOUND on the rate (larger micro-batches not measured cleanly; re-measure pending)"
+            "; a LOWER BOUND on the rate (larger micro-batches not measured cleanly; the re-measure was dropped at the human's request, so the branch item is an upper bound)"
             if size == "1700M" and not (P2 / f"p16-p2-trainrate-{size}-r2/trainrate.json").exists() else "")
     lm = load(f"p16-p2-lmeval-{size}/lmeval.json")
     if lm and all(v.get("rc") == 0 for v in lm["lm_eval"].values()):
