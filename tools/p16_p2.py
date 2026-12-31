@@ -186,12 +186,28 @@ def gpu_procs():
     return procs
 
 
+def _orphan(pid):
+    """True if ``pid``'s parent is init or a systemd (user) manager, i.e. the job that started it has exited."""
+    try:
+        ppid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        if ppid == 1:
+            return True
+        parent = Path(f"/proc/{ppid}/comm").read_text().strip()
+    except (OSError, ValueError, IndexError):
+        return False
+    return parent == "systemd"
+
+
 def clear_gpu():
-    """A Part 2 job has its VM to itself (the queue starts nothing beside it), so a process still holding GPU memory
-    before one of its steps is a leftover (on 2026-12-31 a 15.12 GiB leftover sat through the whole 1.7B GSM8K
-    smoke): it is killed, and what was killed is returned for the record."""
+    """A process still holding GPU memory before a Part 2 step is either a leftover whose job has exited (on
+    2026-12-31 a 15.12 GiB leftover sat through the whole 1.7B GSM8K smoke) or a live job of another slot. Leftovers
+    (parent init/systemd) are killed and returned for the record; a live process stops the step (SystemExit) and the
+    queue retries later, so a live job is never killed."""
     import signal
     found = gpu_procs()
+    live = [(p, m, c) for p, m, c in found if not _orphan(p)]
+    if live:
+        raise SystemExit(f"GPU in use by a live process {live}; this Part 2 step needs the GPU to itself")
     for pid, _, _ in found:
         try:
             os.kill(pid, signal.SIGKILL)

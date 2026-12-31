@@ -319,6 +319,8 @@ def main(argv=None):
                     AD.log("job started", job=pick, vm=vm, slot=k, gpu=w["gpu"], part=jobs[pick]["part"],
                            attempt=state["attempts"][pick])
                     state_path.write_text(json.dumps(state, indent=1))  # a crash later in the round must not forget it
+                    if jobs[pick].get("wave") == "p2":
+                        break  # nothing starts beside a Part 2 job (21:20 on 2026-12-31 a k = 16 run did, same round)
         # start deallocated VMs when eligible jobs exceed the free slots of the VMs that are up (per GPU type)
         for gpu in sorted({w["gpu"] for w in workers.values()}):
             want = [n for n in eligible if gpu_ok(jobs[n], gpu) and
