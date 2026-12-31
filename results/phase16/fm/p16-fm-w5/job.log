@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+done rl-p15-w5-n-s0-A-lr3e-5-k4 {'loss32': (0, 13.3), 'loss512': (0, 150.9), 'passk': (0, 410.0)}
+done rl-p15-w5-n-s0-B-lr1e-5-k4 {'loss32': (0, 13.6), 'loss512': (0, 152.2), 'passk': (0, 380.3)}
+done rl-p15-w5-n-s1-A-lr3e-5-k4 {'loss32': (0, 13.6), 'loss512': (0, 152.3), 'passk': (0, 382.5)}
+done rl-p15-w5-n-s1-B-lr1e-5-k4 {'loss32': (0, 13.4), 'loss512': (0, 152.3), 'passk': (0, 380.8)}
+done rl-p15-w5-n-s2-A-lr3e-5-k4 {'loss32': (0, 13.4), 'loss512': (0, 152.2), 'passk': (0, 386.5)}
+done rl-p15-w5-n-s2-B-lr1e-5-k4 {'loss32': (0, 13.4), 'loss512': (0, 152.3), 'passk': (0, 382.1)}
+done rl-p15-w5-n-s2-B-lr3e-5-k4 {'loss32': (0, 13.7), 'loss512': (0, 152.2), 'passk': (0, 380.5)}
