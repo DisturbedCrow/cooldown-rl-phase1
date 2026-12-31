@@ -1,0 +1,39 @@
+{
+ "rows": [
+  {
+   "run": "p16-sft-n-s0-A-lr3e-5",
+   "original": "p15-w2-n-s0-A-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.798828125,
+   "pass1_orig": 0.798828125,
+   "update_norm_new": 4.15336633186327,
+   "update_norm_orig": 4.153218954929479,
+   "kl_exact_new": 0.016886118512802396,
+   "kl_exact_orig": 0.016881669039472712,
+   "dfwe_new": 0.0024240741748382533,
+   "dfwe_orig": 0.0024245067309309754
+  },
+  {
+   "run": "p16-sft-n-s0-B-lr1e-4",
+   "original": "p15-w2-n-s0-B-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.84130859375,
+   "pass1_orig": 0.828369140625,
+   "update_norm_new": 6.97403169022746,
+   "update_norm_orig": 6.986659259944285,
+   "kl_exact_new": 0.0037777625336696237,
+   "kl_exact_orig": 0.0032606953994239857,
+   "dfwe_new": 0.009714270150789517,
+   "dfwe_orig": 0.009708423185674775
+  }
+ ],
+ "mean_abs_diff": {
+  "pass1": 0.0064697265625,
+  "update_norm": 0.00638747332530798,
+  "dfwe": 3.1397606037320003e-06
+ }
+}

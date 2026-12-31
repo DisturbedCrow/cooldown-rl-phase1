@@ -78,6 +78,7 @@ def main():
          f"*Generated {t} by [`tools/build_phase16.py`]({GH}tools/build_phase16.py) from committed results; pre-registration "
          f"[configs/phase16/PREREG.md]({GH}configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*", "",
          "# §A — Papers A and B (Part 1)", ""]
+    L += include("analysis/phase16/SFT_REPLICATES.md", "P1.0 — SFT finals re-executed with checkpoints kept")
     L += include("analysis/phase16/PREDICTOR.md", "P1.1 — directional curvature at θ₀ and the predictor P")
     L += include("analysis/phase16/OFFPOLICY.md", "P1.2 / P1.3 — off-policy dose and the zeroed-negative control")
     L += include("analysis/phase16/PROBE16.md", "P1.4 — probe with SFT and RL directions and the D arm")
