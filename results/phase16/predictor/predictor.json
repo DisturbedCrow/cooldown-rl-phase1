@@ -2848,6 +2848,38 @@
    "P": null,
    "Q_tr": null,
    "c_g": null
+  },
+  {
+   "run": "rl-p16-k-n-s2-A-lr3e-5-k2",
+   "alg": "RL k>1",
+   "k": 2,
+   "negzero": false,
+   "seed": 2,
+   "arm": "A",
+   "lr": 3e-05,
+   "dfwe": 0.02011355253724867,
+   "norm": 7.721803673927697,
+   "kl": null,
+   "source": "results/phase16/k/rl-p16-k-n-s2-A-lr3e-5-k2/loss.json",
+   "P": null,
+   "Q_tr": null,
+   "c_g": null
+  },
+  {
+   "run": "rl-p16-k-n-s2-B-lr3e-5-k2",
+   "alg": "RL k>1",
+   "k": 2,
+   "negzero": false,
+   "seed": 2,
+   "arm": "B",
+   "lr": 3e-05,
+   "dfwe": 0.031138145096258008,
+   "norm": 7.044397869149539,
+   "kl": null,
+   "source": "results/phase16/k/rl-p16-k-n-s2-B-lr3e-5-k2/loss.json",
+   "P": null,
+   "Q_tr": null,
+   "c_g": null
   }
  ],
  "fits": {

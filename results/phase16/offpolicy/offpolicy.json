@@ -147,6 +147,35 @@
   {
    "arm": "A",
    "seed": 2,
+   "k": 2,
+   "negzero": false,
+   "run": "rl-p16-k-n-s2-A-lr3e-5-k2",
+   "dfwe": 0.02011355253724867,
+   "norm": 7.721803673927697,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.016379296196423244,
+   "pass1_300": 0.773193359375,
+   "source": "results/phase16/k/rl-p16-k-n-s2-A-lr3e-5-k2/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.005728216026421595,
+   "sft_source": "w2/p15-w2-n-s2-A-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.014385336510827074,
+   "r11": {
+    "run": "rl-p16-k-n-s2-A-lr3e-5-k2",
+    "entropy_mean_251_300": 0.016379296196423244,
+    "pass1_step0": 0.1923828125,
+    "pass1_step300": 0.773193359375,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "A",
+   "seed": 2,
    "k": 4,
    "negzero": false,
    "run": "rl-p15-w5-n-s2-A-lr3e-5-k4",
@@ -310,6 +339,35 @@
   {
    "arm": "B",
    "seed": 2,
+   "k": 2,
+   "negzero": false,
+   "run": "rl-p16-k-n-s2-B-lr3e-5-k2",
+   "dfwe": 0.031138145096258008,
+   "norm": 7.044397869149539,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.014994206522996436,
+   "pass1_300": 0.8447265625,
+   "source": "results/phase16/k/rl-p16-k-n-s2-B-lr3e-5-k2/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.008853057188460856,
+   "sft_source": "w2/p15-w2-n-s2-B-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.022285087907797152,
+   "r11": {
+    "run": "rl-p16-k-n-s2-B-lr3e-5-k2",
+    "entropy_mean_251_300": 0.014994206522996436,
+    "pass1_step0": 0.695556640625,
+    "pass1_step300": 0.8447265625,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "B",
+   "seed": 2,
    "k": 4,
    "negzero": false,
    "run": "rl-p15-w5-n-s2-B-lr3e-5-k4",
@@ -358,6 +416,13 @@
   },
   {
    "seed": 2,
+   "k": 2,
+   "rise_A": 0.014660261942843977,
+   "rise_B": 0.02441647511889622,
+   "B_minus_A": 0.009756213176052242
+  },
+  {
+   "seed": 2,
    "k": 4,
    "rise_A": 0.13024199440099382,
    "rise_B": 0.20643705217020258,
@@ -365,14 +430,14 @@
   }
  ],
  "sign_test": {
-  "positive": 4,
-  "n": 5,
-  "p_one_sided": 0.1875
+  "positive": 5,
+  "n": 6,
+  "p_one_sided": 0.109375
  },
  "per_k": {
   "2": {
-   "positive": 2,
-   "n": 2
+   "positive": 3,
+   "n": 3
   },
   "4": {
    "positive": 2,
@@ -397,7 +462,10 @@
    "B_minus_A": -0.2441820610673242
   },
   {
-   "seed": 2
+   "seed": 2,
+   "A": 1.6070963075883133,
+   "B": 1.7283502152043178,
+   "B_minus_A": 0.12125390761600441
   }
  ],
  "negzero": [],
