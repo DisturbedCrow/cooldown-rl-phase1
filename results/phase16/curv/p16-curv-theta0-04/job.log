@@ -1,0 +1,74 @@
+[p16_curv 03:51:15] n-s0-D: trace 945.45 rel se 0.0027 n 64 (1291s)
+[p16_curv 03:57:45] n-s0-D: lambda_max 8.22337
+[p16_curv 03:58:06] n-s0-D.pt c(sft) seed 0 batch 64: 0.0786594
+[p16_curv 03:58:27] n-s0-D.pt c(sft) seed 1 batch 64: 0.0514879
+[p16_curv 03:58:49] n-s0-D.pt c(sft) seed 0 batch 128: 0.0524049
+[p16_curv 03:59:11] n-s0-D.pt c(sft) seed 1 batch 128: 0.0595047
+[W1231 03:59:19.138127389 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 32112640, total: 16709648384).
+[p16_curv 03:59:54] n-s0-D.pt c(rl) seed 0 batch 64: 0.0551387
+[W1231 04:00:09.755877595 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 383778816 bytes (free: 306839552, total: 16709648384).
+[p16_curv 04:00:38] n-s0-D.pt c(rl) seed 1 batch 64: 0.0693296
+[W1231 04:01:08.711549527 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 387973120 bytes (free: 42598400, total: 16709648384).
+[p16_curv 04:01:44] n-s0-D.pt c(rl) seed 0 batch 128: 0.114042
+[W1231 04:02:14.347091255 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 94371840 bytes (free: 74055680, total: 16709648384).
+[p16_curv 04:02:52] n-s0-D.pt c(rl) seed 1 batch 128: 0.0665694
+[p16_curv 04:24:33] n-s1-D: trace 932.08 rel se 0.0027 n 64 (1292s)
+[p16_curv 04:31:02] n-s1-D: lambda_max 7.88458
+[p16_curv 04:31:24] n-s1-D.pt c(sft) seed 0 batch 64: 0.0770691
+[p16_curv 04:31:44] n-s1-D.pt c(sft) seed 1 batch 64: 0.0511354
+[p16_curv 04:32:07] n-s1-D.pt c(sft) seed 0 batch 128: 0.0470329
+[p16_curv 04:32:29] n-s1-D.pt c(sft) seed 1 batch 128: 0.0523004
+[W1231 04:32:36.495093827 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 55181312, total: 16709648384).
+[p16_curv 04:33:08] n-s1-D.pt c(rl) seed 0 batch 64: 0.139754
+[W1231 04:33:24.194372413 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 572522496 bytes (free: 508166144, total: 16709648384).
+[p16_curv 04:33:46] n-s1-D.pt c(rl) seed 1 batch 64: 0.0560421
+[W1231 04:34:13.780165145 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 373293056 bytes (free: 120193024, total: 16709648384).
+[p16_curv 04:34:46] n-s1-D.pt c(rl) seed 0 batch 128: 0.106863
+[W1231 04:35:13.009491582 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 383778816 bytes (free: 239730688, total: 16709648384).
+[p16_curv 04:35:47] n-s1-D.pt c(rl) seed 1 batch 128: 0.0748263
+[p16_curv 04:57:28] n-s2-D: trace 918.381 rel se 0.0025 n 64 (1292s)
+[p16_curv 05:03:58] n-s2-D: lambda_max 6.79295
+[p16_curv 05:04:19] n-s2-D.pt c(sft) seed 0 batch 64: 0.0247733
+[p16_curv 05:04:40] n-s2-D.pt c(sft) seed 1 batch 64: 0.032989
+[p16_curv 05:05:02] n-s2-D.pt c(sft) seed 0 batch 128: 0.0687147
+[p16_curv 05:05:24] n-s2-D.pt c(sft) seed 1 batch 128: 0.0404402
+[W1231 05:05:31.703435596 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 55181312, total: 16709648384).
+[p16_curv 05:06:04] n-s2-D.pt c(rl) seed 0 batch 64: 0.0378734
+[p16_curv 05:06:48] n-s2-D.pt c(rl) seed 1 batch 64: 0.101391
+[W1231 05:07:15.907431522 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 92274688 bytes (free: 4849664, total: 16709648384).
+[p16_curv 05:07:49] n-s2-D.pt c(rl) seed 0 batch 128: 0.0675736
+[W1231 05:07:59.805780919 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 92274688 bytes (free: 34209792, total: 16709648384).
+[p16_curv 05:08:54] n-s2-D.pt c(rl) seed 1 batch 128: 0.0731586
+[p16_curv 05:30:34] n-s4-A: trace 1004.62 rel se 0.0027 n 64 (1292s)
+[p16_curv 05:37:03] n-s4-A: lambda_max 7.2197
+[p16_curv 05:37:24] n-s4-stable.pt c(sft) seed 0 batch 64: 0.0338428
+[p16_curv 05:37:45] n-s4-stable.pt c(sft) seed 1 batch 64: 0.0342557
+[W1231 05:37:56.495298506 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 57278464, total: 16709648384).
+[p16_curv 05:38:29] n-s4-stable.pt c(rl) seed 0 batch 64: 0.0327773
+[W1231 05:38:50.328911189 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 572522496 bytes (free: 539623424, total: 16709648384).
+[p16_curv 05:39:12] n-s4-stable.pt c(rl) seed 1 batch 64: 0.0426605
+[W1231 05:39:43.928501531 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 362807296 bytes (free: 78249984, total: 16709648384).
+[p16_curv 05:40:14] n-s4-stable.pt c(rl) seed 0 batch 128: 0.0458957
+[W1231 05:40:45.543992504 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 287309824 bytes (free: 4849664, total: 16709648384).
+[p16_curv 05:41:20] n-s4-stable.pt c(rl) seed 1 batch 128: 0.038631
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[p16_curv 06:03:22] n-s3-E25: trace 1256.75 rel se 0.0030 n 64 (1297s)
+[p16_curv 06:09:54] n-s3-E25: lambda_max 10.6329
+[p16_curv 06:10:16] hub:n-s3-E25 c(sft) seed 0 batch 64: 0.0900232
+[p16_curv 06:10:37] hub:n-s3-E25 c(sft) seed 1 batch 64: 0.090287
+[W1231 06:10:44.668686126 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 76152832, total: 16709648384).
+[p16_curv 06:11:23] hub:n-s3-E25 c(rl) seed 0 batch 64: 0.0926107
+[W1231 06:11:31.266634546 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 53084160, total: 16709648384).
+[p16_curv 06:12:09] hub:n-s3-E25 c(rl) seed 1 batch 64: 0.0948301
+[p16_curv 07:07:21] skip n-s0-D (finished)
+[p16_curv 07:07:21] skip n-s1-D (finished)
+[p16_curv 07:07:21] skip n-s2-D (finished)
+[p16_curv 07:07:21] skip n-s4-A (finished)
+[p16_curv 07:07:21] skip n-s3-E25 (finished)
+[p16_curv 07:52:26] s-A: trace 1109.99 rel se 0.0113 n 64 (2656s)
+[p16_curv 08:05:57] s-A: lambda_max 143.161
+[W1231 08:05:58.810732425 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 528482304 bytes (free: 457834496, total: 16709648384).
+[p16_curv 08:06:41] hub:s15-stable c(sft) seed 0 batch 64: 4.22423
+[p16_curv 08:07:24] hub:s15-stable c(sft) seed 1 batch 64: 4.19375
+[p16_curv 08:08:49] hub:s15-stable c(rl) seed 0 batch 64: 4.35551
+[p16_curv 08:10:21] hub:s15-stable c(rl) seed 1 batch 64: 4.18275
