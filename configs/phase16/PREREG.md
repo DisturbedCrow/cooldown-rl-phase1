@@ -380,3 +380,15 @@ are kept for audit and excluded by `configs/phase16/invalid_results.json` (read 
 c(u) item is affected (all c(u) θ₀ are Track N `ckpt.pt`). The P1.1 pooled numbers are unchanged by the exclusion
 (the same 222 points).
 
+**A39 (2026-12-31 23:28 IST; data state: every Colab lane stopped after one 300-step segment ≈ 18:25 — X1 s1 B, s2 A, s2 B,
+s2 C at step 300 on the Hub with their optimizer state, s0 A, s0 B, s0 C, s1 A, s1 C at step 0; no X1 pass@1 read).**
+The human's decision (23:2x, "use azure ml ones"): P3.2's X1 runs leave Colab. On the six Azure ML low-priority
+T4 nodes (freed by P3.3's D runs): s1 B, s2 A, s2 B, s2 C resume from their newest Hub checkpoint with
+`trainer_state.pt` (`tools/p16_hub_seed.py`, the Colab lanes' own restore), and s0 A, s0 B start from step 0;
+s0 C, s1 A, s1 C run on the Azure T4 VMs through the queue once P1.2's k = 16 runs free them (Part 3 stays on T4s).
+Same GPU type throughout (T4), same configs, same 1,500-step cap; the code differs from the Colab segments' pin only
+by additions no X1 run uses (the `gsm8k` task kind, an SFT marker guard). Checkpoints in the Azure ML blob store reach
+the Hub by the read-only SAS copy (A36). The Colab lanes must not be reconnected (two writers for one run). Spend:
+the pre-registered X1 estimate (≈ 100 T4-h ≈ $17 for 9 runs) takes the phase to about the $60 cap; the human
+approved the move knowing it may pass it.
+

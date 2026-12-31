@@ -52,6 +52,7 @@ if python3 -c "import json,sys; d=json.loads(sys.argv[1]); sys.exit(0 if isinsta
     eval "PRERL_WORK=$W PYTHONPATH=/tmp/code python tools/colab_prerl.py $line" || rc=$?
   done < <(python3 -c "import json,shlex,sys; [print(' '.join(shlex.quote(a) for a in x)) for x in json.loads(sys.argv[1])['prerl']]" "$JOBS_JSON")
 else
+  [ -f tools/p16_hub_seed.py ] && PYTHONPATH=/tmp/code python tools/p16_hub_seed.py --jobs "$JOBS_JSON" --work $W  # Phase 1.6 P3.2
   PYTHONPATH=/tmp/code python tools/colab_rl.py --jobs "$JOBS_JSON" --work $W --max_minutes 1400
   rc=$?
 fi

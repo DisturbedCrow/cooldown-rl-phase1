@@ -6,7 +6,7 @@
   "init": "n-s0-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -21,7 +21,7 @@
   "init": "n-s0-B.pt",
   "lr": 1e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -36,7 +36,7 @@
   "init": "n-s0-C.pt",
   "lr": 1e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -51,7 +51,7 @@
   "init": "n-s1-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -66,7 +66,7 @@
   "init": "n-s1-B.pt",
   "lr": 1e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -81,7 +81,7 @@
   "init": "n-s1-C.pt",
   "lr": 1e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -96,7 +96,7 @@
   "init": "n-s2-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -111,7 +111,7 @@
   "init": "n-s2-B.pt",
   "lr": 1e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
@@ -126,7 +126,7 @@
   "init": "n-s2-C.pt",
   "lr": 1e-05,
   "task_config": "configs/stage4/task_config_x1.json",
-  "gpu": null,
+  "gpu": "T4",
   "args": [
    "--set",
    "steps=1500",
