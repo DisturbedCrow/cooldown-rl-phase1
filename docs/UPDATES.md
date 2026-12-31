@@ -6,6 +6,12 @@
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (rules R10–R14, Part 1 P1.0–P1.6, Part 2 P2.1–P2.3, Part 3 P3.0–P3.4; written 04:31–04:42, before any Phase 1.6 GPU step). Papers A and B (curvature × move; "merge, don't anneal") are reported on this page; Paper C (the pre-registered null) has its own Notion page.*
 
+**2027-01-01 02:19 IST — Part 2 done: the 1.7B readiness report and cost sheet; a decision for the human.**
+- **Cost ([COST.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/COST.md)):** the 1.7B matrix ≈ 323 A100-h ≈ $313 (≈ 13.4 days on one A100, ≈ 6.7 days on two GPUs); at 360M ≈ 93 A100-h ≈ $90 (3.9 / 1.9 days). The 2B-token branches dominate (1.7B: 158 A100-h at a lower-bound rate of 7,024 tok/s; re-measure queued).
+- **One A100 is not enough for 1.7B under R12:** GRPO with GSM8K-style prompts runs only at vLLM 0.20 and peaks at 80.6 GB (limit 76); the HF-generation reference and SFT at micro-batch 16 run out of memory; with vLLM on a second GPU the trainer alone used 66.3 GB. Recommendation: two GPUs.
+- **The fp16 recipe:** SmolLM2-360M overflows fp16 (hidden states up to 78,800 > 65,504); 1.7B fits with 1.4× headroom; bf16 matches fp32 at both. A bf16 recipe is the human's call. vLLM `sync_err` 0.0022–0.0028 (limit 0.002).
+- **1.7B rates:** GRPO 87.6 s/step with GSM8K prompts (generation 41.5 s, training 46 s); curvature 84.5 s per HVP at micro-batch 1 (16-probe trace 2,361 ± 31); GSM8K eval 1.9 s per problem.
+
 **2027-01-01 01:02 IST — Paper C's D test is in: D is equivalent to B; X1 now runs on Azure ML.** (spend ≤ $42.55 of $60)
 - **P3.3 complete (6 seeds; [PAPERC.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/PAPERC.md)):** R1 says the D runs saturate at step 600; the pre-registered D − B TOST at step 600: mean pass@1 difference +0.0008, 90% CI [−0.0113, +0.0129]: **equivalent**.
 - **P3.1 complete (6 seeds):** pass@1 B − A +0.076 ± 0.026 at step 300 (6/6 seeds > 0), +0.019 ± 0.006 at 1,500 (6/6); C − A +0.054 → +0.028 ± 0.016; B − C +0.022 → −0.008 ± 0.012 (2/6 > 0). Not saturated at the 1,500 cap.
