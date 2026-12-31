@@ -196,6 +196,21 @@
    "dfwe_orig": 0.0050076571377837276
   },
   {
+   "run": "p16-sft-n-s1-C-lr3e-5",
+   "original": "p15-w2-n-s1-C-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.84228515625,
+   "pass1_orig": 0.84326171875,
+   "update_norm_new": 3.948610876602972,
+   "update_norm_orig": 3.9498318422773204,
+   "kl_exact_new": 0.012545071663695371,
+   "kl_exact_orig": 0.012500599750672926,
+   "dfwe_new": 0.0019819571009360715,
+   "dfwe_orig": 0.0019821659211185505
+  },
+  {
    "run": "p16-sft-n-s1-D-lr1e-4",
    "original": "p15-w2-n-s1-D-lr1e-4",
    "init_sha_match": true,
@@ -239,11 +254,71 @@
    "kl_exact_orig": 0.021464303010541294,
    "dfwe_new": 0.0019090788571829442,
    "dfwe_orig": 0.0019108985759177521
+  },
+  {
+   "run": "p16-sft-n-s2-B-lr1e-4",
+   "original": "p15-w2-n-s2-B-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.802001953125,
+   "pass1_orig": 0.796630859375,
+   "update_norm_new": 7.656621689824744,
+   "update_norm_orig": 7.586762464844857,
+   "kl_exact_new": 0.004357211560061395,
+   "kl_exact_orig": 0.004902475136363697,
+   "dfwe_new": 0.010529862121403166,
+   "dfwe_orig": 0.010632198926640246
+  },
+  {
+   "run": "p16-sft-n-s2-B-lr3e-5",
+   "original": "p15-w2-n-s2-B-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.862548828125,
+   "pass1_orig": 0.861572265625,
+   "update_norm_new": 3.341900709131649,
+   "update_norm_orig": 3.3410635145869083,
+   "kl_exact_new": 0.002570620212543331,
+   "kl_exact_orig": 0.0025720657276955107,
+   "dfwe_new": 0.002178829786015246,
+   "dfwe_orig": 0.0021763388595505972
+  },
+  {
+   "run": "p16-sft-n-s2-C-lr1e-4",
+   "original": "p15-w2-n-s2-C-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.8310546875,
+   "pass1_orig": 0.83203125,
+   "update_norm_new": 9.120551312820202,
+   "update_norm_orig": 9.1335538711756,
+   "kl_exact_new": 0.018196616270743104,
+   "kl_exact_orig": 0.01886799062889834,
+   "dfwe_new": 0.009237399432199922,
+   "dfwe_orig": 0.009326819217565951
+  },
+  {
+   "run": "p16-sft-n-s2-C-lr3e-5",
+   "original": "p15-w2-n-s2-C-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.828125,
+   "pass1_orig": 0.827880859375,
+   "update_norm_new": 4.18012807883441,
+   "update_norm_orig": 4.181133401073596,
+   "kl_exact_new": 0.017311364512512903,
+   "kl_exact_orig": 0.017257990806159015,
+   "dfwe_new": 0.0024370359418912635,
+   "dfwe_orig": 0.002440093665994514
   }
  ],
  "mean_abs_diff": {
-  "pass1": 0.00537109375,
-  "update_norm": 0.03934133714794155,
-  "dfwe": 8.233201818383384e-05
+  "pass1": 0.004499162946428571,
+  "update_norm": 0.03406603143622021,
+  "dfwe": 7.213458820451568e-05
  }
 }
