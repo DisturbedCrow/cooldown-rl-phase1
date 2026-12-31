@@ -1,10 +1,17 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1, 1.5 and 1.6 updates
 
-*Last updated: 2026-12-31 07:34 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-31 10:06 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.6 (started 2026-12-31 04:31 IST): the last small-scale runs before 1.7B
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (rules R10–R14, Part 1 P1.0–P1.6, Part 2 P2.1–P2.3, Part 3 P3.0–P3.4; written 04:31–04:42, before any Phase 1.6 GPU step). Papers A and B (curvature × move; "merge, don't anneal") are reported on this page; Paper C (the pre-registered null) has its own Notion page.*
+
+**2026-12-31 10:06 IST — Part 1 at about half; the A100 is out of Spot capacity.** (spend ≤ $13.09 of $60)
+- **P1.0 done:** all 43 SFT finals re-run with checkpoints kept and on the Hub.
+- **P1.5 (29 of 58 models, partial):** int4 Δ `val_fwe` per arm so far — D +0.036, A +0.046, C +0.053, B +0.065 (n 2–4 per arm); Track S B_S loses 0.93 greedy pass@1 under int4, A_S 0.08 ([QUANT16.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/QUANT16.md)). Read at the end, not now.
+- **P1.1 (18 of 58 θ₀ models, partial):** pooled over 123 runs, Spearman ρ of Δ `val_fwe` with P (directional curvature × move²) 0.91, with the trace-based ½·(trace/d)·‖Δθ‖² 0.92, with ‖Δθ‖² alone 0.90, with KL to the base model 0.32; B/C trace ratio 1.33–1.35, c(g_SFT) B/C 0.64–1.04 on seeds 0–2 ([PREDICTOR.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/PREDICTOR.md)). The c(g) pairs often differ by > 10 % even at batch 128 (flagged, as R10 says).
+- **P1.2:** all six k = 2 runs healthy (R11); seed 2: A +0.0201, B +0.0311. k = 8 running.
+- **A100:** evicted at 07:23 (restarted within a minute) and at 09:36 (no capacity since); the probe and Part 2 wait for it; measurement jobs that need only the public Hub moved to Azure ML.
 
 **2026-12-31 07:34 IST — first Part 1 numbers.** (spend so far ≤ $6.36 of the $60 cap, [SPEND16.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/SPEND16.md))
 - **P1.0:** 22 of 43 SFT finals re-run with checkpoints kept; they reproduce the originals (mean |Δ| over 19 pairs: pass@1 0.005, ‖Δθ‖ 0.037, Δ `val_fwe` 7.5e-5; [SFT_REPLICATES.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/SFT_REPLICATES.md)).

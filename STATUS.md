@@ -1,6 +1,6 @@
 # Phase 1.6 status
 
-Updated: 2026-12-31 07:34 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2026-12-31 10:06 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
 
@@ -23,20 +23,20 @@ P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; 
 measurements; P1.3–P1.5 ≈ 4 A100-h → **≈ 14 A100-h ($13.6) + 45 T4-h ($7.9) ≈ $21.5** (plus ≤ $7 if R11 adds k = 16).
 Phase 1.6 spent before Part 1: $0.
 
-## Running (07:34 IST) — spend so far ≤ $6.36 of $60 (`analysis/phase16/SPEND16.md`, upper bound)
+## Running (10:06 IST) — spend so far ≤ $13.09 of $60 (`analysis/phase16/SPEND16.md`, upper bound)
 
-- **A100** (5 slots; a 6th caused OOMs): P1.0 SFT re-runs (≈ 22 of 43 done, finals on the Hub; vs originals, mean
-  |Δ| pass@1 0.005, ‖Δθ‖ 0.037, Δ val_fwe 7.5e-5 over 19 pairs: `analysis/phase16/SFT_REPLICATES.md`). Done: P1.1 smoke,
-  **c(u) on all 128 existing finals** (SFT median 2.2e-4, RL median 6.3e-4; cos(u, g) ≈ −0.05). Next: P1.2/P1.3
-  measurements, c(u) of the new finals, the probe (after P1.0), quantisation jobs 03–05, then Part 2.
-- **T4s:** P1.2 — k = 2 done for seeds 0–1 (all healthy by R11; finals on the Hub), k = 2 seed 2 and k = 8 running.
-- **Azure ML (A35):** θ₀ curvature (4 lanes, ≈ 33 min per model on a low-priority T4) and quantisation (≈ 3.5 min per
-  model; smoke passed: n-s0-B int4 Δ val_fwe +0.059, greedy pass@1 0.865 → 0.643).
-- **Engineering events (all fixed, no result affected):** A100 Spot capacity 04:44–05:12; A100 disk full (Hub-backed
-  copies removed); OOM at 6 slots and at curvature micro-batch 4 (micro-batch 1 now; the HVP sums exactly over
-  pieces); vLLM start-up memory races on the shared A100 (starts staggered, 5 attempts); a post-measure copy race
-  (4 k = 2 `loss.json` re-fetched; the queue now waits for the measurement); a shared-cache cleanup that broke one c(u)
-  item (re-run, per-job caches); a lane-state race in `p16_aml.py` (restored, locked).
+- **A100: Spot-evicted at 07:23 (restarted by the queue, its runs requeued) and again at 09:36; no capacity since**
+  (`OverconstrainedZonalAllocationRequest` / capacity restrictions); the queue retries every ≈ 5 min. Waiting for it:
+  P1.4 probe (needs the Kaggle token and ≈ 13 GB), Part 2 (80 GB).
+- **P1.0 done:** 43 SFT finals on the Hub (re-executions match their originals: `analysis/phase16/SFT_REPLICATES.md`).
+- **P1.1:** c(u) of 128 existing finals done; θ₀ curvature 18 of 58 models collected (Azure ML lanes, 4 running);
+  c(u) of P1.0's finals queued on Azure ML (lane m1).
+- **P1.2:** k = 2 all 6 done (healthy, R11); k = 8: 4 running on the T4s, 2 + 6 zeroed-negative k = 4 queued;
+  P1.2/P1.3 final measurements: 2 done (A100), the rest on Azure ML (lanes m1, m2) or after the runs.
+- **P1.5:** 29 of 58 models done (Azure ML), jobs 03–05 running.
+- **Queue incidents since 07:30 (fixed):** the dispatcher died on an ssh timeout at 08:12 (now under a supervisor
+  loop); the restart started one P1.2 run twice (the later copy killed after 24 min, before any push; state is now
+  saved after every start); the Azure ML collector had downloaded nothing (fixed; 7 jobs collected).
 
 ---
 
