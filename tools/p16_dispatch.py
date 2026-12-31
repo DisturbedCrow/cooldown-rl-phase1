@@ -34,7 +34,8 @@ JOBS_DIR = ROOT / "configs/phase16/jobs"
 RESULTS = ROOT / "results/phase16"
 DIR = ROOT / "runs" / "dispatch16"
 DECISIONS = RESULTS / "decisions.jsonl"
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 5  # vLLM start-up memory races on the shared A100 fail a job before any step; they are retried
+STARTS_PER_ROUND = 2  # per VM: staggered starts, so vLLM memory profiling of new jobs does not overlap
 PREFER_MINUTES = 30
 IDLE_MINUTES = 15
 A100_RL_MAX = 2  # RL runs sharing the A100 with Part 1's measurement jobs (PREREG hardware rule), at most this many
@@ -202,7 +203,10 @@ def main(argv=None):
                 continue
             free = [str(k) for k in range(w["slots"]) if (vm, str(k)) not in busy
                     and not (pr["slots"].get(str(k)) or {}).get("alive")]
+            started_here = 0
             for k in free:
+                if started_here >= STARTS_PER_ROUND:
+                    break
                 rl_here = sum(1 for n, (v, _) in state["running"].items() if v == vm and n in jobs
                               and jobs[n].get("kind", "rl") == "rl")
                 groups = {}
@@ -245,6 +249,7 @@ def main(argv=None):
                     state["started_at"][pick] = time.time()
                     eligible.remove(pick)
                     started.append([pick, vm, k])
+                    started_here += 1
                     state["idle_since"].pop(vm, None)
                     AD.log("job started", job=pick, vm=vm, slot=k, gpu=w["gpu"], part=jobs[pick]["part"],
                            attempt=state["attempts"][pick])
