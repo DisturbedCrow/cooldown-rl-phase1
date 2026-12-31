@@ -5,7 +5,9 @@
    "rates": {
     "sources": {
      "grpo": "configs/phase16/task_config_p2_gsm8k.json smoke, grpo_vllm_ladder1",
-     "gsm_eval": "GSM8K smoke, SFT step-0 eval (64 problems, greedy + 8 samples)"
+     "gsm_eval": "GSM8K smoke, SFT step-0 eval (64 problems, greedy + 8 samples)",
+     "hvp": "recurv (hub kernels off, micro-batch 1)",
+     "train": "trainrate (seq 2048, micro-batch 1)"
     },
     "grpo_gen_s": 41.52532147710004,
     "grpo_train_s": 46.0337842045,
@@ -15,12 +17,16 @@
      "gen_batch": 128
     },
     "grpo_peak_mib": 80576,
-    "gsm_eval_s_per_problem": 1.9198941037187502
+    "gsm_eval_s_per_problem": 1.9198941037187502,
+    "s_per_hvp": 84.50176418431249,
+    "l32_s": 8.79615068435669,
+    "train_tok_s": 7023.812042339763,
+    "sft_step_s": 6.5784789970843125
    },
    "items": [
     {
      "item": "branches B and C, 2B tokens each",
-     "gpu_h": null,
+     "gpu_h": 158.19203367249833,
      "how": "2 x 2e9 tokens / measured training tok/s"
     },
     {
@@ -30,12 +36,12 @@
     },
     {
      "item": "geometry (R10) on 4 models",
-     "gpu_h": null,
+     "gpu_h": 8.637958116618611,
      "how": "4 x 92 HVPs x measured s/HVP"
     },
     {
      "item": "SFT x 2 LRs x 4 models (300 steps)",
-     "gpu_h": null,
+     "gpu_h": 4.385652664722874,
      "how": "8 x 300 steps x (64 GSM8K examples x mean tokens / training tok/s)"
     },
     {
@@ -55,7 +61,7 @@
     },
     {
      "item": "val_fwe L512, 24 models",
-     "gpu_h": null,
+     "gpu_h": 0.9382560729980469,
      "how": "24 x 16 x measured L32 seconds"
     },
     {
@@ -64,12 +70,8 @@
      "how": "24 x measured lm-eval seconds"
     }
    ],
-   "total_gpu_h_known": 150.47515870480026,
+   "total_gpu_h_known": 322.6290592316381,
    "pending": [
-    "branches B and C, 2B tokens each",
-    "geometry (R10) on 4 models",
-    "SFT x 2 LRs x 4 models (300 steps)",
-    "val_fwe L512, 24 models",
     "lm-eval (3 tasks), 24 models"
    ]
   },
@@ -78,7 +80,8 @@
     "sources": {
      "grpo": "configs/phase16/task_config_p2_gsm8k.json smoke, grpo_vllm_ladder0",
      "gsm_eval": "GSM8K smoke, SFT step-0 eval (64 problems, greedy + 8 samples)",
-     "hvp": "recurv (hub kernels off, micro-batch 2)"
+     "hvp": "recurv (hub kernels off, micro-batch 2)",
+     "train": "trainrate (seq 2048, micro-batch 8)"
     },
     "grpo_gen_s": 17.295904004900013,
     "grpo_train_s": 16.13607250189998,
@@ -90,12 +93,14 @@
     "grpo_peak_mib": 56580,
     "gsm_eval_s_per_problem": 0.8680482069687514,
     "s_per_hvp": 23.369352263250022,
-    "l32_s": 2.333599805831909
+    "l32_s": 2.333599805831909,
+    "train_tok_s": 34459.272252939,
+    "sft_step_s": 1.34088728458446
    },
    "items": [
     {
      "item": "branches B and C, 2B tokens each",
-     "gpu_h": null,
+     "gpu_h": 32.24418388627883,
      "how": "2 x 2e9 tokens / measured training tok/s"
     },
     {
@@ -110,7 +115,7 @@
     },
     {
      "item": "SFT x 2 LRs x 4 models (300 steps)",
-     "gpu_h": null,
+     "gpu_h": 0.8939248563896399,
      "how": "8 x 300 steps x (64 GSM8K examples x mean tokens / training tok/s)"
     },
     {
@@ -139,10 +144,8 @@
      "how": "24 x measured lm-eval seconds"
     }
    ],
-   "total_gpu_h_known": 59.83887067484394,
+   "total_gpu_h_known": 92.97697941751241,
    "pending": [
-    "branches B and C, 2B tokens each",
-    "SFT x 2 LRs x 4 models (300 steps)",
     "lm-eval (3 tasks), 24 models"
    ]
   }

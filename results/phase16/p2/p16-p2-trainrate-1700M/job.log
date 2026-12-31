@@ -1,0 +1,14 @@
+[W1231 20:23:43.718334724 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3221225472 bytes (free: 429719552, total: 85093777408).
+[W1231 20:23:43.772796753 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3221225472 bytes (free: 2174550016, total: 85093777408).
+[p16_p2 20:23:43] 1700M micro 8: OOM
+[W1231 20:23:45.391614258 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 6094848, total: 85093777408).
+[W1231 20:23:45.391799088 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 6094848, total: 85093777408).
+[p16_p2 20:23:45] 1700M micro 4: OOM
+[W1231 20:23:46.128455745 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 33554432 bytes (free: 33357824, total: 85093777408).
+[W1231 20:23:46.137167540 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 20774912, total: 85093777408).
+[W1231 20:23:46.137362910 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 20774912, total: 85093777408).
+[p16_p2 20:23:46] 1700M micro 2: OOM
+/home/crl/code-rl/tools/p16_p2.py:552: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "loss_last": float(loss)})
+[p16_p2 20:23:52] 1700M micro 1: 7024 tok/s, peak 82.6 GB

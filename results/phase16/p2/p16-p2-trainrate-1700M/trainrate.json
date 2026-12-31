@@ -1,0 +1,30 @@
+{
+ "size": "1700M",
+ "host": "crl-a100-01",
+ "seq": 2048,
+ "tries": [
+  {
+   "micro": 8,
+   "ok": false,
+   "oom": true
+  },
+  {
+   "micro": 4,
+   "ok": false,
+   "oom": true
+  },
+  {
+   "micro": 2,
+   "ok": false,
+   "oom": true
+  },
+  {
+   "micro": 1,
+   "ok": true,
+   "step_s": 0.29157955646514894,
+   "tok_s": 7023.812042339763,
+   "peak_alloc_gb": 82.61588736,
+   "loss_last": 2.0107903480529785
+  }
+ ]
+}

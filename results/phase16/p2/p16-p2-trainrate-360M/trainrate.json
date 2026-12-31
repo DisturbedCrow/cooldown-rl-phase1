@@ -1,0 +1,15 @@
+{
+ "size": "360M",
+ "host": "crl-a100-01",
+ "seq": 2048,
+ "tries": [
+  {
+   "micro": 8,
+   "ok": true,
+   "step_s": 0.4754598379135132,
+   "tok_s": 34459.272252939,
+   "peak_alloc_gb": 40.189238784,
+   "loss_last": NaN
+  }
+ ]
+}

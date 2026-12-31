@@ -1,0 +1,8 @@
+/home/crl/code-rl/tracks_s/convert_nanotron.py:269: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  master_maxdiff = max(master_maxdiff, float((master.float() - w.float()).abs().max()))
+[p16_p2 20:26:32] 360M: layout ok True, val_fwe diff -0.0002
+/home/crl/code-rl/tools/p16_p2.py:552: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "loss_last": float(loss)})
+[p16_p2 20:26:42] 360M micro 8: 34459 tok/s, peak 40.2 GB
