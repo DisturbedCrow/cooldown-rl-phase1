@@ -17,6 +17,14 @@ P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.
    (your account and Abhinav's) can push finals only if an `HF_TOKEN` is put in Colab's Secrets panel. Kaggle: one
    account (`first`), weekly quota back on 2027-01-02 05:30 IST.
 
+3. **P3.2 X1 is stalled on Colab (22:50).** All six Colab lanes stopped after one 300-step segment each (logs end
+   with the step-300 push ≈ 18:25 IST; every tab shows "Reconnect"): 4 runs are at step 300 on the Hub, 5 at step 0.
+   At one segment per account per session, 1,500 steps take about five sessions per run. Options: (a) keep X1 on
+   Colab — you reconnect the six lanes whenever they get a GPU (each resumes from the Hub); (b) move X1 to the Azure
+   T4s once P1.2's k = 16 runs end — the pre-registered estimate was ≈ 100 T4-h ≈ $17 for all 9 runs, which with the
+   ≤ $37.42 spent so far would go past the $60 cap, so it needs your OK; (c) a mix (Colab for the 4 runs at 300,
+   Azure for the rest).
+
 ## Part 1 estimate (R9, before its first GPU step; cap $60 Azure)
 
 P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; P1.2 18 T4 runs ≈ 45 T4-h + ≈ 1 A100-h of
