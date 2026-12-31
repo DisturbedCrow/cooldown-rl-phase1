@@ -184,13 +184,22 @@ def summary_rows(path):
     return rows
 
 
+def ensure_converted(size, out):
+    """The converted HF directory on /nvme; re-converted (same pinned revision, same layout check) when an eviction
+    wiped the ephemeral disk, with that conversion's record in <out>/reconvert/."""
+    hf = nvme() / f"p2-{size}" / "converted/hf"
+    if not (hf / "config.json").exists():
+        rc = convert(argparse.Namespace(size=size, out=str(Path(out) / "reconvert")))
+        if rc or not (hf / "config.json").exists():
+            raise SystemExit(f"{hf}: re-conversion failed (rc {rc})")
+    return hf
+
+
 def smoke(args):
     out = Path(args.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     scratch = nvme() / f"p2-{args.size}"
-    hf = scratch / "converted/hf"
-    if not (hf / "config.json").exists():
-        raise SystemExit(f"{hf}: run the convert job on this VM first")
+    hf = ensure_converted(args.size, out)
     from tools.p15_sft_job import track_s_data
     val_mix, val_fwe = track_s_data(Path.home() / "p15data/data/S")
     gsm = getattr(args, "gsm", False)  # PREREG A37: GSM8K-style placeholder prompts (4-shot), eval on 64 problems
@@ -270,6 +279,8 @@ def smoke(args):
         rec["items"]["curvature"]["result"] = json.loads((out / "curv.json").read_text())
     save()
     lm = Path.home() / "venv-lmeval"
+    if lm.is_symlink() and not lm.exists():  # its target on /nvme was wiped by an eviction
+        lm.resolve().mkdir(parents=True, exist_ok=True)
     if not (lm / "bin/lm_eval").exists():
         subprocess.run(f"python3 -m venv {lm} && {lm}/bin/pip install -q 'lm-eval==0.4.9' 'transformers==4.57.6' "
                        f"accelerate", shell=True, check=False)
@@ -329,9 +340,7 @@ def recurv(args):
     """PREREG A38: the smoke's curvature item again (hub kernels off, HVP self-check), into <out>/curv.json."""
     out = Path(args.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
-    hf = nvme() / f"p2-{args.size}" / "converted/hf"
-    if not (hf / "config.json").exists():
-        raise SystemExit(f"{hf}: not converted (run convert first)")
+    hf = ensure_converted(args.size, out)
     cmd = [sys.executable, str(ROOT / "tools/p16_p2.py"), "curv", "--hf", str(hf), "--out", str(out / "curv.json")]
     rec = {"size": args.size, "host": os.uname().nodename, "item": run(cmd, out / "curv.log")}
     if (out / "curv.json").exists():
