@@ -1,0 +1,104 @@
+[
+ {
+  "name": "rl-p16-k-n-s0-A-lr3e-5-k16",
+  "wave": "k",
+  "part": 1,
+  "init": "n-s0-stable.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": null,
+  "args": [
+   "--set",
+   "updates_per_batch=16"
+  ],
+  "post_measure": true,
+  "after": [
+   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "rl-p16-k-n-s1-A-lr3e-5-k16",
+  "wave": "k",
+  "part": 1,
+  "init": "n-s1-stable.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": null,
+  "args": [
+   "--set",
+   "updates_per_batch=16"
+  ],
+  "post_measure": true,
+  "after": [
+   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "rl-p16-k-n-s2-A-lr3e-5-k16",
+  "wave": "k",
+  "part": 1,
+  "init": "n-s2-stable.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": null,
+  "args": [
+   "--set",
+   "updates_per_batch=16"
+  ],
+  "post_measure": true,
+  "after": [
+   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "rl-p16-k-n-s0-B-lr3e-5-k16",
+  "wave": "k",
+  "part": 1,
+  "init": "n-s0-B.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": null,
+  "args": [
+   "--set",
+   "updates_per_batch=16"
+  ],
+  "post_measure": true,
+  "after": [
+   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "rl-p16-k-n-s1-B-lr3e-5-k16",
+  "wave": "k",
+  "part": 1,
+  "init": "n-s1-B.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": null,
+  "args": [
+   "--set",
+   "updates_per_batch=16"
+  ],
+  "post_measure": true,
+  "after": [
+   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ },
+ {
+  "name": "rl-p16-k-n-s2-B-lr3e-5-k16",
+  "wave": "k",
+  "part": 1,
+  "init": "n-s2-B.pt",
+  "lr": 3e-05,
+  "task_config": "configs/stage4/task_config_track_n.json",
+  "gpu": null,
+  "args": [
+   "--set",
+   "updates_per_batch=16"
+  ],
+  "post_measure": true,
+  "after": [
+   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+  ]
+ }
+]

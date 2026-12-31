@@ -314,22 +314,51 @@
    "k": 4,
    "negzero": true,
    "run": "rl-p16-k-n-s2-A-lr3e-5-k4-negzero",
-   "dfwe": 0.00437856955728666,
+   "dfwe": 0.004378562099423,
    "norm": 6.692068124899456,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.024631790923439766,
+   "dfwe_L32": 0.004261005658907635,
    "entropy_251_300": 0.013291011416541189,
    "pass1_300": 0.8154296875,
-   "source": "results/phase16/k/rl-p16-k-n-s2-A-lr3e-5-k4-negzero/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s2-A-lr3e-5-k4-negzero/rl-p16-k-n-s2-A-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.004062079118379636,
    "sft_source": "w2/p15-w2-n-s2-A-lr1e-4 (SFT 1e-4)",
-   "minus_sft": 0.00031649043890702444,
+   "minus_sft": 0.0003164829810433645,
    "r11": {
     "run": "rl-p16-k-n-s2-A-lr3e-5-k4-negzero",
     "entropy_mean_251_300": 0.013291011416541189,
     "pass1_step0": 0.1923828125,
     "pass1_step300": 0.8154296875,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "A",
+   "seed": 2,
+   "k": 8,
+   "negzero": false,
+   "run": "rl-p16-k-n-s2-A-lr3e-5-k8",
+   "dfwe": 0.39320754072649855,
+   "norm": 28.951889318960287,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.07079896798419757,
+   "pass1_300": 0.724853515625,
+   "source": "results/phase16/k/rl-p16-k-n-s2-A-lr3e-5-k8/loss.json",
+   "device": "cuda",
+   "sft_at_norm": null,
+   "sft_source": "beyond the SFT range",
+   "minus_sft": null,
+   "r11": {
+    "run": "rl-p16-k-n-s2-A-lr3e-5-k8",
+    "entropy_mean_251_300": 0.07079896798419757,
+    "pass1_step0": 0.192138671875,
+    "pass1_step300": 0.724853515625,
     "clause_entropy_below_0.005": false,
     "clause_pass1_drop_over_0.10": false,
     "nonfinite_or_skipped_steps": [],
@@ -653,11 +682,11 @@
    "run": "rl-p16-k-n-s2-B-lr3e-5-k4-negzero",
    "dfwe": 0.003551235180330181,
    "norm": 5.539385923403502,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.007023746170305113,
+   "dfwe_L32": 0.003123741112613043,
    "entropy_251_300": 0.012959701500719466,
    "pass1_300": 0.8125,
-   "source": "results/phase16/k/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s2-B-lr3e-5-k4-negzero/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.005068218308879935,
    "sft_source": "w2/p15-w2-n-s2-B-lr1e-4 (SFT 1e-4)",
@@ -682,11 +711,11 @@
    "run": "rl-p16-k-n-s2-B-lr3e-5-k8",
    "dfwe": 0.43233546110658505,
    "norm": 31.136116720211028,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.09358355919881198,
+   "dfwe_L32": 0.4652783644630527,
    "entropy_251_300": 0.26448102988626515,
    "pass1_300": 0.700927734375,
-   "source": "results/phase16/k/rl-p16-k-n-s2-B-lr3e-5-k8/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s2-B-lr3e-5-k8/rl-p16-k-n-s2-B-lr3e-5-k8/loss.json",
    "device": "cuda",
    "sft_at_norm": null,
    "sft_source": "beyond the SFT range",
@@ -760,12 +789,19 @@
    "rise_A": 0.13024199440099382,
    "rise_B": 0.20643708573058905,
    "B_minus_A": 0.07619509132959523
+  },
+  {
+   "seed": 2,
+   "k": 8,
+   "rise_A": 0.38775425013209386,
+   "rise_B": 0.42561379112922326,
+   "B_minus_A": 0.037859540997129404
   }
  ],
  "sign_test": {
-  "positive": 6,
-  "n": 8,
-  "p_one_sided": 0.14453125
+  "positive": 7,
+  "n": 9,
+  "p_one_sided": 0.08984375
  },
  "per_k": {
   "2": {
@@ -777,8 +813,8 @@
    "n": 3
   },
   "8": {
-   "positive": 1,
-   "n": 2
+   "positive": 2,
+   "n": 3
   }
  },
  "slopes": [
@@ -796,9 +832,9 @@
   },
   {
    "seed": 2,
-   "A": 1.6070963075883133,
+   "A": 1.4743373058993317,
    "B": 1.4415199177137654,
-   "B_minus_A": -0.16557638987454792
+   "B_minus_A": -0.03281738818556623
   }
  ],
  "negzero": [
@@ -819,9 +855,9 @@
   {
    "arm": "A",
    "seed": 2,
-   "dfwe_ratio": 0.032267661749891596,
+   "dfwe_ratio": 0.032267606789517254,
    "norm_ratio": 0.4185346831552013,
-   "per_move2_ratio": 0.1842063468679381
+   "per_move2_ratio": 0.18420603311574066
   },
   {
    "arm": "B",
