@@ -22,17 +22,17 @@
    "k": 2,
    "negzero": false,
    "run": "rl-p16-k-n-s0-A-lr3e-5-k2",
-   "dfwe": null,
+   "dfwe": 0.014958872939601076,
    "norm": 6.982551154602112,
    "kl": null,
    "dfwe_L32": null,
    "entropy_251_300": 0.011156043891470955,
    "pass1_300": 0.81005859375,
-   "source": null,
+   "source": "results/phase16/k/rl-p16-k-n-s0-A-lr3e-5-k2/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.004869491143975502,
    "sft_source": "w2/p15-w2-n-s0-A-lr1e-4 (SFT 1e-4)",
-   "minus_sft": null,
+   "minus_sft": 0.010089381795625574,
    "r11": {
     "run": "rl-p16-k-n-s0-A-lr3e-5-k2",
     "entropy_mean_251_300": 0.011156043891470955,
@@ -79,6 +79,35 @@
    "source": "W1",
    "device": "cuda",
    "r11": null
+  },
+  {
+   "arm": "A",
+   "seed": 1,
+   "k": 2,
+   "negzero": false,
+   "run": "rl-p16-k-n-s1-A-lr3e-5-k2",
+   "dfwe": 0.019586734641216186,
+   "norm": 7.373246325542895,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.01587983021336442,
+   "pass1_300": 0.824951171875,
+   "source": "results/phase16/k/rl-p16-k-n-s1-A-lr3e-5-k2/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.003547135057935691,
+   "sft_source": "w2/p15-w2-n-s1-A-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.016039599583280495,
+   "r11": {
+    "run": "rl-p16-k-n-s1-A-lr3e-5-k2",
+    "entropy_mean_251_300": 0.01587983021336442,
+    "pass1_step0": 0.2158203125,
+    "pass1_step300": 0.824951171875,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
   },
   {
    "arm": "A",
@@ -153,6 +182,35 @@
   {
    "arm": "B",
    "seed": 0,
+   "k": 2,
+   "negzero": false,
+   "run": "rl-p16-k-n-s0-B-lr3e-5-k2",
+   "dfwe": 0.020518479109509435,
+   "norm": 6.150369716068178,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.008027217118102297,
+   "pass1_300": 0.84033203125,
+   "source": "results/phase16/k/rl-p16-k-n-s0-B-lr3e-5-k2/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.007599312858451057,
+   "sft_source": "w2/p15-w2-n-s0-B-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.012919166251058378,
+   "r11": {
+    "run": "rl-p16-k-n-s0-B-lr3e-5-k2",
+    "entropy_mean_251_300": 0.008027217118102297,
+    "pass1_step0": 0.712158203125,
+    "pass1_step300": 0.84033203125,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "B",
+   "seed": 0,
    "k": 4,
    "negzero": false,
    "run": "rl-p15-w5-n-s0-B-lr3e-5-k4",
@@ -184,6 +242,35 @@
    "source": "W1",
    "device": "cuda",
    "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 1,
+   "k": 2,
+   "negzero": false,
+   "run": "rl-p16-k-n-s1-B-lr3e-5-k2",
+   "dfwe": 0.026662019224343858,
+   "norm": 6.844739172055509,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.012726442696944564,
+   "pass1_300": 0.8623046875,
+   "source": "results/phase16/k/rl-p16-k-n-s1-B-lr3e-5-k2/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.00845170374734927,
+   "sft_source": "w2/p15-w2-n-s1-B-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.018210315476994587,
+   "r11": {
+    "run": "rl-p16-k-n-s1-B-lr3e-5-k2",
+    "entropy_mean_251_300": 0.012726442696944564,
+    "pass1_step0": 0.7646484375,
+    "pass1_step300": 0.8623046875,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
   },
   {
    "arm": "B",
@@ -243,10 +330,24 @@
  "rise_pairs": [
   {
    "seed": 0,
+   "k": 2,
+   "rise_A": 0.010482478584595167,
+   "rise_B": 0.01443782370111446,
+   "B_minus_A": 0.003955345116519293
+  },
+  {
+   "seed": 0,
    "k": 4,
    "rise_A": 0.14321840869832725,
    "rise_B": 0.15654465273561602,
    "B_minus_A": 0.01332624403728877
+  },
+  {
+   "seed": 1,
+   "k": 2,
+   "rise_A": 0.015484253332412212,
+   "rise_B": 0.019988204493667006,
+   "B_minus_A": 0.004503951161254793
   },
   {
    "seed": 1,
@@ -264,14 +365,14 @@
   }
  ],
  "sign_test": {
-  "positive": 2,
-  "n": 3,
-  "p_one_sided": 0.5
+  "positive": 4,
+  "n": 5,
+  "p_one_sided": 0.1875
  },
  "per_k": {
   "2": {
-   "positive": 0,
-   "n": 0
+   "positive": 2,
+   "n": 2
   },
   "4": {
    "positive": 2,
@@ -284,10 +385,16 @@
  },
  "slopes": [
   {
-   "seed": 0
+   "seed": 0,
+   "A": 1.7481650560934516,
+   "B": 1.6431681720212143,
+   "B_minus_A": -0.10499688407223728
   },
   {
-   "seed": 1
+   "seed": 1,
+   "A": 1.83233921546023,
+   "B": 1.5881571543929058,
+   "B_minus_A": -0.2441820610673242
   },
   {
    "seed": 2

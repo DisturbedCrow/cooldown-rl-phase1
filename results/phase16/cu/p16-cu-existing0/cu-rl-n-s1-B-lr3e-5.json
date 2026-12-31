@@ -1,0 +1,18 @@
+{
+ "run": "rl-n-s1-B-lr3e-5",
+ "theta0": "n-s1-B.pt",
+ "seed": 1,
+ "alg": "rl",
+ "theta0_sha": "ef1f492e47a4be5d",
+ "host": "crl-a100-01",
+ "config_init_sha256": "ef1f492e47a4be5d",
+ "final_source": "kaggle:vivekgupta008/cooldown-phase1-s4-sweep-w1b",
+ "final_safetensors_sha256": "2a59f9fb4d42d598339fff6a3d45d118ac6460bcb9dc5d3d694f2e359c6cf038",
+ "norm": 3.8796514567132667,
+ "c_u": 0.0008909939448978933,
+ "uHu_raw": 0.01341096948916515,
+ "Hu_norm": 0.14416153172492888,
+ "cos_u_g": -0.02832691607003339,
+ "seconds": 19.518123490000107,
+ "ok": true
+}

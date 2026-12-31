@@ -1,0 +1,58 @@
+[p16_curv 00:40:33] p15-w2x-n-s3-B-lr2e-4: c(u) 0.000301739987103362 norm 14.000482099002946 ok True
+[p16_curv 00:41:11] p15-w2y-n-s3-B-lr1e-4: c(u) 0.0004117233990378985 norm 7.691213836993366 ok True
+[p16_curv 00:42:01] p15-w2y-n-s3-B-lr3e-4: c(u) 0.0002263718843587214 norm 20.31584839495401 ok True
+[p16_curv 00:42:48] p15-w2y-n-s3-B-lr3e-5: c(u) 0.0004352842078446174 norm 3.387299426755719 ok True
+[p16_curv 00:43:21] rl-p15-w6-n-s3-B-lr1e-4: c(u) 0.000741553168176343 norm 11.486365133409443 ok True
+[p16_curv 00:43:56] rl-p15-w6-n-s3-B-lr1e-5: c(u) 0.0007113161280304449 norm 1.598764043526207 ok True
+[p16_curv 00:44:24] rl-p15-w6-n-s3-B-lr3e-5: c(u) 0.000825116397493002 norm 3.895101204503701 ok True
+[p16_curv 00:44:53] p15-w2x-n-s2-B-lr1e-4-sftseed1: c(u) 0.00034673415680883395 norm 7.536400061530652 ok True
+No files matched allow_patterns=['runs/rl-n-s2-B-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 00:46:11] rl-n-s2-B-lr1e-5: c(u) 0.0007538240238244103 norm 1.6357320914313997 ok True
+No files matched allow_patterns=['runs/rl-n-s2-B-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 00:47:16] rl-n-s2-B-lr3e-5: c(u) 0.0008439591313984671 norm 4.040628754174282 ok True
+No files matched allow_patterns=['runs/rl-n-s2-B-lr3e-6/checkpoints/step_000300/*'].
+[p16_curv 00:48:30] rl-n-s2-B-lr3e-6: c(u) 0.0011253719319541619 norm 0.6415839153539 ok True
+[p16_curv 00:49:11] rl-p15-w5-n-s2-B-lr1e-5-k4: c(u) 0.0011154585829882967 norm 5.019342042148156 ok True
+[p16_curv 00:49:43] rl-p15-w5-n-s2-B-lr3e-5-k4: c(u) 0.0011690699099868123 norm 15.691193505358381 ok True
+[p16_curv 00:50:30] p15-w2x-n-s4-C-lr2e-4: c(u) 0.00010411422381806011 norm 15.693893573769314 ok True
+[p16_curv 00:51:32] rl-p15-w6-n-s4-C-lr1e-4: c(u) 0.0005023565742225514 norm 12.88613224520934 ok True
+[p16_curv 00:52:01] rl-p15-w6-n-s4-C-lr1e-5: c(u) 0.0005518767111503516 norm 1.9858654041520132 ok True
+[p16_curv 00:52:34] rl-p15-w6-n-s4-C-lr3e-5: c(u) 0.0005143225748119145 norm 4.2249883375257955 ok True
+[p16_curv 00:53:01] rl-p15-w6m-n-s4-C-lr2.6e-5: c(u) 0.0004964999499343187 norm 3.827720884038653 ok True
+[p16_curv 00:53:21] rl-p15-w6m-n-s4-C-lr7e-6: c(u) 0.0005995390432419838 norm 1.5751760237696364 ok True
+[p16_curv 00:53:55] p15-w2-n-s0-A-lr3e-4: c(u) 0.00012170169615008576 norm 20.900534103005796 ok True
+No files matched allow_patterns=['runs/rl-n-s0-A-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 00:55:28] rl-n-s0-A-lr1e-5: c(u) 0.0006115534369868711 norm 2.084384696741891 ok True
+No files matched allow_patterns=['runs/rl-n-s0-A-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 00:56:34] rl-n-s0-A-lr3e-5: c(u) 0.0005580960611472993 norm 4.247195640938972 ok True
+No files matched allow_patterns=['runs/rl-n-s0-A-lr3e-6/checkpoints/step_000300/*'].
+[p16_curv 00:57:35] rl-n-s0-A-lr3e-6: c(u) 0.0008850878928243126 norm 1.0612168310220762 ok True
+[p16_curv 00:57:56] rl-p15-w5-n-s0-A-lr3e-5-k4: c(u) 0.00127999920664966 norm 13.607980738384422 ok True
+[p16_curv 00:58:43] p15-w2x-n-s4-B-lr2e-4: c(u) 0.0001626977608580218 norm 14.620426162526766 ok True
+[p16_curv 00:59:37] rl-p15-w6-n-s4-B-lr1e-4: c(u) 0.0008267566387007085 norm 11.093842675048162 ok True
+[p16_curv 01:00:00] rl-p15-w6-n-s4-B-lr1e-5: c(u) 0.0008190291671279402 norm 1.564907467219909 ok True
+[p16_curv 01:00:25] rl-p15-w6-n-s4-B-lr3e-5: c(u) 0.0009345115836324482 norm 3.9339138027240317 ok True
+No files matched allow_patterns=['runs/rl-n-s0-Bp-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:02:07] rl-n-s0-Bp-lr1e-5: c(u) 0.0009125100642177812 norm 1.5338024575480662 ok True
+[p16_curv 01:02:31] rl-n-s0-Bp-lr3e-5: c(u) 0.0007347496307938507 norm 3.7008653500492743 ok True
+No files matched allow_patterns=['runs/rl-n-s0-E10-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:04:19] rl-n-s0-E10-lr1e-5: c(u) 0.0005493431955333561 norm 1.7111256104177412 ok True
+No files matched allow_patterns=['runs/rl-n-s0-E10-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:05:09] rl-n-s0-E10-lr3e-5: c(u) 0.0004887523837991075 norm 3.8430842141235844 ok True
+[p16_curv 01:05:58] rl-n-s1-Bp-lr1e-5: c(u) 0.000748113366123791 norm 1.5276535126631483 ok True
+No files matched allow_patterns=['runs/rl-n-s1-Bp-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:06:47] rl-n-s1-Bp-lr3e-5: c(u) 0.0008813566530960066 norm 3.7855371820245862 ok True
+No files matched allow_patterns=['runs/rl-n-s1-E10-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:08:28] rl-n-s1-E10-lr1e-5: c(u) 0.0006870867880156052 norm 1.7250654617816434 ok True
+No files matched allow_patterns=['runs/rl-n-s1-E10-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:09:29] rl-n-s1-E10-lr3e-5: c(u) 0.0006403643087687712 norm 4.005257099952768 ok True
+No files matched allow_patterns=['runs/rl-n-s2-Bp-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:11:25] rl-n-s2-Bp-lr1e-5: c(u) 0.0008267023952923238 norm 1.6162947363831657 ok True
+[p16_curv 01:11:40] rl-n-s2-Bp-lr3e-5: c(u) 0.0007559712052214576 norm 4.075719427763886 ok True
+No files matched allow_patterns=['runs/rl-n-s2-E10-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:13:13] rl-n-s2-E10-lr1e-5: c(u) 0.0005514270447409589 norm 1.813982740591934 ok True
+No files matched allow_patterns=['runs/rl-n-s2-E10-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:14:10] rl-n-s2-E10-lr3e-5: c(u) 0.0006382439202852535 norm 4.251884008660572 ok True
+[p16_curv 01:15:24] rl-n-s2-F-lr1e-5: c(u) 0.0007072523732556173 norm 1.627104922123538 ok True
+[p16_curv 01:16:00] rl-n-s2-F-lr3e-5: c(u) 0.0007566596940655745 norm 3.9679276586238554 ok True
+[p16_curv 01:17:00] rl-p15-w6-n-s5-D-lr3e-5: c(u) 0.000593977208790476 norm 3.9432756910194557 ok True

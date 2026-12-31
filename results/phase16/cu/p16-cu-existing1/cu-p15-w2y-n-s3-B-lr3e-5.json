@@ -1,0 +1,18 @@
+{
+ "run": "p15-w2y-n-s3-B-lr3e-5",
+ "theta0": "n-s3-B.pt",
+ "seed": 3,
+ "alg": "sft",
+ "theta0_sha": "7202c7cc3daa45ba",
+ "host": "crl-a100-01",
+ "config_init_sha256": "7202c7cc3daa45ba",
+ "final_source": "hub",
+ "final_safetensors_sha256": "06ddb0eb68f07d9e484a070054e0a930b0dd889af6878690dea52b598beb5db4",
+ "norm": 3.387299426755719,
+ "c_u": 0.0004352842078446174,
+ "uHu_raw": 0.004994362816608703,
+ "Hu_norm": 0.11012864878652827,
+ "cos_u_g": -0.06730341017038,
+ "seconds": 15.03981487100009,
+ "ok": true
+}

@@ -149,11 +149,41 @@
    "kl_exact_orig": 0.021529578472998592,
    "dfwe_new": 0.0009933128617958253,
    "dfwe_orig": 0.0009908219353307324
+  },
+  {
+   "run": "p16-sft-n-s1-B-lr1e-4",
+   "original": "p15-w2-n-s1-B-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.808349609375,
+   "pass1_orig": 0.816162109375,
+   "update_norm_new": 7.245418385273527,
+   "update_norm_orig": 7.215072148939056,
+   "kl_exact_new": 0.0040307282954142615,
+   "kl_exact_orig": 0.003871501574266225,
+   "dfwe_new": 0.009187476492813484,
+   "dfwe_orig": 0.009251748361895018
+  },
+  {
+   "run": "p16-sft-n-s1-B-lr3e-5",
+   "original": "p15-w2-n-s1-B-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.85546875,
+   "pass1_orig": 0.857421875,
+   "update_norm_new": 3.054989314792768,
+   "update_norm_orig": 3.055314711272253,
+   "kl_exact_new": 0.002223895542856056,
+   "kl_exact_orig": 0.0021829159910717656,
+   "dfwe_new": 0.0019073933799944598,
+   "dfwe_orig": 0.0019090042785463446
   }
  ],
  "mean_abs_diff": {
-  "pass1": 0.00654296875,
-  "update_norm": 0.05050254489212245,
-  "dfwe": 8.891414220966177e-05
+  "pass1": 0.006266276041666667,
+  "update_norm": 0.04464142347793173,
+  "dfwe": 7.958534914416966e-05
  }
 }

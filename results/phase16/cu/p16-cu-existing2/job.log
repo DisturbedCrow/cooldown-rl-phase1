@@ -1,0 +1,63 @@
+[p16_curv 00:40:33] p15-w2x-n-s0-C-lr1e-4-sftseed1: c(u) 0.00023735368861254778 norm 8.161387702206321 ok True
+No files matched allow_patterns=['runs/rl-n-s0-C-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 00:42:17] rl-n-s0-C-lr1e-5: c(u) 0.0005051798751606845 norm 2.000070972536585 ok True
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 00:43:21] rl-n-s0-C-lr3e-5: c(u) 0.00045453666804003194 norm 4.160169953207619 ok True
+[p16_curv 00:43:51] rl-p15-w3a-n-s0-C-lr1e-4: c(u) 0.0005450784826889736 norm 10.897352599606569 ok True
+[p16_curv 00:44:24] rl-p15-w6m-n-s0-C-lr2.6e-5: c(u) 0.0005131413172037124 norm 3.786419968833825 ok True
+[p16_curv 00:44:45] rl-p15-w6m-n-s0-C-lr7e-6: c(u) 0.0005551560737292355 norm 1.5679817887054728 ok True
+[p16_curv 00:45:18] p15-w2x-n-s1-C-lr1e-4-sftseed1: c(u) 0.00019741950818521464 norm 8.277092923012361 ok True
+No files matched allow_patterns=['runs/rl-n-s1-C-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 00:46:42] rl-n-s1-C-lr1e-5: c(u) 0.0005668991802273503 norm 1.9762036712238606 ok True
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 00:47:51] rl-n-s1-C-lr3e-5: c(u) 0.0005303936372925165 norm 4.376349725222849 ok True
+[p16_curv 00:48:24] rl-p15-w3a-n-s1-C-lr1e-4: c(u) 0.0007160035188846534 norm 11.33114274441878 ok True
+[p16_curv 00:48:58] rl-p15-w6m-n-s1-C-lr2.6e-5: c(u) 0.0005962712649261917 norm 3.866968067507424 ok True
+[p16_curv 00:49:11] rl-p15-w6m-n-s1-C-lr7e-6: c(u) None norm None ok False
+[p16_curv 00:50:22] p15-w2-n-s2-A-lr1e-4: c(u) 0.0002375355704072351 norm 9.366644068731835 ok True
+[p16_curv 00:50:54] p15-w2-n-s2-A-lr3e-4: c(u) 0.00012839881473218046 norm 22.67116655649447 ok True
+No files matched allow_patterns=['runs/rl-n-s2-A-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 00:52:38] rl-n-s2-A-lr1e-5: c(u) 0.0006387937196010222 norm 2.098252756984526 ok True
+No files matched allow_patterns=['runs/rl-n-s2-A-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 00:53:46] rl-n-s2-A-lr3e-5: c(u) 0.0006080528391235118 norm 4.638931008337454 ok True
+No files matched allow_patterns=['runs/rl-n-s2-A-lr3e-6/checkpoints/step_000300/*'].
+[p16_curv 00:54:56] rl-n-s2-A-lr3e-6: c(u) 0.0007863777512189148 norm 0.9693170923042941 ok True
+[p16_curv 00:55:21] rl-p15-w5-n-s2-A-lr3e-5-k4: c(u) 0.0008338451016776656 norm 15.989279690099139 ok True
+[p16_curv 00:55:56] p15-w2x-n-s0-B-lr1e-4-sftseed1: c(u) 0.0004102535351091273 norm 7.016773420714253 ok True
+No files matched allow_patterns=['runs/rl-n-s0-B-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 00:57:24] rl-n-s0-B-lr1e-5: c(u) 0.0008456545271724948 norm 1.5302072904977784 ok True
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 00:58:22] rl-n-s0-B-lr3e-5: c(u) 0.0009492883226564026 norm 3.680783805503583 ok True
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-6/checkpoints/step_000300/*'].
+[p16_curv 00:59:27] rl-n-s0-B-lr3e-6: c(u) 0.0009468996867623301 norm 0.6397331203123819 ok True
+[p16_curv 00:59:55] rl-p15-w5-n-s0-B-lr1e-5-k4: c(u) 0.001206440078261048 norm 4.1979576728983234 ok True
+[p16_curv 01:00:31] p15-w2-n-s1-A-lr3e-4: c(u) 0.00010847030921975974 norm 21.826584944864013 ok True
+No files matched allow_patterns=['runs/rl-n-s1-A-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:01:56] rl-n-s1-A-lr1e-5: c(u) 0.0006219735347223078 norm 2.1364607616404236 ok True
+No files matched allow_patterns=['runs/rl-n-s1-A-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:02:49] rl-n-s1-A-lr3e-5: c(u) 0.0005913413349987039 norm 4.491883635059106 ok True
+No files matched allow_patterns=['runs/rl-n-s1-A-lr3e-6/checkpoints/step_000300/*'].
+[p16_curv 01:03:52] rl-n-s1-A-lr3e-6: c(u) 0.0007739414388513054 norm 1.0017984503918103 ok True
+[p16_curv 01:04:20] rl-p15-w5-n-s1-A-lr3e-5-k4: c(u) 0.0010118451255016676 norm 15.792072926545506 ok True
+No files matched allow_patterns=['runs/rl-n-s0-D-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:05:27] rl-n-s0-D-lr1e-5: c(u) 0.0006267093525415415 norm 1.717481894797717 ok True
+No files matched allow_patterns=['runs/rl-n-s0-D-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:06:18] rl-n-s0-D-lr3e-5: c(u) 0.0005238024074148326 norm 3.8054253640323528 ok True
+[p16_curv 01:07:11] rl-n-s0-E25-lr1e-5: c(u) 0.000710499935700556 norm 1.6367783136030556 ok True
+[p16_curv 01:07:21] rl-n-s0-E25-lr3e-5: c(u) 0.0005258999710660538 norm 3.835477377854595 ok True
+No files matched allow_patterns=['runs/rl-n-s1-D-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:09:02] rl-n-s1-D-lr1e-5: c(u) 0.0006803555886431528 norm 1.6569730745917108 ok True
+No files matched allow_patterns=['runs/rl-n-s1-D-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:10:00] rl-n-s1-D-lr3e-5: c(u) 0.0005642356641357001 norm 3.8147984184932415 ok True
+[W1231 01:11:18.903715677 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 390070272 bytes (free: 143130624, total: 85093777408).
+[p16_curv 01:11:24] rl-n-s1-E25-lr1e-5: c(u) 0.0005719037626322635 norm 1.6453477684666145 ok True
+No files matched allow_patterns=['runs/rl-n-s1-E25-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:12:20] rl-n-s1-E25-lr3e-5: c(u) 0.0006649901650403689 norm 3.9218188343302383 ok True
+No files matched allow_patterns=['runs/rl-n-s2-D-lr1e-5/checkpoints/step_000300/*'].
+[p16_curv 01:13:55] rl-n-s2-D-lr1e-5: c(u) 0.0006796079245631222 norm 1.7873203533017157 ok True
+No files matched allow_patterns=['runs/rl-n-s2-D-lr3e-5/checkpoints/step_000300/*'].
+[p16_curv 01:14:55] rl-n-s2-D-lr3e-5: c(u) 0.000530903111604624 norm 4.106498425449712 ok True
+[p16_curv 01:16:12] rl-n-s2-E25-lr1e-5: c(u) 0.0005940637740707803 norm 1.7453338530387017 ok True
+[p16_curv 01:16:47] rl-n-s2-E25-lr3e-5: c(u) 0.0005935573096250086 norm 4.1302628235263255 ok True
+[p16_curv 01:17:57] rl-n-s0-F-lr1e-5: c(u) 0.000683928231620234 norm 1.5344105612532715 ok True
+[p16_curv 01:18:41] rl-p15-w6-n-s3-D-lr3e-5: c(u) 0.0005729017667793666 norm 3.942236325497943 ok True
