@@ -1,6 +1,6 @@
 # Phase 1.6 status
 
-Updated: 2026-12-31 19:32 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2026-12-31 22:00 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
 
@@ -23,21 +23,19 @@ P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; 
 measurements; P1.3–P1.5 ≈ 4 A100-h → **≈ 14 A100-h ($13.6) + 45 T4-h ($7.9) ≈ $21.5** (plus ≤ $7 if R11 adds k = 16).
 Phase 1.6 spent before Part 1: $0.
 
-## Running (19:32 IST)
+## Running (22:00 IST)
 
-- **Part 1:** P1.0 ✅, P1.1 θ₀ ✅ (57 of 58 valid; `s-D` re-queued, A38), P1.3 ✅, P1.4 ✅ (all 6 seeds), P1.5 ✅,
-  P1.2 k = 2/4/8 ✅ (18 runs); R11 added k = 16 for A and B (decision 17:38) — 6 runs, now on the VM T4s (seed 0 A
-  running) so the A100 stays free for Part 2. Then c(u) of P1.2's finals and P1.6.
-- **Part 2:** 360M converted + first smoke done (A37: wrong prompt set; fp16 findings); 1.7B converted, its smoke
-  re-queued (the first attempt hit a full A100 root disk, cleaned to 18 GB free); GSM8K smokes and the 360M curvature
-  re-run (A38) queued. The A100 was evicted ≈ 19:25; the queue restarts it.
-- **Part 3:** P3.1 A seeds 3–5 on the VM T4s; P3.3 D seeds 0–5 running on six Azure ML lanes; P3.2 X1 on Colab — step
-  300 on the Hub for s1 B, s2 A, s2 B, s2 C (lanes cE–cH); **lanes cC (s0 A, s0 B) and cD (s0 C, s1 A) disconnected
-  before their first push and need Reconnect → Run all** (they resume from the Hub; nothing was pushed, so from step 0).
-- **Defect fixed (A38):** transformers 5.x hub kernels made HVPs wrong for models stored as HF safetensors
-  directories (`s15-D`, Part 2's converted models). Every curvature process now turns them off and checks vᵀHv against
-  a central difference (`hvp_check` in each record). A scan of all 146 curvature records finds no other case; P1.1's
-  pooled numbers are unchanged.
+- **Part 1:** P1.0, P1.1 (57 + `s-D` re-measured, A38), P1.3, P1.4, P1.5 ✅; P1.2 k = 2/4/8 ✅; k = 16 (6 runs): 3
+  running on T4s (s0 A, s0 B, s1 B), 3 waiting for a GPU. Then their measurements, c(u) of P1.2's finals, P1.6.
+- **Part 2:** 360M converted, curvature re-measured (A38), fp32/fp16/bf16 diagnostic done (fp16 overflows at 360M);
+  1.7B converted, smoke re-run in progress (GRPO done: no OOM, peak 69,432 MiB, `sync_err` 0.0028 / 0.0026 > 0.002),
+  GSM8K smoke re-queued (the first was invalid: a leftover process held 15 GiB). **The A100 is evicted since 21:39 and
+  southeastasia has no Spot A100 capacity**; the queue retries every few minutes.
+- **Part 3:** P3.1 A seeds 3 and 4 finished 1,500 steps; seed 5 running (`crl-t4-04`, evicted 21:39 and resumed). P3.3 D
+  seeds 0–5 on Azure ML. P3.2 X1: step 300 on the Hub for s1 B, s2 A, s2 B, s2 C; **Colab lanes cC (s0 A, s0 B) and cD
+  (s0 C, s1 A) are disconnected and need Reconnect → Run all.**
+- **Fixed since 19:32:** /nvme (ephemeral) is re-created after an eviction (Part 2 re-converts, recorded); Part 2 steps
+  run in their own session and start only on a GPU free of other live processes (orphans are killed and recorded).
 
 ---
 
