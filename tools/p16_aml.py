@@ -90,7 +90,7 @@ def submit(lane, sha, names):
         if j.get("kind") != "cmd":
             raise SystemExit(f"{n}: only cmd jobs run on an AML lane")
         args = t4_args(list(j["args"]))
-        if j["script"].endswith("p16_quant.py") and "--vllm_mem" not in args:
+        if j["script"].endswith(("p16_quant.py", "p16_final_measure.py", "p16_prerl_x1.py")) and "--vllm_mem" not in args:
             args += ["--vllm_mem", "0.30"]
         if j["script"].endswith("p16_curv.py") and "--micro" not in args:
             args += ["--micro", "1"]  # 15 GB T4: one 1,024-token row per HVP piece (the HVP sums exactly over pieces)
