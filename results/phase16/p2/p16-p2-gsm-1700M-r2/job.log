@@ -1,0 +1,4 @@
+/home/crl/code-rl/tracks_s/convert_nanotron.py:269: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  master_maxdiff = max(master_maxdiff, float((master.float() - w.float()).abs().max()))
+[p16_p2 19:19:54] 1700M: layout ok True, val_fwe diff -0.0023

@@ -1,0 +1,239 @@
+{
+ "size": "1700M",
+ "host": "crl-a100-01",
+ "task_config": "configs/phase16/task_config_p2_gsm8k.json",
+ "items": {
+  "grpo_vllm_ladder0": {
+   "rc": 1,
+   "seconds": 195.40003061294556,
+   "peak_mib": 79690,
+   "killed_before": [],
+   "oom": true,
+   "ladder_step": 0,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.3,
+    "micro_batch": 8,
+    "gen_batch": 128,
+    "eval_problems": 64,
+    "few_shot": 4
+   },
+   "rows": [
+    {
+     "step": 1,
+     "reward_mean": 0.06503906250000001,
+     "gen_s": 31.97575402399997,
+     "train_s": 47.03623306600002,
+     "sync_s": 0.022723762999987684,
+     "step_s": 79.03471085299998,
+     "mem_alloc_gb": 52.04812032,
+     "mem_used_gb": 78.758477824,
+     "sync_err": null,
+     "loss": 0.00196332986138259,
+     "grad_norm": 0.015065817162394524,
+     "skipped": 0
+    }
+   ]
+  },
+  "grpo_vllm_ladder1": {
+   "rc": 0,
+   "seconds": 1038.226259469986,
+   "peak_mib": 80576,
+   "killed_before": [],
+   "oom": false,
+   "ladder_step": 1,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.2,
+    "micro_batch": 8,
+    "gen_batch": 128,
+    "eval_problems": 64,
+    "few_shot": 4
+   },
+   "rows": [
+    {
+     "step": 1,
+     "reward_mean": 0.067578125,
+     "gen_s": 42.656264373,
+     "train_s": 46.38716519000002,
+     "sync_s": 0.02514710599996306,
+     "step_s": 89.06857666899998,
+     "mem_alloc_gb": 52.053104128,
+     "mem_used_gb": 72.490090496,
+     "sync_err": null,
+     "loss": 0.0015700341559750086,
+     "grad_norm": 0.01566481962800026,
+     "skipped": 0
+    },
+    {
+     "step": 2,
+     "reward_mean": 0.058007812500000006,
+     "gen_s": 41.46498938800005,
+     "train_s": 45.577594818999955,
+     "sync_s": 0.024835185000029014,
+     "step_s": 87.06741939200003,
+     "mem_alloc_gb": 65.902929408,
+     "mem_used_gb": 84.263501824,
+     "sync_err": null,
+     "loss": 0.00016889569860722986,
+     "grad_norm": 0.015975825488567352,
+     "skipped": 0
+    },
+    {
+     "step": 3,
+     "reward_mean": 0.0552734375,
+     "gen_s": 42.99664927800006,
+     "train_s": 46.466520629,
+     "sync_s": 0.02447530699998879,
+     "step_s": 89.48764521400005,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 84.263501824,
+     "sync_err": null,
+     "loss": 0.000552177132703946,
+     "grad_norm": 0.011684595607221127,
+     "skipped": 0
+    },
+    {
+     "step": 4,
+     "reward_mean": 0.048632812500000004,
+     "gen_s": 41.42759098200008,
+     "train_s": 46.049868565,
+     "sync_s": 0.023363545999927737,
+     "step_s": 87.50082309300001,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 84.263501824,
+     "sync_err": null,
+     "loss": -0.0006567003983946051,
+     "grad_norm": 0.011635750532150269,
+     "skipped": 0
+    },
+    {
+     "step": 5,
+     "reward_mean": 0.058398437500000004,
+     "gen_s": 41.0652573430001,
+     "train_s": 45.91739117399993,
+     "sync_s": 0.024489355000014257,
+     "step_s": 87.00713787200004,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 60.88654848,
+     "sync_err": 0.002223876760765999,
+     "loss": 7.753378531560884e-05,
+     "grad_norm": 0.012200514785945415,
+     "skipped": 0
+    },
+    {
+     "step": 6,
+     "reward_mean": 0.0470703125,
+     "gen_s": 41.161219770000116,
+     "train_s": 46.486166959,
+     "sync_s": 0.024348748999955205,
+     "step_s": 87.67173547800007,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 84.099923968,
+     "sync_err": null,
+     "loss": -0.00035429003764875233,
+     "grad_norm": 0.009010403417050838,
+     "skipped": 0
+    },
+    {
+     "step": 7,
+     "reward_mean": 0.047656250000000004,
+     "gen_s": 41.22329965299991,
+     "train_s": 46.005568491000076,
+     "sync_s": 0.024183003999951325,
+     "step_s": 87.25305114799994,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 84.099923968,
+     "sync_err": null,
+     "loss": -0.00012664802125073038,
+     "grad_norm": 0.0055550881661474705,
+     "skipped": 0
+    },
+    {
+     "step": 8,
+     "reward_mean": 0.0595703125,
+     "gen_s": 41.257728511000096,
+     "train_s": 45.924208291000014,
+     "sync_s": 0.024820057999932033,
+     "step_s": 87.20675686000004,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 84.099923968,
+     "sync_err": null,
+     "loss": -0.00045928957842988893,
+     "grad_norm": 0.013692504726350307,
+     "skipped": 0
+    },
+    {
+     "step": 9,
+     "reward_mean": 0.05859375,
+     "gen_s": 41.18882583000004,
+     "train_s": 45.983382596999945,
+     "sync_s": 0.024718118999999206,
+     "step_s": 87.19692654599999,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 84.099923968,
+     "sync_err": null,
+     "loss": -0.00012788776712113759,
+     "grad_norm": 0.011157238855957985,
+     "skipped": 0
+    },
+    {
+     "step": 10,
+     "reward_mean": 0.06640625,
+     "gen_s": 40.811389642999984,
+     "train_s": 45.53997533000006,
+     "sync_s": 0.024380757000017184,
+     "step_s": 86.37574573000006,
+     "mem_alloc_gb": 66.261935104,
+     "mem_used_gb": 59.001208832,
+     "sync_err": 0.0022714255536869757,
+     "loss": 0.0013179777265577286,
+     "grad_norm": 0.013325346633791924,
+     "skipped": 0
+    }
+   ]
+  },
+  "grpo_hf_reference": {
+   "rc": 1,
+   "seconds": 344.38616156578064,
+   "peak_mib": 80834,
+   "killed_before": [],
+   "oom": true,
+   "rows": [
+    {
+     "step": 1,
+     "reward_mean": 0.0671875,
+     "gen_s": 95.1280950790001,
+     "train_s": 45.954903796999815,
+     "step_s": 141.08301205099997
+    }
+   ]
+  },
+  "sft": {
+   "rc": 1,
+   "seconds": 152.66580176353455,
+   "peak_mib": 70370,
+   "killed_before": [],
+   "oom": true,
+   "rows": [
+    {
+     "step": 1,
+     "loss": 1.0438590049743652,
+     "step_s": 1.2339305990003595
+    }
+   ],
+   "eval": [
+    {
+     "step": 0,
+     "eval_s": 122.87322263800002,
+     "pass1": 0.0078125,
+     "loss_val_fwe": 2.244783224364996
+    }
+   ]
+  }
+ }
+}
