@@ -1,0 +1,128 @@
+{
+ "size": "1700M",
+ "host": "crl-a100-01",
+ "task_config": "configs/phase16/task_config_p2_gsm8k.json",
+ "items": {
+  "grpo_vllm_ladder0": {
+   "rc": 1,
+   "seconds": 93.637362241745,
+   "peak_mib": 80633,
+   "oom": true,
+   "ladder_step": 0,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.3,
+    "micro_batch": 8,
+    "gen_batch": 128,
+    "eval_problems": 64,
+    "few_shot": 4
+   },
+   "rows": []
+  },
+  "grpo_vllm_ladder1": {
+   "rc": 1,
+   "seconds": 114.01520562171936,
+   "peak_mib": 79677,
+   "oom": true,
+   "ladder_step": 1,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.2,
+    "micro_batch": 8,
+    "gen_batch": 128,
+    "eval_problems": 64,
+    "few_shot": 4
+   },
+   "rows": []
+  },
+  "grpo_vllm_ladder2": {
+   "rc": 1,
+   "seconds": 211.77598881721497,
+   "peak_mib": 80557,
+   "oom": true,
+   "ladder_step": 2,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.2,
+    "micro_batch": 4,
+    "gen_batch": 128,
+    "eval_problems": 64,
+    "few_shot": 4
+   },
+   "rows": [
+    {
+     "step": 1,
+     "reward_mean": 0.067578125,
+     "gen_s": 40.77007644000014,
+     "train_s": 55.53044583200017,
+     "sync_s": 0.023009694999927888,
+     "step_s": 96.32353196700024,
+     "mem_alloc_gb": 44.601706496,
+     "mem_used_gb": 75.829608448,
+     "sync_err": null,
+     "loss": 0.0015700340809416957,
+     "grad_norm": 0.015664782375097275,
+     "skipped": 0
+    }
+   ]
+  },
+  "grpo_vllm_ladder3": {
+   "rc": 1,
+   "seconds": 209.82373714447021,
+   "peak_mib": 80347,
+   "oom": true,
+   "ladder_step": 3,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.2,
+    "micro_batch": 4,
+    "gen_batch": 64,
+    "eval_problems": 64,
+    "few_shot": 4
+   },
+   "rows": [
+    {
+     "step": 1,
+     "reward_mean": 0.067578125,
+     "gen_s": 39.88355058699972,
+     "train_s": 55.516417506999915,
+     "sync_s": 0.022383121000075334,
+     "step_s": 95.42235121499971,
+     "mem_alloc_gb": 44.601706496,
+     "mem_used_gb": 75.829608448,
+     "sync_err": null,
+     "loss": 0.0015700340809416957,
+     "grad_norm": 0.01566498354077339,
+     "skipped": 0
+    }
+   ]
+  },
+  "sft": {
+   "rc": 1,
+   "seconds": 150.5789234638214,
+   "peak_mib": 75059,
+   "oom": true,
+   "rows": [],
+   "eval": [
+    {
+     "step": 0,
+     "eval_s": 122.87154415100031,
+     "pass1": 0.0078125,
+     "loss_val_fwe": 2.244783328775087
+    }
+   ]
+  }
+ },
+ "r12": {
+  "pass": false,
+  "reason": "OOM after ladder steps 1-3 (step 4, a CPU reference copy, is not implemented in rl.grpo): stopped, as R12 says"
+ }
+}
