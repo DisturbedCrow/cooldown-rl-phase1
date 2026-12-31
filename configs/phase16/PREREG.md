@@ -401,3 +401,9 @@ three at the human's instruction. RL runs of this model have run on both the A10
 GPU of each run is recorded with its results. No new Azure capacity was found (other regions allow 3 Spot cores, a
 T4 VM needs 4; the Azure ML low-priority quota is 24 of 24 cores).
 
+*A39.1 (23:44):* the first resumed lane (s1 B) stopped at once: `rl.grpo` refused the step-300 checkpoint because
+the run identity includes the init path (`/content/p16/weights/...` on Colab, `/tmp/prerl/weights/...` on Azure ML;
+the init's sha256 is the same). The four resumed runs now run with the Colab work folder `/content/p16` on their
+Azure ML nodes (`p15_aml_lane.py submit --work`), so their identity is unchanged; lanes p16x1–p16x4 were replaced by
+p16x1r–p16x4r. No step was trained twice and no checkpoint was changed.
+
