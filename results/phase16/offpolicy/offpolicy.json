@@ -309,6 +309,35 @@
    "r11": null
   },
   {
+   "arm": "A",
+   "seed": 2,
+   "k": 4,
+   "negzero": true,
+   "run": "rl-p16-k-n-s2-A-lr3e-5-k4-negzero",
+   "dfwe": 0.00437856955728666,
+   "norm": 6.692068124899456,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.013291011416541189,
+   "pass1_300": 0.8154296875,
+   "source": "results/phase16/k/rl-p16-k-n-s2-A-lr3e-5-k4-negzero/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.004062079118379636,
+   "sft_source": "w2/p15-w2-n-s2-A-lr1e-4 (SFT 1e-4)",
+   "minus_sft": 0.00031649043890702444,
+   "r11": {
+    "run": "rl-p16-k-n-s2-A-lr3e-5-k4-negzero",
+    "entropy_mean_251_300": 0.013291011416541189,
+    "pass1_step0": 0.1923828125,
+    "pass1_step300": 0.8154296875,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
    "arm": "B",
    "seed": 0,
    "k": 1,
@@ -622,17 +651,17 @@
    "k": 4,
    "negzero": true,
    "run": "rl-p16-k-n-s2-B-lr3e-5-k4-negzero",
-   "dfwe": null,
+   "dfwe": 0.003551235180330181,
    "norm": 5.539385923403502,
    "kl": null,
    "dfwe_L32": null,
    "entropy_251_300": 0.012959701500719466,
    "pass1_300": 0.8125,
-   "source": null,
+   "source": "results/phase16/k/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.005068218308879935,
    "sft_source": "w2/p15-w2-n-s2-B-lr1e-4 (SFT 1e-4)",
-   "minus_sft": null,
+   "minus_sft": -0.0015169831285497537,
    "r11": {
     "run": "rl-p16-k-n-s2-B-lr3e-5-k4-negzero",
     "entropy_mean_251_300": 0.012959701500719466,
@@ -759,6 +788,13 @@
    "per_move2_ratio": 0.1576447599766075
   },
   {
+   "arm": "A",
+   "seed": 2,
+   "dfwe_ratio": 0.032267661749891596,
+   "norm_ratio": 0.4185346831552013,
+   "per_move2_ratio": 0.1842063468679381
+  },
+  {
    "arm": "B",
    "seed": 0,
    "dfwe_ratio": 0.02408156239024245,
@@ -771,16 +807,23 @@
    "dfwe_ratio": 0.0245175608003915,
    "norm_ratio": 0.3830324815083989,
    "per_move2_ratio": 0.1671113904456104
+  },
+  {
+   "arm": "B",
+   "seed": 2,
+   "dfwe_ratio": 0.016660048368811714,
+   "norm_ratio": 0.3530251560426566,
+   "per_move2_ratio": 0.13367954251566444
   }
  ],
  "mechanism": {
   "A": {
-   "n": 2,
-   "holds": false
+   "n": 3,
+   "holds": true
   },
   "B": {
-   "n": 2,
-   "holds": false
+   "n": 3,
+   "holds": true
   }
  }
 }
