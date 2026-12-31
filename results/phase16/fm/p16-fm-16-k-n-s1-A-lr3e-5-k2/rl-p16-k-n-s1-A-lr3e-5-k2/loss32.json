@@ -1,0 +1,159 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "pre=/root/prerl/weights/n-s1-stable.pt",
+   "post=/root/p16work/fm/p16-fm-16-k-n-s1-A-lr3e-5-k2/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/f621990c734c0728b7992008a3c7e7e95b73ed39/runs/rl-p16-k-n-s1-A-lr3e-5-k2/checkpoints/step_000300",
+   "--measures",
+   "loss",
+   "--seq",
+   "1024",
+   "--micro_batch",
+   "4",
+   "--fwe_dir",
+   "/root/p15data/data/N/val_fwe",
+   "--loss_sets",
+   "val_fwe",
+   "--batches",
+   "2",
+   "--batch_size",
+   "16",
+   "--out",
+   "/mnt/azureml/cr/j/5b02eb5c317a49ffb2a85af18efb07b3/cap/data-capability/wd/work/p16-fm-16-k-n-s1-A-lr3e-5-k2/rl-p16-k-n-s1-A-lr3e-5-k2/loss32.json"
+  ],
+  "code_sha": "bad1466fcbef9aac222f499e45c72b5f37a3b32a",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.3",
+  "started": "2026-12-31T05:36:20+0000",
+  "seconds": 10.495344427000418,
+  "peak_mem_gb": 2.267459584,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "pre=/root/prerl/weights/n-s1-stable.pt",
+   "post=/root/p16work/fm/p16-fm-16-k-n-s1-A-lr3e-5-k2/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/f621990c734c0728b7992008a3c7e7e95b73ed39/runs/rl-p16-k-n-s1-A-lr3e-5-k2/checkpoints/step_000300"
+  ],
+  "eval_dir": null,
+  "out": "/mnt/azureml/cr/j/5b02eb5c317a49ffb2a85af18efb07b3/cap/data-capability/wd/work/p16-fm-16-k-n-s1-A-lr3e-5-k2/rl-p16-k-n-s1-A-lr3e-5-k2/loss32.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_fwe"
+  ],
+  "fwe_dir": "/root/p15data/data/N/val_fwe",
+  "batches": 2,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/tmp/code/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "####",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "pre": {
+   "path": "/root/prerl/weights/n-s1-stable.pt",
+   "local_path": "/root/prerl/weights/n-s1-stable.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 1,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 800000000,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "5150b42e0a88732cd14153baa5cf7ff1740978a2b5aeb109a4d97cd956de13d0",
+   "weights_norm": 753.3470769550993,
+   "losses": {
+    "val_fwe": 3.44737107919225
+   },
+   "load_seconds": 6.780177567999999
+  },
+  "post": {
+   "path": "/root/p16work/fm/p16-fm-16-k-n-s1-A-lr3e-5-k2/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/f621990c734c0728b7992008a3c7e7e95b73ed39/runs/rl-p16-k-n-s1-A-lr3e-5-k2/checkpoints/step_000300",
+   "local_path": "/root/p16work/fm/p16-fm-16-k-n-s1-A-lr3e-5-k2/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/f621990c734c0728b7992008a3c7e7e95b73ed39/runs/rl-p16-k-n-s1-A-lr3e-5-k2/checkpoints/step_000300",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "23ab54fe2ecb388cc0bfc715ead2f9a153ae4167491a5ba83209243fdc2bb8f0",
+   "weights_norm": 753.8853988763672,
+   "losses": {
+    "val_fwe": 3.468538107177496
+   },
+   "load_seconds": 3.043327231999683
+  }
+ },
+ "loss_sets": {
+  "val_fwe": {
+   "name": "val_fwe",
+   "n_batches": 2,
+   "rows": 32,
+   "n_input_tokens": 32768,
+   "n_targets": 32736,
+   "tokens_sha256": "5bd70a6d775ec904529315e20cc6c989ee1e4ae0f53cb33881aeccf5110b9835",
+   "source": "/root/p15data/data/N/val_fwe",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": null
+}

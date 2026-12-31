@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[measure 05:37:51] pre: loaded /root/prerl/weights/n-s1-stable.pt (81032320 params) losses {'val_mix': 3.288967549276492, 'val_fwe': 3.4793177834936833, 'tasks': 0.014646543829661124}
+[measure 05:39:06] post: loaded /root/p16work/fm/p16-fm-16-k-n-s1-A-lr3e-5-k2/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/f621990c734c0728b7992008a3c7e7e95b73ed39/runs/rl-p16-k-n-s1-A-lr3e-5-k2/checkpoints/step_000300 (81032320 params) losses {'val_mix': 3.307573438739497, 'val_fwe': 3.4989045181348994, 'tasks': 0.012568583427793226}
+[measure 05:39:06] wrote /mnt/azureml/cr/j/5b02eb5c317a49ffb2a85af18efb07b3/cap/data-capability/wd/work/p16-fm-16-k-n-s1-A-lr3e-5-k2/rl-p16-k-n-s1-A-lr3e-5-k2/loss.json in 151s
