@@ -1,10 +1,17 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1, 1.5 and 1.6 updates
 
-*Last updated: 2026-12-31 10:06 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-31 13:10 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.6 (started 2026-12-31 04:31 IST): the last small-scale runs before 1.7B
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (rules R10–R14, Part 1 P1.0–P1.6, Part 2 P2.1–P2.3, Part 3 P3.0–P3.4; written 04:31–04:42, before any Phase 1.6 GPU step). Papers A and B (curvature × move; "merge, don't anneal") are reported on this page; Paper C (the pre-registered null) has its own Notion page.*
+
+**2026-12-31 13:10 IST — P1.5 complete; KL fails as a forgetting law across on- and off-policy updates.** (spend ≤ $21.51 of $60)
+- **P1.5 (all 58 models; [QUANT16.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/QUANT16.md)):** int4 Δ `val_fwe` (mean ± sd over 6 seeds) D +0.038 ± 0.004, A +0.046 ± 0.005, C +0.050 ± 0.004, B +0.062 ± 0.006; paired by seed B − C +0.012, B − D +0.025, C − D +0.012 nats, each 6/6 seeds (p < 0.001). Greedy pass@1 lost: B 0.152, A 0.082, C 0.060, D 0.042. Track S the same order (pass@1 lost B_S 0.93, C_S 0.88, D_S 0.66, A_S 0.08). Spearman with the θ₀ trace +0.87 (34 models). **Paper B's prediction was D ≈ C < B: B is the least robust, as predicted, but D is more robust than C, not equal.**
+- **P1.3 (KL of the k = 4 finals):** `kl_exact` A at k = 4: 0.020, 0.036, 0.031 (k = 1: 0.017–0.024) while Δ `val_fwe` rose from 0.004–0.006 to 0.14–0.16; B at 3e-5 seed 2: KL 0.005 with Δ `val_fwe` 0.213. At similar KL, off-policy updates forget ~30× more: the KL-to-base law cannot hold across on- and off-policy (Paper A's prediction), within the measured runs ([OFFPOLICY.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/OFFPOLICY.md)).
+- **P1.2:** k = 8 seeds 0–1 all healthy (R11): Δ `val_fwe` A 0.286 / 0.463, B 0.259 / 0.477 (‖Δθ‖ 22–30, beyond every SFT run). Sign test "B's rise with k exceeds A's": 6 of 8 (seed, k) pairs so far, one-sided p 0.145.
+- **P1.1 (36 of 58 θ₀ models):** pooled over 164 runs, Spearman ρ with Δ `val_fwe`: P 0.93, trace-based 0.94, ‖Δθ‖² 0.92, KL 0.41. B/C trace ratio 1.33–1.35 on 4 seeds; c(g_SFT) B/C 0.64–1.38, c(g_RL) B/C 0.77–1.95 (noisy; many R10 flags).
+- **Infrastructure:** A100 evicted 3 times today (07:23, 09:36 → back 10:45, 12:38 → back 12:46), work resumed each time; one T4 redeployed after coming back with a dead GPU.
 
 **2026-12-31 10:06 IST — Part 1 at about half; the A100 is out of Spot capacity.** (spend ≤ $13.09 of $60)
 - **P1.0 done:** all 43 SFT finals re-run with checkpoints kept and on the Hub.
