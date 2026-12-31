@@ -45,7 +45,7 @@
   "keep_state": true,
   "a100_ok": true,
   "after": [
-   "p16-p2-recurv-1700M"
+   "p16-p2-trainrate-360M"
   ]
  },
  {
@@ -64,7 +64,7 @@
   "keep_state": true,
   "a100_ok": true,
   "after": [
-   "p16-p2-recurv-1700M"
+   "p16-p2-trainrate-360M"
   ]
  },
  {
@@ -98,7 +98,7 @@
   "keep_state": true,
   "a100_ok": true,
   "after": [
-   "p16-p2-recurv-1700M"
+   "p16-p2-trainrate-360M"
   ]
  },
  {

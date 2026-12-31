@@ -504,10 +504,69 @@ def dtype_probe(args):
     return 0
 
 
+def train_rate(args):
+    """P2.3 input, diagnostic only (no run is trained): tokens/s of a training step at Track S's sequence length (1024)
+    with the recipe's numerics (fp32 master weights, fp16 autocast + GradScaler, AdamW, grad clip 1.0) at the largest
+    micro-batch of 16, 8, 4, 2 that fits on the GPU; 12 steps on val_fwe tokens, the rate over steps 3-12 (synchronised
+    wall time). Writes <out>/trainrate.json."""
+    import gc
+    import torch
+    import torch.nn.functional as F
+    from analysis.measure import common
+    from tools.p16_curv import fwe_dir
+    from train.load import load_model
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    hf = ensure_converted(args.size, out)
+    rec = {"size": args.size, "host": os.uname().nodename, "seq": 1024, "tries": []}
+    for micro in (16, 8, 4, 2):
+        model = opt = None
+        torch.cuda.reset_peak_memory_stats()
+        try:
+            model, _ = load_model(str(hf), device="cuda", dtype=torch.float32)
+            model.train()
+            opt = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=0.01)
+            scaler = torch.amp.GradScaler("cuda")
+            ls = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 12, micro, 1024, model.config.vocab_size,
+                                     common.VAL_SEED, name="val_fwe")
+            times = []
+            for ids, targets in ls.batches:
+                torch.cuda.synchronize()
+                t = time.time()
+                with torch.autocast("cuda", dtype=torch.float16):
+                    logits = model(input_ids=ids.cuda(), use_cache=False).logits
+                loss = F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), targets.cuda().reshape(-1),
+                                       ignore_index=-100)
+                scaler.scale(loss).backward()
+                scaler.unscale_(opt)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                scaler.step(opt)
+                scaler.update()
+                opt.zero_grad(set_to_none=True)
+                torch.cuda.synchronize()
+                times.append(time.time() - t)
+            steady = times[2:]
+            rec["tries"].append({"micro": micro, "ok": True, "step_s": sum(steady) / len(steady),
+                                 "tok_s": micro * 1024 * len(steady) / sum(steady),
+                                 "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "loss_last": float(loss)})
+            log(f"{args.size} micro {micro}: {rec['tries'][-1]['tok_s']:.0f} tok/s, "
+                f"peak {rec['tries'][-1]['peak_alloc_gb']:.1f} GB")
+            break
+        except torch.OutOfMemoryError:
+            rec["tries"].append({"micro": micro, "ok": False, "oom": True})
+            log(f"{args.size} micro {micro}: OOM")
+        finally:
+            del model, opt
+            gc.collect()
+            torch.cuda.empty_cache()
+    (out / "trainrate.json").write_text(json.dumps(rec, indent=1) + "\n")
+    return 0 if any(t["ok"] for t in rec["tries"]) else 1
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("convert", "smoke", "gsm", "recurv", "dtype", "lmeval"):
+    for name in ("convert", "smoke", "gsm", "recurv", "dtype", "lmeval", "trainrate"):
         s = sub.add_parser(name)
         s.add_argument("--size", required=True, choices=["360M", "1700M"])
         s.add_argument("--out", required=True)
@@ -518,7 +577,7 @@ def main(argv=None):
     if args.cmd == "gsm":
         args.gsm = True
         return smoke(args)
-    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe, "lmeval": lmeval_only}[args.cmd](args)
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe, "lmeval": lmeval_only, "trainrate": train_rate}[args.cmd](args)
 
 
 if __name__ == "__main__":

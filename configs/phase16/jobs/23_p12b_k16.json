@@ -31,7 +31,7 @@
   "post_measure": true,
   "after": [
    "p16-p2-gsm-1700M-r2",
-   "p16-p2-recurv-1700M"
+   "p16-p2-trainrate-360M"
   ]
  },
  {
@@ -49,7 +49,7 @@
   "post_measure": true,
   "after": [
    "p16-p2-gsm-1700M-r2",
-   "p16-p2-recurv-1700M"
+   "p16-p2-trainrate-360M"
   ]
  },
  {
