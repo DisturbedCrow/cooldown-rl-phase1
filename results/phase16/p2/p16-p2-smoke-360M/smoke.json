@@ -1,0 +1,281 @@
+{
+ "size": "360M",
+ "host": "crl-a100-01",
+ "items": {
+  "grpo_vllm_ladder0": {
+   "rc": 0,
+   "seconds": 769.8358097076416,
+   "peak_mib": 81106,
+   "oom": false,
+   "ladder_step": 0,
+   "config": {
+    "steps": 10,
+    "eval_every": 10,
+    "sync_check_every": 5,
+    "vllm_gpu_memory_utilization": 0.3,
+    "micro_batch": 8,
+    "gen_batch": 128
+   },
+   "rows": [
+    {
+     "step": 1,
+     "reward_mean": 0.0,
+     "gen_s": 17.783738700999947,
+     "train_s": 21.574556181000048,
+     "sync_s": 0.03454344500005391,
+     "step_s": 39.39283832700005,
+     "mem_alloc_gb": 10.707487232,
+     "mem_used_gb": 50.580750336,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 2,
+     "reward_mean": 0.0,
+     "gen_s": 17.345350662999977,
+     "train_s": 22.67774990099997,
+     "sync_s": 0.033196711000073265,
+     "step_s": 40.05629727500002,
+     "mem_alloc_gb": 10.707487232,
+     "mem_used_gb": 50.589138944,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 3,
+     "reward_mean": 0.0,
+     "gen_s": 16.791543911999952,
+     "train_s": 15.835015913999996,
+     "sync_s": 0.03302793800003201,
+     "step_s": 32.65958776399998,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 47.272689664,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 4,
+     "reward_mean": 0.0,
+     "gen_s": 16.229487803999973,
+     "train_s": 15.666760659000033,
+     "sync_s": 0.02978595700005826,
+     "step_s": 31.926034420000065,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 47.272689664,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 5,
+     "reward_mean": 0.0001953125,
+     "gen_s": 16.63733161899995,
+     "train_s": 18.198344098000007,
+     "sync_s": 0.03416517400000885,
+     "step_s": 34.86984089099997,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 55.683121152,
+     "sync_err": 0.0029756555491790744,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 6,
+     "reward_mean": 0.0,
+     "gen_s": 17.815140883000026,
+     "train_s": 21.38627304199997,
+     "sync_s": 0.03527778099999068,
+     "step_s": 39.23669170599999,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 50.757828608,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 7,
+     "reward_mean": 0.0,
+     "gen_s": 20.387072912000008,
+     "train_s": 28.624393968999925,
+     "sync_s": 0.03631287500002145,
+     "step_s": 49.047779755999954,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 58.615857152,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 8,
+     "reward_mean": 0.0,
+     "gen_s": 19.281828138000037,
+     "train_s": 28.08110001,
+     "sync_s": 0.03643141899999591,
+     "step_s": 47.39935956700003,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 58.588594176,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 9,
+     "reward_mean": 0.0,
+     "gen_s": 19.087437769000076,
+     "train_s": 25.92444417799993,
+     "sync_s": 0.03488451700002315,
+     "step_s": 45.04676646400003,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 52.6368768,
+     "sync_err": null,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    },
+    {
+     "step": 10,
+     "reward_mean": 0.0,
+     "gen_s": 17.32072851600003,
+     "train_s": 23.71523192199993,
+     "sync_s": 0.03641325500007042,
+     "step_s": 41.07237369300003,
+     "mem_alloc_gb": 10.709032448,
+     "mem_used_gb": 63.634341888,
+     "sync_err": 0.0025592050513673684,
+     "loss": null,
+     "grad_norm": null,
+     "skipped": 1
+    }
+   ]
+  },
+  "grpo_hf_reference": {
+   "rc": 1,
+   "seconds": 71.36628293991089,
+   "peak_mib": 55672,
+   "oom": false,
+   "rows": []
+  },
+  "sft": {
+   "rc": 0,
+   "seconds": 556.3336236476898,
+   "peak_mib": 80776,
+   "oom": false,
+   "rows": [
+    {
+     "step": 1,
+     "loss": 1.2806596755981445,
+     "step_s": 1.1224036789999445
+    },
+    {
+     "step": 2,
+     "loss": 1.2414847612380981,
+     "step_s": 0.945308004999788
+    },
+    {
+     "step": 3,
+     "loss": 1.1857360005378723,
+     "step_s": 0.7186373140000342
+    },
+    {
+     "step": 4,
+     "loss": 1.1452060788869858,
+     "step_s": 0.8990871949999928
+    },
+    {
+     "step": 5,
+     "loss": 1.1432362645864487,
+     "step_s": 0.8991211559998646
+    },
+    {
+     "step": 6,
+     "loss": 1.113297238945961,
+     "step_s": 0.9277264429999832
+    },
+    {
+     "step": 7,
+     "loss": 1.0716097205877304,
+     "step_s": 0.9440140990000145
+    },
+    {
+     "step": 8,
+     "loss": 1.038836807012558,
+     "step_s": 0.9341439859999809
+    },
+    {
+     "step": 9,
+     "loss": 1.0114406198263168,
+     "step_s": 0.9443108519999441
+    },
+    {
+     "step": 10,
+     "loss": 1.01486437022686,
+     "step_s": 0.8806986429999597
+    }
+   ],
+   "eval": [
+    {
+     "step": 0,
+     "eval_s": 272.76452173300004,
+     "pass1": 0.0,
+     "loss_val_fwe": 2.624299333708494
+    },
+    {
+     "step": 10,
+     "eval_s": 237.53530456199996,
+     "pass1": 0.0,
+     "loss_val_fwe": 2.6241419877008494
+    }
+   ]
+  },
+  "curvature": {
+   "rc": 0,
+   "seconds": 856.6288950443268,
+   "peak_mib": 64223,
+   "oom": false,
+   "result": {
+    "loss_L32": 2.6936311395520223,
+    "loss_seconds": 8.086724281311035,
+    "trace16": {
+     "estimate": 49.53950807395282,
+     "stderr": 1.134159548696289,
+     "seconds": 803.4374163199998
+    },
+    "seconds_per_hvp": 50.21483851999999,
+    "c_sft": 0.038132220470758205,
+    "hvp_seconds": 31.95994857400001,
+    "peak_alloc_gb": 24.741477376
+   }
+  },
+  "lm_eval": {
+   "mmlu": {
+    "rc": 1,
+    "seconds": 10.294068574905396,
+    "peak_mib": 32737,
+    "oom": false
+   },
+   "hellaswag": {
+    "rc": 1,
+    "seconds": 10.317883253097534,
+    "peak_mib": 32737,
+    "oom": false
+   },
+   "arc_easy": {
+    "rc": 1,
+    "seconds": 10.28898811340332,
+    "peak_mib": 32737,
+    "oom": false
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-A-lr3e-5/checkpoints/step_000300/*'].
+[W1231 05:14:25.107486512 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1610612736 bytes (free: 1504182272, total: 85093777408).
+[W1231 05:14:25.389285168 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1610612736 bytes (free: 818413568, total: 85093777408).
+[W1231 05:14:25.480174897 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1610612736 bytes (free: 839385088, total: 85093777408).
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_probe.py", line 155, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_probe.py", line 135, in main
+    got = {"base": loss_at(theta0[x], None, 0)}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_probe.py", line 129, in loss_at
+    return common.mean_loss(scratch, L, dev, args.micro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/common.py", line 211, in mean_loss
+    total += float(summed_ce(model, ids.to(device), targets.to(device)).double())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/common.py", line 187, in summed_ce
+    return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets.reshape(-1),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/nn/functional.py", line 3561, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 79.25 GiB of which 800.50 MiB is free. Process 2455 has 19.33 GiB memory in use. Process 2473 has 17.58 GiB memory in use. Including non-PyTorch memory, this process has 14.80 GiB memory in use. Process 3917 has 10.77 GiB memory in use. Process 4711 has 15.94 GiB memory in use. Of the allocated memory 13.89 GiB is allocated by PyTorch, and 440.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-A-lr3e-5/checkpoints/step_000300/*'].
+[W1231 05:21:37.728598458 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 2621440, total: 85093777408).
+[W1231 05:21:37.728794564 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 2621440, total: 85093777408).
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_probe.py", line 155, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_probe.py", line 119, in main
+    rand[t_name] = (n_t, [[x.to(dev) for x in r] for r in random_dirs([b.shape for b in theta0[arms[0]]],
+                           ^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 2.50 MiB is free. Process 2455 has 19.33 GiB memory in use. Process 2473 has 17.58 GiB memory in use. Process 3917 has 17.19 GiB memory in use. Process 4711 has 15.94 GiB memory in use. Including non-PyTorch memory, this process has 9.17 GiB memory in use. Of the allocated memory 8.42 GiB is allocated by PyTorch, and 279.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-A-lr3e-5/checkpoints/step_000300/*'].
+seed 0 base B: 73 losses (2302s)
+seed 0 base C: 73 losses (4845s)
+No files matched allow_patterns=['runs/rl-n-s0-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s0-A-lr3e-5/checkpoints/step_000300/*'].
+seed 0 base D: 73 losses (2543s)
+seed 0 base A: 73 losses (4982s)
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-A-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-A-lr3e-5/checkpoints/step_000300/*'].
+seed 1 base B: 73 losses (2522s)
+seed 1 base C: 73 losses (4853s)
+seed 1 base D: 73 losses (6621s)
+No files matched allow_patterns=['runs/rl-n-s1-B-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-C-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-D-lr3e-5/checkpoints/step_000300/*'].
+No files matched allow_patterns=['runs/rl-n-s1-A-lr3e-5/checkpoints/step_000300/*'].
+seed 1 base A: 73 losses (1730s)
