@@ -1,0 +1,104 @@
+[p16_curv 23:51:46] n-s0-B: trace 1436.45 rel se 0.0121 n 4 (24s)
+[p16_curv 23:57:33] n-s0-B: lambda_max 9.81886
+[p16_curv 23:57:52] n-s0-B.pt c(sft) seed 0 batch 64: 0.0494262
+[p16_curv 23:58:20] n-s0-B.pt c(sft) seed 1 batch 64: 0.0571142
+[p16_curv 23:58:31] n-s0-B.pt c(sft) seed 0 batch 128: 0.0394701
+[p16_curv 23:58:44] n-s0-B.pt c(sft) seed 1 batch 128: 0.0461484
+[W1230 23:59:18.306123318 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 167772160 bytes (free: 121307136, total: 85093777408).
+[p16_curv 23:59:36] n-s0-B.pt c(rl) seed 0 batch 64: 0.0926423
+[p16_curv 00:00:32] n-s0-B.pt c(rl) seed 1 batch 64: 0.104874
+[p16_curv 00:01:41] n-s0-B.pt c(rl) seed 0 batch 128: 0.0760052
+[W1231 00:02:40.755337161 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 167772160 bytes (free: 156958720, total: 85093777408).
+[p16_curv 00:03:04] n-s0-B.pt c(rl) seed 1 batch 128: 0.0639804
+[W1231 00:04:05.377786569 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 150994944 bytes (free: 41615360, total: 85093777408).
+[W1231 00:04:05.377977203 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 150994944 bytes (free: 41615360, total: 85093777408).
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_curv.py", line 356, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_curv.py", line 352, in main
+    return theta0_main(args) if args.cmd == "theta0" else cu_main(args)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_curv.py", line 248, in theta0_main
+    rec["trace"] = curvature.hutchinson_trace_adaptive(t0.params, t0.terms, args.min_probes, args.max_probes,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 145, in hutchinson_trace_adaptive
+    hv = hvp(params, loss_terms, v)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 58, in hvp
+    grads = torch.autograd.grad(term, params, create_graph=True, allow_unused=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 594, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 39.69 MiB is free. Process 5580 has 8.47 GiB memory in use. Process 5628 has 11.89 GiB memory in use. Including non-PyTorch memory, this process has 27.88 GiB memory in use. Process 5840 has 8.57 GiB memory in use. Process 6019 has 8.50 GiB memory in use. Process 6611 has 13.85 GiB memory in use. Of the allocated memory 27.26 GiB is allocated by PyTorch, and 117.61 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[p16_curv 00:04:57] skip n-s0-B (finished)
+[W1231 00:05:24.537752660 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 150994944 bytes (free: 60489728, total: 85093777408).
+[W1231 00:05:24.537941451 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 150994944 bytes (free: 60489728, total: 85093777408).
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_curv.py", line 356, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_curv.py", line 352, in main
+    return theta0_main(args) if args.cmd == "theta0" else cu_main(args)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_curv.py", line 248, in theta0_main
+    rec["trace"] = curvature.hutchinson_trace_adaptive(t0.params, t0.terms, args.min_probes, args.max_probes,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 145, in hutchinson_trace_adaptive
+    hv = hvp(params, loss_terms, v)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 58, in hvp
+    grads = torch.autograd.grad(term, params, create_graph=True, allow_unused=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 594, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 57.69 MiB is free. Process 5580 has 8.47 GiB memory in use. Process 5628 has 11.89 GiB memory in use. Process 5840 has 8.57 GiB memory in use. Process 6019 has 8.50 GiB memory in use. Process 6611 has 13.85 GiB memory in use. Including non-PyTorch memory, this process has 27.86 GiB memory in use. Of the allocated memory 27.26 GiB is allocated by PyTorch, and 110.89 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[p16_curv 00:06:44] skip n-s0-B (finished)
+[W1231 00:07:12.934913358 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 150994944 bytes (free: 60489728, total: 85093777408).
+[W1231 00:07:12.935100225 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 150994944 bytes (free: 60489728, total: 85093777408).
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_curv.py", line 356, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_curv.py", line 352, in main
+    return theta0_main(args) if args.cmd == "theta0" else cu_main(args)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_curv.py", line 248, in theta0_main
+    rec["trace"] = curvature.hutchinson_trace_adaptive(t0.params, t0.terms, args.min_probes, args.max_probes,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 145, in hutchinson_trace_adaptive
+    hv = hvp(params, loss_terms, v)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 58, in hvp
+    grads = torch.autograd.grad(term, params, create_graph=True, allow_unused=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 594, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 57.69 MiB is free. Process 5580 has 8.47 GiB memory in use. Process 5628 has 11.89 GiB memory in use. Process 5840 has 8.57 GiB memory in use. Process 6019 has 8.50 GiB memory in use. Process 6611 has 13.85 GiB memory in use. Including non-PyTorch memory, this process has 27.86 GiB memory in use. Of the allocated memory 27.26 GiB is allocated by PyTorch, and 110.89 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[p16_curv 00:09:26] skip n-s0-B (finished)
+[p16_curv 00:14:10] s-B: trace 1277.91 rel se 0.0331 n 6 (265s)
+[p16_curv 00:25:03] s-B: lambda_max 137.243
+[p16_curv 00:25:43] hub:s15-B c(sft) seed 0 batch 64: 5.67553
+[p16_curv 00:26:23] hub:s15-B c(sft) seed 1 batch 64: 3.18045
+[p16_curv 00:27:18] hub:s15-B c(sft) seed 0 batch 128: 2.64564
+[p16_curv 00:28:09] hub:s15-B c(sft) seed 1 batch 128: 3.24096
+[p16_curv 00:29:34] hub:s15-B c(rl) seed 0 batch 64: 5.28345
+[p16_curv 00:31:01] hub:s15-B c(rl) seed 1 batch 64: 2.74801
+[W1231 00:32:24.840292765 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 47906816, total: 85093777408).
+[W1231 00:32:25.133258013 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 85655552, total: 85093777408).
+[W1231 00:32:26.428565714 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 12255232, total: 85093777408).
+[W1231 00:32:28.691898404 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 201326592 bytes (free: 33226752, total: 85093777408).
+[p16_curv 00:33:02] hub:s15-B c(rl) seed 0 batch 128: 3.05312
+[p16_curv 00:34:55] hub:s15-B c(rl) seed 1 batch 128: 2.54303

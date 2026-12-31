@@ -44,11 +44,71 @@
    "kl_exact_orig": 0.0032606953994239857,
    "dfwe_new": 0.009714270150789517,
    "dfwe_orig": 0.009708423185674775
+  },
+  {
+   "run": "p16-sft-n-s0-B-lr3e-5",
+   "original": "p15-w2-n-s0-B-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.86328125,
+   "pass1_orig": 0.8642578125,
+   "update_norm_new": 3.0096638306567365,
+   "update_norm_orig": 3.010296174367139,
+   "kl_exact_new": 0.002778023682002862,
+   "kl_exact_orig": 0.0027630903895200145,
+   "dfwe_new": 0.0019748273832704832,
+   "dfwe_orig": 0.0019731866532639586
+  },
+  {
+   "run": "p16-sft-n-s0-C-lr1e-4",
+   "original": "p15-w2-n-s0-C-lr1e-4",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.7998046875,
+   "pass1_orig": 0.8115234375,
+   "update_norm_new": 8.500778588218347,
+   "update_norm_orig": 8.835297387922227,
+   "kl_exact_new": 0.01712696047762669,
+   "kl_exact_orig": 0.0159680723828901,
+   "dfwe_new": 0.0069841401667889436,
+   "dfwe_orig": 0.007114339550685855
+  },
+  {
+   "run": "p16-sft-n-s0-C-lr3e-5",
+   "original": "p15-w2-n-s0-C-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.82666015625,
+   "pass1_orig": 0.82666015625,
+   "update_norm_new": 3.8521905544554698,
+   "update_norm_orig": 3.852293258311423,
+   "kl_exact_new": 0.013749323432763668,
+   "kl_exact_orig": 0.013752856588575668,
+   "dfwe_new": 0.0015555761193715156,
+   "dfwe_orig": 0.0015552479733704772
+  },
+  {
+   "run": "p16-sft-n-s0-D-lr3e-5",
+   "original": "p15-w2-n-s0-D-lr3e-5",
+   "init_sha_match": true,
+   "device_new": "cuda",
+   "device_orig": "cuda",
+   "pass1_new": 0.84228515625,
+   "pass1_orig": 0.841796875,
+   "update_norm_new": 3.487185094422383,
+   "update_norm_orig": 3.48762105504013,
+   "kl_exact_new": 0.004661995892165756,
+   "kl_exact_orig": 0.0046574269123414195,
+   "dfwe_new": 0.0010475315306543997,
+   "dfwe_orig": 0.001047009480197758
   }
  ],
  "mean_abs_diff": {
-  "pass1": 0.0107421875,
-  "update_norm": 0.009387868184105011,
-  "dfwe": 9.538110439066827e-05
+  "pass1": 0.006487165178571429,
+  "update_norm": 0.0519790589200424,
+  "dfwe": 5.983337479044591e-05
  }
 }
