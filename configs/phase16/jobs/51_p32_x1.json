@@ -42,7 +42,11 @@
    "steps=1500",
    "keep_every=300"
   ],
-  "keep_state": true
+  "keep_state": true,
+  "a100_ok": true,
+  "after": [
+   "p16-p2-recurv-1700M"
+  ]
  },
  {
   "name": "rl-p16-x1-n-s1-A-lr3e-5",
@@ -57,7 +61,11 @@
    "steps=1500",
    "keep_every=300"
   ],
-  "keep_state": true
+  "keep_state": true,
+  "a100_ok": true,
+  "after": [
+   "p16-p2-recurv-1700M"
+  ]
  },
  {
   "name": "rl-p16-x1-n-s1-B-lr1e-5",
@@ -87,7 +95,11 @@
    "steps=1500",
    "keep_every=300"
   ],
-  "keep_state": true
+  "keep_state": true,
+  "a100_ok": true,
+  "after": [
+   "p16-p2-recurv-1700M"
+  ]
  },
  {
   "name": "rl-p16-x1-n-s2-A-lr3e-5",

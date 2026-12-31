@@ -222,10 +222,11 @@ def clear_gpu():
     return [{"pid": p, "mib": m, "cmd": c} for p, m, c in found]
 
 
-def run(cmd, logf, env=None):
-    """``cmd`` in its own session (its leftovers are killed when it ends), on a GPU cleared of leftovers first."""
+def run(cmd, logf, env=None, exclusive=True):
+    """``cmd`` in its own session (its leftovers are killed when it ends); with ``exclusive``, on a GPU cleared of
+    leftovers first (lm-eval shares the A100, A41: its memory is not a readiness measurement)."""
     import signal
-    killed = clear_gpu()
+    killed = clear_gpu() if exclusive else []
     t = time.time()
     with PeakMem() as pm, open(logf, "w") as fh:
         proc = subprocess.Popen(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True,
@@ -363,7 +364,7 @@ def lm_eval(hf, scratch, out):
     for task, limit in (("mmlu", 2), ("hellaswag", 200), ("arc_easy", 200)):
         cmd = [str(lm / "bin/lm_eval"), "--model", "hf", "--model_args", f"pretrained={hf},dtype=bfloat16",
                "--tasks", task, "--limit", str(limit), "--batch_size", "16", "--output_path", str(res_dir / task)]
-        r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")})
+        r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")}, exclusive=False)
         files = sorted((res_dir / task).rglob("results*.json"))
         if files:
             r["results"] = json.loads(files[-1].read_text()).get("results")

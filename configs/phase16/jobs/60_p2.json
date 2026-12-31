@@ -175,7 +175,7 @@
  },
  {
   "name": "p16-p2-lmeval-1700M",
-  "wave": "p2",
+  "wave": "p2-shared",
   "part": 2,
   "kind": "cmd",
   "gpu": "A100",
@@ -191,7 +191,7 @@
  },
  {
   "name": "p16-p2-lmeval-360M",
-  "wave": "p2",
+  "wave": "p2-shared",
   "part": 2,
   "kind": "cmd",
   "gpu": "A100",

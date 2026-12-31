@@ -38,7 +38,7 @@ MAX_ATTEMPTS = 5  # vLLM start-up memory races on the shared A100 fail a job bef
 STARTS_PER_ROUND = 2  # per VM: staggered starts, so vLLM memory profiling of new jobs does not overlap
 PREFER_MINUTES = 30
 IDLE_MINUTES = 15
-A100_RL_MAX = 2  # RL runs sharing the A100 with Part 1's measurement jobs (PREREG hardware rule), at most this many
+A100_RL_MAX = 5  # A41 (the human: "use all gpus"): five RL runs fit (0.06 x 80 GB vLLM + ~5 GB each); RL runs sharing the A100 with Part 1's measurement jobs (PREREG hardware rule), at most this many
 
 
 def p16_jobs():
@@ -142,7 +142,7 @@ def pick_for_slot(eligible, jobs, gpu, vm, prefer, open_parts, rl_running_here=0
     cands = [n for n in eligible if gpu_ok(jobs[n], gpu) and prefer.get(n) in (None, vm)
              and not (jobs[n].get("group") and group_running.get(jobs[n]["group"], 0) >= jobs[n].get("group_max", 99))]
     if gpu == "A100" and (1 in open_parts or 2 in open_parts):
-        cands = [n for n in cands if jobs[n]["part"] != 3]
+        cands = [n for n in cands if jobs[n]["part"] != 3 or jobs[n].get("a100_ok")]  # A41: marked X1 runs may
         if rl_running_here >= A100_RL_MAX:
             cands = [n for n in cands if jobs[n].get("kind", "rl") != "rl" or jobs[n].get("gpu") == "A100"]
     own = [n for n in cands if prefer.get(n) == vm]
@@ -300,7 +300,7 @@ def main(argv=None):
                         break
                     state["prepared"].append(vm)
                 job_def = dict(jobs[pick])
-                for key in ("part", "after", "group", "group_max"):
+                for key in ("part", "after", "group", "group_max", "a100_ok"):
                     job_def.pop(key, None)
                 sticky = state["work"].get(pick)
                 if sticky and sticky[0] == vm:

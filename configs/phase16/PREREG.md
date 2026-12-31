@@ -407,3 +407,9 @@ the init's sha256 is the same). The four resumed runs now run with the Colab wor
 Azure ML nodes (`p15_aml_lane.py submit --work`), so their identity is unchanged; lanes p16x1–p16x4 were replaced by
 p16x1r–p16x4r. No step was trained twice and no checkpoint was changed.
 
+**A41 (2027-01-01 01:31 IST; the human: "use all gpus").** Once Part 2's two memory-measured 1.7B jobs (the GSM8K smoke and
+the curvature at micro-batch 1) are done, the A100 runs up to five RL runs at once (was two): P1.2's two paused
+k = 16 runs and the three X1 runs not on Azure ML (s0 C, s1 A, s1 C), whose Part 3 hold on the A100 is lifted
+(extends A40). Each A100 RL run keeps vLLM at 0.06 of the GPU (a non-identity key, as before). Part 2's lm-eval
+shares the A100 (its memory is not a readiness measurement; the GRPO/SFT/curvature steps keep the GPU to themselves).
+
