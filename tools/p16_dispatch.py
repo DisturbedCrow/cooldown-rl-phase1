@@ -98,6 +98,22 @@ def p16_done(name):
 _p15_fetch, _p15_done_any = P15.p15_fetch, P15.p15_done_any
 
 
+def prepare_with_gpu_check(ip, sha, vm=None, rg=None):
+    """Phase 1.5's prepare, after checking the GPU: a VM restarted onto a bad host had no CUDA device
+    (RmInitAdapter failed, 12:10 on 2026-12-31) and failed every job; `az vm redeploy` fixed it. Such a VM is
+    redeployed (moved to another host, never deleted) and gets no job until it shows a GPU."""
+    code, out, _ = AD.ssh(ip, "nvidia-smi --query-gpu=name --format=csv,noheader 2>&1 | head -1")
+    if code != 0 or "No devices" in out or not out.strip():
+        AD.log("no GPU on the VM: redeploying it (not deleted)", vm=vm, out=out.strip()[:120])
+        if vm and rg:
+            try:
+                AD.az("vm", "redeploy", "-g", rg, "-n", vm, "--no-wait", timeout=300)
+            except Exception as exc:
+                AD.log("redeploy failed", vm=vm, error=str(exc)[:200])
+        return False
+    return P15.p15_prepare_worker(ip, sha)
+
+
 def install():
     """Point Phase 1.5's helpers at Phase 1.6's folders and jobs (they read these module globals at call time)."""
     P15.JOBS_DIR, P15.RESULTS = JOBS_DIR, RESULTS
@@ -270,7 +286,7 @@ def main(argv=None):
                     eligible.remove(pick)
                     continue
                 if vm not in state["prepared"]:
-                    if not P15.p15_prepare_worker(w["ip"], args.sha):
+                    if not prepare_with_gpu_check(w["ip"], args.sha, vm, w["rg"]):
                         AD.log("prepare failed", vm=vm)
                         break
                     state["prepared"].append(vm)
