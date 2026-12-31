@@ -21,6 +21,7 @@ smoke (R12): 10-step GRPO (vLLM, Track S's frozen config, sync_check_every 5) + 
 """
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -349,10 +350,80 @@ def recurv(args):
     return 0 if rec["item"].get("rc") == 0 else 1
 
 
+def dtype_probe(args):
+    """PREREG A37 readiness finding, diagnostic only (the fp16 recipe is not changed). Forward passes of the converted
+    model in fp32, under fp16 autocast (the recipe's forward) and under bf16 autocast, on (a) 8 x 1024 val_fwe tokens
+    (loss) and (b) the 8 first 4-shot GSM8K placeholder prompts (their token lengths): the largest finite |hidden
+    state| per decoder layer and MLP, and the count of non-finite hidden states and logits. Writes <out>/dtype.json."""
+    os.environ["USE_HUB_KERNELS"] = "0"
+    import torch
+    from analysis.measure import common
+    from rl import problems as P
+    from rl.policy import encode, load_policy
+    from tools.p16_curv import fwe_dir
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    hf = ensure_converted(args.size, out)
+    model, tok, _, _ = load_policy(str(hf), device="cuda")
+    model.eval()
+    ls = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 1, 8, 1024, model.config.vocab_size,
+                             common.VAL_SEED, name="val_fwe")
+    cfg = P.load_task_config(str(ROOT / "configs/phase16/task_config_p2_gsm8k.json"))
+    ev = P.eval_problems(cfg["tasks"], 8, 0)
+    pr = P.Prompter(cfg["tasks"], cfg["few_shot"], cfg["few_shot_seed"], "\n\n", exclude={p["question"] for p in ev})
+    gsm = [encode(tok, pr.prompt(p)) for p in ev]
+    rec = {"size": args.size, "host": os.uname().nodename, "fp16_max": float(torch.finfo(torch.float16).max),
+           "loss_set": ls.describe(), "gsm_prompt_tokens": [len(r) for r in gsm], "modes": {}}
+
+    def forward_stats(dt, inputs):
+        stats = {}
+
+        def hook(name):
+            def h(_mod, _inp, outp):
+                t = (outp[0] if isinstance(outp, tuple) else outp).detach()
+                fin = torch.isfinite(t)
+                st = stats.setdefault(name, {"max_abs": 0.0, "nonfinite": 0})
+                if fin.any():
+                    st["max_abs"] = max(st["max_abs"], float(t[fin].abs().max()))
+                st["nonfinite"] += int((~fin).sum())
+            return h
+        hooks = [m.register_forward_hook(hook(f"layer{i}")) for i, m in enumerate(model.model.layers)]
+        hooks += [m.mlp.register_forward_hook(hook(f"layer{i}.mlp")) for i, m in enumerate(model.model.layers)]
+        total, bad_logits = 0.0, 0
+        try:
+            with torch.no_grad(), torch.autocast("cuda", dtype=dt or torch.float16, enabled=dt is not None):
+                for ids, targets in inputs:
+                    logits = common.forward_logits(model, ids.cuda())
+                    bad_logits += int((~torch.isfinite(logits)).sum())
+                    if targets is not None:
+                        total += float(torch.nn.functional.cross_entropy(
+                            logits.reshape(-1, logits.shape[-1]), targets.cuda().reshape(-1), ignore_index=-100,
+                            reduction="sum").double())
+        finally:
+            for h in hooks:
+                h.remove()
+        worst = max(stats.items(), key=lambda kv: kv[1]["max_abs"])
+        return {"loss_sum": total, "nonfinite_logits": bad_logits,
+                "nonfinite_hidden": sum(v["nonfinite"] for v in stats.values()), "max_abs": worst[1]["max_abs"],
+                "max_abs_at": worst[0], "per_module": stats}
+
+    for mode, dt in (("fp32", None), ("fp16_autocast", torch.float16), ("bf16_autocast", torch.bfloat16)):
+        a = forward_stats(dt, list(common.micro_batches(ls, 1)))
+        a["loss"] = a.pop("loss_sum") / ls.n_targets
+        g = forward_stats(dt, [(torch.tensor([r]), None) for r in gsm])
+        g.pop("loss_sum")
+        rec["modes"][mode] = {"val_fwe": a, "gsm_prompts": g}
+        log(f"{args.size} {mode}: val_fwe loss {a['loss']:.4f}, non-finite logits {a['nonfinite_logits']}, max |h| "
+            f"{a['max_abs']:.4g} at {a['max_abs_at']}; gsm prompts non-finite logits {g['nonfinite_logits']}, "
+            f"max |h| {g['max_abs']:.4g} at {g['max_abs_at']}")
+    (out / "dtype.json").write_text(json.dumps(rec, indent=1) + "\n")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("convert", "smoke", "gsm", "recurv"):
+    for name in ("convert", "smoke", "gsm", "recurv", "dtype"):
         s = sub.add_parser(name)
         s.add_argument("--size", required=True, choices=["360M", "1700M"])
         s.add_argument("--out", required=True)
@@ -363,7 +434,7 @@ def main(argv=None):
     if args.cmd == "gsm":
         args.gsm = True
         return smoke(args)
-    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv}[args.cmd](args)
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe}[args.cmd](args)
 
 
 if __name__ == "__main__":
