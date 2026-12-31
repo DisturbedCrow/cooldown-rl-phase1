@@ -1,10 +1,17 @@
 # Does skipping the LR cooldown make base models easier to improve with RL? — Phase 1, 1.5 and 1.6 updates
 
-*Last updated: 2026-12-31 04:58 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
+*Last updated: 2026-12-31 07:34 (IST). Code: [github.com/DisturbedCrow/cooldown-rl-phase1](https://github.com/DisturbedCrow/cooldown-rl-phase1). Every number below links to a committed log or a script that regenerates it.*
 
 ## Phase 1.6 (started 2026-12-31 04:31 IST): the last small-scale runs before 1.7B
 
 *Status: `STATUS.md` (top section). Pre-registration: [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (rules R10–R14, Part 1 P1.0–P1.6, Part 2 P2.1–P2.3, Part 3 P3.0–P3.4; written 04:31–04:42, before any Phase 1.6 GPU step). Papers A and B (curvature × move; "merge, don't anneal") are reported on this page; Paper C (the pre-registered null) has its own Notion page.*
+
+**2026-12-31 07:34 IST — first Part 1 numbers.** (spend so far ≤ $6.36 of the $60 cap, [SPEND16.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/SPEND16.md))
+- **P1.0:** 22 of 43 SFT finals re-run with checkpoints kept; they reproduce the originals (mean |Δ| over 19 pairs: pass@1 0.005, ‖Δθ‖ 0.037, Δ `val_fwe` 7.5e-5; [SFT_REPLICATES.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/SFT_REPLICATES.md)).
+- **P1.1 (partial):** c(u) = uᵀHu at θ₀ along the realised update of all 128 existing finals: SFT median 2.2e-4, RL median 6.3e-4 — two orders below the initial-gradient curvature c(g) (0.04–0.1 on the first models), and cos(u, g) ≈ −0.05: the realised move is nearly orthogonal to the first gradient. θ₀ curvature of the 58 models is running (4 of 58 done).
+- **P1.2 (partial):** k = 2 for A and B, seeds 0–1, all healthy by R11: Δ `val_fwe` A 0.0150/0.0196, B 0.0205/0.0267 (k = 1: 0.004–0.007; k = 4: 0.14–0.21). At the same ‖Δθ‖ a k = 2 RL run forgets 0.010–0.018 nats more than SFT of the same arm and seed ([OFFPOLICY.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/OFFPOLICY.md)).
+- **P1.5 smoke:** int4 on n-s0-B raises `val_fwe` by 0.059 nats and drops greedy pass@1 0.865 → 0.643.
+- **Engineering:** A100 without Spot capacity 04:44–05:12 and with a full disk; Part 1's θ₀ curvature and quantisation moved to Azure ML low-priority T4 lanes (amendment A35, JSON outputs only); OOM fixes (5 A100 slots, curvature micro-batch 1); several queue races fixed (none changed a result).
 
 **2026-12-31 04:58 IST — Phase 1.6 started.**
 - **Pre-registered before any GPU step:** R10 (Hutchinson trace to < 3 % relative stderr, 64–512 probes; directional curvature c(g) = gᵀHg/‖g‖² along the SFT and RL gradients at θ₀ on 32 held-out FineWeb-Edu sequences, two batches, doubled once if > 10 % apart), R11 (off-policy run health), R12 (1.7B smoke ladder), R13 (int4 quantisation protocol), R14 (lane priority). The predictor is fixed now: **P = ½ · c(g_alg) · ‖Δθ‖²**.
