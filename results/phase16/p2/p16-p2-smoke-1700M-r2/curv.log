@@ -1,0 +1,28 @@
+[W1231 18:54:28.522801583 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 64815104, total: 85093777408).
+[W1231 18:54:28.725789525 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 66912256, total: 85093777408).
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_p2.py", line 519, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 515, in main
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe, "lmeval": lmeval_only}[args.cmd](args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 400, in curv
+    check = curvature.checked(t0.model, t0.params, t0.terms)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 108, in checked
+    r = hvp_selfcheck(params, loss_terms)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 78, in hvp_selfcheck
+    vhv = sum((h.double() * x.double()).sum() for h, x in zip(hvp(params, first, v), v)).item()
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/analysis/measure/curvature.py", line 124, in hvp
+    hv = torch.autograd.grad(dot, params, allow_unused=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 594, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 63.81 MiB is free. Including non-PyTorch memory, this process has 79.18 GiB memory in use. Of the allocated memory 78.68 GiB is allocated by PyTorch, and 4.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

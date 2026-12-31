@@ -1,0 +1,65 @@
+Error: Unable to create directory '/home/crl/venv-lmeval'
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_p2.py", line 441, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 437, in main
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe}[args.cmd](args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 293, in smoke
+    r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 176, in run
+    code = subprocess.run(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/crl/venv-lmeval/bin/lm_eval'
+Error: Unable to create directory '/home/crl/venv-lmeval'
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_p2.py", line 485, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 481, in main
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe}[args.cmd](args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 337, in smoke
+    r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 215, in run
+    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/crl/venv-lmeval/bin/lm_eval'
+/home/crl/code-rl/tracks_s/convert_nanotron.py:269: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  master_maxdiff = max(master_maxdiff, float((master.float() - w.float()).abs().max()))
+[p16_p2 18:17:34] 1700M: layout ok True, val_fwe diff -0.0023
+GPU in use by a live process [(24622, 15488, 'python tools/p16_p2.py smoke --size 1700M --out /home/crl/p15/p16-p2-smoke-1700M-r2 ')]; this Part 2 step needs the GPU to itself
+Error: Unable to create directory '/home/crl/venv-lmeval'
+Traceback (most recent call last):
+  File "/home/crl/code-rl/tools/p16_p2.py", line 501, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 497, in main
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv, "dtype": dtype_probe}[args.cmd](args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 353, in smoke
+    r = run(cmd, out / f"lmeval-{task}.log", env={"HF_HOME": str(scratch / "hf-lmeval")})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/code-rl/tools/p16_p2.py", line 231, in run
+    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/home/crl/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/crl/venv-lmeval/bin/lm_eval'
