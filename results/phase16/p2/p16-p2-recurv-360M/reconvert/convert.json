@@ -1,0 +1,225 @@
+{
+ "size": "360M",
+ "repo": "HuggingFaceTB/SmolLM2-nanotron-ckpt",
+ "revision": "1d4b5389c70476e372ebe3666a3040cdc20bbeb0",
+ "host": "crl-a100-01",
+ "steps": {
+  "download_s": 43.712756633758545,
+  "convert_s": 15.077547788619995
+ },
+ "model_config_merged": {
+  "bos_token_id": 0,
+  "eos_token_id": 0,
+  "hidden_act": "silu",
+  "hidden_size": 960,
+  "initializer_range": 0.02,
+  "intermediate_size": 2560,
+  "is_llama_config": true,
+  "max_position_embeddings": 2048,
+  "num_attention_heads": 15,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 5,
+  "pad_token_id": null,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-05,
+  "rope_scaling": null,
+  "rope_theta": 10000.0,
+  "rope_interleaved": false,
+  "tie_word_embeddings": true,
+  "use_cache": true,
+  "vocab_size": 49152
+ },
+ "rope_interleaved": false,
+ "conversion": {
+  "step": 2080000,
+  "tokens": 3271557120000,
+  "lr": {
+   "scheduler_file": [
+    0.003
+   ],
+   "config_yaml": 0.003,
+   "scheduler_last_epoch": 2080000,
+   "peak_lr": 0.003,
+   "peak_lr_source": "lr_scheduler/lr_scheduler.pt _last_lr"
+  },
+  "optimizer": {
+   "requested": "auto",
+   "used": "carry",
+   "clean": true,
+   "problems": [],
+   "stats": {
+    "param_groups": 194,
+    "group_hyperparameters": {
+     "weight_decay": 0.01,
+     "betas": [
+      0.9,
+      0.95
+     ],
+     "eps": 1e-08,
+     "amsgrad": false,
+     "foreach": null,
+     "maximize": false,
+     "capturable": false,
+     "differentiable": false,
+     "fused": true
+    },
+    "adam_step": [
+     2080000.0
+    ],
+    "master_bf16_match_min_fraction": 1.0,
+    "master_vs_bf16_max_abs_diff": 0.03080272674560547
+   }
+  },
+  "weights_source": "fp32 master weights (optimizer gradient_accumulator)",
+  "shape": "smollm2_360m",
+  "rms_norm_eps": {
+   "checkpoint": 1e-05,
+   "build_model": 1e-05,
+   "match": true
+  },
+  "rope_theta": {
+   "checkpoint": 10000.0,
+   "build_model": null,
+   "match": false
+  },
+  "outputs": {
+   "hf": "/nvme/p2-360M/converted/hf",
+   "ckpt": "/nvme/p2-360M/converted/ckpt/ckpt.pt"
+  }
+ },
+ "layout_vs_intermediate": {
+  "repo": "HuggingFaceTB/SmolLM2-360M-intermediate-checkpoints",
+  "revision": "step-2080000",
+  "q_rope_order": {
+   "chosen_min": 0.9999986123754107,
+   "alternative_max": 0.03669096301317428,
+   "layers_where_chosen_wins": 32,
+   "layers": 32
+  },
+  "k_rope_order": {
+   "chosen_min": 0.9999986106730643,
+   "alternative_max": 0.03808424972519437,
+   "layers_where_chosen_wins": 32,
+   "layers": 32
+  },
+  "k_vs_v": {
+   "chosen_min": 0.9999986106730643,
+   "alternative_max": 0.006245071120873724,
+   "layers_where_chosen_wins": 32,
+   "layers": 32
+  },
+  "gate_vs_up": {
+   "chosen_min": 0.9999986207637871,
+   "alternative_max": 0.005807962021251877,
+   "layers_where_chosen_wins": 32,
+   "layers": 32
+  },
+  "all_tensors_cos": {
+   "min": 0.9999979436624693,
+   "median": 0.9999986264049593,
+   "tensors": 290
+  },
+  "ok": true
+ },
+ "val_fwe": {
+  "converted": 2.624299311334903,
+  "intermediate": 2.6244926042454217,
+  "loss_set": {
+   "name": "val_fwe",
+   "n_batches": 8,
+   "rows": 128,
+   "n_input_tokens": 131072,
+   "n_targets": 130944,
+   "tokens_sha256": "d0e3d5d6222f06c685bc5bf6712e8f35318a91b82ac371a6afab7c0c25993fa3",
+   "source": "/home/crl/p15data/data/S/val_fwe",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  },
+  "difference": -0.00019329291051883857,
+  "within_0.02": true
+ },
+ "generations": [
+  {
+   "prompt": "The capital of France is",
+   "completion": " Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe capital of France is Paris.\n\nThe"
+  },
+  {
+   "prompt": "Water boils at a temperature of",
+   "completion": " 100 degrees Celsius.\n\nThe boiling point of water is 100 degrees Celsius.\n\nThe boiling point of water is 1"
+  },
+  {
+   "prompt": "The largest planet in the solar system is",
+   "completion": " Jupiter. It is the largest planet in the solar system. It is also the largest planet in the Solar System. It is the largest planet in the Solar System"
+  },
+  {
+   "prompt": "In 1492, Christopher Columbus",
+   "completion": " sailed the ocean blue. He was the first European to reach the Americas.\n\nThe first European to reach the Americas was Christopher Columbus. He was the first"
+  },
+  {
+   "prompt": "The chemical symbol for gold is",
+   "completion": " Au.\n\nGold is a soft, silvery-white metal that is a member of the platinum group metals. It is a relatively rare element that is found"
+  },
+  {
+   "prompt": "A triangle has three",
+   "completion": " sides and three angles.\n\nThe sum of the three angles of a triangle is 180\u00b0.\n\nThe sum of the three sides of a"
+  },
+  {
+   "prompt": "The theory of evolution was proposed by",
+   "completion": " Charles Darwin in his book On the Origin of Species. Darwin proposed that all living things are related to each other and that they have evolved from a common ancestor."
+  },
+  {
+   "prompt": "To make a cup of tea, you first",
+   "completion": " need to boil water. Then, you add your tea leaves and let them steep for a few minutes. Afterward, you strain the tea leaves out of the water"
+  },
+  {
+   "prompt": "The square root of 81 is",
+   "completion": " 9.\n\n#### Properties of the square root of 81\n\n\u2022 81 is a perfect square number.\n\u2022 The square root"
+  },
+  {
+   "prompt": "Photosynthesis is the process by which",
+   "completion": " plants convert sunlight into chemical energy.\n\nThe process of photosynthesis is the process by which plants convert sunlight into chemical energy.\n\nPhotosynthesis is the process"
+  },
+  {
+   "prompt": "The Great Wall of China was built to",
+   "completion": " protect the country from invaders. It is the longest man-made structure in the world. It is 13,000 miles long and is made"
+  },
+  {
+   "prompt": "Shakespeare wrote",
+   "completion": " the play in 1599, but it was not performed until 1608. The play was performed in the Globe Theatre in London,"
+  },
+  {
+   "prompt": "The speed of light is approximately",
+   "completion": " 300,000 km/s.\n\nThe speed of light is approximately 300,000 km/s."
+  },
+  {
+   "prompt": "Python is a programming language that",
+   "completion": " is used to create web applications. It is a general-purpose programming language that is used to create web applications. It is a popular programming language that is used"
+  },
+  {
+   "prompt": "The human heart has",
+   "completion": " a capacity to regenerate itself. The heart is a muscle that is capable of regenerating itself. The heart is a muscle that is capable of regenerating itself."
+  },
+  {
+   "prompt": "Mount Everest is located in",
+   "completion": " the Himalayas, a mountain range in the north-western part of the Tibetan Plateau. It is the highest mountain in the world, rising to 8,8"
+  },
+  {
+   "prompt": "The French Revolution began in",
+   "completion": " 1789, and the French Revolution was a revolution against the monarchy. The French Revolution was a revolution against the aristocracy. The French Revolution was a"
+  },
+  {
+   "prompt": "A prime number is a number that",
+   "completion": " has exactly two factors: 1 and itself.\n\nThe first few prime numbers are 2, 3, 5, 7, 1"
+  },
+  {
+   "prompt": "The Pacific Ocean is",
+   "completion": " the world's largest ocean, covering 3.7 million square miles (9.6 million square kilometers). It is the world's largest body of water,"
+  },
+  {
+   "prompt": "Q: What is 12 + 35?\nA:",
+   "completion": " 12 + 35 = 47\nQ: What is 12 + 35 + 35?\nA: "
+  }
+ ],
+ "ok": true
+}
