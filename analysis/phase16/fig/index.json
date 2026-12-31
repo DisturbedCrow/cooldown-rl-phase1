@@ -1,0 +1,19 @@
+[
+ {
+  "file": "analysis/phase16/fig/02_offpolicy_dose.png",
+  "title": "Off-policy dose: forgetting, move and KL against updates per batch k",
+  "caption": "k = 1: Phase 1 runs; k = 4: W5/A31; k = 2, 8 (16 if R11 added it) and zeroed-negative k = 4: P1.2. Open diamonds = k = 4 with negative advantages zeroed.",
+  "sources": [
+   "results/phase16/offpolicy/offpolicy.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/06_matched_move_by_arm_sft.png",
+  "title": "SFT forgetting of every arm at a matched move",
+  "caption": "robust.interp_at on the logged update_norm grid (first crossing). Lines: means over seeds.",
+  "sources": [
+   "results/phase15/w2*/",
+   "results/phase16/sft/"
+  ]
+ }
+]
