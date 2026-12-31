@@ -23,7 +23,7 @@
   "init": "n-s1-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "A100",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
