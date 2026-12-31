@@ -1,0 +1,9 @@
+[W1231 13:01:15.273941265 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 115343360 bytes (free: 45940736, total: 85093777408).
+[W1231 13:01:17.889862328 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 153092096 bytes (free: 20774912, total: 85093777408).
+[W1231 13:01:18.446935917 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 182452224 bytes (free: 50135040, total: 85093777408).
+[W1231 13:01:20.011436005 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 209715200 bytes (free: 52232192, total: 85093777408).
+[W1231 13:01:21.533802137 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 230686720 bytes (free: 39649280, total: 85093777408).
+[W1231 13:01:23.019508475 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 251658240 bytes (free: 8192000, total: 85093777408).
+[W1231 13:01:24.485608279 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 268435456 bytes (free: 81592320, total: 85093777408).
+[W1231 13:01:26.954760036 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 285212672 bytes (free: 165478400, total: 85093777408).
+{"step": 10, "skipped": 0, "segments": 1, "finished": true, "resumed_from_step": null, "steps_this_segment": 10, "seconds": 1046.5721658129996, "ckpt_seconds": [32.97728560700034], "backend": "hf", "device": "cuda"}
