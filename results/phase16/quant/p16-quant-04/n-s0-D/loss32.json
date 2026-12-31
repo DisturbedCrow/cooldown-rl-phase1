@@ -1,0 +1,132 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "base=/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/base_fp16",
+   "q=/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/q_int4",
+   "--measures",
+   "loss",
+   "--loss_sets",
+   "val_fwe",
+   "--fwe_dir",
+   "/root/p15data/data/N/val_fwe",
+   "--seq",
+   "1024",
+   "--micro_batch",
+   "4",
+   "--batch_size",
+   "16",
+   "--batches",
+   "2",
+   "--out",
+   "/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/loss32.json"
+  ],
+  "code_sha": "f508e9ee16d0d8e98170c32a1c169a29f792750c",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.3",
+  "started": "2026-12-31T04:07:53+0000",
+  "seconds": 8.768738984000038,
+  "peak_mem_gb": 2.267459584,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "base=/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/base_fp16",
+   "q=/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/q_int4"
+  ],
+  "eval_dir": null,
+  "out": "/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/loss32.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_fwe"
+  ],
+  "fwe_dir": "/root/p15data/data/N/val_fwe",
+  "batches": 2,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/tmp/code/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "####",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "base": {
+   "path": "/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/base_fp16",
+   "local_path": "/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/base_fp16",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "bfda93a18759c8748f5191e85f6235fe58c4e6cea4309e7c8f2673a7223a1a3f",
+   "weights_norm": 746.5946470762697,
+   "losses": {
+    "val_fwe": 3.2757356257732315
+   },
+   "load_seconds": 5.435293566999917
+  },
+  "q": {
+   "path": "/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/q_int4",
+   "local_path": "/mnt/azureml/cr/j/37af766e69b54b9596218d6d515370de/cap/data-capability/wd/work/p16-quant-04/n-s0-D/q_int4",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "baa3fcca4e883ccedca59e11cc351e7c842e6d2fa58c0e72bd4958e97fffd2fc",
+   "weights_norm": 751.8947423039696,
+   "losses": {
+    "val_fwe": 3.3128420772906737
+   },
+   "load_seconds": 3.027849825999965
+  }
+ },
+ "loss_sets": {
+  "val_fwe": {
+   "name": "val_fwe",
+   "n_batches": 2,
+   "rows": 32,
+   "n_input_tokens": 32768,
+   "n_targets": 32736,
+   "tokens_sha256": "5bd70a6d775ec904529315e20cc6c989ee1e4ae0f53cb33881aeccf5110b9835",
+   "source": "/root/p15data/data/N/val_fwe",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": null
+}
