@@ -1,0 +1,45 @@
+[
+ {
+  "name": "p16-fm-p34-300",
+  "wave": "fm",
+  "part": 3,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-c-n-s3-A-lr3e-5",
+   "rl-p16-c-n-s4-A-lr3e-5",
+   "rl-p16-c-n-s5-A-lr3e-5"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_p34_300.json"
+  ]
+ },
+ {
+  "name": "p16-fm-p34-1500",
+  "wave": "fm",
+  "part": 3,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-c-n-s3-A-lr3e-5",
+   "rl-p16-c-n-s4-A-lr3e-5",
+   "rl-p16-c-n-s5-A-lr3e-5"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_p34_1500.json"
+  ]
+ },
+ {
+  "name": "p16-x1prerl",
+  "wave": "x1prerl",
+  "part": 3,
+  "kind": "cmd",
+  "gpu": "A100",
+  "script": "tools/p16_prerl_x1.py",
+  "args": []
+ }
+]

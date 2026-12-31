@@ -305,7 +305,35 @@ def p2_jobs():
     return {"60_p2.json": jobs}
 
 
-MAKERS = {"p2": p2_jobs, "p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
+def p34_jobs():
+    """P3.4: step 300 and 1,500 of the A, B, C runs to 1,500 (W3c, W6, P3.1), one job per step; X1 pre-RL pass@64."""
+    items = {300: [], 1500: []}
+    after = []
+    for seed in range(6):
+        for arm, lr in (("A", "3e-5"), ("B", "1e-5"), ("C", "3e-5")):
+            if seed <= 2:
+                name, sha = f"rl-p15-w3c-n-s{seed}-{arm}-lr{lr}", None
+            elif arm == "A":
+                name, sha = f"rl-p16-c-n-s{seed}-A-lr3e-5", "hub-config"
+                after.append(name)
+            else:
+                name, sha = f"rl-p15-w6-n-s{seed}-{arm}-lr{lr}", None
+            sha = sha or committed_sha(name)
+            for step in (300, 1500):
+                if name == "rl-p15-w3c-n-s2-C-lr3e-5" and step == 1500:
+                    continue  # no step-1,500 checkpoint was kept (HUB.md)
+                items[step].append(fm_item(name, init_of(seed, arm), seed, step=step, sha=sha, l512=True))
+    jobs = []
+    for step, its in items.items():
+        (ROOT / f"configs/phase16/fm_plan_p34_{step}.json").write_text(json.dumps({"items": its}, indent=1) + "\n")
+        jobs.append({"name": f"p16-fm-p34-{step}", "wave": "fm", "part": 3, "kind": "cmd", "gpu": "A100", "after": after,
+                     "script": "tools/p16_final_measure.py", "args": ["--plan", f"configs/phase16/fm_plan_p34_{step}.json"]})
+    jobs.append({"name": "p16-x1prerl", "wave": "x1prerl", "part": 3, "kind": "cmd", "gpu": "A100",
+                 "script": "tools/p16_prerl_x1.py", "args": []})
+    return {"53_p34.json": jobs}
+
+
+MAKERS = {"p34": p34_jobs, "p2": p2_jobs, "p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
           "p14": p14_probe, "p15": p15_quant}
 
 
