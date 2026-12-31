@@ -1,0 +1,3 @@
+[measure 22:38:18] pre: loaded /home/crl/prerl/weights/n-s3-stable.pt (81032320 params) losses {'val_mix': 3.2961026617741886, 'val_fwe': 3.4899799406586736, 'tasks': 0.014457074060623343}
+[measure 22:39:20] post: loaded /home/crl/p16work/fm/p16-fm-p34-300/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/2ccb75f2f95d23ec3be4219a016124c9b95e053b/runs/rl-p16-c-n-s3-A-lr3e-5/checkpoints/step_000300 (81032320 params) losses {'val_mix': 3.2994585270289685, 'val_fwe': 3.4934309384223887, 'tasks': 0.007240130203475154}
+[measure 22:39:20] wrote /home/crl/p15/p16-fm-p34-300/rl-p16-c-n-s3-A-lr3e-5/loss.json in 129s

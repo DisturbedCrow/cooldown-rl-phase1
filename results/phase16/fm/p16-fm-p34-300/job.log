@@ -1,0 +1,20 @@
+done rl-p15-w3c-n-s0-A-lr3e-5 {'loss32': (0, 19.2), 'loss512': (0, 134.0), 'passk': (0, 279.2)}
+done rl-p15-w3c-n-s0-B-lr1e-5 {'loss32': (0, 19.3), 'loss512': (0, 131.8), 'passk': (0, 282.5)}
+skip rl-p15-w3c-n-s0-A-lr3e-5
+skip rl-p15-w3c-n-s0-B-lr1e-5
+done rl-p15-w3c-n-s0-C-lr3e-5 {'loss32': (0, 'kept'), 'loss512': (0, 137.2), 'passk': (0, 284.9)}
+done rl-p15-w3c-n-s1-A-lr3e-5 {'loss32': (0, 19.3), 'loss512': (0, 131.6), 'passk': (0, 284.8)}
+done rl-p15-w3c-n-s1-B-lr1e-5 {'loss32': (0, 19.2), 'loss512': (0, 131.5), 'passk': (0, 286.4)}
+done rl-p15-w3c-n-s1-C-lr3e-5 {'loss32': (0, 19.5), 'loss512': (0, 130.9), 'passk': (0, 285.9)}
+done rl-p15-w3c-n-s2-A-lr3e-5 {'loss32': (0, 20.2), 'loss512': (0, 131.4), 'passk': (0, 286.5)}
+done rl-p15-w3c-n-s2-B-lr1e-5 {'loss32': (0, 19.4), 'loss512': (0, 130.6), 'passk': (0, 282.1)}
+done rl-p15-w3c-n-s2-C-lr3e-5 {'loss32': (0, 19.7), 'loss512': (0, 132.1), 'passk': (0, 289.4)}
+done rl-p16-c-n-s3-A-lr3e-5 {'loss32': (0, 19.5), 'loss512': (0, 131.8), 'passk': (0, 286.0)}
+done rl-p15-w6-n-s3-B-lr1e-5 {'loss32': (0, 19.2), 'loss512': (0, 132.9), 'passk': (0, 289.9)}
+done rl-p15-w6-n-s3-C-lr3e-5 {'loss32': (0, 19.5), 'loss512': (0, 121.5), 'passk': (0, 273.1)}
+done rl-p16-c-n-s4-A-lr3e-5 {'loss32': (0, 17.5), 'loss512': (0, 88.4), 'passk': (0, 262.3)}
+done rl-p15-w6-n-s4-B-lr1e-5 {'loss32': (0, 17.8), 'loss512': (0, 91.9), 'passk': (0, 264.4)}
+done rl-p15-w6-n-s4-C-lr3e-5 {'loss32': (0, 17.3), 'loss512': (0, 92.1), 'passk': (0, 276.5)}
+done rl-p16-c-n-s5-A-lr3e-5 {'loss32': (0, 18.5), 'loss512': (0, 115.2), 'passk': (0, 275.8)}
+done rl-p15-w6-n-s5-B-lr1e-5 {'loss32': (0, 18.5), 'loss512': (0, 111.1), 'passk': (0, 274.3)}
+done rl-p15-w6-n-s5-C-lr3e-5 {'loss32': (0, 18.5), 'loss512': (0, 113.0), 'passk': (0, 277.8)}

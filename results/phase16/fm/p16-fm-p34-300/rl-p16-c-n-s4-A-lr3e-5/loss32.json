@@ -1,0 +1,159 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "pre=/home/crl/prerl/weights/n-s4-stable.pt",
+   "post=/home/crl/p16work/fm/p16-fm-p34-300/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/8393732374f1f04014e4c2fdac45339f21d3947c/runs/rl-p16-c-n-s4-A-lr3e-5/checkpoints/step_000300",
+   "--measures",
+   "loss",
+   "--seq",
+   "1024",
+   "--micro_batch",
+   "4",
+   "--fwe_dir",
+   "/home/crl/p15data/data/N/val_fwe",
+   "--loss_sets",
+   "val_fwe",
+   "--batches",
+   "2",
+   "--batch_size",
+   "16",
+   "--out",
+   "/home/crl/p15/p16-fm-p34-300/rl-p16-c-n-s4-A-lr3e-5/loss32.json"
+  ],
+  "code_sha": "a1306a8de2a2928de4d1d71f3be6cf6b56744af3",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.16",
+  "started": "2026-12-31T22:59:28+0000",
+  "seconds": 14.884539630999825,
+  "peak_mem_gb": 2.267459584,
+  "finished": true
+ },
+ "settings": {
+  "models": [
+   "pre=/home/crl/prerl/weights/n-s4-stable.pt",
+   "post=/home/crl/p16work/fm/p16-fm-p34-300/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/8393732374f1f04014e4c2fdac45339f21d3947c/runs/rl-p16-c-n-s4-A-lr3e-5/checkpoints/step_000300"
+  ],
+  "eval_dir": null,
+  "out": "/home/crl/p15/p16-fm-p34-300/rl-p16-c-n-s4-A-lr3e-5/loss32.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_fwe"
+  ],
+  "fwe_dir": "/home/crl/p15data/data/N/val_fwe",
+  "batches": 2,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "####",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {
+  "pre": {
+   "path": "/home/crl/prerl/weights/n-s4-stable.pt",
+   "local_path": "/home/crl/prerl/weights/n-s4-stable.pt",
+   "config": {
+    "shape": "nano_50m",
+    "vocab_size": 49152,
+    "seq": 1024,
+    "seed": 4,
+    "micro_batch": 32,
+    "accum": 4,
+    "peak_lr": 0.002,
+    "warmup_tokens": 8000000,
+    "total_tokens": 800000000,
+    "decay_start_tokens": null,
+    "decay_shape": "linear",
+    "decay_floor": 0.0,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "data_dir": "/workspace/data/data/N/train",
+    "eval_dirs": {
+     "val_mix": "/workspace/data/data/N/val_mix",
+     "val_fwe": "/workspace/data/data/N/val_fwe"
+    },
+    "eval_every_tokens": 10000000,
+    "eval_batches": 20,
+    "final_eval_batches": null,
+    "snapshot_tokens": null,
+    "fused_adamw": true,
+    "compile": true,
+    "data_id": "c993a4d38e1b98bbca23234f9c4d5fd922d0adac10b2f1c44db3f28f47724360"
+   },
+   "n_params": 81032320,
+   "weights_sha256": "46baacca4f7be0b37cbae3daf61b5a1b60fb87edbc2768cce039e40b7d53ab6e",
+   "weights_norm": 752.5349227408681,
+   "losses": {
+    "val_fwe": 3.4565561244215086
+   },
+   "load_seconds": 10.055202258999998
+  },
+  "post": {
+   "path": "/home/crl/p16work/fm/p16-fm-p34-300/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/8393732374f1f04014e4c2fdac45339f21d3947c/runs/rl-p16-c-n-s4-A-lr3e-5/checkpoints/step_000300",
+   "local_path": "/home/crl/p16work/fm/p16-fm-p34-300/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/8393732374f1f04014e4c2fdac45339f21d3947c/runs/rl-p16-c-n-s4-A-lr3e-5/checkpoints/step_000300",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "253d02ff7d37ef1999b11509b06f9294067807159dd258bfe14f02ae1ae53b5c",
+   "weights_norm": 752.8010417882487,
+   "losses": {
+    "val_fwe": 3.4597962678702348
+   },
+   "load_seconds": 4.703380800000559
+  }
+ },
+ "loss_sets": {
+  "val_fwe": {
+   "name": "val_fwe",
+   "n_batches": 2,
+   "rows": 32,
+   "n_input_tokens": 32768,
+   "n_targets": 32736,
+   "tokens_sha256": "5bd70a6d775ec904529315e20cc6c989ee1e4ae0f53cb33881aeccf5110b9835",
+   "source": "/home/crl/p15data/data/N/val_fwe",
+   "seed": 4242,
+   "seq": 1024,
+   "batch_size": 16
+  }
+ },
+ "entropy_set": null
+}
