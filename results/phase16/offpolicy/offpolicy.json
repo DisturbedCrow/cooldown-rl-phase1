@@ -67,6 +67,35 @@
   {
    "arm": "A",
    "seed": 0,
+   "k": 4,
+   "negzero": true,
+   "run": "rl-p16-k-n-s0-A-lr3e-5-k4-negzero",
+   "dfwe": 0.004055166757235273,
+   "norm": 6.510007561797372,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.009192833534016086,
+   "pass1_300": 0.8251953125,
+   "source": "results/phase16/k/rl-p16-k-n-s0-A-lr3e-5-k4-negzero/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.004130024008176747,
+   "sft_source": "w2/p15-w2-n-s0-A-lr1e-4 (SFT 1e-4)",
+   "minus_sft": -7.485725094147355e-05,
+   "r11": {
+    "run": "rl-p16-k-n-s0-A-lr3e-5-k4-negzero",
+    "entropy_mean_251_300": 0.009192833534016086,
+    "pass1_step0": 0.228515625,
+    "pass1_step300": 0.8251953125,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
+   "arm": "A",
+   "seed": 0,
    "k": 8,
    "negzero": false,
    "run": "rl-p16-k-n-s0-A-lr3e-5-k8",
@@ -313,6 +342,35 @@
    "sft_source": "w2x/p15-w2x-n-s0-B-lr3e-4 (SFT 3e-4)",
    "minus_sft": 0.1482152223511517,
    "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 0,
+   "k": 4,
+   "negzero": true,
+   "run": "rl-p16-k-n-s0-B-lr3e-5-k4-negzero",
+   "dfwe": 0.003916271504302404,
+   "norm": 5.1634698561059915,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.007725215903222607,
+   "pass1_300": 0.79296875,
+   "source": "results/phase16/k/rl-p16-k-n-s0-B-lr3e-5-k4-negzero/loss.json",
+   "device": "cuda",
+   "sft_at_norm": 0.005221012855304963,
+   "sft_source": "w2/p15-w2-n-s0-B-lr1e-4 (SFT 1e-4)",
+   "minus_sft": -0.0013047413510025585,
+   "r11": {
+    "run": "rl-p16-k-n-s0-B-lr3e-5-k4-negzero",
+    "entropy_mean_251_300": 0.007725215903222607,
+    "pass1_step0": 0.712158203125,
+    "pass1_step300": 0.79296875,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
   },
   {
    "arm": "B",
@@ -598,14 +656,29 @@
    "B_minus_A": 0.12125398633758677
   }
  ],
- "negzero": [],
+ "negzero": [
+  {
+   "arm": "A",
+   "seed": 0,
+   "dfwe_ratio": 0.027456394357836256,
+   "norm_ratio": 0.4783962946433857,
+   "per_move2_ratio": 0.11996868253442008
+  },
+  {
+   "arm": "B",
+   "seed": 0,
+   "dfwe_ratio": 0.02408156239024245,
+   "norm_ratio": 0.38710923288209403,
+   "per_move2_ratio": 0.16070063789145675
+  }
+ ],
  "mechanism": {
   "A": {
-   "n": 0,
+   "n": 1,
    "holds": false
   },
   "B": {
-   "n": 0,
+   "n": 1,
    "holds": false
   }
  }
