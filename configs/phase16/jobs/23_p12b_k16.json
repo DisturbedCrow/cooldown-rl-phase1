@@ -6,7 +6,7 @@
   "init": "n-s0-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "T4",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
@@ -23,7 +23,7 @@
   "init": "n-s1-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "T4",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
@@ -40,7 +40,7 @@
   "init": "n-s2-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "T4",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
@@ -57,7 +57,7 @@
   "init": "n-s0-B.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "T4",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
@@ -74,7 +74,7 @@
   "init": "n-s1-B.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "T4",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
@@ -91,7 +91,7 @@
   "init": "n-s2-B.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": "T4",
+  "gpu": null,
   "args": [
    "--set",
    "updates_per_batch=16"
