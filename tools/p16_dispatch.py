@@ -61,10 +61,48 @@ def p16_jobs():
     return out
 
 
+def measured(path):
+    try:
+        return json.loads(Path(path).read_text())["meta"]["finished"]
+    except Exception:
+        return False
+
+
+def p16_fetch(ip, name, remote_dir):
+    """Phase 1.5's copy of a finished run, but a run with post_measure counts only once its loss.json is finished (the
+    VM writes segment.json, then measures; a copy in between had an empty loss.json, 06:37 on 2026-12-31)."""
+    jobs = p16_jobs()
+    if jobs.get(name, {}).get("post_measure"):
+        dest = P15.result_dir(name, jobs)
+        if (dest / "segment.json").exists() and not measured(dest / "loss.json"):
+            import subprocess
+            tmp = DIR / "fetch" / name
+            tmp.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["scp", "-q", "-i", AD.KEY, "-o", "ConnectTimeout=15", f"crl@{ip}:{remote_dir}/loss.json",
+                            str(tmp / "loss.json")], capture_output=True, timeout=180)
+            if measured(tmp / "loss.json"):
+                (dest / "loss.json").write_bytes((tmp / "loss.json").read_bytes())
+            return measured(dest / "loss.json")
+        ok = _p15_fetch(ip, name, remote_dir)
+        return ok and measured(P15.result_dir(name, jobs) / "loss.json")
+    return _p15_fetch(ip, name, remote_dir)
+
+
+def p16_done(name):
+    jobs = p16_jobs()
+    if jobs.get(name, {}).get("post_measure") and jobs[name].get("kind", "rl") == "rl":
+        return P15.p15_done(name) and measured(P15.result_dir(name, jobs) / "loss.json")
+    return _p15_done_any(name)
+
+
+_p15_fetch, _p15_done_any = P15.p15_fetch, P15.p15_done_any
+
+
 def install():
     """Point Phase 1.5's helpers at Phase 1.6's folders and jobs (they read these module globals at call time)."""
     P15.JOBS_DIR, P15.RESULTS = JOBS_DIR, RESULTS
     P15.p15_jobs = p16_jobs
+    P15.p15_fetch = p16_fetch
     AD.DIR = DIR
     AD.SLOT_SH = P15.p15_slot_sh()
     AD.PROBE = P15.p15_probe()
@@ -116,7 +154,7 @@ def main(argv=None):
         rounds += 1
         workers = json.loads((DIR / "workers.json").read_text())
         jobs = p16_jobs()
-        done = {n for n in jobs if P15.p15_done_any(n)}
+        done = {n for n in jobs if p16_done(n)}
         power = {}
         if rounds % 5 == 1:
             try:

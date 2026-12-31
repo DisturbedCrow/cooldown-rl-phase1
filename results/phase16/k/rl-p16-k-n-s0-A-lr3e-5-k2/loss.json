@@ -35,9 +35,9 @@
   "transformers": "5.25.1",
   "python": "3.12.16",
   "started": "2026-12-31T00:58:35+0000",
-  "seconds": 77.95274300399979,
-  "peak_mem_gb": 1.94332928,
-  "finished": false
+  "seconds": 154.5363481129998,
+  "peak_mem_gb": 2.267459584,
+  "finished": true
  },
  "settings": {
   "models": [
@@ -137,6 +137,20 @@
     "tasks": 0.010588838857543534
    },
    "load_seconds": 76.10913652100044
+  },
+  "post": {
+   "path": "/home/crl/prerl/rl/rl-p16-k-n-s0-A-lr3e-5-k2/checkpoints/step_000300",
+   "local_path": "/home/crl/prerl/rl/rl-p16-k-n-s0-A-lr3e-5-k2/checkpoints/step_000300",
+   "config": null,
+   "n_params": 81032320,
+   "weights_sha256": "dbbab9e3ea7ce0fc9d9ca9e270268fe5af9ce8883befc9b96fc903cf2ef5db6a",
+   "weights_norm": 753.6403742957494,
+   "losses": {
+    "val_mix": 3.308722599510573,
+    "val_fwe": 3.5032975018781882,
+    "tasks": 0.005961649279965632
+   },
+   "load_seconds": 76.43508978600039
   }
  },
  "loss_sets": {

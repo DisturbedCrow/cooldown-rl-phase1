@@ -219,7 +219,7 @@ def fm_item(name, init, seed, step=300, sources=("hub",), sha="hub-config", l512
 def p12_measure():
     """P1.2 finals' L32 losses, kl_exact, pass@k, ||dtheta|| (one job per run, after it); P1.3's seven k = 4 finals."""
     runs = p12_offpolicy()["21_p12_k.json"]
-    items = [fm_item(j["name"], j["init"], int(j["name"].split("-n-s")[1].split("-")[0])) for j in runs]
+    items = [fm_item(j["name"], j["init"], int(j["name"].split("-n-s")[1].split("-")[0]), l512=True) for j in runs]
     (ROOT / "configs/phase16/fm_plan_k.json").write_text(json.dumps({"items": items}, indent=1) + "\n")
     jobs = [{"name": f"p16-fm-{j['name'][4:]}", "wave": "fm", "part": 1, "kind": "cmd", "gpu": "A100",
              "after": [j["name"]], "script": "tools/p16_final_measure.py",

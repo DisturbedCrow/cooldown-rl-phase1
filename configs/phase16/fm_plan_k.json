@@ -11,7 +11,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s0-B-lr3e-5-k2",
@@ -24,7 +24,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s1-A-lr3e-5-k2",
@@ -37,7 +37,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s1-B-lr3e-5-k2",
@@ -50,7 +50,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s2-A-lr3e-5-k2",
@@ -63,7 +63,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s2-B-lr3e-5-k2",
@@ -76,7 +76,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s0-A-lr3e-5-k8",
@@ -89,7 +89,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s0-B-lr3e-5-k8",
@@ -102,7 +102,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s1-A-lr3e-5-k8",
@@ -115,7 +115,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s1-B-lr3e-5-k8",
@@ -128,7 +128,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s2-A-lr3e-5-k8",
@@ -141,7 +141,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s2-B-lr3e-5-k8",
@@ -154,7 +154,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s0-A-lr3e-5-k4-negzero",
@@ -167,7 +167,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s0-B-lr3e-5-k4-negzero",
@@ -180,7 +180,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s1-A-lr3e-5-k4-negzero",
@@ -193,7 +193,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s1-B-lr3e-5-k4-negzero",
@@ -206,7 +206,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s2-A-lr3e-5-k4-negzero",
@@ -219,7 +219,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   },
   {
    "name": "rl-p16-k-n-s2-B-lr3e-5-k4-negzero",
@@ -232,7 +232,7 @@
    ],
    "step": 300,
    "init_sha256": "hub-config",
-   "l512": false
+   "l512": true
   }
  ]
 }
