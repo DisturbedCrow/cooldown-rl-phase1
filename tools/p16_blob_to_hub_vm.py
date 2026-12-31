@@ -33,19 +33,20 @@ def main(argv=None):
     for r in m["runs"]:
         work = Path(a.work).expanduser() / r["run"]
         shutil.rmtree(work, ignore_errors=True)
-        ok, total = True, 0
+        ok, total, err = True, 0, None
         for b in r["blobs"]:
             rel = b["n"][len(r["prefix"]):]
             dest = work / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if not fetch(base + urllib.parse.quote(b["n"]) + "?" + sas, dest, b["s"]):
+            got, err = fetch(base + urllib.parse.quote(b["n"]) + "?" + sas, dest, b["s"])
+            if not got:
                 ok = False
                 break
             total += b["s"]
         if ok:
             api.upload_folder(repo_id=HUB, folder_path=str(work), path_in_repo=f"runs/{r['run']}",
                               commit_message=f"Phase 1.6 Part 3 {r['run']} (Azure ML lane {r['lane']}, A36)")
-        print(json.dumps({"run": r["run"], "ok": ok, "files": len(r["blobs"]), "bytes": total}), flush=True)
+        print(json.dumps({"run": r["run"], "ok": ok, "error": err, "files": len(r["blobs"]), "bytes": total}), flush=True)
         shutil.rmtree(work, ignore_errors=True)
     return 0
 
