@@ -70,17 +70,17 @@
    "k": 4,
    "negzero": true,
    "run": "rl-p16-k-n-s0-A-lr3e-5-k4-negzero",
-   "dfwe": 0.004055166757235273,
+   "dfwe": 0.0040551574349056985,
    "norm": 6.510007561797372,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.018718578726968665,
+   "dfwe_L32": 0.005935803186858379,
    "entropy_251_300": 0.009192833534016086,
    "pass1_300": 0.8251953125,
-   "source": "results/phase16/k/rl-p16-k-n-s0-A-lr3e-5-k4-negzero/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s0-A-lr3e-5-k4-negzero/rl-p16-k-n-s0-A-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.004130024008176747,
    "sft_source": "w2/p15-w2-n-s0-A-lr1e-4 (SFT 1e-4)",
-   "minus_sft": -7.485725094147355e-05,
+   "minus_sft": -7.486657327104851e-05,
    "r11": {
     "run": "rl-p16-k-n-s0-A-lr3e-5-k4-negzero",
     "entropy_mean_251_300": 0.009192833534016086,
@@ -192,17 +192,17 @@
    "k": 4,
    "negzero": true,
    "run": "rl-p16-k-n-s1-A-lr3e-5-k4-negzero",
-   "dfwe": 0.004086756403262282,
+   "dfwe": 0.004086747080932707,
    "norm": 6.35317240467707,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.027478784031280512,
+   "dfwe_L32": 0.004272818914956122,
    "entropy_251_300": 0.012830875489421533,
    "pass1_300": 0.7802734375,
-   "source": "results/phase16/k/rl-p16-k-n-s1-A-lr3e-5-k4-negzero/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s1-A-lr3e-5-k4-negzero/rl-p16-k-n-s1-A-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.0023183386757343882,
    "sft_source": "w2/p15-w2-n-s1-A-lr1e-4 (SFT 1e-4)",
-   "minus_sft": 0.0017684177275278934,
+   "minus_sft": 0.0017684084051983184,
    "r11": {
     "run": "rl-p16-k-n-s1-A-lr3e-5-k4-negzero",
     "entropy_mean_251_300": 0.012830875489421533,
@@ -407,17 +407,17 @@
    "k": 4,
    "negzero": true,
    "run": "rl-p16-k-n-s0-B-lr3e-5-k4-negzero",
-   "dfwe": 0.003916271504302404,
+   "dfwe": 0.003916295742359299,
    "norm": 5.1634698561059915,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.006212730465835083,
+   "dfwe_L32": 0.003793845078812197,
    "entropy_251_300": 0.007725215903222607,
    "pass1_300": 0.79296875,
-   "source": "results/phase16/k/rl-p16-k-n-s0-B-lr3e-5-k4-negzero/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s0-B-lr3e-5-k4-negzero/rl-p16-k-n-s0-B-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.005221012855304963,
    "sft_source": "w2/p15-w2-n-s0-B-lr1e-4 (SFT 1e-4)",
-   "minus_sft": -0.0013047413510025585,
+   "minus_sft": -0.0013047171129456636,
    "r11": {
     "run": "rl-p16-k-n-s0-B-lr3e-5-k4-negzero",
     "entropy_mean_251_300": 0.007725215903222607,
@@ -529,17 +529,17 @@
    "k": 4,
    "negzero": true,
    "run": "rl-p16-k-n-s1-B-lr3e-5-k4-negzero",
-   "dfwe": 0.003920190611659269,
+   "dfwe": 0.003920175695931949,
    "norm": 5.16976587826428,
-   "kl": null,
-   "dfwe_L32": null,
+   "kl": 0.003956208624403612,
+   "dfwe_L32": 0.0036987424013319448,
    "entropy_251_300": 0.01116501722405008,
    "pass1_300": 0.8388671875,
-   "source": "results/phase16/k/rl-p16-k-n-s1-B-lr3e-5-k4-negzero/loss.json",
+   "source": "results/phase16/fm/p16-fm-16-k-n-s1-B-lr3e-5-k4-negzero/rl-p16-k-n-s1-B-lr3e-5-k4-negzero/loss.json",
    "device": "cuda",
    "sft_at_norm": 0.005110578363941798,
    "sft_source": "w2/p15-w2-n-s1-B-lr1e-4 (SFT 1e-4)",
-   "minus_sft": -0.001190387752282529,
+   "minus_sft": -0.001190402668009849,
    "r11": {
     "run": "rl-p16-k-n-s1-B-lr3e-5-k4-negzero",
     "entropy_mean_251_300": 0.01116501722405008,
@@ -673,6 +673,35 @@
     "n_nonfinite_or_skipped": 0,
     "collapsed": false
    }
+  },
+  {
+   "arm": "B",
+   "seed": 2,
+   "k": 8,
+   "negzero": false,
+   "run": "rl-p16-k-n-s2-B-lr3e-5-k8",
+   "dfwe": 0.43233546110658505,
+   "norm": 31.136116720211028,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.26448102988626515,
+   "pass1_300": 0.700927734375,
+   "source": "results/phase16/k/rl-p16-k-n-s2-B-lr3e-5-k8/loss.json",
+   "device": "cuda",
+   "sft_at_norm": null,
+   "sft_source": "beyond the SFT range",
+   "minus_sft": null,
+   "r11": {
+    "run": "rl-p16-k-n-s2-B-lr3e-5-k8",
+    "entropy_mean_251_300": 0.26448102988626515,
+    "pass1_step0": 0.69482421875,
+    "pass1_step300": 0.700927734375,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
   }
  ],
  "rise_pairs": [
@@ -768,24 +797,24 @@
   {
    "seed": 2,
    "A": 1.6070963075883133,
-   "B": 1.7283502939259001,
-   "B_minus_A": 0.12125398633758677
+   "B": 1.4415199177137654,
+   "B_minus_A": -0.16557638987454792
   }
  ],
  "negzero": [
   {
    "arm": "A",
    "seed": 0,
-   "dfwe_ratio": 0.027456394357836256,
+   "dfwe_ratio": 0.02745633123896286,
    "norm_ratio": 0.4783962946433857,
-   "per_move2_ratio": 0.11996868253442008
+   "per_move2_ratio": 0.11996840674117552
   },
   {
    "arm": "A",
    "seed": 1,
-   "dfwe_ratio": 0.025514233173686528,
+   "dfwe_ratio": 0.02551417497298479,
    "norm_ratio": 0.40230135033656245,
-   "per_move2_ratio": 0.1576447599766075
+   "per_move2_ratio": 0.15764440037200592
   },
   {
    "arm": "A",
@@ -797,16 +826,16 @@
   {
    "arm": "B",
    "seed": 0,
-   "dfwe_ratio": 0.02408156239024245,
+   "dfwe_ratio": 0.024081711432585067,
    "norm_ratio": 0.38710923288209403,
-   "per_move2_ratio": 0.16070063789145675
+   "per_move2_ratio": 0.160701632478068
   },
   {
    "arm": "B",
    "seed": 1,
-   "dfwe_ratio": 0.0245175608003915,
+   "dfwe_ratio": 0.024517467514812385,
    "norm_ratio": 0.3830324815083989,
-   "per_move2_ratio": 0.1671113904456104
+   "per_move2_ratio": 0.16711075461225972
   },
   {
    "arm": "B",
