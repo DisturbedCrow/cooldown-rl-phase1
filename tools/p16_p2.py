@@ -193,22 +193,26 @@ def smoke(args):
         raise SystemExit(f"{hf}: run the convert job on this VM first")
     from tools.p15_sft_job import track_s_data
     val_mix, val_fwe = track_s_data(Path.home() / "p15data/data/S")
-    tc = "configs/stage4/task_config_track_s.json"
-    rec = {"size": args.size, "host": os.uname().nodename, "items": {}}
+    gsm = getattr(args, "gsm", False)  # PREREG A37: GSM8K-style placeholder prompts (4-shot), eval on 64 problems
+    tc = "configs/phase16/task_config_p2_gsm8k.json" if gsm else "configs/stage4/task_config_track_s.json"
+    rec = {"size": args.size, "host": os.uname().nodename, "task_config": tc, "items": {}}
+    name = "smoke_gsm.json" if gsm else "smoke.json"
 
     def save():
-        (out / "smoke.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+        (out / name).write_text(json.dumps(rec, indent=1, default=str) + "\n")
 
     ladder = [{}, {"vllm_gpu_memory_utilization": 0.20}, {"micro_batch": 4}, {"gen_batch": 64}]
     base = {"steps": 10, "eval_every": 10, "sync_check_every": 5, "vllm_gpu_memory_utilization": 0.30, "micro_batch": 8,
             "gen_batch": 128}
+    if gsm:
+        base.update(eval_problems=64, few_shot=4)
     grpo = None
     for i, step in enumerate(ladder):
         cfg = {**base, **{k: v for s in ladder[:i + 1] for k, v in s.items()}}
-        d = scratch / f"grpo-{i}"
+        d = scratch / (f"gsm-grpo-{i}" if gsm else f"grpo-{i}")
         cmd = [sys.executable, "-m", "rl.grpo", "--init", str(hf), "--task-config", tc, "--lr", "1e-6", "--backend",
                "vllm", "--out", str(d), "--set", *[f"{k}={v}" for k, v in cfg.items()]]
-        r = run(cmd, out / f"grpo-{i}.log")
+        r = run(cmd, out / (f"gsm-grpo-{i}.log" if gsm else f"grpo-{i}.log"))
         rows = summary_rows(d / "steps.jsonl")
         r.update(ladder_step=i, config=cfg, rows=[{k: x.get(k) for k in ("step", "reward_mean", "gen_s", "train_s",
                                                                         "sync_s", "step_s", "mem_alloc_gb", "mem_used_gb",
@@ -222,10 +226,10 @@ def smoke(args):
     if grpo:
         d, cfg, rows = grpo
         cmd = [sys.executable, "-m", "rl.grpo", "--init", str(hf), "--task-config", tc, "--lr", "1e-6", "--backend", "hf",
-               "--out", str(scratch / "grpo-hf"), "--set", *[f"{k}={v}" for k, v in cfg.items()
+               "--out", str(scratch / ("gsm-grpo-hf" if gsm else "grpo-hf")), "--set", *[f"{k}={v}" for k, v in cfg.items()
                                                              if k not in ("vllm_gpu_memory_utilization",)]]
-        r = run(cmd, out / "grpo-hf.log")
-        hrows = summary_rows(scratch / "grpo-hf/steps.jsonl")
+        r = run(cmd, out / ("gsm-grpo-hf.log" if gsm else "grpo-hf.log"))
+        hrows = summary_rows(scratch / ("gsm-grpo-hf" if gsm else "grpo-hf") / "steps.jsonl")
         r["rows"] = [{k: x.get(k) for k in ("step", "reward_mean", "gen_s", "train_s", "step_s")} for x in hrows]
         rec["items"]["grpo_hf_reference"] = r
         import statistics
@@ -248,15 +252,18 @@ def smoke(args):
         rec["r12"] = {"pass": False, "reason": "OOM after ladder steps 1-3 (step 4, a CPU reference copy, is not "
                                                  "implemented in rl.grpo): stopped, as R12 says"}
         save()
+    sd = scratch / ("gsm-sft" if gsm else "sft")
     cmd = [sys.executable, "-m", "sft.sft", "--init", str(hf), "--task-config", tc, "--lr", "1e-5", "--backend", "vllm",
-           "--out", str(scratch / "sft"), "--set", "steps=10", "eval_every=10", f"val_mix_dir={val_mix}",
-           f"val_fwe_dir={val_fwe}", "vllm_gpu_memory_utilization=0.30"]
-    r = run(cmd, out / "sft.log")
-    r["rows"] = [{k: x.get(k) for k in ("step", "loss", "step_s")} for x in summary_rows(scratch / "sft/steps.jsonl")]
+           "--out", str(sd), "--set", "steps=10", "eval_every=10", f"val_mix_dir={val_mix}",
+           f"val_fwe_dir={val_fwe}", "vllm_gpu_memory_utilization=0.30", *(["eval_problems=64", "few_shot=4"] if gsm else [])]
+    r = run(cmd, out / ("gsm-sft.log" if gsm else "sft.log"))
+    r["rows"] = [{k: x.get(k) for k in ("step", "loss", "step_s")} for x in summary_rows(sd / "steps.jsonl")]
     r["eval"] = [{k: x.get(k) for k in ("step", "eval_s", "pass1", "loss_val_fwe")} for x in
-                 summary_rows(scratch / "sft/eval.jsonl")]
+                 summary_rows(sd / "eval.jsonl")]
     rec["items"]["sft"] = r
     save()
+    if gsm:
+        return 0
     cmd = [sys.executable, str(ROOT / "tools/p16_p2.py"), "curv", "--hf", str(hf), "--out", str(out / "curv.json")]
     rec["items"]["curvature"] = run(cmd, out / "curv.log")
     if (out / "curv.json").exists():
@@ -319,7 +326,7 @@ def curv(args):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("convert", "smoke"):
+    for name in ("convert", "smoke", "gsm"):
         s = sub.add_parser(name)
         s.add_argument("--size", required=True, choices=["360M", "1700M"])
         s.add_argument("--out", required=True)
@@ -327,6 +334,9 @@ def main(argv=None):
     c.add_argument("--hf", required=True)
     c.add_argument("--out", required=True)
     args = p.parse_args(argv)
+    if args.cmd == "gsm":
+        args.gsm = True
+        return smoke(args)
     return {"convert": convert, "smoke": smoke, "curv": curv}[args.cmd](args)
 
 

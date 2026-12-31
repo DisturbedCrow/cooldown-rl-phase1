@@ -86,6 +86,8 @@ def gold_examples(tasks, n, seed, step, marker, tokenizer, eos_id, exclude=()):
     for p in P.rl_batch(tasks, n, seed, step, exclude):
         text = p["text"] if marker == gen.DEFAULT_MARKER else p["text"].rsplit(f"\n{gen.DEFAULT_MARKER} ", 1)[0] + \
             f"\n{marker} {p['answer']}"
+        if p["text"].endswith(f"\n{marker} {p['answer']}"):  # a bank kind (Phase 1.6 P2.2) already ends with its marker
+            text = p["text"]
         prompt = gen.prompt_of(p["question"])
         full, head = encode(tokenizer, text), encode(tokenizer, prompt)
         if full[:len(head)] != head:  # a token merged across the prompt boundary (as analysis.measure.common)

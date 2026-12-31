@@ -42,6 +42,18 @@ def marker_of(task_cfg):
     return marker
 
 
+# Phase 1.6 P2.2: a file-backed GSM8K placeholder kind ("gsm8k", size 1; the config's "bank" names the JSON). Every
+# generated kind is untouched; this kind is valid only in a config that names its bank.
+BANK_KIND = "gsm8k"
+_BANK = {}
+
+
+def _load_bank(path):
+    root = Path(__file__).resolve().parents[1]
+    p = Path(path) if Path(path).is_absolute() else root / path
+    return json.loads(p.read_text())
+
+
 def load_task_config(source):
     """The frozen task config from a path or a dict, validated."""
     cfg = dict(source) if isinstance(source, dict) else json.loads(Path(source).read_text())
@@ -49,6 +61,9 @@ def load_task_config(source):
     if not tasks:
         raise SystemExit("Task config has no tasks; rl.calibrate selected none (a human must decide)")
     for entry in tasks:
+        if entry.get("kind") == BANK_KIND and entry.get("size") == 1 and cfg.get("bank"):
+            _BANK.setdefault("data", _load_bank(cfg["bank"]))
+            continue
         if entry.get("kind") not in gen.ALL_KINDS or not isinstance(entry.get("size"), int) or entry["size"] < 1:
             raise SystemExit(f"Bad task entry {entry}")
     if len({(e["kind"], e["size"]) for e in tasks}) != len(tasks):
@@ -63,6 +78,14 @@ def _rng(*parts):
 
 def draw(kind, size, split, rng, exclude=(), max_tries=20_000):
     """One problem of (kind, size) from ``split`` whose question is not in ``exclude``; None if none found."""
+    if kind == BANK_KIND:
+        pool = [x for x in _BANK["data"][split] if x["question"] not in exclude]
+        if not pool:
+            return None
+        x = rng.choice(pool)
+        text = (f"{gen.prompt_of(x['question'])} {x['solution']}\n{_BANK['data'].get('marker', 'Final answer:')} "
+                f"{x['answer']}")
+        return {"kind": kind, "size": size, "question": x["question"], "answer": str(x["answer"]), "text": text}
     for _ in range(max_tries):
         question, steps, answer = gen.make(kind, rng, size)
         if gen.split_of(question) == split and question not in exclude:

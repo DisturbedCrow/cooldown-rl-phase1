@@ -1,0 +1,1 @@
+{"version": 1, "tasks": [{"kind": "gsm8k", "size": 1}], "marker": "Final answer:", "few_shot": 4, "few_shot_seed": 0, "bank": "configs/phase16/gsm8k_placeholder.json", "note": "Phase 1.6 P2.2 smoke only (PREREG A37): 64 GSM8K train problems as RL/SFT prompts, 4-shot prefixes from them, 64 test problems as the eval set"}

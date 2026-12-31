@@ -350,3 +350,16 @@ from the Hub like a Colab lane's run. Same recipe, code and seeds as the VM lane
 six P3.3 D runs move to these lanes (their Colab lanes cA/cB, never started, are withdrawn); X1 seeds 0–1 stay on
 the Colab lanes cC/cD (released back to the VM queue if not started).
 
+**A37 (2026-12-31 18:04 IST; data state: P2.1 360M converted (layout check passed, `val_fwe` −0.0002 nats against
+`step-2080000`); the first 360M smoke ran on Track S's synthetic tasks: reward 0 on all 10 steps, `sync_err` 0.0030 and
+0.0026 at steps 5 and 10, the HF-generation reference crashed in sampling with "probability tensor contains inf/nan" —
+the fp16 autocast of the pipeline overflows the bf16-trained SmolLM2-360M).** P2.2's prompt set was meant to be
+GSM8K-style with the `Final answer:` marker; the first smoke used Track S's synthetic set instead (my deviation; its
+results are kept and reported). Added (no change for any earlier kind or config): a file-backed task kind `gsm8k`
+(`configs/phase16/gsm8k_placeholder.json`: rows 0–63 of `openai/gsm8k` main train and test, `<<…>>` annotations removed,
+the answer after `####`), config `configs/phase16/task_config_p2_gsm8k.json` (4-shot prefixes from the train rows), and
+a second smoke per size (`p16-p2-gsm-360M`, `-1700M`: the same 10-step GRPO with its HF reference and 10-step SFT,
+eval on the 64 test rows). R12 is applied to both smokes as written; the fp16 findings (overflow, `sync_err`) are
+reported as readiness findings: R12's ladder covers OOM only, and a dtype change (bf16 on the A100) is a recipe change
+for the human (§5), not taken here.
+
