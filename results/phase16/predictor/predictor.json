@@ -1136,6 +1136,20 @@
    "c_g": null
   },
   {
+   "run": "p16-sft-n-s3-D-lr3e-5",
+   "alg": "SFT",
+   "seed": 3,
+   "arm": "D",
+   "lr": 3e-05,
+   "dfwe": 0.0008998061671401381,
+   "norm": 3.906100433649009,
+   "kl": 0.005225725079161772,
+   "source": "results/phase16/sft/p16-sft-n-s3-D-lr3e-5",
+   "P": null,
+   "Q_tr": null,
+   "c_g": null
+  },
+  {
    "run": "rl-n-s0-A-lr3e-6",
    "alg": "RL k=1",
    "seed": 0,
