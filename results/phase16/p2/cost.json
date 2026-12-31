@@ -7,7 +7,7 @@
      "grpo": "configs/phase16/task_config_p2_gsm8k.json smoke, grpo_vllm_ladder1",
      "gsm_eval": "GSM8K smoke, SFT step-0 eval (64 problems, greedy + 8 samples)",
      "hvp": "recurv (hub kernels off, micro-batch 1)",
-     "train": "trainrate (seq 2048, micro-batch 1)"
+     "train": "trainrate (seq 2048, micro-batch 1); a LOWER BOUND on the rate (larger micro-batches not measured cleanly; re-measure pending)"
     },
     "grpo_gen_s": 41.52532147710004,
     "grpo_train_s": 46.0337842045,

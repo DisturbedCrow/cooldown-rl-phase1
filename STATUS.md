@@ -1,8 +1,31 @@
 # Phase 1.6 status
 
-Updated: 2027-01-01 01:02 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2027-01-01 02:19 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
+
+## Needs human decision: second GPU for the 1.7B matrix? (P2.3, 02:19; Part 2 stops here)
+
+From Part 2's measured rates ([COST.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/analysis/phase16/COST.md), `analysis/phase16/cost.py`; A100 at $0.970/h):
+
+| matrix | A100-h | $ | wall, one A100 | wall, two GPUs |
+| --- | --- | --- | --- | --- |
+| 1.7B | ≈ 323 (+ lm-eval, pending, small) | ≈ 313 | ≈ 13.4 days | ≈ 6.7 days |
+| 360M | ≈ 93 (+ lm-eval) | ≈ 90 | ≈ 3.9 days | ≈ 1.9 days |
+
+Largest item: branches B and C to 2B tokens (1.7B: 158 A100-h at 7,024 tok/s — a lower bound on the rate, measured
+at micro-batch 1; a clean re-measure at larger micro-batches is queued for when the A100 is free). GRPO k = 4 assumes
+training time linear in k; only final evaluations are priced (in-run evals every 25 steps would add more).
+
+What the smokes say about one A100 (R12):
+1. **1.7B GRPO with GSM8K-style prompts does not pass R12 on one A100:** it runs only at vLLM 0.20 (ladder step 1)
+   and then peaks at 80.6 GB (limit 76 GB); the HF-generation reference and SFT at micro-batch 16 run out of memory.
+   With vLLM on a second GPU the trainer alone allocated 66.3 GB. **Recommendation: two GPUs.**
+2. **The fp16 recipe:** SmolLM2-360M overflows fp16 (fp32 hidden states up to 78,800 > 65,504; loss NaN, every GRPO
+   update skipped); 1.7B fits with 1.4× headroom (46,700). bf16 autocast matches fp32 at both sizes (diagnostic).
+   **A bf16 recipe is needed for 360M and advisable for 1.7B — your call (a recipe change, A37).**
+3. vLLM `sync_err` is 0.0022–0.0028 at both sizes (R12 limit 0.002).
+4. R10 curvature at 1.7B needs micro-batch 1 (84.5 s per HVP; 4 × 92 HVPs ≈ 8.6 A100-h).
 
 ## Needs human decision
 
