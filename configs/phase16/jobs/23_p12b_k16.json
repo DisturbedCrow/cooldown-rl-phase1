@@ -23,14 +23,14 @@
   "init": "n-s1-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": null,
+  "gpu": "A100",
   "args": [
    "--set",
    "updates_per_batch=16"
   ],
   "post_measure": true,
   "after": [
-   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+   "p16-p2-gsm-1700M-r2"
   ]
  },
  {
@@ -40,14 +40,14 @@
   "init": "n-s2-stable.pt",
   "lr": 3e-05,
   "task_config": "configs/stage4/task_config_track_n.json",
-  "gpu": null,
+  "gpu": "A100",
   "args": [
    "--set",
    "updates_per_batch=16"
   ],
   "post_measure": true,
   "after": [
-   "rl-p16-smoke-n-s0-A-lr3e-5-k4-negzero"
+   "p16-p2-gsm-1700M-r2"
   ]
  },
  {

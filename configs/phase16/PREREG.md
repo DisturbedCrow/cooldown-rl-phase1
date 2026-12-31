@@ -392,3 +392,12 @@ the Hub by the read-only SAS copy (A36). The Colab lanes must not be reconnected
 the pre-registered X1 estimate (≈ 100 T4-h ≈ $17 for 9 runs) takes the phase to about the $60 cap; the human
 approved the move knowing it may pass it.
 
+**A40 (2026-12-31 23:34 IST; the human: "do it fast in parallel, we do not have this much time").** (1) Part 2's last two
+1.7B smokes take the A100 now: P1.2's two k = 16 runs there (s1 A, s2 A) were stopped at their step-94 checkpoints
+and resume on the A100 after the smokes; Part 1's end is set by the four k = 16 runs on the T4s (≈ 05:00), which
+the resumed runs still meet. (2) The three X1 runs queued for the Azure T4 VMs (s0 C, s1 A, s1 C) may also take the
+A100 once Parts 1 and 2 have no open work (R14's rule); the prompt's "T4 lanes only" for Part 3 is relaxed for these
+three at the human's instruction. RL runs of this model have run on both the A100 and the T4s since Phase 1.5; the
+GPU of each run is recorded with its results. No new Azure capacity was found (other regions allow 3 Spot cores, a
+T4 VM needs 4; the Azure ML low-priority quota is 24 of 24 cores).
+
