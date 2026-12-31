@@ -1,0 +1,2 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+done rl-p16-k-n-s2-B-lr3e-5-k2 {'loss32': (0, 13.7), 'loss512': (0, 159.0), 'passk': (0, 389.7)}
