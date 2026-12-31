@@ -185,6 +185,15 @@ def collect():
     return report
 
 
+def locked(fn):
+    """Run fn holding runs/aml16/lanes.lock (submit and the watcher's collect both rewrite the lane state)."""
+    import fcntl
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    with open(STATE.parent / "lanes.lock", "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        return fn()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -195,9 +204,9 @@ def main(argv=None):
     sub.add_parser("collect")
     a = p.parse_args(argv)
     if a.cmd == "submit":
-        submit(a.lane, a.sha, a.jobs)
+        locked(lambda: submit(a.lane, a.sha, a.jobs))
     else:
-        collect()
+        locked(collect)
 
 
 if __name__ == "__main__":
