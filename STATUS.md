@@ -1,6 +1,6 @@
 # Phase 1.6 status
 
-Updated: 2026-12-31 22:00 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2027-01-01 01:02 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
 
@@ -17,7 +17,7 @@ P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.
    (your account and Abhinav's) can push finals only if an `HF_TOKEN` is put in Colab's Secrets panel. Kaggle: one
    account (`first`), weekly quota back on 2027-01-02 05:30 IST.
 
-3. **P3.2 X1 is stalled on Colab (22:50).** All six Colab lanes stopped after one 300-step segment each (logs end
+3. **(answered 23:2x: Azure ML; A39.)** *(was:)* **P3.2 X1 is stalled on Colab (22:50).** All six Colab lanes stopped after one 300-step segment each (logs end
    with the step-300 push ≈ 18:25 IST; every tab shows "Reconnect"): 4 runs are at step 300 on the Hub, 5 at step 0.
    At one segment per account per session, 1,500 steps take about five sessions per run. Options: (a) keep X1 on
    Colab — you reconnect the six lanes whenever they get a GPU (each resumes from the Hub); (b) move X1 to the Azure
@@ -31,19 +31,20 @@ P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; 
 measurements; P1.3–P1.5 ≈ 4 A100-h → **≈ 14 A100-h ($13.6) + 45 T4-h ($7.9) ≈ $21.5** (plus ≤ $7 if R11 adds k = 16).
 Phase 1.6 spent before Part 1: $0.
 
-## Running (22:00 IST)
+## Running (2027-01-01 01:02 IST)
 
-- **Part 1:** P1.0, P1.1 (57 + `s-D` re-measured, A38), P1.3, P1.4, P1.5 ✅; P1.2 k = 2/4/8 ✅; k = 16 (6 runs): 3
-  running on T4s (s0 A, s0 B, s1 B), 3 waiting for a GPU. Then their measurements, c(u) of P1.2's finals, P1.6.
-- **Part 2:** 360M converted, curvature re-measured (A38), fp32/fp16/bf16 diagnostic done (fp16 overflows at 360M);
-  1.7B converted, smoke re-run in progress (GRPO done: no OOM, peak 69,432 MiB, `sync_err` 0.0028 / 0.0026 > 0.002),
-  GSM8K smoke re-queued (the first was invalid: a leftover process held 15 GiB). **The A100 is evicted since 21:39 and
-  southeastasia has no Spot A100 capacity**; the queue retries every few minutes.
-- **Part 3:** P3.1 A seeds 3 and 4 finished 1,500 steps; seed 5 running (`crl-t4-04`, evicted 21:39 and resumed). P3.3 D
-  seeds 0–5 on Azure ML. P3.2 X1: step 300 on the Hub for s1 B, s2 A, s2 B, s2 C; **Colab lanes cC (s0 A, s0 B) and cD
-  (s0 C, s1 A) are disconnected and need Reconnect → Run all.**
-- **Fixed since 19:32:** /nvme (ephemeral) is re-created after an eviction (Part 2 re-converts, recorded); Part 2 steps
-  run in their own session and start only on a GPU free of other live processes (orphans are killed and recorded).
+- **Part 1:** all done except P1.2's k = 16 (6 runs): four on the T4s (two evicted 00:09 and resumed), two paused at
+  step 94 on the A100 (A40), resuming after Part 2's last A100 jobs. Then their measurements, c(u) of P1.2, P1.6.
+- **Part 2 (A100, one job at a time):** 1.7B GSM8K smoke running (clean GPU); then 1.7B curvature at micro-batch 1,
+  lm-eval for both sizes, then the cost sheet (P2.3) and the human decisions (bf16; second GPU).
+- **Part 3:** P3.1 ✅ (6 seeds), P3.3 ✅ (6 D runs, copied to the Hub with the read-only SAS, which was deleted
+  after the copy); P3.2 X1 on all six Azure ML nodes (s1 B, s2 A, s2 B, s2 C resumed from their Colab step-300
+  checkpoints; s0 A, s0 B from step 0); s0 C, s1 A, s1 C go to the first free T4 or, after Parts 1–2, the A100 (A40).
+  **The Colab lanes must stay disconnected.**
+- **Events since 22:00:** A100 evicted 21:39 → back 22:29, evicted ≈ 00:37 → back 00:45; T4-03 and T4-04 evicted 00:09
+  → back 00:10; every job resumed. Fixed: the Part 2 job's own process held ≈ 15 GB after an in-process re-conversion
+  (now a subprocess); lm-eval lacked protobuf; a retried smoke reused finished run folders; a queue state entry I wrote
+  crashed the queue for 6 min.
 
 ---
 
