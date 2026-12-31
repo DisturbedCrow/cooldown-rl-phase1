@@ -1,6 +1,6 @@
 # Phase 1.6 — the last small-scale runs before 1.7B
 
-*Generated 2026-12-31 08:39 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
+*Generated 2026-12-31 09:00 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
 
 # §A — Papers A and B (Part 1)
 
@@ -38,11 +38,16 @@ Mean |new − original| over 31 pairs: pass@1 0.0044, ‖Δθ‖ 0.0275, Δ val_
 | p16-sft-n-s2-C-lr3e-5 | p15-w2-n-s2-C-lr3e-5 | True | 0.8281 / 0.8279 | 4.1801 / 4.1811 | +0.00244 / +0.00244 | 0.01731 / 0.01726 |
 | p16-sft-n-s2-D-lr1e-4 | p15-w2-n-s2-D-lr1e-4 | True | 0.8135 / 0.8291 | 8.5601 / 8.6019 | +0.00754 / +0.00746 | 0.00533 / 0.00499 |
 | p16-sft-n-s2-D-lr3e-5 | p15-w2-n-s2-D-lr3e-5 | True | 0.8425 / 0.8435 | 3.7604 / 3.7610 | +0.00112 / +0.00113 | 0.00425 / 0.00425 |
+| p16-sft-n-s3-A-lr1e-4 | — (new run) | | | | | |
+| p16-sft-n-s3-A-lr3e-5 | — (new run) | | | | | |
+| p16-sft-n-s3-D-lr1e-4 | — (new run) | | | | | |
 | p16-sft-n-s3-D-lr3e-5 | — (new run) | | | | | |
 | p16-sft-n-s4-B-lr1e-4 | p15-w2y-n-s4-B-lr1e-4 | True | 0.7832 / 0.7888 | 7.4607 / 7.4689 | +0.00782 / +0.00800 | 0.00508 / 0.00471 |
 | p16-sft-n-s4-B-lr3e-5 | p15-w2y-n-s4-B-lr3e-5 | True | 0.8003 / 0.8005 | 3.2562 / 3.2567 | +0.00142 / +0.00142 | 0.00360 / 0.00358 |
 | p16-sft-n-s4-C-lr1e-4 | p15-w2y-n-s4-C-lr1e-4 | True | 0.8030 / 0.8027 | 8.5138 / 8.5171 | +0.00473 / +0.00474 | 0.02037 / 0.02026 |
 | p16-sft-n-s4-C-lr3e-5 | p15-w2y-n-s4-C-lr3e-5 | True | 0.7949 / 0.7947 | 3.9951 / 3.9954 | +0.00124 / +0.00124 | 0.01883 / 0.01886 |
+| p16-sft-n-s4-D-lr1e-4 | — (new run) | | | | | |
+| p16-sft-n-s4-D-lr3e-5 | — (new run) | | | | | |
 | p16-sft-n-s5-B-lr1e-4 | p15-w2y-n-s5-B-lr1e-4 | True | 0.7998 / 0.7842 | 7.8809 / 7.9550 | +0.00905 / +0.00934 | 0.01602 / 0.01632 |
 | p16-sft-n-s5-B-lr3e-5 | p15-w2y-n-s5-B-lr3e-5 | True | 0.8240 / 0.8220 | 3.1648 / 3.1654 | +0.00164 / +0.00164 | 0.01377 / 0.01392 |
 | p16-sft-n-s5-C-lr1e-4 | p15-w2y-n-s5-C-lr1e-4 | True | 0.7727 / 0.7700 | 9.1439 / 9.1362 | +0.00561 / +0.00557 | 0.02100 / 0.02062 |

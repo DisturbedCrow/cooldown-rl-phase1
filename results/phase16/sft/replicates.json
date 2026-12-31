@@ -346,6 +346,18 @@
    "dfwe_orig": 0.001126197076612545
   },
   {
+   "run": "p16-sft-n-s3-A-lr1e-4",
+   "original": null
+  },
+  {
+   "run": "p16-sft-n-s3-A-lr3e-5",
+   "original": null
+  },
+  {
+   "run": "p16-sft-n-s3-D-lr1e-4",
+   "original": null
+  },
+  {
    "run": "p16-sft-n-s3-D-lr3e-5",
    "original": null
   },
@@ -408,6 +420,14 @@
    "kl_exact_orig": 0.018864134585892388,
    "dfwe_new": 0.0012409437669922418,
    "dfwe_orig": 0.001242942474454889
+  },
+  {
+   "run": "p16-sft-n-s4-D-lr1e-4",
+   "original": null
+  },
+  {
+   "run": "p16-sft-n-s4-D-lr3e-5",
+   "original": null
   },
   {
    "run": "p16-sft-n-s5-B-lr1e-4",
