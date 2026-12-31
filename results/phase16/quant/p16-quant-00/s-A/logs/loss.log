@@ -1,0 +1,3 @@
+[measure 01:00:12] base: loaded /mnt/azureml/cr/j/d780bd0210ab4111919dd2bc51e8401b/cap/data-capability/wd/work/p16-quant-00/s-A/base_fp16 (134515008 params) losses {'val_fwe': 2.8429261055626593}
+[measure 01:01:27] q: loaded /mnt/azureml/cr/j/d780bd0210ab4111919dd2bc51e8401b/cap/data-capability/wd/work/p16-quant-00/s-A/q_int4 (134515008 params) losses {'val_fwe': 3.1289461010945043}
+[measure 01:01:27] wrote /mnt/azureml/cr/j/d780bd0210ab4111919dd2bc51e8401b/cap/data-capability/wd/work/p16-quant-00/s-A/loss.json in 151s

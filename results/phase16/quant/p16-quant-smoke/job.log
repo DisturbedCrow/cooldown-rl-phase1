@@ -1,0 +1,2 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+done smoke-n-s0-B {'loss512': (0, 74.9), 'loss32': (0, 11.8), 'passk_base': (0, 104.1), 'passk_q': (0, 70.6)}

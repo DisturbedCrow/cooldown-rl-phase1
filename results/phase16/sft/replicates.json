@@ -362,6 +362,14 @@
    "original": null
   },
   {
+   "run": "p16-sft-n-s4-A-lr1e-4",
+   "original": null
+  },
+  {
+   "run": "p16-sft-n-s4-A-lr3e-5",
+   "original": null
+  },
+  {
    "run": "p16-sft-n-s4-B-lr1e-4",
    "original": "p15-w2y-n-s4-B-lr1e-4",
    "init_sha_match": true,
@@ -430,6 +438,10 @@
    "original": null
   },
   {
+   "run": "p16-sft-n-s5-A-lr3e-5",
+   "original": null
+  },
+  {
    "run": "p16-sft-n-s5-B-lr1e-4",
    "original": "p15-w2y-n-s5-B-lr1e-4",
    "init_sha_match": true,
@@ -488,6 +500,14 @@
    "kl_exact_orig": 0.018920131015917576,
    "dfwe_new": 0.0002709292712914646,
    "dfwe_orig": 0.00027194354075055216
+  },
+  {
+   "run": "p16-sft-n-s5-D-lr1e-4",
+   "original": null
+  },
+  {
+   "run": "p16-sft-n-s5-D-lr3e-5",
+   "original": null
   }
  ],
  "mean_abs_diff": {

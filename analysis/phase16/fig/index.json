@@ -1,10 +1,34 @@
 [
  {
+  "file": "analysis/phase16/fig/01_central_forgetting_vs_P_and_KL.png",
+  "title": "Forgetting against the pre-registered predictor P and against KL to the base model",
+  "caption": "Left: \u0394 val_fwe vs P = \u00bd c(g_alg) \u2016\u0394\u03b8\u2016\u00b2, c(g) measured at \u03b8\u2080 before any fine-tuning (R10). Right: the same runs vs exact KL(\u03c0\u2016\u03c0\u2080). Marker = algorithm, colour = pretraining arm; open markers at the floor are runs with \u0394 \u2264 0 (excluded from the log fits, listed in PREDICTOR.md).",
+  "sources": [
+   "results/phase16/predictor/predictor.json"
+  ]
+ },
+ {
   "file": "analysis/phase16/fig/02_offpolicy_dose.png",
   "title": "Off-policy dose: forgetting, move and KL against updates per batch k",
   "caption": "k = 1: Phase 1 runs; k = 4: W5/A31; k = 2, 8 (16 if R11 added it) and zeroed-negative k = 4: P1.2. Open diamonds = k = 4 with negative advantages zeroed.",
   "sources": [
    "results/phase16/offpolicy/offpolicy.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/04_quantisation.png",
+  "title": "4-bit quantisation loss of the pre-fine-tuning models (R13)",
+  "caption": "Lines: arm means. Paper B's prediction: D \u2248 C < B.",
+  "sources": [
+   "results/phase16/quant/quant16.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/05_dose_response_per_move_vs_trace.png",
+  "title": "Forgetting per unit move against the curvature the cooldown sets",
+  "caption": "x: P1.1's Hutchinson trace at \u03b8\u2080; y: each run's \u0394 val_fwe / \u2016\u0394\u03b8\u2016\u00b2.",
+  "sources": [
+   "results/phase16/predictor/predictor.json"
   ]
  },
  {

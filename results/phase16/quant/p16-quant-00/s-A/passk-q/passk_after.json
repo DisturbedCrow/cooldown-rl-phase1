@@ -1,0 +1,142 @@
+{
+ "model": "/mnt/azureml/cr/j/d780bd0210ab4111919dd2bc51e8401b/cap/data-capability/wd/work/p16-quant-00/s-A/q_int4",
+ "weights_sha256": "7daabdff0afed1e1",
+ "task_config": {
+  "version": 1,
+  "tasks": [
+   {
+    "kind": "add",
+    "size": 3
+   },
+   {
+    "kind": "sub",
+    "size": 2
+   },
+   {
+    "kind": "sort",
+    "size": 7
+   }
+  ],
+  "marker": "Final answer:",
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "calibration": {
+   "mode": "sweep",
+   "model": "/workspace/runs/s-stable/ckpt.pt",
+   "revision": null,
+   "backend": "hf",
+   "split": "val",
+   "samples_per_problem": 32,
+   "problems_per_cell": 16,
+   "temperature": 1.0,
+   "max_new_tokens": 256,
+   "few_shot": 0,
+   "few_shot_seed": 0,
+   "seed": 0,
+   "band": {
+    "pass1": [
+     0.1,
+     0.4
+    ],
+    "pass32": [
+     0.6,
+     0.9
+    ]
+   },
+   "target_pass1": 0.25,
+   "marker": "Final answer:",
+   "code_sha": "134fe188db1f1a3cbd84997dc51943e93754abfc",
+   "decisions": {
+    "add": {
+     "size": 3,
+     "in_band": [
+      3,
+      8
+     ]
+    },
+    "sub": {
+     "size": 2,
+     "in_band": [
+      2
+     ]
+    },
+    "mul": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "sort": {
+     "size": 7,
+     "in_band": [
+      7
+     ]
+    },
+    "max": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "min": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    },
+    "count": {
+     "size": null,
+     "reason": "no size with pass@1 in (0.1, 0.4) and pass@32 in (0.6, 0.9)"
+    }
+   },
+   "rule": "per kind: pass@1 in band and pass@32 in band; nearest pass@1 0.25, then smaller size"
+  }
+ },
+ "eval_questions_hash": 980319410157398736,
+ "samples": 8,
+ "max_new_tokens": 256,
+ "overall": {
+  "pass1": 0.003173828125,
+  "pass8": 0.0234375,
+  "pass1_greedy": 0.001953125,
+  "problems": 512
+ },
+ "by_task": {
+  "add-3": {
+   "kind": "add",
+   "size": 3,
+   "problems": 171,
+   "samples": 8,
+   "pass1": 0.0007309941520467836,
+   "pass2": 0.0014619883040935672,
+   "pass4": 0.0029239766081871343,
+   "pass8": 0.005847953216374269,
+   "pass1_greedy": 0.0,
+   "response_len": 130.73391812865498,
+   "max_len_frac": 0.12280701754385964,
+   "repetition_rate": 0.8260233918128655
+  },
+  "sub-2": {
+   "kind": "sub",
+   "size": 2,
+   "problems": 171,
+   "samples": 8,
+   "pass1": 0.008771929824561403,
+   "pass2": 0.01733500417710944,
+   "pass4": 0.03383458646616541,
+   "pass8": 0.06432748538011696,
+   "pass1_greedy": 0.005847953216374269,
+   "response_len": 103.83845029239767,
+   "max_len_frac": 0.19809941520467836,
+   "repetition_rate": 0.5679824561403509
+  },
+  "sort-7": {
+   "kind": "sort",
+   "size": 7,
+   "problems": 170,
+   "samples": 8,
+   "pass1": 0.0,
+   "pass2": 0.0,
+   "pass4": 0.0,
+   "pass8": 0.0,
+   "pass1_greedy": 0.0,
+   "response_len": 200.86323529411766,
+   "max_len_frac": 0.36323529411764705,
+   "repetition_rate": 0.9911764705882353
+  }
+ }
+}

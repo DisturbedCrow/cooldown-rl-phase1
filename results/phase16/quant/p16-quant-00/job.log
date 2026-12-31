@@ -1,0 +1,11 @@
+done n-s0-A {'loss512': (0, 78.0), 'loss32': (0, 13.4), 'passk_base': (0, 72.9), 'passk_q': (0, 73.2)}
+done n-s0-E10 {'loss512': (0, 78.8), 'loss32': (0, 12.0), 'passk_base': (0, 73.9), 'passk_q': (0, 75.1)}
+done n-s1-Bp {'loss512': (0, 79.0), 'loss32': (0, 12.0), 'passk_base': (0, 70.2), 'passk_q': (0, 72.1)}
+done n-s1-E50 {'loss512': (0, 79.3), 'loss32': (0, 12.0), 'passk_base': (0, 72.1), 'passk_q': (0, 73.4)}
+done n-s2-D {'loss512': (0, 79.4), 'loss32': (0, 12.1), 'passk_base': (0, 71.4), 'passk_q': (0, 73.3)}
+done n-s3-A {'loss512': (0, 79.1), 'loss32': (0, 12.1), 'passk_base': (0, 73.9), 'passk_q': (0, 78.3)}
+done n-s4-C {'loss512': (0, 80.1), 'loss32': (0, 12.0), 'passk_base': (0, 71.5), 'passk_q': (0, 74.4)}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+done n-s3-E05 {'loss512': (0, 78.3), 'loss32': (0, 12.1), 'passk_base': (0, 75.1), 'passk_q': (0, 76.8)}
+done n-s4-E25 {'loss512': (0, 78.4), 'loss32': (0, 12.0), 'passk_base': (0, 72.3), 'passk_q': (0, 74.1)}
+done s-A {'loss512': (0, 153.9), 'loss32': (0, 17.9), 'passk_base': (0, 119.2), 'passk_q': (0, 145.7)}
