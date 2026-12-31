@@ -28,9 +28,9 @@ Phase 1.6 spent before Part 1: $0.
 - **Part 1:** P1.0 ✅, P1.5 ✅, P1.3 ✅; P1.1 θ₀ curvature 48 of 58 (Azure ML c1, c2 finishing), c(u) of 171 finals
   (P1.2's new finals next); P1.2: 16 of 18 runs done (k = 8 seed 2 on the A100); P1.4 probes: seeds 0, 2, 4 done.
 - **Part 2:** waits for the A100 (after the probes).
-- **Part 3 started:** P3.1 A seeds 3–4 on the T4s (seed 5 queued), X1 seed 2 next on the T4s; **P3.3 D seeds 0–5 on
-  six Azure ML lanes (A36; the human approved the read-only SAS copy at 15:55)**; X1 seeds 0–1 on Colab lanes cC, cD
-  (`colab/p16_lane_cC.ipynb`, `_cD`; need an `HF_TOKEN` secret; released to the VMs if not started).
+- **Part 3:** P3.1 A seeds 3–5 on the VM T4s; P3.3 D seeds 0–5 on six Azure ML lanes (A36); **P3.2 X1 (9 runs) on
+  six Colab lanes started by the human** — cC (s0 A, s0 B), cD (s0 C, s1 A; Abhinav's account), cE (s1 B, s1 C), cF (s2
+  A), cG (s2 B), cH (s2 C) — each pushing every 300 steps to the Hub (`tools/p16_colab_lane.py`), collected from there.
 - **Events:** the laptop rebooted ≈ 14:20 (queue and watcher restarted 15:13 from their state; VM jobs kept running);
   the A100 and `crl-t4-03` were evicted meanwhile and restarted by the queue (runs resumed from checkpoints).
 
