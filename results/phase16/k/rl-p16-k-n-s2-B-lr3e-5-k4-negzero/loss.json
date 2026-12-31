@@ -1,0 +1,102 @@
+{
+ "schema": "analysis.measure/v1",
+ "meta": {
+  "argv": [
+   "--models",
+   "pre=/home/crl/prerl/weights/n-s2-B.pt",
+   "post=/home/crl/prerl/rl/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/checkpoints/step_000300",
+   "--measures",
+   "loss",
+   "--loss_sets",
+   "val_mix",
+   "val_fwe",
+   "tasks",
+   "--eval_dir",
+   "/home/crl/prerl/data/N/val_mix",
+   "--fwe_dir",
+   "/home/crl/prerl/data/N/val_fwe",
+   "--batches",
+   "32",
+   "--batch_size",
+   "16",
+   "--seq",
+   "1024",
+   "--task_examples",
+   "512",
+   "--micro_batch",
+   "4",
+   "--out",
+   "/home/crl/prerl/rl/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/loss.json"
+  ],
+  "code_sha": "8a019a12f7cb4a0ee3add7d06faa1573b791690e",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "python": "3.12.16",
+  "started": "2026-12-31T10:24:33+0000",
+  "seconds": 0.0033044210003936314,
+  "peak_mem_gb": 0.0,
+  "finished": false
+ },
+ "settings": {
+  "models": [
+   "pre=/home/crl/prerl/weights/n-s2-B.pt",
+   "post=/home/crl/prerl/rl/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/checkpoints/step_000300"
+  ],
+  "eval_dir": "/home/crl/prerl/data/N/val_mix",
+  "out": "/home/crl/prerl/rl/rl-p16-k-n-s2-B-lr3e-5-k4-negzero/loss.json",
+  "measures": [
+   "loss"
+  ],
+  "loss_sets": [
+   "val_mix",
+   "val_fwe",
+   "tasks"
+  ],
+  "fwe_dir": "/home/crl/prerl/data/N/val_fwe",
+  "batches": 32,
+  "batch_size": 16,
+  "seq": 1024,
+  "val_seed": 4242,
+  "micro_batch": 4,
+  "probes": 20,
+  "probe_seed": 0,
+  "eig_iters": 20,
+  "eig_seed": 0,
+  "sigmas": [
+   0.001,
+   0.003,
+   0.01
+  ],
+  "draws": 20,
+  "density_seed": 0,
+  "density_threshold": 0.10536051565782635,
+  "density_task_problems": 0,
+  "density_task_config": "/home/crl/code-rl/configs/stage4/task_config_track_n.json",
+  "density_task_retain": 0.9,
+  "density_task_max_new": 256,
+  "interp": [
+   "A:B",
+   "C:B"
+  ],
+  "interp_points": 11,
+  "entropy_examples": 2000,
+  "entropy_batch": 16,
+  "ece_bins": 15,
+  "task_examples": 512,
+  "task_batch": 32,
+  "task_seed": 0,
+  "task_marker": "####",
+  "task_kinds": null,
+  "task_sizes": null,
+  "tokenizer": "smollm2",
+  "no_spectra_values": false,
+  "device": null,
+  "hf_cache": null,
+  "smoke": false
+ },
+ "models": {},
+ "loss_sets": {},
+ "entropy_set": null
+}

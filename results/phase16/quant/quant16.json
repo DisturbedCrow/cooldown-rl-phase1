@@ -204,7 +204,8 @@
    "base_pass1_greedy": 0.890625,
    "q_pass1_greedy": 0.802734375,
    "d_pass1": -0.087890625,
-   "source": "results/phase16/quant/p16-quant-01/n-s1-F"
+   "source": "results/phase16/quant/p16-quant-01/n-s1-F",
+   "trace": 1428.3481494497578
   },
   "n-s2-E05": {
    "label": "n-s2-E05",
@@ -278,7 +279,8 @@
    "base_pass1_greedy": 0.845703125,
    "q_pass1_greedy": 0.70703125,
    "d_pass1": -0.138671875,
-   "source": "results/phase16/quant/p16-quant-01/n-s4-E50"
+   "source": "results/phase16/quant/p16-quant-01/n-s4-E50",
+   "trace": 1206.2120124998949
   },
   "s-B": {
    "label": "s-B",
@@ -468,7 +470,8 @@
    "base_pass1_greedy": 0.82421875,
    "q_pass1_greedy": 0.751953125,
    "d_pass1": -0.072265625,
-   "source": "results/phase16/quant/p16-quant-03/n-s0-F"
+   "source": "results/phase16/quant/p16-quant-03/n-s0-F",
+   "trace": 1439.6303864113033
   },
   "n-s1-E05": {
    "label": "n-s1-E05",
@@ -557,7 +560,8 @@
    "base_pass1_greedy": 0.705078125,
    "q_pass1_greedy": 0.59765625,
    "d_pass1": -0.107421875,
-   "source": "results/phase16/quant/p16-quant-03/n-s5-B"
+   "source": "results/phase16/quant/p16-quant-03/n-s5-B",
+   "trace": 1371.733074066638
   },
   "n-s5-E10": {
    "label": "n-s5-E10",
@@ -794,7 +798,8 @@
    "base_pass1_greedy": 0.869140625,
    "q_pass1_greedy": 0.712890625,
    "d_pass1": -0.15625,
-   "source": "results/phase16/quant/p16-quant-05/n-s2-F"
+   "source": "results/phase16/quant/p16-quant-05/n-s2-F",
+   "trace": 1386.1096986668613
   },
   "n-s4-B": {
    "label": "n-s4-B",
@@ -958,9 +963,9 @@
   }
  },
  "spearman_vs_trace": {
-  "n": 44,
-  "d_val_fwe_vs_trace": 0.885553206483439,
-  "d_pass1_vs_trace": -0.559734962010297
+  "n": 49,
+  "d_val_fwe_vs_trace": 0.8718367346938776,
+  "d_pass1_vs_trace": -0.5522662771553409
  },
  "paired": {
   "B-C|d_val_fwe": {

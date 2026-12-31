@@ -615,6 +615,35 @@
    "sft_source": "w2x/p15-w2x-n-s2-B-lr3e-4 (SFT 3e-4)",
    "minus_sft": 0.18736346856905994,
    "r11": null
+  },
+  {
+   "arm": "B",
+   "seed": 2,
+   "k": 4,
+   "negzero": true,
+   "run": "rl-p16-k-n-s2-B-lr3e-5-k4-negzero",
+   "dfwe": null,
+   "norm": 5.539385923403502,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 0.012959701500719466,
+   "pass1_300": 0.8125,
+   "source": null,
+   "device": "cuda",
+   "sft_at_norm": 0.005068218308879935,
+   "sft_source": "w2/p15-w2-n-s2-B-lr1e-4 (SFT 1e-4)",
+   "minus_sft": null,
+   "r11": {
+    "run": "rl-p16-k-n-s2-B-lr3e-5-k4-negzero",
+    "entropy_mean_251_300": 0.012959701500719466,
+    "pass1_step0": 0.695556640625,
+    "pass1_step300": 0.8125,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
   }
  ],
  "rise_pairs": [
