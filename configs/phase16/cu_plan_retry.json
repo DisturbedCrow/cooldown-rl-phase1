@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "run": "rl-p15-w6m-n-s1-C-lr7e-6",
+   "theta0": "n-s1-C.pt",
+   "seed": 1,
+   "alg": "rl",
+   "final_sources": [
+    "hub"
+   ],
+   "init_sha256": "caf5853f9dcb6976"
+  }
+ ]
+}

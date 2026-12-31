@@ -272,7 +272,7 @@ def cu_main(args):
     plan = json.loads(Path(args.plan).read_text())["items"]
     out = Path(args.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
-    work = Path.home() / "p16work/cu"
+    work = Path.home() / "p16work/cu" / out.name  # per job: a sibling job's cleanup never deletes these files
     groups = {}
     for it in plan:
         groups.setdefault((it["theta0"], it["seed"]), []).append(it)

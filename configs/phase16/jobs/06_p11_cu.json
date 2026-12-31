@@ -149,5 +149,23 @@
    "--plan",
    "configs/phase16/cu_plan_p12.json"
   ]
+ },
+ {
+  "name": "p16-cu-retry1",
+  "wave": "cu",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "args": [
+   "cu",
+   "--plan",
+   "configs/phase16/cu_plan_retry.json"
+  ]
  }
 ]
