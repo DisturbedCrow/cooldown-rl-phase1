@@ -505,10 +505,10 @@ def dtype_probe(args):
 
 
 def train_rate(args):
-    """P2.3 input, diagnostic only (no run is trained): tokens/s of a training step at Track S's sequence length (1024)
-    with the recipe's numerics (fp32 master weights, fp16 autocast + GradScaler, AdamW, grad clip 1.0) at the largest
-    micro-batch of 16, 8, 4, 2 that fits on the GPU; 12 steps on val_fwe tokens, the rate over steps 3-12 (synchronised
-    wall time). Writes <out>/trainrate.json."""
+    """P2.3 input, diagnostic only (no run is trained): tokens/s of a training step at SmolLM2's sequence length (2048,
+    the branches' batch) with the recipe's numerics (fp32 master weights, fp16 autocast + GradScaler, AdamW, grad clip
+    1.0) at the largest micro-batch of 8, 4, 2, 1 that fits on the GPU; 12 steps on val_fwe tokens, the rate over steps
+    3-12 (synchronised wall time). Writes <out>/trainrate.json."""
     import gc
     import torch
     import torch.nn.functional as F
@@ -518,8 +518,9 @@ def train_rate(args):
     out = Path(args.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     hf = ensure_converted(args.size, out)
-    rec = {"size": args.size, "host": os.uname().nodename, "seq": 1024, "tries": []}
-    for micro in (16, 8, 4, 2):
+    seq = 2048
+    rec = {"size": args.size, "host": os.uname().nodename, "seq": seq, "tries": []}
+    for micro in (8, 4, 2, 1):
         model = opt = None
         torch.cuda.reset_peak_memory_stats()
         try:
@@ -527,7 +528,7 @@ def train_rate(args):
             model.train()
             opt = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=0.01)
             scaler = torch.amp.GradScaler("cuda")
-            ls = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 12, micro, 1024, model.config.vocab_size,
+            ls = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 12, micro, seq, model.config.vocab_size,
                                      common.VAL_SEED, name="val_fwe")
             times = []
             for ids, targets in ls.batches:
@@ -547,7 +548,7 @@ def train_rate(args):
                 times.append(time.time() - t)
             steady = times[2:]
             rec["tries"].append({"micro": micro, "ok": True, "step_s": sum(steady) / len(steady),
-                                 "tok_s": micro * 1024 * len(steady) / sum(steady),
+                                 "tok_s": micro * seq * len(steady) / sum(steady),
                                  "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "loss_last": float(loss)})
             log(f"{args.size} micro {micro}: {rec['tries'][-1]['tok_s']:.0f} tok/s, "
                 f"peak {rec['tries'][-1]['peak_alloc_gb']:.1f} GB")
