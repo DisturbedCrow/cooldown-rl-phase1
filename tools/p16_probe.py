@@ -7,8 +7,8 @@ Per seed s (PREREG P1.4): bases X = theta0 of the seed's arms (B, C, D; A on see
 init_sha256). For every ordered pair (X, Y), T and t in {1, 2}: L(theta0_X + t d_Y^T) on L512 val_fwe (32 x 16 x 1,024,
 seed 4242), and L(theta0_X) itself; random control: 8 Gaussian directions per (s, T) (CPU generator 4242 + 100 s + i),
 each scaled to n_T = the mean ||d_Y^T|| over the seed's arms, the same draws for every base, at t in {1, 2}. Losses are
-computed in-process (analysis.measure.common, fp32, math SDPA, TF32 off) on a scratch copy of the model; theta0 and
-the directions are kept in fp32 on the GPU. -> <out>/probe-s<s>.json (rewritten after every base).
+computed in-process (analysis.measure.common, fp32, math SDPA, TF32 off) on a scratch copy of the model; the bases are
+kept in fp32 on the GPU, the directions in fp32 pinned CPU memory (added tensor by tensor; memory only). -> <out>/probe-s<s>.json (rewritten after every base).
 """
 import argparse
 import json
@@ -103,7 +103,7 @@ def main(argv=None):
                     raise SystemExit(f"{run['name']}: final not found ({src})")
                 m1, _ = load_model(final, device="cpu", dtype=torch.float32)
                 p1 = dict(m1.named_parameters())
-                d = [(p1[n].detach().to(dev) - b) for n, b in zip(names, theta0[arm])]
+                d = [(p1[n].detach().float() - b.cpu()).pin_memory() for n, b in zip(names, theta0[arm])]  # CPU
                 del m1, p1
                 dirs[(t_name, arm)] = d
                 norms[f"{t_name}|{arm}"] = math.sqrt(sum(float(x.double().pow(2).sum()) for x in d))
@@ -116,16 +116,19 @@ def main(argv=None):
             have = [norms[f"{t_name}|{a}"] for a in arms if f"{t_name}|{a}" in norms]
             if have:
                 n_t = sum(have) / len(have)
-                rand[t_name] = (n_t, [[x.to(dev) for x in r] for r in random_dirs([b.shape for b in theta0[arms[0]]],
-                                                                                    seed, n_t)])
+                rand[t_name] = (n_t, [[x.pin_memory() for x in r] for r in random_dirs([b.shape for b in theta0[arms[0]]],
+                                                                                         seed, n_t)])  # CPU
         rec.update({"seed": seed, "arms": arms, "theta0_sha256": sha0, "norms": norms, "sources": sources,
                     "random_norm": {k: v[0] for k, v in rand.items()}, "loss_set": L.describe(),
                     "host": os.uname().nodename, "losses": rec.get("losses", {})})
 
         def loss_at(base, delta, t):
+            # directions live in (pinned) CPU memory and are added tensor by tensor: the GPU holds only the bases
             with torch.no_grad():
                 for q, b, d in zip(params, base, delta if delta is not None else [None] * len(base)):
-                    q.copy_(b if d is None else b + t * d)
+                    q.copy_(b)
+                    if d is not None:
+                        q.add_(d.to(dev, non_blocking=True), alpha=t)
             return common.mean_loss(scratch, L, dev, args.micro)
 
         started = time.monotonic()
