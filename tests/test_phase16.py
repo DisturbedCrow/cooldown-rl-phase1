@@ -147,6 +147,25 @@ class CurvatureR10Test(unittest.TestCase):
         self.assertAlmostEqual(r["norm"], float(v.norm()), places=5)
         self.assertAlmostEqual(C.cosine(d, [2 * x for x in d]), 1.0, places=6)
 
+    def test_hvp_selfcheck_passes_exact_hvps_and_catches_a_broken_double_backward(self):
+        from analysis.measure import curvature as C
+        before = [p.detach().clone() for p in self.params]
+        r = C.checked(self.model, self.params, self.model.terms)
+        self.assertTrue(r["ok"])
+        self.assertLess(r["rel_err"], 1e-3)
+        self.assertTrue(all(torch.equal(a, p.detach()) for a, p in zip(before, self.params)))  # restored exactly
+        real = C.hvp
+        with mock.patch.object(C, "hvp", lambda params, terms, vec: [0.1 * h for h in real(params, terms, vec)]):
+            self.assertFalse(C.hvp_selfcheck(self.params, self.model.terms)["ok"])
+            with self.assertRaises(SystemExit):
+                C.checked(self.model, self.params, self.model.terms)
+        self.model.use_kernels = True
+        with self.assertRaises(SystemExit):
+            C.checked(self.model, self.params, self.model.terms)
+        del self.model.use_kernels
+        import os
+        self.assertEqual(os.environ.get("USE_HUB_KERNELS"), "0")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,7 @@
+{
+ "note": "PREREG A38: results measured with transformers hub kernels swapped in (double backprop through the hub SiLU kernel returns zero); kept for audit, excluded from every analysis",
+ "files": {
+  "results/phase16/curv/p16-curv-theta0-07/curv-s-D.json": "hub:s15-D is an HF safetensors directory; trace 81.7 vs 1110-1233 for s-A/B/C, MLP-block trace 0.20; A100 re-test: v^T H v 76.0 vs central difference 861.8",
+  "results/phase16/p2/p16-p2-smoke-360M/smoke.json#items.curvature": "converted SmolLM2-360M HF directory; curv.log shows the silu_backward autograd warning"
+ }
+}

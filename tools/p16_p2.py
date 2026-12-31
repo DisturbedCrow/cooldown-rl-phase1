@@ -290,6 +290,7 @@ def smoke(args):
 
 def curv(args):
     """One 16-probe Hutchinson trace and one directional HVP (SFT gradient, batch 64, seed 0) on L32 of Track S."""
+    os.environ["USE_HUB_KERNELS"] = "0"  # PREREG A38: hub kernels break double backprop
     import torch
     from analysis.measure import curvature
     from tools.p16_curv import Theta0
@@ -306,6 +307,7 @@ def curv(args):
     t0.L32 = common.val_loss_set(common.find_dir(str(fwe_dir("S"))), 2, 16, 1024, t0.model.config.vocab_size,
                                  common.VAL_SEED, name="val_fwe")
     t0.terms = common.loss_terms(t0.model, t0.L32, "cuda", 2)
+    check = curvature.checked(t0.model, t0.params, t0.terms)
     t0.task_cfg = P.load_task_config(str(ROOT / "configs/stage4/task_config_track_s.json"))
     t0.tasks, t0.marker = t0.task_cfg["tasks"], P.marker_of(t0.task_cfg)
     t0.evalset = P.eval_problems(t0.tasks, 512, 0)
@@ -318,15 +320,30 @@ def curv(args):
     c = curvature.directional_curvature(t0.params, t0.terms, g)
     res = {"loss_L32": loss, "loss_seconds": loss_s, "trace16": {k: tr[k] for k in ("estimate", "stderr", "seconds")},
            "seconds_per_hvp": tr["seconds"] / 16, "c_sft": c["c"], "hvp_seconds": c["seconds"],
-           "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9}
+           "peak_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "hvp_check": check}
     Path(args.out).write_text(json.dumps(res, indent=1) + "\n")
     return 0
+
+
+def recurv(args):
+    """PREREG A38: the smoke's curvature item again (hub kernels off, HVP self-check), into <out>/curv.json."""
+    out = Path(args.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    hf = nvme() / f"p2-{args.size}" / "converted/hf"
+    if not (hf / "config.json").exists():
+        raise SystemExit(f"{hf}: not converted (run convert first)")
+    cmd = [sys.executable, str(ROOT / "tools/p16_p2.py"), "curv", "--hf", str(hf), "--out", str(out / "curv.json")]
+    rec = {"size": args.size, "host": os.uname().nodename, "item": run(cmd, out / "curv.log")}
+    if (out / "curv.json").exists():
+        rec["item"]["result"] = json.loads((out / "curv.json").read_text())
+    (out / "recurv.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    return 0 if rec["item"].get("rc") == 0 else 1
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("convert", "smoke", "gsm"):
+    for name in ("convert", "smoke", "gsm", "recurv"):
         s = sub.add_parser(name)
         s.add_argument("--size", required=True, choices=["360M", "1700M"])
         s.add_argument("--out", required=True)
@@ -337,7 +354,7 @@ def main(argv=None):
     if args.cmd == "gsm":
         args.gsm = True
         return smoke(args)
-    return {"convert": convert, "smoke": smoke, "curv": curv}[args.cmd](args)
+    return {"convert": convert, "smoke": smoke, "curv": curv, "recurv": recurv}[args.cmd](args)
 
 
 if __name__ == "__main__":

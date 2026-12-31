@@ -21,6 +21,8 @@ the run's config ``run.init_sha256`` must equal θ₀'s state_sha256 (else the i
 """
 import argparse
 import gc
+import os
+os.environ["USE_HUB_KERNELS"] = "0"  # PREREG A38: hub kernels break double backprop
 import hashlib
 import json
 import math
@@ -100,10 +102,13 @@ class Theta0:
         self.sha = state_sha256(self.model)
         self.names, self.params = common.params_of(self.model)
         self.n_params = sum(p.numel() for p in self.params)
+        from analysis.measure import curvature
+        curvature.assert_no_hub_kernels(self.model)
         vocab = self.model.config.vocab_size
         self.L32 = common.val_loss_set(common.find_dir(str(fwe_dir(self.track))), 2, 16, 1024, vocab, common.VAL_SEED,
                                        name="val_fwe")
         self.terms = common.loss_terms(self.model, self.L32, device, micro)
+        self.hvp_check = curvature.checked(self.model, self.params, self.terms)
         self.loss = common.mean_loss(self.model, self.L32, device, micro)
         self.task_cfg = P.load_task_config(str(TC_S if self.track == "S" else TC_N))
         self.tasks, self.marker = self.task_cfg["tasks"], P.marker_of(self.task_cfg)
@@ -125,6 +130,8 @@ class Theta0:
         self.n_params = sum(p.numel() for p in self.params)
         self.L32 = loss_set
         self.terms = common.loss_terms(model, loss_set, device, micro)
+        from analysis.measure import curvature
+        self.hvp_check = curvature.checked(model, self.params, self.terms)
         self.task_cfg = task_cfg
         self.tasks, self.marker = task_cfg["tasks"], P.marker_of(task_cfg)
         self.evalset = P.eval_problems(self.tasks, 8, 0)
@@ -239,6 +246,7 @@ def theta0_main(args):
         rec.update({"label": label, "spec": spec, "seed": int(seed), "track": t0.track, "state_sha256": t0.sha,
                     "weights_sha256": sha256_file(t0.path) if t0.path.is_file() else None, "n_params": t0.n_params,
                     "loss_L32": t0.loss, "loss_set": t0.L32.describe(), "host": os.uname().nodename,
+                    "hvp_check": t0.hvp_check,
                     "started": rec.get("started") or time.strftime("%Y-%m-%dT%H:%M:%S%z")})
 
         def save():
@@ -287,7 +295,7 @@ def cu_main(args):
         for it in todo:
             dest = out / f"cu-{it['run']}.json"
             rec = {"run": it["run"], "theta0": spec, "seed": seed, "alg": it["alg"], "theta0_sha": t0.sha,
-                   "host": os.uname().nodename}
+                   "host": os.uname().nodename, "hvp_check": t0.hvp_check}
             try:
                 if it.get("init_sha256") == "hub-config":
                     from huggingface_hub import hf_hub_download

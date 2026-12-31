@@ -59,6 +59,8 @@ Add ``--push`` to either to submit it. The repo is private, so the kernel needs 
 """
 import argparse
 import gc
+import os
+os.environ["USE_HUB_KERNELS"] = "0"  # Phase 1.6 PREREG A38: hub kernels break double backprop
 import json
 from pathlib import Path
 import platform

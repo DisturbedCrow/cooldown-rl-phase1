@@ -87,11 +87,17 @@ def loglog(xs, ys):
 
 # ---- inputs -----------------------------------------------------------------------------------------------------
 
+def invalid_files():
+    """Result files excluded by a dated amendment (configs/phase16/invalid_results.json; PREREG A38)."""
+    p = ROOT / "configs/phase16/invalid_results.json"
+    return set(json.loads(p.read_text())["files"]) if p.exists() else set()
+
+
 def theta0_table():
-    """label -> θ₀ record (the newest finished file per label)."""
-    out = {}
+    """label -> θ₀ record (the newest finished file per label; files invalidated by an amendment are skipped)."""
+    out, bad = {}, invalid_files()
     for f in sorted(RES16.glob("curv/*/curv-*.json")):
-        if "smoke" in f.parent.name:
+        if "smoke" in f.parent.name or str(f.relative_to(ROOT)) in bad:
             continue
         d = json.loads(f.read_text())
         if d.get("finished"):

@@ -30,6 +30,22 @@
   ]
  },
  {
+  "name": "p16-p2-recurv-360M",
+  "wave": "p2",
+  "part": 2,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "p16-p2-convert-360M"
+  ],
+  "script": "tools/p16_p2.py",
+  "args": [
+   "recurv",
+   "--size",
+   "360M"
+  ]
+ },
+ {
   "name": "p16-p2-convert-1700M",
   "wave": "p2",
   "part": 2,

@@ -50,6 +50,67 @@ EIG_KEYS = ("definition", "estimate", "n_iters", "seed", "rayleigh", "residuals"
             "residual_last", "seconds")
 
 
+# Phase 1.6 (PREREG A38): transformers 5.x swaps hub kernels into a model loaded by ``from_pretrained`` unless
+# USE_HUB_KERNELS is off; the hub SiLU kernel's backward has no autograd kernel, so double backprop through it returns
+# zero and an HVP silently drops every path through an MLP activation (measured: v^T H v 76.0 against 861.8 by central
+# differences on s15-D). Every process that imports this module loads models with hub kernels off.
+import os as _os
+_os.environ["USE_HUB_KERNELS"] = "0"
+
+
+def assert_no_hub_kernels(model):
+    """SystemExit if hub kernels were swapped into ``model`` (its HVPs would be wrong)."""
+    if getattr(model, "use_kernels", False) or getattr(model, "_use_kernels", False):
+        raise SystemExit("model has hub kernels swapped in (transformers use_kernels); its HVPs would be wrong")
+
+
+def hvp_selfcheck(params, loss_terms, seed=123, eps=1e-4, rtol=0.01):
+    """v^T H v by double backprop against the central difference v^T (g(θ+εv) - g(θ-εv)) / 2ε, on the first piece.
+
+    First-order backprop only on the difference side, so a broken double backward shows as a mismatch. Parameters
+    are restored exactly (added back from saved copies)."""
+    import itertools
+    import torch
+    first = lambda: itertools.islice(loss_terms(), 1)  # noqa: E731
+    gen = torch.Generator(device=params[0].device).manual_seed(seed)
+    v = [torch.randn(p.shape, device=p.device, generator=gen, dtype=p.dtype) for p in params]
+    t = time.time()
+    vhv = sum((h.double() * x.double()).sum() for h, x in zip(hvp(params, first, v), v)).item()
+
+    def grad():
+        out = [torch.zeros_like(p) for p in params]
+        for term in first():
+            for o, g in zip(out, torch.autograd.grad(term, params, allow_unused=True)):
+                if g is not None:
+                    o += g
+        return out
+    saved = [p.detach().clone() for p in params]
+    with torch.no_grad():
+        for p, x in zip(params, v):
+            p.add_(eps * x)
+    gp = grad()
+    with torch.no_grad():
+        for p, x, s0 in zip(params, v, saved):
+            p.copy_(s0).sub_(eps * x)
+    gm = grad()
+    with torch.no_grad():
+        for p, s0 in zip(params, saved):
+            p.copy_(s0)
+    fd = sum(((a.double() - b.double()) * x.double()).sum() for a, b, x in zip(gp, gm, v)).item() / (2 * eps)
+    rel = abs(vhv - fd) / max(abs(fd), 1e-12)
+    return {"vHv": vhv, "fd": fd, "rel_err": rel, "eps": eps, "rtol": rtol, "ok": rel <= rtol,
+            "seconds": time.time() - t}
+
+
+def checked(model, params, loss_terms):
+    """assert_no_hub_kernels + hvp_selfcheck; SystemExit on a failed check, else the check's record."""
+    assert_no_hub_kernels(model)
+    r = hvp_selfcheck(params, loss_terms)
+    if not r["ok"]:
+        raise SystemExit(f"HVP self-check failed: v^T H v {r['vHv']:.6g} vs central difference {r['fd']:.6g}")
+    return r
+
+
 def hvp(params, loss_terms, vec):
     """H v for the loss sum(loss_terms()), accumulated piece by piece (exact)."""
     import torch

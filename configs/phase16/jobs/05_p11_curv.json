@@ -244,5 +244,23 @@
    "n-s5-B=n-s5-B.pt@5",
    "n-s4-E50=hub:n-s4-E50@4"
   ]
+ },
+ {
+  "wave": "curv",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "group": "curv",
+  "group_max": 3,
+  "after": [
+   "p16-curv-smoke"
+  ],
+  "script": "tools/p16_curv.py",
+  "name": "p16-curv-theta0-sD",
+  "args": [
+   "theta0",
+   "--models",
+   "s-D=hub:s15-D@0"
+  ]
  }
 ]

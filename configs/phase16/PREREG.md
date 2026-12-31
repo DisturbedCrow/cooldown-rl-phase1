@@ -363,3 +363,20 @@ eval on the 64 test rows). R12 is applied to both smokes as written; the fp16 fi
 reported as readiness findings: R12's ladder covers OOM only, and a dtype change (bf16 on the A100) is a recipe change
 for the human (§5), not taken here.
 
+**A38 (2026-12-31 19:30 IST; data state: P1.1 θ₀ curvature finished for 58 models; the predictor pool has 222 points, none
+initialised at s-D).** Defect found in the R10 measurements: transformers 5.25.1 swaps hub kernels into a model loaded
+by `from_pretrained` unless `USE_HUB_KERNELS` is off, and the hub SiLU kernel's backward has no autograd kernel, so
+double backprop through it returns zero and an HVP silently drops every path through an MLP activation. It touches
+only models stored as HF safetensors directories: of the θ₀ set that is `hub:s15-D` (the Track S merge arm; every
+other θ₀ is a `ckpt.pt`, loaded without kernels), plus the converted SmolLM2-360M/1.7B of Part 2. Evidence:
+`curv-s-D` has trace 81.7 against 1,110–1,233 for s-A/B/C, MLP-block trace 0.20 against 174–219, λ_max 1.17 against
+about 140; on the A100, v^T H v of s15-D was 76.0 by double backprop against 861.8 by a central difference of
+first-order gradients; s15-B, hub:n-s4-E10 and n-s4-D.pt matched the difference to 2e-5. Fix: every process that
+computes an HVP sets `USE_HUB_KERNELS=0` before loading, refuses a kernelized model, and checks v^T H v against the
+central difference on the first loss piece (relative error ≤ 1%, else the job stops), recorded as `hvp_check` in
+each θ₀, c(u) and Part 2 curvature record. Training and generation keep their defaults. The two affected results
+are kept for audit and excluded by `configs/phase16/invalid_results.json` (read by the analyses); re-measured as
+`p16-curv-theta0-sD` and `p16-p2-recurv-360M` (and the 1.7B smoke's curvature item, re-run with the smoke). No
+c(u) item is affected (all c(u) θ₀ are Track N `ckpt.pt`). The P1.1 pooled numbers are unchanged by the exclusion
+(the same 222 points).
+
