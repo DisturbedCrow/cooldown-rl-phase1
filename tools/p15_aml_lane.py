@@ -25,7 +25,7 @@ IMAGE = "docker.io/nvidia/cuda:13.0.0-base-ubuntu24.04"
 SCRIPT = r'''set -u
 export LD_LIBRARY_PATH=/usr/local/cuda/compat:${LD_LIBRARY_PATH:-}
 OUT="$1"; SHA="$2"; JOBS_B64="$3"
-W=/tmp/prerl; mkdir -p $W/rl "$OUT/rl"
+W="${4:-/tmp/prerl}"; mkdir -p $W/rl "$OUT/rl"   # Phase 1.6 A39: /content/p16 for runs resumed from Colab segments
 cp -r "$OUT/rl/." $W/rl/ 2>/dev/null || true          # a restarted (preempted) job resumes from what was synced
 rm -rf $W/rl/*/init_hf                                   # the converted init is rebuilt, never restored half-copied
 apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv python3-dev build-essential git rsync > /dev/null  # triton compiles a C helper at vLLM start
@@ -66,7 +66,7 @@ def az(*args, timeout=600):
     return r.returncode, r.stdout, r.stderr
 
 
-def submit(lane, sha, jobs):
+def submit(lane, sha, jobs, work=None):
     import base64
     b64 = base64.b64encode(json.dumps(jobs).encode()).decode()
     with tempfile.TemporaryDirectory() as tmp:
@@ -75,7 +75,7 @@ def submit(lane, sha, jobs):
 display_name: p15-{lane}
 experiment_name: cooldown-p15
 code: .
-command: bash lane.sh ${{{{outputs.work}}}} {sha} {b64}
+command: bash lane.sh ${{{{outputs.work}}}} {sha} {b64}{(" " + work) if work else ""}
 outputs:
   work:
     type: uri_folder
@@ -134,12 +134,13 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("submit"); s.add_argument("--lane", required=True); s.add_argument("--sha", required=True)
     s.add_argument("--jobs", required=True)
+    s.add_argument("--work", default=None, help="the node's work folder (default /tmp/prerl); the run's init path is in its identity")
     l = sub.add_parser("logs"); l.add_argument("--lane", required=True)
     q = sub.add_parser("pull"); q.add_argument("--lane", required=True); q.add_argument("--name", required=True)
     q.add_argument("--dest", required=True)
     a = p.parse_args(argv)
     if a.cmd == "submit":
-        submit(a.lane, a.sha, json.loads(a.jobs))
+        submit(a.lane, a.sha, json.loads(a.jobs), a.work)
     elif a.cmd == "logs":
         logs(a.lane)
     else:
