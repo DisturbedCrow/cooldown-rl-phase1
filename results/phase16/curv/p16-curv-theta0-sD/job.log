@@ -1,0 +1,10 @@
+[p16_curv 14:15:47] s-D: trace 1067.93 rel se 0.0113 n 64 (782s)
+[p16_curv 14:19:42] s-D: lambda_max 140.587
+[p16_curv 14:19:55] hub:s15-D c(sft) seed 0 batch 64: 8.93895
+[p16_curv 14:20:07] hub:s15-D c(sft) seed 1 batch 64: 3.36303
+[p16_curv 14:20:20] hub:s15-D c(sft) seed 0 batch 128: 17.3962
+[p16_curv 14:20:32] hub:s15-D c(sft) seed 1 batch 128: 6.92167
+[p16_curv 14:21:13] hub:s15-D c(rl) seed 0 batch 64: 14.4746
+[p16_curv 14:21:52] hub:s15-D c(rl) seed 1 batch 64: 8.44081
+[p16_curv 14:23:01] hub:s15-D c(rl) seed 0 batch 128: 14.4768
+[p16_curv 14:24:03] hub:s15-D c(rl) seed 1 batch 128: 12.7445
