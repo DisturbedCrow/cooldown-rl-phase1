@@ -1,6 +1,6 @@
 # Phase 1.6 status
 
-Updated: 2026-12-31 13:10 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
+Updated: 2026-12-31 15:49 IST. Prompt: `claude-code-prompt-phase16.md`. Pre-registration: `configs/phase16/PREREG.md` (R10–R14,
 P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.6 GPU step). Queue: `tools/p16_dispatch.py`
 (jobs in `configs/phase16/jobs/`, state in `runs/dispatch16/`). Decision log: `results/phase16/decisions.jsonl`.
 
@@ -12,7 +12,7 @@ P1.0–P1.6, P2.1–P2.3, P3.0–P3.4; written 04:31–04:42 before any Phase 1.
    step 0 with the same config to 1,500 (X1 9 runs ≈ 100 T4-h ≈ $17; D 6 runs ≈ 40 T4-h ≈ $7). Option: resume the
    step-300 weights with a fresh AdamW state (≈ 20 % cheaper; a different procedure, labelled). These runs are last in
    the Part 3 queue, so nothing waits on the answer yet.
-2. **More lanes (optional).** Azure ML's low-priority T4 cluster (6 nodes, separate quota) writes to blob storage, not
+2. **More lanes (answered 15:55: read-only SAS approved; A36).** *(was:)* Azure ML's low-priority T4 cluster (6 nodes, separate quota) writes to blob storage, not
    the Hub; it can take Part 3 runs only with a blob → Hub copy (a short-lived read-only SAS, as in Phase 1.5 W8). Colab
    (your account and Abhinav's) can push finals only if an `HF_TOKEN` is put in Colab's Secrets panel. Kaggle: one
    account (`first`), weekly quota back on 2027-01-02 05:30 IST.
@@ -23,17 +23,16 @@ P1.0 43 SFT runs ≈ 2 A100-h; P1.1 58 models ≈ 6 A100-h + c(u) ≈ 1 A100-h; 
 measurements; P1.3–P1.5 ≈ 4 A100-h → **≈ 14 A100-h ($13.6) + 45 T4-h ($7.9) ≈ $21.5** (plus ≤ $7 if R11 adds k = 16).
 Phase 1.6 spent before Part 1: $0.
 
-## Running (13:10 IST) — spend so far ≤ $21.51 of $60 (`analysis/phase16/SPEND16.md`, upper bound)
+## Running (15:49 IST)
 
-- **Done:** P1.0 (43 SFT finals), P1.5 (58 models, `analysis/phase16/QUANT16.md`), c(u) of 171 finals, k = 2 (6 runs),
-  k = 8 seeds 0–1 (4 runs, all healthy by R11), P1.3's k = 4 measurements.
-- **Running:** P1.1 θ₀ curvature (36 of 58 collected; Azure ML lanes c1–c3), P1.2 k = 8 seed 2 (A100) and the six
-  zeroed-negative k = 4 runs (T4s), P1.4 probes (A100, resuming per base after the 12:38 eviction).
-- **Then:** Part 2 (A100: 360M then 1.7B convert + smokes), Part 3 on the T4s once P1.2's runs are done.
-- **Infrastructure since 10:00:** A100 back 10:45 after 69 min without capacity, evicted again 12:38, back 12:46 (runs
-  resumed from checkpoints); `crl-t4-01` returned from an eviction on a host whose GPU failed to initialise
-  (`RmInitAdapter failed`) — `az vm redeploy` fixed it (the queue now checks the GPU and redeploys); probes OOMed on the
-  shared A100 (directions moved to pinned CPU memory).
+- **Part 1:** P1.0 ✅, P1.5 ✅, P1.3 ✅; P1.1 θ₀ curvature 48 of 58 (Azure ML c1, c2 finishing), c(u) of 171 finals
+  (P1.2's new finals next); P1.2: 16 of 18 runs done (k = 8 seed 2 on the A100); P1.4 probes: seeds 0, 2, 4 done.
+- **Part 2:** waits for the A100 (after the probes).
+- **Part 3 started:** P3.1 A seeds 3–4 on the T4s (seed 5 queued), X1 seed 2 next on the T4s; **P3.3 D seeds 0–5 on
+  six Azure ML lanes (A36; the human approved the read-only SAS copy at 15:55)**; X1 seeds 0–1 on Colab lanes cC, cD
+  (`colab/p16_lane_cC.ipynb`, `_cD`; need an `HF_TOKEN` secret; released to the VMs if not started).
+- **Events:** the laptop rebooted ≈ 14:20 (queue and watcher restarted 15:13 from their state; VM jobs kept running);
+  the A100 and `crl-t4-03` were evicted meanwhile and restarted by the queue (runs resumed from checkpoints).
 
 ---
 
