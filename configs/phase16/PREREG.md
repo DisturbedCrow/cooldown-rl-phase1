@@ -339,3 +339,14 @@ quantities are fp32 (TF32 off) and identical in definition on either GPU; differ
 an Azure ML lane is held from the VM queue until its result is collected or the lane fails. Jobs that need the
 checkpoint store or the Kaggle token (P1.0 SFT, c(u), P1.3, P1.4) stay on the VM queue.
 
+**A36 (2026-12-31 15:47 IST; data state: Part 3 has started on the VM T4s (P3.1 A seeds 3–4 at their first steps); no Part 3
+result exists).** The human approved a short-lived read-only SAS for the Azure ML blob store (as Phase 1.5's W8), so
+Part 3 runs may also run on Azure ML low-priority T4 lanes (Phase 1.5's lane script, `tools/p15_aml_lane.py`: one
+node per run, logs synced every 5 min and every 300-step boundary checkpoint with its optimizer state, a preempted lane
+resumes from its newest synced boundary). A finished run is copied from the blob store to the Hub (`runs/<run>/`:
+logs and every boundary checkpoint) by `tools/p16_blob_to_hub_vm.py` on `crl-t4-01`, which reads the SAS from a file
+written there directly (never printed, logged or committed; deleted when the copies are done), and is then collected
+from the Hub like a Colab lane's run. Same recipe, code and seeds as the VM lanes; the lane is recorded per run. The
+six P3.3 D runs move to these lanes (their Colab lanes cA/cB, never started, are withdrawn); X1 seeds 0–1 stay on
+the Colab lanes cC/cD (released back to the VM queue if not started).
+
