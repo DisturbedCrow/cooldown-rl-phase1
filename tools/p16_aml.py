@@ -162,6 +162,7 @@ def collect():
             if (tmp / "DONE").read_text().strip() != "0":
                 report[n] = f"DONE {(tmp / 'DONE').read_text().strip()}"
                 continue
+            (tmp / "dl").mkdir(parents=True, exist_ok=True)  # download-batch needs an existing destination
             for pat in ("*.json", "*.log", "*.jsonl", "*.md", "*.txt"):
                 az("storage", "blob", "download-batch", "--account-name", account, "--source", container,
                    "--auth-mode", "key", "--pattern", f"p16/{lane}/{n}/{pat}", "--destination", str(tmp / "dl"),
@@ -170,8 +171,10 @@ def collect():
             dest = ROOT / "results/phase16" / jobs[n]["wave"] / n
             shutil.rmtree(dest, ignore_errors=True)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if src.exists():
-                shutil.copytree(src, dest)
+            if not src.exists():
+                report[n] = "DONE 0 but no files downloaded: not collected"
+                continue
+            shutil.copytree(src, dest)
             (dest / "DONE").write_text("0\n")
             (dest / "lane.json").write_text(json.dumps({"lane": lane, "aml_job": st["job"], "sha": st["sha"],
                                                         "gpu": "T4 (Azure ML low priority)"}) + "\n")
