@@ -1,0 +1,80 @@
+[p16_curv 03:53:10] n-s0-E25: trace 1187.76 rel se 0.0025 n 64 (1293s)
+[p16_curv 03:59:41] n-s0-E25: lambda_max 8.68614
+[p16_curv 04:00:02] n-s0-E25.pt c(sft) seed 0 batch 64: 0.0458639
+[p16_curv 04:00:23] n-s0-E25.pt c(sft) seed 1 batch 64: 0.0485563
+[W1231 04:00:30.366256842 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 55181312, total: 16709648384).
+[p16_curv 04:01:07] n-s0-E25.pt c(rl) seed 0 batch 64: 0.0830327
+[W1231 04:01:27.664876657 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 580911104 bytes (free: 86638592, total: 16709648384).
+[p16_curv 04:01:50] n-s0-E25.pt c(rl) seed 1 batch 64: 0.0605801
+[W1231 04:02:23.966910670 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 346030080 bytes (free: 260702208, total: 16709648384).
+[p16_curv 04:03:00] n-s0-E25.pt c(rl) seed 0 batch 128: 0.0635304
+[W1231 04:03:33.724339819 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 387973120 bytes (free: 149553152, total: 16709648384).
+[p16_curv 04:04:13] n-s0-E25.pt c(rl) seed 1 batch 128: 0.0787173
+[p16_curv 04:25:55] n-s1-E25: trace 1171.6 rel se 0.0027 n 64 (1294s)
+[p16_curv 04:32:25] n-s1-E25: lambda_max 9.20152
+[p16_curv 04:32:46] n-s1-E25.pt c(sft) seed 0 batch 64: 0.0456217
+[p16_curv 04:33:07] n-s1-E25.pt c(sft) seed 1 batch 64: 0.0527619
+[p16_curv 04:33:30] n-s1-E25.pt c(sft) seed 0 batch 128: 0.0438803
+[p16_curv 04:33:52] n-s1-E25.pt c(sft) seed 1 batch 128: 0.0776913
+[W1231 04:33:56.324177580 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 21626880, total: 16709648384).
+[p16_curv 04:34:32] n-s1-E25.pt c(rl) seed 0 batch 64: 0.143331
+[W1231 04:34:36.454894396 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 55181312, total: 16709648384).
+[p16_curv 04:35:12] n-s1-E25.pt c(rl) seed 1 batch 64: 0.0577594
+[W1231 04:35:31.415593623 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 74055680, total: 16709648384).
+[p16_curv 04:36:14] n-s1-E25.pt c(rl) seed 0 batch 128: 0.103855
+[W1231 04:36:17.655479845 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 81788928 bytes (free: 32112640, total: 16709648384).
+[p16_curv 04:37:13] n-s1-E25.pt c(rl) seed 1 batch 128: 0.102796
+[p16_curv 04:58:55] n-s2-E25: trace 1132.94 rel se 0.0023 n 64 (1294s)
+[p16_curv 05:05:26] n-s2-E25: lambda_max 7.59979
+[p16_curv 05:05:47] n-s2-E25.pt c(sft) seed 0 batch 64: 0.0377619
+[p16_curv 05:06:08] n-s2-E25.pt c(sft) seed 1 batch 64: 0.0458127
+[p16_curv 05:06:31] n-s2-E25.pt c(sft) seed 0 batch 128: 0.0662887
+[p16_curv 05:06:53] n-s2-E25.pt c(sft) seed 1 batch 128: 0.042798
+[p16_curv 05:07:32] n-s2-E25.pt c(rl) seed 0 batch 64: 0.039512
+[W1231 05:07:46.225360290 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 270532608 bytes (free: 136970240, total: 16709648384).
+[p16_curv 05:08:13] n-s2-E25.pt c(rl) seed 1 batch 64: 0.0535136
+[W1231 05:08:17.668847404 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 90177536 bytes (free: 82444288, total: 16709648384).
+[p16_curv 05:09:17] n-s2-E25.pt c(rl) seed 0 batch 128: 0.111369
+[W1231 05:09:22.917163896 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 90177536 bytes (free: 9043968, total: 16709648384).
+[p16_curv 05:10:23] n-s2-E25.pt c(rl) seed 1 batch 128: 0.0688155
+[p16_curv 05:32:04] n-s4-D: trace 885.18 rel se 0.0026 n 64 (1293s)
+[p16_curv 05:38:35] n-s4-D: lambda_max 7.1322
+[p16_curv 05:38:56] n-s4-D.pt c(sft) seed 0 batch 64: 0.0309365
+[p16_curv 05:39:17] n-s4-D.pt c(sft) seed 1 batch 64: 0.0330373
+[W1231 05:39:30.863551442 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 13238272, total: 16709648384).
+[p16_curv 05:39:56] n-s4-D.pt c(rl) seed 0 batch 64: 0.038872
+[p16_curv 05:40:34] n-s4-D.pt c(rl) seed 1 batch 64: 0.0264112
+[W1231 05:41:02.068125450 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 118095872, total: 16709648384).
+[p16_curv 05:41:31] n-s4-D.pt c(rl) seed 0 batch 128: 0.0525467
+[p16_curv 05:42:29] n-s4-D.pt c(rl) seed 1 batch 128: 0.0651858
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[p16_curv 06:04:35] n-s4-E10: trace 1055.07 rel se 0.0025 n 64 (1300s)
+[p16_curv 06:11:09] n-s4-E10: lambda_max 7.80543
+[p16_curv 06:11:30] hub:n-s4-E10 c(sft) seed 0 batch 64: 0.0390033
+[p16_curv 06:11:51] hub:n-s4-E10 c(sft) seed 1 batch 64: 0.0353799
+[W1231 06:11:59.230023113 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 82444288, total: 16709648384).
+[p16_curv 06:12:39] hub:n-s4-E10 c(rl) seed 0 batch 64: 0.0418613
+[W1231 06:12:43.843752827 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 83886080 bytes (free: 55181312, total: 16709648384).
+[p16_curv 06:13:26] hub:n-s4-E10 c(rl) seed 1 batch 64: 0.0356922
+[W1231 06:13:49.215165302 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 85983232 bytes (free: 6946816, total: 16709648384).
+[p16_curv 06:14:38] hub:n-s4-E10 c(rl) seed 0 batch 128: 0.0469455
+[W1231 06:14:41.503748303 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 81788928 bytes (free: 53084160, total: 16709648384).
+[p16_curv 06:15:48] hub:n-s4-E10 c(rl) seed 1 batch 128: 0.0362627
+/tmp/v/lib/python3.12/site-packages/torch/autograd/graph.py:1072: UserWarning: _activation_cuda_96f42ba::silu_backward: an autograd kernel was not registered to the Autograd key(s) but we are trying to backprop through it. This may lead to silently incorrect behavior. This behavior is deprecated and will be removed in a future version of PyTorch. If your operator is differentiable, please ensure you have registered an autograd kernel to the correct Autograd key (e.g. DispatchKey::Autograd, DispatchKey::CompositeImplicitAutograd). If your operator is not differentiable, or to squash this warning and use the previous behavior, please register torch::CppFunction::makeFallthrough() to DispatchKey::Autograd. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/autograd_not_implemented_fallback.cpp:76.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[p16_curv 06:46:05] s-D: trace 81.6872 rel se 0.0100 n 64 (1790s)
+[p16_curv 07:06:27] skip n-s0-E25 (finished)
+[p16_curv 07:06:27] skip n-s1-E25 (finished)
+[p16_curv 07:06:27] skip n-s2-E25 (finished)
+[p16_curv 07:06:27] skip n-s4-D (finished)
+[p16_curv 07:06:27] skip n-s4-E10 (finished)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/tmp/v/lib/python3.12/site-packages/torch/autograd/graph.py:1072: UserWarning: _activation_cuda_96f42ba::silu_backward: an autograd kernel was not registered to the Autograd key(s) but we are trying to backprop through it. This may lead to silently incorrect behavior. This behavior is deprecated and will be removed in a future version of PyTorch. If your operator is differentiable, please ensure you have registered an autograd kernel to the correct Autograd key (e.g. DispatchKey::Autograd, DispatchKey::CompositeImplicitAutograd). If your operator is not differentiable, or to squash this warning and use the previous behavior, please register torch::CppFunction::makeFallthrough() to DispatchKey::Autograd. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/autograd_not_implemented_fallback.cpp:76.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[p16_curv 07:16:02] s-D: lambda_max 1.17368
+[p16_curv 07:16:32] hub:s15-D c(sft) seed 0 batch 64: 0.00153114
+[p16_curv 07:17:02] hub:s15-D c(sft) seed 1 batch 64: 0.00166493
+[p16_curv 07:18:11] hub:s15-D c(rl) seed 0 batch 64: -0.000370511
+[p16_curv 07:19:24] hub:s15-D c(rl) seed 1 batch 64: -0.00103003
+[p16_curv 07:21:17] hub:s15-D c(rl) seed 0 batch 128: 0.00386966
+[p16_curv 07:23:09] hub:s15-D c(rl) seed 1 batch 128: 0.0012085
