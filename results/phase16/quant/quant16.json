@@ -1,0 +1,33 @@
+{
+ "rows": {},
+ "per_arm": {},
+ "spearman_vs_trace": {
+  "n": 0
+ },
+ "paired": {
+  "B-C|d_val_fwe": {
+   "n": 0,
+   "mean": null
+  },
+  "B-C|d_pass1": {
+   "n": 0,
+   "mean": null
+  },
+  "B-D|d_val_fwe": {
+   "n": 0,
+   "mean": null
+  },
+  "B-D|d_pass1": {
+   "n": 0,
+   "mean": null
+  },
+  "C-D|d_val_fwe": {
+   "n": 0,
+   "mean": null
+  },
+  "C-D|d_pass1": {
+   "n": 0,
+   "mean": null
+  }
+ }
+}
