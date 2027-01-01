@@ -425,3 +425,8 @@ all 9 inits, Azure ML lane `aml16-x1`, finished 2026-12-31) was collected with 2
 files: `az storage blob download-batch` stopped at the mount's zero-length folder blobs. The 7 others were downloaded
 from the same blob folder, not re-measured; `tools/p16_aml.py` now downloads one file at a time. PAPERC.md also
 reports whether each X1 run's `run.init_sha256` equals its Phase 1 X1 run's (P3.2's check).
+
+*A42.1 (13:43):* the A100 could not be started (no Spot capacity for Standard_NC24ads_A100_v4 in southeastasia, every
+round from 13:33). The six k = 16 measurements may run on either GPU type (job `gpu` null); the k = 2/8 ones ran on
+the A100. `fm.json` records the host of each; the OFFPOLICY row says which. G6's hardware effect on pass@1 was
++0.001/−0.003.

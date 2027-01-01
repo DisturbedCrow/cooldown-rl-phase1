@@ -243,7 +243,8 @@ def p12b_measure():
     runs = json.loads(f.read_text()) if f.exists() else []
     items = [fm_item(j["name"], j["init"], int(j["name"].split("-n-s")[1].split("-")[0]), l512=True) for j in runs]
     (ROOT / "configs/phase16/fm_plan_k16.json").write_text(json.dumps({"items": items}, indent=1) + "\n")
-    jobs = [{"name": f"p16-fm-{j['name'][4:]}", "wave": "fm", "part": 1, "kind": "cmd", "gpu": "A100",
+    # gpu None (A42.1): no A100 Spot capacity in southeastasia at 13:33-13:45; the host is in each fm.json
+    jobs = [{"name": f"p16-fm-{j['name'][4:]}", "wave": "fm", "part": 1, "kind": "cmd", "gpu": None,
              "after": [j["name"]], "script": "tools/p16_final_measure.py",
              "args": ["--plan", "configs/phase16/fm_plan_k16.json", "--only", j["name"]]} for j in runs]
     return {"24_p12b_measure.json": jobs}
