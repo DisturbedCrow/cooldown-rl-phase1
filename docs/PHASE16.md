@@ -1,6 +1,6 @@
 # Phase 1.6 — the last small-scale runs before 1.7B
 
-*Generated 2027-01-01 12:53 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
+*Generated 2027-01-01 13:13 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
 
 # §A — Papers A and B (Part 1)
 
@@ -1659,7 +1659,13 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 
 ### P3.2 — X1 (harder set): does B's lead at 300 close?
 
-*No X1 run finished yet.*
+- R1 at 300: **continue: another 300 steps** — B-A gap +0.125 rise -0.017, B-C gap +0.118 rise -0.031, C-A gap +0.007 rise +0.015
+- R1 at 600: **continue: another 300 steps** — B-A gap +0.107 rise -0.035, B-C gap +0.087 rise -0.013, C-A gap +0.020 rise -0.021
+- R1 at 900: **continue: another 300 steps** — B-A gap +0.063 rise -0.024, B-C gap +0.070 rise -0.011, C-A gap -0.007 rise -0.013
+- R1 at 1200: **continue: another 300 steps** — B-A gap +0.064 rise -0.004, B-C gap +0.049 rise -0.019, C-A gap +0.015 rise +0.015
+- R1 at 1500: **cap reached: not saturated at 1,500 steps** — B-A gap +0.028 rise -0.020, B-C gap +0.055 rise -0.009, C-A gap -0.027 rise -0.011
+- R2: 0 collapsed of 10
+- **Reading: B's lead at 300 is unsaturated at the cap.**
 
 ### P3.3 — D to saturation and the D − B TOST
 

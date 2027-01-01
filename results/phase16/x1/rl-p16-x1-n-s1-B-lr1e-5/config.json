@@ -1,0 +1,98 @@
+{
+  "init": "/content/p16/weights/n-s1-B.pt",
+  "revision": null,
+  "task_config": {
+    "version": 1,
+    "tasks": [
+      {
+        "kind": "mul",
+        "size": 5
+      },
+      {
+        "kind": "sort",
+        "size": 10
+      }
+    ],
+    "few_shot": 0,
+    "few_shot_seed": 0,
+    "extension": "X1 (configs/stage4/EXTENSIONS_PREREG.md): matched-headroom cells chosen on seed-0 B's calibration CSV, closest-to-constraints rule (no cell met both)",
+    "calibration": {
+      "source": [
+        "results/stage3/calib-n-s0/B/calibration.csv",
+        "results/stage3/calib-n-s0/A/calibration.csv"
+      ],
+      "rule": "per kind (mul, sort): B pass@1 in [0.10,0.40] and pass@32 in [0.60,0.90], A pass@8 >= 0.20; none met all -> minimum summed distance outside the ranges, then smaller size",
+      "chosen": {
+        "mul": {
+          "size": 5,
+          "distance": 0.157
+        },
+        "sort": {
+          "size": 10,
+          "distance": 0.247
+        }
+      }
+    }
+  },
+  "seed": 0,
+  "group_size": 8,
+  "prompts_per_step": 64,
+  "max_new_tokens": 256,
+  "temperature": 1.0,
+  "clip": 0.2,
+  "kl_coef": 0.0,
+  "steps": 1500,
+  "updates_per_batch": 1,
+  "lr": 1e-05,
+  "lr_schedule": "constant",
+  "warmup_steps": 0,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "eval_every": 25,
+  "eval_problems": 512,
+  "eval_samples": 8,
+  "eval_temperature": 1.0,
+  "eval_seed": 0,
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "few_shot_sep": "\n\n",
+  "backend": "vllm",
+  "micro_batch": 8,
+  "gen_batch": 128,
+  "grad_ckpt": false,
+  "max_model_len": 1024,
+  "vllm_gpu_memory_utilization": 0.3,
+  "vllm_enforce_eager": true,
+  "ckpt_every": 25,
+  "ckpt_minutes": 15.0,
+  "keep_checkpoints": 2,
+  "sync_check_every": 25,
+  "log_rollouts": 4,
+  "label": "",
+  "keep_every": 300,
+  "advantage_clip_min": null,
+  "run": {
+    "reward_fn": "tasks.verify.reward",
+    "kl_method": "frozen fp32 copy of theta_0 on the training device; per-token k3 = exp(d) - d - 1, d = log pi_0 - log pi_t, on the step's own rollouts (T=1, full distribution); kl = token mean of k3, kl_k1 = token mean of -d",
+    "loss": "dr_grpo: sum of token losses / (prompts_per_step * group_size * max_new_tokens)",
+    "loss_normaliser": 131072,
+    "exploratory": false,
+    "init_sha256": "ef1f492e47a4be5d",
+    "eval_questions_hash": 945210121614571371,
+    "device": "cuda",
+    "versions": {
+      "python": "3.12.3",
+      "torch": "2.14.0+cu130",
+      "transformers": "5.25.1",
+      "code_sha": "a583218d40c90d2c9cc5f285193eb2e39dca97cb",
+      "vllm": "0.35.0"
+    },
+    "resumed_from_step": 900,
+    "first_sync_s": 0.010663443999987976
+  }
+}
