@@ -1,6 +1,6 @@
 # Phase 1.6 — the last small-scale runs before 1.7B
 
-*Generated 2027-01-01 13:13 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
+*Generated 2027-01-01 13:34 IST by [`tools/build_phase16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_phase16.py) from committed results; pre-registration [configs/phase16/PREREG.md](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/configs/phase16/PREREG.md) (R10–R14, amendments A34+); status: `STATUS.md`.*
 
 # §A — Papers A and B (Part 1)
 
@@ -424,6 +424,22 @@ Sign test (one-sided, B − A > 0): 7/9 pairs, p = 0.090; per k: k = 2: 3/3, k =
 | 0 | 1.476 | 1.333 | -0.143 |
 | 1 | 1.628 | 1.460 | -0.168 |
 | 2 | 1.474 | 1.442 | -0.033 |
+
+#### P1.2b — k = 16 (A42: beside the pre-registered k ∈ {2, 4, 8} test above, reported, no gate)
+
+| seed | k | rise A | rise B | B − A |
+| --- | --- | --- | --- | --- |
+| 0 | 16 | +0.7089 | +0.7497 | +0.0408 |
+| 1 | 16 | +0.6161 | +0.7620 | +0.1459 |
+| 2 | 16 | +0.7937 | +0.7302 | -0.0636 |
+
+k = 16: 2/3; sign test over the 12 pairs with k = 16 (one-sided, B − A > 0): 9/12, p = 0.073
+
+| seed | slope of log Δ on log₂ k, k ∈ {1, 2, 4, 8, 16}, A | B | B − A |
+| --- | --- | --- | --- |
+| 0 | 1.309 | 1.218 | -0.091 |
+| 1 | 1.320 | 1.238 | -0.082 |
+| 2 | 1.295 | 1.202 | -0.092 |
 
 ### Zeroed negative advantages (k = 4) against plain k = 4
 
@@ -1664,7 +1680,8 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 - R1 at 900: **continue: another 300 steps** — B-A gap +0.063 rise -0.024, B-C gap +0.070 rise -0.011, C-A gap -0.007 rise -0.013
 - R1 at 1200: **continue: another 300 steps** — B-A gap +0.064 rise -0.004, B-C gap +0.049 rise -0.019, C-A gap +0.015 rise +0.015
 - R1 at 1500: **cap reached: not saturated at 1,500 steps** — B-A gap +0.028 rise -0.020, B-C gap +0.055 rise -0.009, C-A gap -0.027 rise -0.011
-- R2: 0 collapsed of 10
+- R2: 0 collapsed of 30
+- init_sha256 equal to the Phase 1 X1 run's: 8 of 8 finished runs
 - **Reading: B's lead at 300 is unsaturated at the cap.**
 
 ### P3.3 — D to saturation and the D − B TOST
