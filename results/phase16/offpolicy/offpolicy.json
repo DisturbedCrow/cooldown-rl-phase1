@@ -396,6 +396,35 @@
    }
   },
   {
+   "arm": "A",
+   "seed": 2,
+   "k": 16,
+   "negzero": false,
+   "run": "rl-p16-k-n-s2-A-lr3e-5-k16",
+   "dfwe": 0.7991806377064097,
+   "norm": 44.24489381032921,
+   "kl": null,
+   "dfwe_L32": null,
+   "entropy_251_300": 1.081839807513279,
+   "pass1_300": 0.545166015625,
+   "source": "results/phase16/k/rl-p16-k-n-s2-A-lr3e-5-k16/loss.json",
+   "device": "cuda",
+   "sft_at_norm": null,
+   "sft_source": "beyond the SFT range",
+   "minus_sft": null,
+   "r11": {
+    "run": "rl-p16-k-n-s2-A-lr3e-5-k16",
+    "entropy_mean_251_300": 1.081839807513279,
+    "pass1_step0": 0.192626953125,
+    "pass1_step300": 0.545166015625,
+    "clause_entropy_below_0.005": false,
+    "clause_pass1_drop_over_0.10": false,
+    "nonfinite_or_skipped_steps": [],
+    "n_nonfinite_or_skipped": 0,
+    "collapsed": false
+   }
+  },
+  {
    "arm": "B",
    "seed": 0,
    "k": 1,
