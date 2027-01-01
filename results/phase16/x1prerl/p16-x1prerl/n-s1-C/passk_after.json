@@ -1,0 +1,83 @@
+{
+ "model": "/root/prerl/weights/n-s1-C.pt",
+ "weights_sha256": "caf5853f9dcb6976",
+ "task_config": {
+  "version": 1,
+  "tasks": [
+   {
+    "kind": "mul",
+    "size": 5
+   },
+   {
+    "kind": "sort",
+    "size": 10
+   }
+  ],
+  "few_shot": 0,
+  "few_shot_seed": 0,
+  "extension": "X1 (configs/stage4/EXTENSIONS_PREREG.md): matched-headroom cells chosen on seed-0 B's calibration CSV, closest-to-constraints rule (no cell met both)",
+  "calibration": {
+   "source": [
+    "results/stage3/calib-n-s0/B/calibration.csv",
+    "results/stage3/calib-n-s0/A/calibration.csv"
+   ],
+   "rule": "per kind (mul, sort): B pass@1 in [0.10,0.40] and pass@32 in [0.60,0.90], A pass@8 >= 0.20; none met all -> minimum summed distance outside the ranges, then smaller size",
+   "chosen": {
+    "mul": {
+     "size": 5,
+     "distance": 0.157
+    },
+    "sort": {
+     "size": 10,
+     "distance": 0.247
+    }
+   }
+  }
+ },
+ "eval_questions_hash": 945210121614571371,
+ "samples": 64,
+ "max_new_tokens": 256,
+ "overall": {
+  "pass1": 0.1124267578125,
+  "pass8": 0.37080556575628365,
+  "pass64": 0.654296875,
+  "pass1_greedy": 0.23828125,
+  "problems": 512
+ },
+ "by_task": {
+  "mul-5": {
+   "kind": "mul",
+   "size": 5,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.037841796875,
+   "pass2": 0.06959364149305555,
+   "pass4": 0.12064757595305771,
+   "pass8": 0.19409234758316113,
+   "pass16": 0.2898929800326621,
+   "pass32": 0.40433628997973325,
+   "pass64": 0.52734375,
+   "pass1_greedy": 0.15625,
+   "response_len": 130.62774658203125,
+   "max_len_frac": 0.02630615234375,
+   "repetition_rate": 0.98883056640625
+  },
+  "sort-10": {
+   "kind": "sort",
+   "size": 10,
+   "problems": 256,
+   "samples": 64,
+   "pass1": 0.18701171875,
+   "pass2": 0.2976597377232143,
+   "pass4": 0.4252692807585587,
+   "pass8": 0.5475187839294061,
+   "pass16": 0.6491647316047952,
+   "pass32": 0.727190753793365,
+   "pass64": 0.78125,
+   "pass1_greedy": 0.3203125,
+   "response_len": 245.40850830078125,
+   "max_len_frac": 0.39678955078125,
+   "repetition_rate": 0.9935302734375
+  }
+ }
+}

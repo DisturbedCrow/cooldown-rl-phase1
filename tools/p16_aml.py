@@ -162,11 +162,17 @@ def collect():
             if (tmp / "DONE").read_text().strip() != "0":
                 report[n] = f"DONE {(tmp / 'DONE').read_text().strip()}"
                 continue
-            (tmp / "dl").mkdir(parents=True, exist_ok=True)  # download-batch needs an existing destination
-            for pat in ("*.json", "*.log", "*.jsonl", "*.md", "*.txt"):
-                az("storage", "blob", "download-batch", "--account-name", account, "--source", container,
-                   "--auth-mode", "key", "--pattern", f"p16/{lane}/{n}/{pat}", "--destination", str(tmp / "dl"),
-                   "--overwrite", "-o", "none", timeout=1200)
+            # one blob at a time: download-batch stops at the mount's zero-length folder blobs ("Not a directory"),
+            # which left p16-x1prerl with 2 of its 9 passk_after.json files (found 2027-01-01)
+            _, listing, _ = az("storage", "blob", "list", "--account-name", account, "--container-name", container,
+                               "--auth-mode", "key", "--prefix", f"p16/{lane}/{n}/", "--num-results", "5000",
+                               "--query", "[].{n:name,s:properties.contentLength}", "-o", "json")
+            for b in json.loads(listing or "[]"):
+                if b["s"] and b["n"].endswith((".json", ".log", ".jsonl", ".md", ".txt")) and "/init_hf/" not in b["n"]:
+                    f = tmp / "dl" / b["n"]
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    az("storage", "blob", "download", "--account-name", account, "--container-name", container,
+                       "--auth-mode", "key", "--name", b["n"], "--file", str(f), "--overwrite", "-o", "none")
             src = tmp / "dl" / "p16" / lane / n
             dest = ROOT / "results/phase16" / jobs[n]["wave"] / n
             shutil.rmtree(dest, ignore_errors=True)

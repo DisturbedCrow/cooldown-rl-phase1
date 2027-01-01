@@ -23,7 +23,8 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 - R1 at 900: **continue: another 300 steps** — B-A gap +0.063 rise -0.024, B-C gap +0.070 rise -0.011, C-A gap -0.007 rise -0.013
 - R1 at 1200: **continue: another 300 steps** — B-A gap +0.064 rise -0.004, B-C gap +0.049 rise -0.019, C-A gap +0.015 rise +0.015
 - R1 at 1500: **cap reached: not saturated at 1,500 steps** — B-A gap +0.028 rise -0.020, B-C gap +0.055 rise -0.009, C-A gap -0.027 rise -0.011
-- R2: 0 collapsed of 10
+- R2: 0 collapsed of 30
+- init_sha256 equal to the Phase 1 X1 run's: 8 of 8 finished runs
 - **Reading: B's lead at 300 is unsaturated at the cap.**
 
 ## P3.3 — D to saturation and the D − B TOST

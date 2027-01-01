@@ -122,8 +122,22 @@ def p32():
             reading = "closes" if abs(g["B-A"]) <= 0.03 and abs(g["B-C"]) <= 0.03 else "persists"
         elif last["boundary"] >= 1500:
             reading = "is unsaturated at the cap"
-    return {"seeds": seeds, "r1": r1, "r2": r2, "gaps": gaps, "reading": reading,
+    return {"seeds": seeds, "r1": r1, "r2": r2, "gaps": gaps, "reading": reading, "init_check": x1_init_check(),
             "r2_note": None if r2 else "pre-RL pass@64 on X1 not measured yet: R2 not evaluable"}
+
+
+def x1_init_check():
+    """P3.2: each finished X1 run's run.init_sha256 must equal its Phase 1 X1 run's (results/stage4/azure/rl-x1-*)."""
+    out = {}
+    for s in (0, 1, 2):
+        for a, run in x1_runs(s).items():
+            cfg, ref = run / "config.json", ROOT / "results/stage4/azure" / run.name.replace("rl-p16-x1-", "rl-x1-") / "config.json"
+            if not cfg.exists():
+                continue
+            mine = json.loads(cfg.read_text()).get("run", {}).get("init_sha256")
+            theirs = json.loads(ref.read_text()).get("run", {}).get("init_sha256") if ref.exists() else None
+            out[run.name] = {"init_sha256": mine, "phase1": theirs, "match": mine is not None and mine == theirs}
+    return out
 
 
 def d_runs(seed):
@@ -191,6 +205,10 @@ def markdown(res):
             pairs = ", ".join(f"{k} gap {v['gap']:+.3f} rise {v['gaprise200']:+.3f}" for k, v in r["pairs"].items())
             L.append(f"- R1 at {r['boundary']}: **{r['outcome']}** — {pairs}")
         L.append(f"- R2: {b['r2_note'] or str(sum(x['collapsed'] for x in b['r2'])) + ' collapsed of ' + str(len(b['r2']))}")
+        ic = b.get("init_check", {})
+        bad = [n for n, v in ic.items() if not v["match"]]
+        L.append(f"- init_sha256 equal to the Phase 1 X1 run's: {len(ic) - len(bad)} of {len(ic)} finished runs"
+                 + (f" (differs: {', '.join(bad)})" if bad else ""))
         L.append(f"- **Reading: B's lead at 300 {b['reading'] or '— (not decided yet)'}.**")
     else:
         L.append("*No X1 run finished yet.*")

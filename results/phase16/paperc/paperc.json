@@ -1255,6 +1255,62 @@
     "collapsed": false
    },
    {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-C-lr1e-5",
+    "boundary": 300,
+    "entropy_mean25": 0.03546616295285522,
+    "zero_adv_mean25": 0.504375,
+    "pass1": 0.514892578125,
+    "prerl_pass64": 0.572265625,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-A-lr3e-5",
+    "boundary": 300,
+    "entropy_mean25": 0.035842902805453936,
+    "zero_adv_mean25": 0.605625,
+    "pass1": 0.45703125,
+    "prerl_pass64": 0.345703125,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-B-lr1e-5",
+    "boundary": 300,
+    "entropy_mean25": 0.039502591583669595,
+    "zero_adv_mean25": 0.47125,
+    "pass1": 0.5830078125,
+    "prerl_pass64": 0.93359375,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-C-lr1e-5",
+    "boundary": 300,
+    "entropy_mean25": 0.048792349850106304,
+    "zero_adv_mean25": 0.515625,
+    "pass1": 0.496337890625,
+    "prerl_pass64": 0.48046875,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
     "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-A-lr3e-5",
     "boundary": 600,
     "entropy_mean25": 0.01506226858093775,
@@ -1278,6 +1334,62 @@
     "clauses": {
      "entropy_below_0.005": false,
      "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-C-lr1e-5",
+    "boundary": 600,
+    "entropy_mean25": 0.02162058863123838,
+    "zero_adv_mean25": 0.523125,
+    "pass1": 0.59326171875,
+    "prerl_pass64": 0.572265625,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-A-lr3e-5",
+    "boundary": 600,
+    "entropy_mean25": 0.02267268842707103,
+    "zero_adv_mean25": 0.638125,
+    "pass1": 0.509521484375,
+    "prerl_pass64": 0.345703125,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-B-lr1e-5",
+    "boundary": 600,
+    "entropy_mean25": 0.02868694872350254,
+    "zero_adv_mean25": 0.518125,
+    "pass1": 0.628173828125,
+    "prerl_pass64": 0.93359375,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-C-lr1e-5",
+    "boundary": 600,
+    "entropy_mean25": 0.03570118700539418,
+    "zero_adv_mean25": 0.53,
+    "pass1": 0.566162109375,
+    "prerl_pass64": 0.48046875,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
      "zero_adv_above_0.80": false
     },
     "collapsed": false
@@ -1311,6 +1423,62 @@
     "collapsed": false
    },
    {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-C-lr1e-5",
+    "boundary": 900,
+    "entropy_mean25": 0.017428273310136043,
+    "zero_adv_mean25": 0.52125,
+    "pass1": 0.658935546875,
+    "prerl_pass64": 0.572265625,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-A-lr3e-5",
+    "boundary": 900,
+    "entropy_mean25": 0.019158744667698877,
+    "zero_adv_mean25": 0.626875,
+    "pass1": 0.583251953125,
+    "prerl_pass64": 0.345703125,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-B-lr1e-5",
+    "boundary": 900,
+    "entropy_mean25": 0.021769034173688327,
+    "zero_adv_mean25": 0.51,
+    "pass1": 0.66748046875,
+    "prerl_pass64": 0.93359375,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-C-lr1e-5",
+    "boundary": 900,
+    "entropy_mean25": 0.022526577572710985,
+    "zero_adv_mean25": 0.5075,
+    "pass1": 0.609375,
+    "prerl_pass64": 0.48046875,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
     "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-A-lr3e-5",
     "boundary": 1200,
     "entropy_mean25": 0.01025356884231355,
@@ -1339,6 +1507,62 @@
     "collapsed": false
    },
    {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-C-lr1e-5",
+    "boundary": 1200,
+    "entropy_mean25": 0.016207877643093952,
+    "zero_adv_mean25": 0.545,
+    "pass1": 0.700439453125,
+    "prerl_pass64": 0.572265625,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-A-lr3e-5",
+    "boundary": 1200,
+    "entropy_mean25": 0.018142542726083323,
+    "zero_adv_mean25": 0.634375,
+    "pass1": 0.614013671875,
+    "prerl_pass64": 0.345703125,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-B-lr1e-5",
+    "boundary": 1200,
+    "entropy_mean25": 0.023451011218196607,
+    "zero_adv_mean25": 0.536875,
+    "pass1": 0.689697265625,
+    "prerl_pass64": 0.93359375,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-C-lr1e-5",
+    "boundary": 1200,
+    "entropy_mean25": 0.027118645769347447,
+    "zero_adv_mean25": 0.543125,
+    "pass1": 0.64990234375,
+    "prerl_pass64": 0.48046875,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
     "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-A-lr3e-5",
     "boundary": 1500,
     "entropy_mean25": 0.006116626207962416,
@@ -1362,6 +1586,62 @@
     "clauses": {
      "entropy_below_0.005": false,
      "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s0-C-lr1e-5",
+    "boundary": 1500,
+    "entropy_mean25": 0.010852747821150617,
+    "zero_adv_mean25": 0.57875,
+    "pass1": 0.73681640625,
+    "prerl_pass64": 0.572265625,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-A-lr3e-5",
+    "boundary": 1500,
+    "entropy_mean25": 0.013722763158041173,
+    "zero_adv_mean25": 0.6775,
+    "pass1": 0.6826171875,
+    "prerl_pass64": 0.345703125,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-B-lr1e-5",
+    "boundary": 1500,
+    "entropy_mean25": 0.01398481374729602,
+    "zero_adv_mean25": 0.59625,
+    "pass1": 0.730712890625,
+    "prerl_pass64": 0.93359375,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": true,
+     "zero_adv_above_0.80": false
+    },
+    "collapsed": false
+   },
+   {
+    "run": "/home/vivek/Desktop/cooldown-rl-phase1/results/phase16/x1/rl-p16-x1-n-s2-C-lr1e-5",
+    "boundary": 1500,
+    "entropy_mean25": 0.017706774537877914,
+    "zero_adv_mean25": 0.570625,
+    "pass1": 0.670166015625,
+    "prerl_pass64": 0.48046875,
+    "clauses": {
+     "entropy_below_0.005": false,
+     "pass1_below_pass64_minus_0.10": false,
      "zero_adv_above_0.80": false
     },
     "collapsed": false
@@ -1559,6 +1839,48 @@
    }
   },
   "reading": "is unsaturated at the cap",
+  "init_check": {
+   "rl-p16-x1-n-s0-A-lr3e-5": {
+    "init_sha256": "4340026998db3e2f",
+    "phase1": "4340026998db3e2f",
+    "match": true
+   },
+   "rl-p16-x1-n-s0-B-lr1e-5": {
+    "init_sha256": "71ca7473e20ca82e",
+    "phase1": "71ca7473e20ca82e",
+    "match": true
+   },
+   "rl-p16-x1-n-s0-C-lr1e-5": {
+    "init_sha256": "b3583891bd8275a7",
+    "phase1": "b3583891bd8275a7",
+    "match": true
+   },
+   "rl-p16-x1-n-s1-A-lr3e-5": {
+    "init_sha256": "d4853deb810faa99",
+    "phase1": "d4853deb810faa99",
+    "match": true
+   },
+   "rl-p16-x1-n-s1-B-lr1e-5": {
+    "init_sha256": "ef1f492e47a4be5d",
+    "phase1": "ef1f492e47a4be5d",
+    "match": true
+   },
+   "rl-p16-x1-n-s2-A-lr3e-5": {
+    "init_sha256": "a6b0736e7a1d214f",
+    "phase1": "a6b0736e7a1d214f",
+    "match": true
+   },
+   "rl-p16-x1-n-s2-B-lr1e-5": {
+    "init_sha256": "64bf39b0d0a08873",
+    "phase1": "64bf39b0d0a08873",
+    "match": true
+   },
+   "rl-p16-x1-n-s2-C-lr1e-5": {
+    "init_sha256": "c0027ead0ddaa76f",
+    "phase1": "c0027ead0ddaa76f",
+    "match": true
+   }
+  },
   "r2_note": null
  },
  "p33": {
