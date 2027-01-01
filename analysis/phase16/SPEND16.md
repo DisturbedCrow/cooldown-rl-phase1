@@ -1,14 +1,14 @@
 # Phase 1.6 spend (upper bound; R9)
 
-Computed 2027-01-01 01:01 IST by `analysis/phase16/spend16.py`.
+Computed 2027-01-01 14:29 IST by `analysis/phase16/spend16.py`.
 
 | resource | GPU | hours | USD |
 | --- | --- | --- | --- |
-| crl-t4-01 | T4 | 20.26 | 3.63 |
-| crl-t4-02 | T4 | 20.07 | 3.59 |
-| crl-t4-03 | T4 | 18.73 | 3.35 |
-| crl-t4-04 | T4 | 20.07 | 3.59 |
-| crl-a100-01 | A100 | 20.22 | 19.62 |
+| crl-t4-01 | T4 | 33.72 | 6.04 |
+| crl-t4-02 | T4 | 29.27 | 5.24 |
+| crl-t4-03 | T4 | 30.27 | 5.42 |
+| crl-t4-04 | T4 | 26.58 | 4.76 |
+| crl-a100-01 | A100 | 29.56 | 28.67 |
 | Azure ML aml16-smoke (Canceled) | T4 low priority | 0.05 | 0.01 |
 | Azure ML aml16-c1 (Completed) | T4 low priority | 10.79 | 1.93 |
 | Azure ML aml16-q1 (Completed) | T4 low priority | 2.58 | 0.46 |
@@ -21,4 +21,4 @@ Computed 2027-01-01 01:01 IST by `analysis/phase16/spend16.py`.
 | Azure ML aml16-m1 (Completed) | T4 low priority | 2.30 | 0.41 |
 | Azure ML aml16-m2 (Completed) | T4 low priority | 2.01 | 0.36 |
 | Azure ML aml16-x1 (Completed) | T4 low priority | 1.85 | 0.33 |
-| **total** | | | **42.55** of the $60 cap |
+| **total** | | | **58.89** of the $60 cap |
