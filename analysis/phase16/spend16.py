@@ -55,6 +55,9 @@ def main():
         vms[vm] = {"hours": h, "gpu": workers[vm]["gpu"], "usd": h * RATE[workers[vm]["gpu"]]}
     aml = {}
     lanes = json.loads((ROOT / "runs/aml16/lanes.json").read_text()) if (ROOT / "runs/aml16/lanes.json").exists() else {}
+    # Phase 1.6's RL lanes on the Phase 1.5 lane runner (P3.3 D: p16d*, P3.2 X1: p16x*; A39) are in runs/aml15/lanes.json
+    f15 = ROOT / "runs/aml15/lanes.json"
+    lanes.update({k: v for k, v in (json.loads(f15.read_text()) if f15.exists() else {}).items() if k.startswith("p16")})
     for lane, st in lanes.items():
         out = subprocess.run(["az", "ml", "job", "show", "-n", st["job"], "-g", "rg-cooldown-rl-scus", "-w", "cooldown-p15-ws",
                               "--query", "{c:creation_context.created_at,e:properties.EndTimeUtc,s:status}", "-o", "json"],
