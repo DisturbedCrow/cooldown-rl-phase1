@@ -413,3 +413,15 @@ k = 16 runs and the three X1 runs not on Azure ML (s0 C, s1 A, s1 C), whose Part
 (extends A40). Each A100 RL run keeps vLLM at 0.06 of the GPU (a non-identity key, as before). Part 2's lm-eval
 shares the A100 (its memory is not a readiness measurement; the GRPO/SFT/curvature steps keep the GPU to themselves).
 
+
+**A42 (2027-01-01 13:33 IST; data state: all six P1.2b k = 16 runs finished, R11 healthy on all six, their on-run
+Δ`val_fwe` (L512) already in OFFPOLICY.md's table; 8 of the 9 X1 runs finished).** (1) R11 added the six k = 16 runs
+(`23_p12b_k16.json`) but not their final measurement, so k = 16 had no `kl_exact` or L32. The six get the k = 2/8
+measurement job, unchanged (`24_p12b_measure.json`, `configs/phase16/fm_plan_k16.json`, `tools/p16_final_measure.py`,
+A100). (2) P1.2's sign test stays the pre-registered one (k ∈ {2, 4, 8}, 9 pairs) and its slopes stay on k ∈ {1, 2, 4,
+8}. OFFPOLICY.md adds beside it, marked P1.2b and reported with no gate: the k = 16 rise pairs, the sign test over the
+12 pairs with k = 16, k = 16 per k, and the slopes on k ∈ {1, 2, 4, 8, 16}. (3) P3.2's R2 input (pre-RL pass@64 on X1,
+all 9 inits, Azure ML lane `aml16-x1`, finished 2026-12-31) was collected with 2 of its 9 `passk_after.json`
+files: `az storage blob download-batch` stopped at the mount's zero-length folder blobs. The 7 others were downloaded
+from the same blob folder, not re-measured; `tools/p16_aml.py` now downloads one file at a time. PAPERC.md also
+reports whether each X1 run's `run.init_sha256` equals its Phase 1 X1 run's (P3.2's check).

@@ -118,18 +118,33 @@ def main():
                 pairs.append({"seed": seed, "k": k, "rise_A": ak["dfwe"] - a1["dfwe"], "rise_B": bk["dfwe"] - b1["dfwe"],
                               "B_minus_A": d})
     pos = sum(p["B_minus_A"] > 0 for p in pairs)
-    slopes = []
+    # P1.2b (A42): k = 16 beside the pre-registered 9-pair test, reported with no gate
+    pairs16 = []
     for seed in (0, 1, 2):
-        row = {"seed": seed}
-        for arm in ("A", "B"):
-            pts = [(math.log2(k), math.log(table[(arm, seed, k, False)]["dfwe"])) for k in (1, 2, 4, 8)
-                   if table.get((arm, seed, k, False)) and (table[(arm, seed, k, False)]["dfwe"] or 0) > 0]
-            if len(pts) >= 3:
-                mx, my = statistics.fmean(p[0] for p in pts), statistics.fmean(p[1] for p in pts)
-                row[arm] = sum((x - mx) * (y - my) for x, y in pts) / sum((x - mx) ** 2 for x, _ in pts)
-        if "A" in row and "B" in row:
-            row["B_minus_A"] = row["B"] - row["A"]
-        slopes.append(row)
+        a1, ak = table.get(("A", seed, 1, False)), table.get(("A", seed, 16, False))
+        b1, bk = table.get(("B", seed, 1, False)), table.get(("B", seed, 16, False))
+        if all(x and x["dfwe"] is not None for x in (a1, ak, b1, bk)):
+            pairs16.append({"seed": seed, "k": 16, "rise_A": ak["dfwe"] - a1["dfwe"], "rise_B": bk["dfwe"] - b1["dfwe"],
+                            "B_minus_A": (bk["dfwe"] - b1["dfwe"]) - (ak["dfwe"] - a1["dfwe"])})
+    all12 = pairs + pairs16
+    pos12 = sum(p["B_minus_A"] > 0 for p in all12)
+
+    def slope_rows(ks):
+        rows = []
+        for seed in (0, 1, 2):
+            row = {"seed": seed}
+            for arm in ("A", "B"):
+                pts = [(math.log2(k), math.log(table[(arm, seed, k, False)]["dfwe"])) for k in ks
+                       if table.get((arm, seed, k, False)) and (table[(arm, seed, k, False)]["dfwe"] or 0) > 0]
+                if len(pts) >= 3:
+                    mx, my = statistics.fmean(p[0] for p in pts), statistics.fmean(p[1] for p in pts)
+                    row[arm] = sum((x - mx) * (y - my) for x, y in pts) / sum((x - mx) ** 2 for x, _ in pts)
+            if "A" in row and "B" in row:
+                row["B_minus_A"] = row["B"] - row["A"]
+            rows.append(row)
+        return rows
+    slopes = slope_rows((1, 2, 4, 8))
+    slopes16 = slope_rows((1, 2, 4, 8, 16)) if pairs16 else []
     neg = []
     for arm in ("A", "B"):
         for seed in (0, 1, 2):
@@ -147,7 +162,11 @@ def main():
                                               if pairs else None},
            "per_k": {k: {"positive": sum(p["B_minus_A"] > 0 for p in pairs if p["k"] == k),
                          "n": sum(p["k"] == k for p in pairs)} for k in (2, 4, 8)},
-           "slopes": slopes, "negzero": neg, "mechanism": mech}
+           "slopes": slopes, "negzero": neg, "mechanism": mech,
+           "p12b_k16": {"rise_pairs": pairs16, "positive_k16": sum(p["B_minus_A"] > 0 for p in pairs16), "n_k16": len(pairs16),
+                        "sign_test_12": {"positive": pos12, "n": len(all12),
+                                         "p_one_sided": sign_p(pos12, len(all12)) if pairs16 else None},
+                        "slopes_1_to_16": slopes16}}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "offpolicy.json").write_text(json.dumps(res, indent=1) + "\n")
     MD.write_text(markdown(res))
@@ -182,6 +201,18 @@ def markdown(res):
           "| seed | slope of log Δ on log₂ k, A | B | B − A |", "| --- | --- | --- | --- |"]
     for s in res["slopes"]:
         L.append(f"| {s['seed']} | {f(s.get('A'), 3)} | {f(s.get('B'), 3)} | {f(s.get('B_minus_A'), 3)} |")
+    b16 = res["p12b_k16"]
+    if b16["rise_pairs"]:
+        t12 = b16["sign_test_12"]
+        L += ["", "### P1.2b — k = 16 (A42: beside the pre-registered k ∈ {2, 4, 8} test above, reported, no gate)", "",
+              "| seed | k | rise A | rise B | B − A |", "| --- | --- | --- | --- | --- |"]
+        for p in b16["rise_pairs"]:
+            L.append(f"| {p['seed']} | 16 | {f(p['rise_A'])} | {f(p['rise_B'])} | {f(p['B_minus_A'])} |")
+        L += ["", f"k = 16: {b16['positive_k16']}/{b16['n_k16']}; sign test over the {t12['n']} pairs with k = 16 (one-sided, "
+              f"B − A > 0): {t12['positive']}/{t12['n']}, p = {t12['p_one_sided']:.3f}", "",
+              "| seed | slope of log Δ on log₂ k, k ∈ {1, 2, 4, 8, 16}, A | B | B − A |", "| --- | --- | --- | --- |"]
+        for s in b16["slopes_1_to_16"]:
+            L.append(f"| {s['seed']} | {f(s.get('A'), 3)} | {f(s.get('B'), 3)} | {f(s.get('B_minus_A'), 3)} |")
     L += ["", "## Zeroed negative advantages (k = 4) against plain k = 4", "",
           "| arm | seed | Δ ratio | ‖Δθ‖ ratio | Δ/‖Δθ‖² ratio |", "| --- | --- | --- | --- | --- |"]
     for r in res["negzero"]:

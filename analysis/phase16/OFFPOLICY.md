@@ -63,6 +63,22 @@ Sign test (one-sided, B − A > 0): 7/9 pairs, p = 0.090; per k: k = 2: 3/3, k =
 | 1 | 1.628 | 1.460 | -0.168 |
 | 2 | 1.474 | 1.442 | -0.033 |
 
+### P1.2b — k = 16 (A42: beside the pre-registered k ∈ {2, 4, 8} test above, reported, no gate)
+
+| seed | k | rise A | rise B | B − A |
+| --- | --- | --- | --- | --- |
+| 0 | 16 | +0.7089 | +0.7497 | +0.0408 |
+| 1 | 16 | +0.6161 | +0.7620 | +0.1459 |
+| 2 | 16 | +0.7937 | +0.7302 | -0.0636 |
+
+k = 16: 2/3; sign test over the 12 pairs with k = 16 (one-sided, B − A > 0): 9/12, p = 0.073
+
+| seed | slope of log Δ on log₂ k, k ∈ {1, 2, 4, 8, 16}, A | B | B − A |
+| --- | --- | --- | --- |
+| 0 | 1.309 | 1.218 | -0.091 |
+| 1 | 1.320 | 1.238 | -0.082 |
+| 2 | 1.295 | 1.202 | -0.092 |
+
 ## Zeroed negative advantages (k = 4) against plain k = 4
 
 | arm | seed | Δ ratio | ‖Δθ‖ ratio | Δ/‖Δθ‖² ratio |
