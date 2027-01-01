@@ -122,7 +122,18 @@ def p32():
             reading = "closes" if abs(g["B-A"]) <= 0.03 and abs(g["B-C"]) <= 0.03 else "persists"
         elif last["boundary"] >= 1500:
             reading = "is unsaturated at the cap"
+    curves = {}  # the X1 gap curves: per-seed paired gaps at each boundary
+    for step in BOUNDARIES:
+        rows = []
+        for s in seeds:
+            c = {a: D.curve(r).get(step) for a, r in x1_runs(s).items()}
+            if None not in c.values():
+                rows.append({"seed": s, **c})
+        if rows:
+            curves[step] = {"per_seed": rows, "B-A": paired_t([r["B"] - r["A"] for r in rows]),
+                            "B-C": paired_t([r["B"] - r["C"] for r in rows]), "C-A": paired_t([r["C"] - r["A"] for r in rows])}
     return {"seeds": seeds, "r1": r1, "r2": r2, "gaps": gaps, "reading": reading, "init_check": x1_init_check(),
+            "curves": curves,
             "r2_note": None if r2 else "pre-RL pass@64 on X1 not measured yet: R2 not evaluable"}
 
 
@@ -210,6 +221,11 @@ def markdown(res):
         L.append(f"- init_sha256 equal to the Phase 1 X1 run's: {len(ic) - len(bad)} of {len(ic)} finished runs"
                  + (f" (differs: {', '.join(bad)})" if bad else ""))
         L.append(f"- **Reading: B's lead at 300 {b['reading'] or '— (not decided yet)'}.**")
+        if b.get("curves"):
+            L += ["", "| step | B − A | B − C | C − A | per seed B − A |", "| --- | --- | --- | --- | --- |"]
+            for step, v in b["curves"].items():
+                ps = ", ".join(f"s{r['seed']} {r['B'] - r['A']:+.3f}" for r in v["per_seed"])
+                L.append(f"| {step} | {stat(v['B-A'])} | {stat(v['B-C'])} | {stat(v['C-A'])} | {ps} |")
     else:
         L.append("*No X1 run finished yet.*")
     c = res["p33"]

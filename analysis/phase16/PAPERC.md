@@ -18,14 +18,22 @@ Seeds with all three arms: [0, 1, 2, 3, 4, 5].
 
 ## P3.2 — X1 (harder set): does B's lead at 300 close?
 
-- R1 at 300: **continue: another 300 steps** — B-A gap +0.125 rise -0.017, B-C gap +0.118 rise -0.031, C-A gap +0.007 rise +0.015
-- R1 at 600: **continue: another 300 steps** — B-A gap +0.107 rise -0.035, B-C gap +0.087 rise -0.013, C-A gap +0.020 rise -0.021
-- R1 at 900: **continue: another 300 steps** — B-A gap +0.063 rise -0.024, B-C gap +0.070 rise -0.011, C-A gap -0.007 rise -0.013
-- R1 at 1200: **continue: another 300 steps** — B-A gap +0.064 rise -0.004, B-C gap +0.049 rise -0.019, C-A gap +0.015 rise +0.015
-- R1 at 1500: **cap reached: not saturated at 1,500 steps** — B-A gap +0.028 rise -0.020, B-C gap +0.055 rise -0.009, C-A gap -0.027 rise -0.011
-- R2: 0 collapsed of 30
-- init_sha256 equal to the Phase 1 X1 run's: 8 of 8 finished runs
+- R1 at 300: **continue: another 300 steps** — B-A gap +0.125 rise -0.032, B-C gap +0.115 rise -0.035, C-A gap +0.010 rise +0.004
+- R1 at 600: **continue: another 300 steps** — B-A gap +0.102 rise -0.035, B-C gap +0.087 rise -0.017, C-A gap +0.016 rise -0.019
+- R1 at 900: **continue: another 300 steps** — B-A gap +0.063 rise -0.018, B-C gap +0.068 rise -0.008, C-A gap -0.005 rise -0.010
+- R1 at 1200: **continue: another 300 steps** — B-A gap +0.055 rise -0.009, B-C gap +0.053 rise -0.011, C-A gap +0.003 rise +0.002
+- R1 at 1500: **cap reached: not saturated at 1,500 steps** — B-A gap +0.031 rise -0.010, B-C gap +0.055 rise -0.001, C-A gap -0.024 rise -0.009
+- R2: 0 collapsed of 45
+- init_sha256 equal to the Phase 1 X1 run's: 9 of 9 finished runs
 - **Reading: B's lead at 300 is unsaturated at the cap.**
+
+| step | B − A | B − C | C − A | per seed B − A |
+| --- | --- | --- | --- | --- |
+| 300 | +0.125 ± 0.001 (n 3, 3/3 > 0; 95% CI [+0.123, +0.127]) | +0.115 ± 0.032 (n 3, 3/3 > 0; 95% CI [+0.036, +0.194]) | +0.010 ± 0.033 (n 3, 2/3 > 0; 95% CI [-0.071, +0.091]) | s0 +0.125, s1 +0.125, s2 +0.126 |
+| 600 | +0.102 ± 0.014 (n 3, 3/3 > 0; 95% CI [+0.067, +0.137]) | +0.087 ± 0.025 (n 3, 3/3 > 0; 95% CI [+0.024, +0.150]) | +0.016 ± 0.038 (n 3, 2/3 > 0; 95% CI [-0.078, +0.109]) | s0 +0.096, s1 +0.093, s2 +0.119 |
+| 900 | +0.063 ± 0.021 (n 3, 3/3 > 0; 95% CI [+0.011, +0.115]) | +0.068 ± 0.013 (n 3, 3/3 > 0; 95% CI [+0.036, +0.099]) | -0.005 ± 0.033 (n 3, 1/3 > 0; 95% CI [-0.087, +0.078]) | s0 +0.042, s1 +0.062, s2 +0.084 |
+| 1200 | +0.055 ± 0.019 (n 3, 3/3 > 0; 95% CI [+0.009, +0.102]) | +0.053 ± 0.011 (n 3, 3/3 > 0; 95% CI [+0.025, +0.081]) | +0.003 ± 0.030 (n 3, 1/3 > 0; 95% CI [-0.072, +0.077]) | s0 +0.052, s1 +0.039, s2 +0.076 |
+| 1500 | +0.031 ± 0.021 (n 3, 3/3 > 0; 95% CI [-0.022, +0.084]) | +0.055 ± 0.006 (n 3, 3/3 > 0; 95% CI [+0.040, +0.070]) | -0.024 ± 0.015 (n 3, 0/3 > 0; 95% CI [-0.062, +0.014]) | s0 +0.007, s1 +0.039, s2 +0.048 |
 
 ## P3.3 — D to saturation and the D − B TOST
 
