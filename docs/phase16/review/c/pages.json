@@ -1,0 +1,42 @@
+[
+ {
+  "file": "docs/phase16/review/c/c00_start_here.md",
+  "title": "Phase 1.6 review pack — Paper C (Part 3)"
+ },
+ {
+  "file": "docs/phase16/review/c/c01_design.md",
+  "title": "1. Design, rules and the amendments that changed Part 3 (verbatim)"
+ },
+ {
+  "file": "docs/phase16/review/c/c02_p31_main_set.md",
+  "title": "2. P3.1 main task set: six-seed gaps at 300 and 1,500"
+ },
+ {
+  "file": "docs/phase16/review/c/c03_p32_x1.md",
+  "title": "3. P3.2 harder set X1: gap curves and the pre-registered reading"
+ },
+ {
+  "file": "docs/phase16/review/c/c04_p33_d.md",
+  "title": "4. P3.3 D (merge of C) against B: saturation and TOST"
+ },
+ {
+  "file": "docs/phase16/review/c/c05_p34_300_vs_1500.md",
+  "title": "5. P3.4 the same runs at step 300 and 1,500"
+ },
+ {
+  "file": "docs/phase16/review/c/c06_runs.md",
+  "title": "6. Every Part 3 run (main set, X1, D)"
+ },
+ {
+  "file": "docs/phase16/review/c/c07_decisions.md",
+  "title": "7. Decision log: R14 lane arbitration; where R1 and R2 are applied"
+ },
+ {
+  "file": "docs/phase16/review/c/c08_code.md",
+  "title": "8. Code: how each Paper C number is produced"
+ },
+ {
+  "file": "docs/phase16/review/c/c09_threats.md",
+  "title": "9. Where the Paper C reading could be wrong, and checks not yet run"
+ }
+]

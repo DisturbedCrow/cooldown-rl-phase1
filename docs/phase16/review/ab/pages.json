@@ -1,0 +1,58 @@
+[
+ {
+  "file": "docs/phase16/review/ab/a00_start_here.md",
+  "title": "Phase 1.6 review pack — Papers A & B (Part 1) and 1.7B readiness (Part 2)"
+ },
+ {
+  "file": "docs/phase16/review/ab/a01_design_rules.md",
+  "title": "1. Design, common definitions and rules (verbatim)"
+ },
+ {
+  "file": "docs/phase16/review/ab/a02_prereg_parts_1_2.md",
+  "title": "2. Pre-registration of Parts 1 and 2, and the money rule (verbatim)"
+ },
+ {
+  "file": "docs/phase16/review/ab/a03_amendments.md",
+  "title": "3. Amendments A34–A42 (verbatim)"
+ },
+ {
+  "file": "docs/phase16/review/ab/a04_decision_log.md",
+  "title": "4. Decision log: R11 (off-policy run health) and R11-k16"
+ },
+ {
+  "file": "docs/phase16/review/ab/a05_p10_sft.md",
+  "title": "5. P1.0 SFT finals re-executed with checkpoints kept"
+ },
+ {
+  "file": "docs/phase16/review/ab/a06_p11_predictor.md",
+  "title": "6. P1.1 directional curvature at θ₀ and the predictor P"
+ },
+ {
+  "file": "docs/phase16/review/ab/a07_p12_offpolicy.md",
+  "title": "7. P1.2 / P1.3 off-policy dose and the zeroed-negative control"
+ },
+ {
+  "file": "docs/phase16/review/ab/a08_p14_probe.md",
+  "title": "8. P1.4 same-direction probe with SFT and RL directions and D"
+ },
+ {
+  "file": "docs/phase16/review/ab/a09_p15_quant.md",
+  "title": "9. P1.5 4-bit quantisation robustness"
+ },
+ {
+  "file": "docs/phase16/review/ab/a10_part2_readiness.md",
+  "title": "10. Part 2 — 1.7B readiness (P2.1–P2.3), cost sheet and the open decision"
+ },
+ {
+  "file": "docs/phase16/review/ab/a11_code.md",
+  "title": "11. Code: how each Part 1 and Part 2 number is produced"
+ },
+ {
+  "file": "docs/phase16/review/ab/a12_spend_hardware.md",
+  "title": "12. Spend, hardware, checkpoints and invalidated results"
+ },
+ {
+  "file": "docs/phase16/review/ab/a13_threats.md",
+  "title": "13. Where the Part 1 readings could be wrong, and checks not yet run"
+ }
+]

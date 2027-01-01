@@ -1,0 +1,133 @@
+[
+ {
+  "file": "analysis/phase16/fig/review/a07_p12_rise_with_k.png",
+  "title": "P1.2 off-policy dose: does B's forgetting rise faster with k than A's?",
+  "caption": "The pairs of OFFPOLICY.md's sign tests.",
+  "sources": [
+   "results/phase16/offpolicy/offpolicy.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/a08_p12_measures_vs_k.png",
+  "title": "P1.2 forgetting, move and KL against k (log–log), A and B at RL LR 3e-5",
+  "caption": "OFFPOLICY.md's main table as curves.",
+  "sources": [
+   "results/phase16/offpolicy/offpolicy.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/a09_p12_dynamics_by_k.png",
+  "title": "P1.2 pass@1 and entropy during the k-runs",
+  "caption": "R11's inputs (entropy 251–300 and pass@1 at 300) in context.",
+  "sources": [
+   "results/phase16/k/*/eval.jsonl",
+   "results/phase16/k/*/steps.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c01_main_set_pass1.png",
+  "title": "P3.1 main task set: pass@1 over 1,500 RL steps, six pretraining seeds",
+  "caption": "Every eval point (every 25 steps) of every run. Seeds 0–2: Phase 1.5 W3c; seeds 3–5: W6 (B, C) and P3.1 (A).",
+  "sources": [
+   "results/phase15/w3c/*/eval.jsonl",
+   "results/phase15/w6/*/eval.jsonl",
+   "results/phase16/c/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c02_main_set_gaps.png",
+  "title": "P3.1 main task set: paired pass@1 gaps by step",
+  "caption": "The gap curves behind PAPERC.md's P3.1 table and the R1 lines.",
+  "sources": [
+   "results/phase15/w3c/*/eval.jsonl",
+   "results/phase15/w6/*/eval.jsonl",
+   "results/phase16/c/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c03_main_set_per_seed.png",
+  "title": "P3.1 main task set: every seed's A, B, C curves",
+  "caption": "Per-seed curves, so a reviewer can see whether a mean gap comes from every seed or from one.",
+  "sources": [
+   "results/phase15/w3c|w6/*/eval.jsonl",
+   "results/phase16/c/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c04_x1_pass1.png",
+  "title": "P3.2 harder set X1: pass@1 over 1,500 RL steps, three pretraining seeds",
+  "caption": "Thin = one seed; thick = seed mean; dashed = R1 boundaries.",
+  "sources": [
+   "results/phase16/x1/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c05_x1_gaps.png",
+  "title": "P3.2 X1: paired pass@1 gaps by step",
+  "caption": "The gap curves behind PAPERC.md's P3.2 table (the reading “unsaturated at the cap”).",
+  "sources": [
+   "results/phase16/x1/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c06_x1_by_task.png",
+  "title": "P3.2 X1 per task: pass@1 by step",
+  "caption": "Whether the X1 gap comes from one task kind or both.",
+  "sources": [
+   "results/phase16/x1/*/eval.jsonl (by_task)"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c07_d_vs_b.png",
+  "title": "P3.3 D (merge of C's snapshots) against B, six seeds",
+  "caption": "The data behind PAPERC.md's P3.3 lines.",
+  "sources": [
+   "results/phase16/d/*/eval.jsonl",
+   "results/phase15/w3c|w6/*B*/eval.jsonl",
+   "results/phase16/paperc/paperc.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c08_p34_300_vs_1500.png",
+  "title": "P3.4 the same runs at step 300 and step 1,500",
+  "caption": "Forgetting, move, KL to the base model and pass@k at both checkpoints of each run.",
+  "sources": [
+   "results/phase16/fm/p16-fm-p34-*/*/",
+   "results/phase16/paperc/paperc.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c09_p34_forgetting_vs_move.png",
+  "title": "P3.4 forgetting and KL against the size of the move",
+  "caption": "Whether B's lower forgetting at 1,500 is a smaller move (B runs at 1e-5) or less forgetting per unit move.",
+  "sources": [
+   "results/phase16/paperc/paperc.json"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c10_main_set_dynamics.png",
+  "title": "P3.1 RL dynamics on the main set (every step, seed mean)",
+  "caption": "Entropy, KL, move and response length, for checking collapse or drift behind the pass@1 curves.",
+  "sources": [
+   "results/phase15/w3c|w6/*/steps.jsonl",
+   "results/phase16/c/*/steps.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c11_x1_prerl_headroom.png",
+  "title": "P3.2 X1: pre-RL pass@64 (R2's input) against what RL reached",
+  "caption": "Pre-RL headroom on X1 differs by arm (see the x axis); the X1 gap may mix headroom with plasticity.",
+  "sources": [
+   "results/phase16/x1prerl/p16-x1prerl/*/passk_after.json",
+   "results/phase16/x1/*/eval.jsonl"
+  ]
+ },
+ {
+  "file": "analysis/phase16/fig/review/c12_x1_per_seed.png",
+  "title": "P3.2 X1: every seed's A, B, C curves",
+  "caption": "Per-seed curves, so a reviewer can see whether a mean gap comes from every seed or from one.",
+  "sources": [
+   "results/phase16/x1/*/eval.jsonl"
+  ]
+ }
+]
