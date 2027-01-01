@@ -1,6 +1,6 @@
 # Phase 1.6 review pack — Papers A and B (Part 1) and the 1.7B readiness (Part 2)
 
-*Built 2027-01-01 14:45 IST by [`tools/build_review16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_review16.py) from the committed results. Every number on these pages comes from a committed log through a committed script; when a page and a generated table disagree, the table is right. Paper C (Part 3) has its own pack.*
+*Built 2027-01-01 14:46 IST by [`tools/build_review16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_review16.py) from the committed results. Every number on these pages comes from a committed log through a committed script; when a page and a generated table disagree, the table is right. Paper C (Part 3) has its own pack.*
 
 ## What this pack is for
 

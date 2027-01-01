@@ -1,6 +1,6 @@
 # Phase 1.6 review pack — Paper C (Part 3)
 
-*Built 2027-01-01 14:45 IST by [`tools/build_review16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_review16.py) from the committed results. Every number comes from a committed log through a committed script; when a page and a generated table disagree, the table is right. Papers A and B have their own pack (main page).*
+*Built 2027-01-01 14:46 IST by [`tools/build_review16.py`](https://github.com/DisturbedCrow/cooldown-rl-phase1/blob/master/tools/build_review16.py) from the committed results. Every number comes from a committed log through a committed script; when a page and a generated table disagree, the table is right. Papers A and B have their own pack (main page).*
 
 ## What this pack is for
 

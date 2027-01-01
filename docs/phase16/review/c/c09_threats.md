@@ -8,7 +8,7 @@
 
 ## B. Ceiling and saturation
 
-2. **The main set is near its ceiling.** Step-1,500 pass@1: A 0.867–0.911, B 0.894–0.929, C 0.896–0.941; pass@64 at 1,500 is ≥ 0.971 for every measured run (P3.4 table). R1 still says "not saturated at the cap" for both sets, so the gaps at 1,500 are not end states.
+2. **The main set is near its ceiling.** Step-1,500 pass@1: A 0.867–0.911, B 0.894–0.929, C 0.896–0.941; pass@64 at 1,500 is ≥ 0.971 for every measured run (P3.4 table); rollout entropy over steps 1451–1500 is 0.003–0.014 (page 6), i.e. near-deterministic policies. R1 still says "not saturated at the cap" for both sets, so the gaps at 1,500 are not end states.
 3. **P3.1 at 1,500:** B − A +0.019 (6/6 > 0), B − C -0.008 (2/6 > 0): C has caught up with B; A has not (C − A +0.028). Whether A's deficit is "no cooldown" or "the 0.8B-token checkpoint saw 20% fewer tokens" is not separable here (A is the branch point, B and C both trained 0.2B tokens more).
 
 ## C. X1 (the harder set)

@@ -528,6 +528,12 @@ def c_threats(res):
     d15 = [curve(PC.d_runs(s)).get(1500) - curve(PC.b_runs(s)).get(1500) for s in range(6)
            if 1500 in curve(PC.d_runs(s)) and 1500 in curve(PC.b_runs(s))]
     last = {a: [curve(PC.main_set_runs(s)[a]).get(1500) for s in range(6)] for a in "ABC"}
+    ent_main = []
+    for s_ in range(6):
+        for r_ in PC.main_set_runs(s_).values():
+            e_ = [x["entropy"] for x in jl(Path(r_) / "steps.jsonl") if 1451 <= x["step"] <= 1500 and x.get("entropy") is not None]
+            if e_:
+                ent_main.append(statistics.fmean(e_))
     rep = x1_replicates()
     rep_max = max(abs(r[-1]) for r in rep) if rep else float("nan")
     segs = [json.loads((Path(PC.x1_runs(s)[a]) / "segment.json").read_text()).get("segments") for s in (0, 1, 2) for a in "ABC"]
@@ -548,8 +554,9 @@ eval.jsonl and the X1 pre-RL files; nothing is new.*
 
 2. **The main set is near its ceiling.** Step-1,500 pass@1: A {rng(last['A'], 3)}, B {rng(last['B'], 3)}, C
    {rng(last['C'], 3)}; pass@64 at 1,500 is ≥ {min(r['pass64'] for r in rows if r['step'] == 1500):.3f} for every
-   measured run (P3.4 table). R1 still says "not saturated at
-   the cap" for both sets, so the gaps at 1,500 are not end states.
+   measured run (P3.4 table); rollout entropy over steps 1451–1500 is {rng(ent_main, 3)} (page 6), i.e.
+   near-deterministic policies. R1 still says "not saturated at the cap" for both sets, so the gaps at 1,500 are not end
+   states.
 3. **P3.1 at 1,500:** B − A {c1500['B-A']['mean']:+.3f} ({c1500['B-A']['positive']}/{c1500['B-A']['n']} > 0), B − C
    {c1500['B-C']['mean']:+.3f} ({c1500['B-C']['positive']}/{c1500['B-C']['n']} > 0): C has caught up with B; A has not
    (C − A {c1500['C-A']['mean']:+.3f}). Whether A's deficit is "no cooldown" or "the 0.8B-token checkpoint saw 20% fewer
