@@ -1,0 +1,6 @@
+{"run": "rl-p16-x1-n-s0-A-lr3e-5", "ok": true, "error": null, "files": 318, "bytes": 6050454381}
+{"run": "rl-p16-x1-n-s0-B-lr1e-5", "ok": true, "error": null, "files": 318, "bytes": 6050461069}
+{"run": "rl-p16-x1-n-s1-B-lr1e-5", "ok": true, "error": null, "files": 268, "bytes": 6015201745}
+{"run": "rl-p16-x1-n-s2-A-lr3e-5", "ok": true, "error": null, "files": 282, "bytes": 6025781979}
+{"run": "rl-p16-x1-n-s2-B-lr1e-5", "ok": true, "error": null, "files": 282, "bytes": 6025796833}
+{"run": "rl-p16-x1-n-s2-C-lr1e-5", "ok": true, "error": null, "files": 278, "bytes": 6022279613}
