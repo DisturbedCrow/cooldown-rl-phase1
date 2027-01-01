@@ -1,0 +1,104 @@
+[
+ {
+  "name": "p16-fm-16-k-n-s0-A-lr3e-5-k16",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-A-lr3e-5-k16"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k16.json",
+   "--only",
+   "rl-p16-k-n-s0-A-lr3e-5-k16"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-A-lr3e-5-k16",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-A-lr3e-5-k16"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k16.json",
+   "--only",
+   "rl-p16-k-n-s1-A-lr3e-5-k16"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-A-lr3e-5-k16",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-A-lr3e-5-k16"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k16.json",
+   "--only",
+   "rl-p16-k-n-s2-A-lr3e-5-k16"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s0-B-lr3e-5-k16",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s0-B-lr3e-5-k16"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k16.json",
+   "--only",
+   "rl-p16-k-n-s0-B-lr3e-5-k16"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s1-B-lr3e-5-k16",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s1-B-lr3e-5-k16"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k16.json",
+   "--only",
+   "rl-p16-k-n-s1-B-lr3e-5-k16"
+  ]
+ },
+ {
+  "name": "p16-fm-16-k-n-s2-B-lr3e-5-k16",
+  "wave": "fm",
+  "part": 1,
+  "kind": "cmd",
+  "gpu": "A100",
+  "after": [
+   "rl-p16-k-n-s2-B-lr3e-5-k16"
+  ],
+  "script": "tools/p16_final_measure.py",
+  "args": [
+   "--plan",
+   "configs/phase16/fm_plan_k16.json",
+   "--only",
+   "rl-p16-k-n-s2-B-lr3e-5-k16"
+  ]
+ }
+]

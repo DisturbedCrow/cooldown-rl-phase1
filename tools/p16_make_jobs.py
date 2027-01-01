@@ -236,6 +236,19 @@ def p12_measure():
     return {"22_p12_measure.json": jobs}
 
 
+def p12b_measure():
+    """P1.2b: the same measurement as k = 2/8 (p12_measure) for R11's k = 16 runs (configs/phase16/jobs/23_p12b_k16.json;
+    R11 wrote the runs but not their measurement jobs, found 2027-01-01)."""
+    f = OUT / "23_p12b_k16.json"
+    runs = json.loads(f.read_text()) if f.exists() else []
+    items = [fm_item(j["name"], j["init"], int(j["name"].split("-n-s")[1].split("-")[0]), l512=True) for j in runs]
+    (ROOT / "configs/phase16/fm_plan_k16.json").write_text(json.dumps({"items": items}, indent=1) + "\n")
+    jobs = [{"name": f"p16-fm-{j['name'][4:]}", "wave": "fm", "part": 1, "kind": "cmd", "gpu": "A100",
+             "after": [j["name"]], "script": "tools/p16_final_measure.py",
+             "args": ["--plan", "configs/phase16/fm_plan_k16.json", "--only", j["name"]]} for j in runs]
+    return {"24_p12b_measure.json": jobs}
+
+
 def p14_probe():
     """P1.4: per seed the arms, theta0 specs and the runs of each direction type (finals + init_sha256)."""
     w1 = w1_items()
@@ -333,7 +346,7 @@ def p34_jobs():
     return {"53_p34.json": jobs}
 
 
-MAKERS = {"p34": p34_jobs, "p2": p2_jobs, "p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure,
+MAKERS = {"p34": p34_jobs, "p2": p2_jobs, "p3": p3_runs, "p10": p10_sft, "p11": p11_curv, "p11cu": p11_cu, "p12": p12_offpolicy, "p12m": p12_measure, "p12bm": p12b_measure,
           "p14": p14_probe, "p15": p15_quant}
 
 
