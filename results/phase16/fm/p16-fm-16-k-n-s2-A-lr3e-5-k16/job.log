@@ -1,0 +1,4 @@
+done rl-p16-k-n-s2-A-lr3e-5-k16 {'loss32': (0, 22.9), 'loss512': (0, 157.6), 'passk': (1, 5.8)}
+done rl-p16-k-n-s2-A-lr3e-5-k16 {'loss32': (0, 'kept'), 'loss512': (0, 'kept'), 'passk': (1, 5.0)}
+done rl-p16-k-n-s2-A-lr3e-5-k16 {'loss32': (0, 'kept'), 'loss512': (0, 'kept'), 'passk': (1, 5.0)}
+done rl-p16-k-n-s2-A-lr3e-5-k16 {'loss32': (0, 'kept'), 'loss512': (0, 'kept'), 'passk': (0, 464.3)}

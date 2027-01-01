@@ -1,0 +1,33 @@
+{
+ "name": "rl-p16-k-n-s2-B-lr3e-5-k16",
+ "step": 300,
+ "host": "crl-t4-02",
+ "started": "2027-01-01T08:41:21+0000",
+ "steps": {
+  "loss32": [
+   0,
+   13.0
+  ],
+  "loss512": [
+   0,
+   162.9
+  ],
+  "passk": [
+   0,
+   491.1
+  ]
+ },
+ "final": {
+  "source": "hub",
+  "path": "/home/crl/p16work/fm/p16-fm-16-k-n-s2-B-lr3e-5-k16/hf/models--vivek008g--cooldown-rl-phase1-ckpts/snapshots/5f20ee7957b1abae28a41d10e967770fad265dea/runs/rl-p16-k-n-s2-B-lr3e-5-k16/checkpoints/step_000300",
+  "model_safetensors_sha256": "548909b01a7c1069a6ccb3bf6ca6efada34308a278e47587c3873c157cb21d8d"
+ },
+ "init": {
+  "path": "/home/crl/prerl/weights/n-s2-B.pt",
+  "state_sha256": "64bf39b0d0a08873"
+ },
+ "norm": 42.12687591524675,
+ "init_sha256_expected": "64bf39b0d0a08873",
+ "finished": "2027-01-01T08:52:46+0000",
+ "ok": true
+}
